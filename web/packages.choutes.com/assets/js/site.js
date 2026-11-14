@@ -131,15 +131,18 @@
   // ---- the window on the home page: drag it, minimise, maximise, close; after 5 seconds without
   //      a touch it goes back to its place by itself ----
   document.querySelectorAll("[data-win]").forEach(function (win) {
-    var bar = win.querySelector(".window-bar"), home = win.parentNode;
+    var bar = win.querySelector(".window-bar"), home = win.parentNode, dock = home.querySelector("[data-win-dock]");
     var dx = 0, dy = 0, mode = "normal", drag = null, idle = null, IDLE = 5000;
     function place() {
       var t = "";
       if (mode === "max") {
-        // Fills the browser window, measured from its own place on the page.
+        // Fills the browser window below the bar of the website (so its buttons stay free),
+        // measured from its own place on the page.
         var r = home.getBoundingClientRect(), w = win.offsetWidth, h = win.offsetHeight;
-        var s = Math.min((window.innerWidth - 24) / w, (window.innerHeight - 24) / h);
-        var tx = window.innerWidth / 2 - (r.left + w / 2), ty = window.innerHeight / 2 - (r.top + h / 2);
+        var head = document.querySelector("[data-header]"), top = (head ? head.getBoundingClientRect().bottom : 0) + 12;
+        var availW = window.innerWidth - 24, availH = window.innerHeight - top - 12;
+        var s = Math.min(availW / w, availH / h);
+        var tx = window.innerWidth / 2 - (r.left + w / 2), ty = top + availH / 2 - (r.top + h / 2);
         t = "translate(" + tx + "px," + ty + "px) scale(" + s.toFixed(3) + ")";
       } else if (mode === "min") {
         t = "translate(" + dx + "px," + (dy + win.offsetHeight * 0.6) + "px) scale(.15)";
@@ -153,6 +156,11 @@
       win.classList.toggle("is-min", mode === "min");
       win.classList.toggle("is-closed", mode === "closed");
       win.classList.toggle("floating", mode !== "normal" || !!(dx || dy));
+      if (dock) {
+        var away = mode === "min" || mode === "closed";
+        dock.classList.toggle("show", away);
+        dock.tabIndex = away ? 0 : -1;
+      }
     }
     function wait() {
       clearTimeout(idle);
@@ -160,6 +168,7 @@
       idle = setTimeout(function () { mode = "normal"; dx = 0; dy = 0; place(); }, IDLE);
     }
     function set(m) { mode = mode === m ? "normal" : m; place(); wait(); }
+    if (dock) dock.addEventListener("click", function () { clearTimeout(idle); mode = "normal"; place(); wait(); });
     win.querySelector("[data-win-min]").addEventListener("click", function () { set("min"); });
     win.querySelector("[data-win-max]").addEventListener("click", function () { set("max"); });
     win.querySelector("[data-win-close]").addEventListener("click", function () { set("closed"); });
