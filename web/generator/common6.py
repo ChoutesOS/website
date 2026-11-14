@@ -1,0 +1,310 @@
+"""Shared parts of choutes.com, help.choutes.com, and packages.choutes.com (design of 2026.11.14,
+second edition): constants, the two languages, icons, the header, the footer, the loading screen,
+and the page frame. Every page is written in English and Malay; the visitor switches between them
+(site.js), and the choice is kept in the browser (localStorage "choutes-lang").
+
+    exec(compile(open(".../common6.py").read(), "common6.py", "exec"))
+    page(out_dir, "index.html", ...)
+"""
+import json as _json
+import pathlib as _pl
+
+HERE6 = _pl.Path(__file__).resolve().parent if "__file__" in globals() else _pl.Path(".")
+
+# ---- addresses --------------------------------------------------------------------------------
+SITE = "https://choutes.com/"
+HELP = "https://help.choutes.com/"
+PKGS = "https://packages.choutes.com/"
+DISCORD = "https://discord.gg/nYdsKv7Fra"
+GITHUB = "https://github.com/Choutes-Project"
+HUB = "https://github.com/Choutes-Project/Choutes-Project"
+DONATE_EXT = "https://sociabuzz.com/choutesproject/tribe"
+EMAIL = "admin@choutes.com"
+SECURITY = "https://github.com/Choutes-Project/.github/blob/main/SECURITY.md"
+CONDUCT = "https://github.com/Choutes-Project/.github/blob/main/CODE_OF_CONDUCT.md"
+
+REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
+VERSION = REL["version"]
+ISO = REL["file"]
+RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
+ASSET_V = "2026.11.14-20"   # raise after every change of CSS, JavaScript, or pictures
+LEGAL_DATE_EN = "14 November 2026"
+LEGAL_DATE_MS = "14 November 2026"
+
+
+# ---- two languages ----------------------------------------------------------------------------
+def t(en, ms):
+    """Inline text in both languages."""
+    return f'<span lang="en">{en}</span><span lang="ms">{ms}</span>'
+
+
+def b(tag, en, ms, attrs=""):
+    """A block in both languages."""
+    a = f" {attrs}" if attrs else ""
+    return f'<{tag} lang="en"{a}>{en}</{tag}><{tag} lang="ms"{a}>{ms}</{tag}>'
+
+
+# ---- icons (24 x 24, line) --------------------------------------------------------------------
+def svg(d, fill=False, cls=""):
+    paint = 'fill="currentColor"' if fill else ('fill="none" stroke="currentColor" stroke-width="1.8" '
+                                                'stroke-linecap="round" stroke-linejoin="round"')
+    c = f' class="{cls}"' if cls else ""
+    return f'<svg{c} viewBox="0 0 24 24" aria-hidden="true"><path d="{d}" {paint}/></svg>'
+
+
+I = {
+    "download": "M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14",
+    "guide": "M4 5.5A1.5 1.5 0 015.5 4H11v16H5.5A1.5 1.5 0 014 18.5zM20 5.5A1.5 1.5 0 0018.5 4H13v16h5.5a1.5 1.5 0 001.5-1.5z",
+    "chip": "M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4",
+    "notes": "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
+    "bag": "M5 8h14l-1 12H6zM9 8V6.5a3 3 0 016 0V8",
+    "box": "M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9",
+    "heart": "M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.3 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z",
+    "info": "M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 7.6v.1",
+    "users": "M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20a6.5 6.5 0 0113 0M16 4.3a3.5 3.5 0 010 6.4M18.5 14a6.5 6.5 0 013 6",
+    "chat": "M4 5h16v11H9l-5 4zM8 9.5h8M8 12.5h5",
+    "help": "M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.3a2.6 2.6 0 015 .9c0 1.8-2.5 2.2-2.5 3.8M12 17v.1",
+    "bug": "M8 9a4 4 0 018 0v5a4 4 0 01-8 0zM12 9v9M8 12H4M20 12h-4M5 7l3 2M19 7l-3 2M5 18l3-2M19 18l-3-2",
+    "shield": "M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6zM9 12l2 2 4-4",
+    "gamepad": "M7 9h4M9 7v4M15.5 9.5h.01M17.5 11.5h.01M6.5 5h11A4.5 4.5 0 0122 9.5l-.6 6.2A2.5 2.5 0 0117 17l-2-2H9l-2 2a2.5 2.5 0 01-4.4-1.3L2 9.5A4.5 4.5 0 016.5 5z",
+    "bolt": "M13 3L5 13.5h6L10 21l8-10.5h-6z",
+    "palette": "M12 3a9 9 0 100 18c1 0 1.6-.7 1.6-1.5 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 005-5C21 6.4 17 3 12 3zM7.5 12h.01M9.5 8h.01M14.5 8h.01M17 11.5h.01",
+    "refresh": "M20 11a8 8 0 10-2.3 5.7M20 5v6h-6",
+    "undo": "M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11",
+    "lock": "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3",
+    "sparkle": "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z",
+    "broom": "M14.5 4.5l5 5M17 7l-6.5 6.5M7 13.5l3.5 3.5-2.5 3H4v-4z",
+    "window": "M3 5h18v14H3zM3 9h18M6 7h.01M8.5 7h.01",
+    "check": "M5 12.5l4.5 4.5L19 7.5",
+    "copy": "M8 8h11v13H8zM5 16V3h11",
+    "arrow": "M5 12h14M13 6l6 6-6 6",
+    "external": "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
+    "server": "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
+    "terminal": "M4 5h16v14H4zM7.5 9.5l3 2.5-3 2.5M12.5 15H16",
+    "disk": "M5 3h11l3 3v15H5zM8 3v6h7V3M8 21v-7h8v7",
+    "globe": "M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z",
+    "mail": "M3 6h18v12H3zM3 6l9 7 9-7",
+    "cookie": "M20.5 12.5A8.5 8.5 0 1111.5 3.5a3 3 0 003.5 3.5 3 3 0 003.5 3.5 3 3 0 002 2zM8.5 9.5h.01M9 15h.01M14 15.5h.01",
+    "scale": "M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a3 3 0 005 0zM19 8l-2.5 6a3 3 0 005 0z",
+    "eye": "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 15a3 3 0 100-6 3 3 0 000 6z",
+}
+GITHUB_MARK = ("M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73"
+               "-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06"
+               ".89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75"
+               "-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0112 6.84c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05"
+               " 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9"
+               " 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0022 12.25C22 6.58 17.52 2 12 2z")
+ICON_MENU = svg("M4 7h16M4 12h16M4 17h16")
+ICON_CLOSE = svg("M6 6l12 12M18 6L6 18")
+CURVE = ""   # the earlier design drew a curve under the page head; kept for the Help Center generator
+
+
+# ---- links between the three sites -------------------------------------------------------------
+def link(site, path):
+    """The address of `path` on `site` ("main", "help", or "pkgs"), seen from `here`."""
+    base = {"main": SITE, "help": HELP, "pkgs": PKGS}[site]
+    if site == CURRENT_SITE:
+        return path or "./"
+    return base + ("" if path in ("", "index.html") else path)
+
+
+CURRENT_SITE = "main"
+
+
+def set_site(name):
+    global CURRENT_SITE
+    CURRENT_SITE = name
+
+
+# ---- header ------------------------------------------------------------------------------------
+def header(current):
+    """The bar at the top of every page. `current` is the page name, or "help" / "pkgs"."""
+    def nav(href, en, ms, key):
+        cur = ' aria-current="page"' if key == current else ""
+        return f'<a class="nav-link" href="{href}"{cur}>{t(en, ms)}</a>'
+
+    links = "".join([
+        nav(link("main", "features.html"), "Features", "Ciri", "features.html"),
+        nav(link("main", "download.html"), "Download", "Muat turun", "download.html"),
+        nav(link("main", "community.html"), "Community", "Komuniti", "community.html"),
+        nav(link("help", ""), "Help Center", "Pusat Bantuan", "help"),
+        nav(link("main", "about.html"), "About", "Perihal", "about.html"),
+    ])
+    return f"""<a class="skip" href="#main">{t("Skip to content", "Langkau ke kandungan")}</a>
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href="{link("main", "")}" aria-label="Choutes Project">
+      <img src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="{'Main'}">
+      {links}
+      <a class="nav-link nav-only-mobile" href="{link("main", "donate.html")}">{t("Donate", "Derma")}</a>
+    </nav>
+    <div class="bar-end">
+      <div class="lang" role="group" aria-label="Language / Bahasa">
+        <button type="button" data-set-lang="en" aria-pressed="true" title="English">EN</button>
+        <button type="button" data-set-lang="ms" aria-pressed="false" title="Bahasa Melayu">BM</button>
+      </div>
+      <a class="btn btn-small btn-light bar-download" href="{link("main", "download.html")}">{svg(I["download"])}{t("Download", "Muat turun")}</a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">{ICON_MENU}{ICON_CLOSE}</button>
+    </div>
+  </div>
+</header>"""
+
+
+# ---- footer ------------------------------------------------------------------------------------
+def footer():
+    def col(title_en, title_ms, items):
+        lis = "".join(f'<li><a href="{h}">{t(en, ms)}</a></li>' for h, en, ms in items)
+        return f'<div class="foot-col">{b("h2", title_en, title_ms)}<ul>{lis}</ul></div>'
+
+    cols = "".join([
+        col("Choutes Project", "Choutes Project", [
+            (link("main", "features.html"), "Features", "Ciri"),
+            (link("main", "download.html"), "Download", "Muat turun"),
+            (RELEASE_NOTES, "Release notes", "Nota keluaran"),
+            (link("pkgs", ""), "Package server", "Pelayan pakej"),
+        ]),
+        col("Help", "Bantuan", [
+            (link("help", ""), "Help Center", "Pusat Bantuan"),
+            (link("help", "installation.html"), "How to install", "Cara memasang"),
+            (link("help", "system-requirements.html"), "System requirements", "Keperluan sistem"),
+            (f"{HUB}/issues/new?template=bug_report.yml", "Report a problem", "Laporkan masalah"),
+        ]),
+        col("Community", "Komuniti", [
+            (DISCORD, "Discord", "Discord"),
+            (GITHUB, "GitHub", "GitHub"),
+            (link("main", "community.html"), "Get involved", "Sertai kami"),
+            (link("main", "donate.html"), "Donate", "Derma"),
+        ]),
+        col("Project", "Projek", [
+            (link("main", "about.html"), "About", "Perihal"),
+            (link("main", "terms.html"), "Terms of Use", "Terma Penggunaan"),
+            (link("main", "privacy.html"), "Privacy Policy", "Dasar Privasi"),
+            (link("main", "cookies.html"), "Cookie Policy", "Dasar Kuki"),
+        ]),
+    ])
+    social = "".join(f'<a href="{h}" title="{n}" aria-label="{n}">{ic}</a>' for h, n, ic in [
+        (DISCORD, "Discord", svg(I["chat"])),
+        (GITHUB, "GitHub", svg(GITHUB_MARK, fill=True)),
+        (f"mailto:{EMAIL}", "Email", svg(I["mail"])),
+    ])
+    return f"""<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="{link("main", "")}"><img src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project" loading="lazy"></a>
+        {b("p", "A free Linux system for gaming and everyday computing, built on Arch Linux.",
+               "Sistem Linux percuma untuk permainan dan kegunaan harian, dibina di atas Arch Linux.")}
+        <div class="social">{social}</div>
+      </div>
+      <div class="foot-cta">
+        {b("p", "Questions, ideas, or just want to say hello? The community is on Discord.",
+               "Ada soalan, idea, atau sekadar mahu menegur? Komuniti kami ada di Discord.")}
+        <a class="btn btn-violet" href="{DISCORD}">{svg(I["chat"])}{t("Join the Discord server", "Sertai pelayan Discord")}</a>
+      </div>
+    </div>
+    <div class="foot-cols">{cols}</div>
+    <div class="legal">
+      {b("p", "&copy; 2026 Choutes Project. The Choutes Project name, its logo, and its stick figure are trademarks of Choutes Project.",
+             "&copy; 2026 Choutes Project. Nama Choutes Project, logonya dan watak orang lidinya ialah tanda dagangan Choutes Project.")}
+      {b("p", "Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. Choutes Project is built on Arch Linux and is not affiliated with or endorsed by the Arch Linux project. KDE&reg; is a registered trademark of KDE e.V. Other names and logos belong to their owners.",
+             "Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. Choutes Project dibina di atas Arch Linux dan tidak bergabung dengan atau disokong oleh projek Arch Linux. KDE&reg; ialah tanda dagangan berdaftar KDE e.V. Nama dan logo lain milik pemiliknya masing-masing.")}
+      {b("p", f'Choutes Project costs nothing and shows no advertising; it is kept alive by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">Choutes Project package server</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to us</a>.',
+             f'Choutes Project tidak dikenakan bayaran dan tidak memaparkan iklan; ia bertahan atas <a href="{link("main", "donate.html")}">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">pelayan pakej Choutes Project</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada kami</a>.')}
+    </div>
+  </div>
+</footer>"""
+
+
+# ---- loading screen (the boot splash of Choutes Project, on glass) -----------------------------
+SPLASH_HEAD = """<script>
+  // Loading screen: when a visitor arrives from outside or loads the page again (not between pages).
+  (function () {
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      var type = nav ? nav.type : "navigate", inside = false;
+      try { inside = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
+      if (type === "back_forward" || (type === "navigate" && inside)) return;
+      document.documentElement.classList.add("splash-on");
+      setTimeout(function () { document.documentElement.classList.remove("splash-on"); }, 9000);
+    } catch (e) {}
+  })();
+</script>
+"""
+SPLASH_BODY = '<div id="splash" aria-hidden="true"><canvas></canvas></div>\n'
+
+
+# ---- the page frame ----------------------------------------------------------------------------
+def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None, extra_head="",
+         scripts=("site.js",), body_class="", noindex=False):
+    full_en = f"{title_en} | Choutes Project" if title_en != "Choutes Project" else "Choutes Project: Linux for gaming and everyday computing"
+    full_ms = f"{title_ms} | Choutes Project" if title_ms != "Choutes Project" else "Choutes Project: Linux untuk permainan dan kegunaan harian"
+    base = {"main": SITE, "help": HELP, "pkgs": PKGS}[CURRENT_SITE]
+    canon = canonical if canonical is not None else base + ("" if name == "index.html" else name)
+    base_tag = '<base href="/">\n' if name == "404.html" else ""
+    robots = '<meta name="robots" content="noindex">\n' if noindex else ""
+    js = "".join(f'<script src="assets/js/{s}?v={ASSET_V}" defer></script>\n' for s in scripts)
+    bc = f' class="{body_class}"' if body_class else ""
+    html = f"""<!doctype html>
+<html lang="en" data-title-en="{full_en}" data-title-ms="{full_ms}">
+<head>
+<meta charset="utf-8">
+{base_tag}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{full_en}</title>
+<meta name="description" content="{desc}">
+{robots}<meta name="theme-color" content="#140E33">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Choutes Project">
+<meta property="og:title" content="{full_en}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v={ASSET_V}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v={ASSET_V}">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v={ASSET_V}">
+{extra_head}<script>
+  try {{
+    var l = localStorage.getItem("choutes-lang"), q = location.search.match(/[?&]lang=(en|ms)\\b/);
+    if (q) l = q[1];
+    if (l === "ms") document.documentElement.lang = "ms";
+  }} catch (e) {{}}
+</script>
+{SPLASH_HEAD}</head>
+<body{bc}>
+{SPLASH_BODY}{header(current or name)}
+<main id="main">
+{body}
+</main>
+{footer()}
+<script src="assets/js/splash.js?v={ASSET_V}" defer></script>
+{js}</body>
+</html>
+"""
+    p = _pl.Path(out) / name
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(html, encoding="utf-8")
+
+
+def copy_assets(out, img_names=None):
+    """Copies the shared assets (CSS, JavaScript, fonts, logo, splash) into another site."""
+    import shutil
+    src = HERE6.parent / "site6" / "assets"
+    out = _pl.Path(out) / "assets"
+    for d in ("css", "fonts", "img/splash"):
+        shutil.copytree(src / d, out / d, dirs_exist_ok=True)
+    (out / "js").mkdir(parents=True, exist_ok=True)
+    for n in ("site.js", "splash.js"):
+        shutil.copy(src / "js" / n, out / "js" / n)
+    (out / "img").mkdir(parents=True, exist_ok=True)
+    for n in ["logo-white.png", "logo-dark.png", "icon.svg", "favicon-32.png", "apple-touch-icon.png",
+              "mascot-stand.svg", "mascot-wave.svg", "mascot-celebrate.svg"] + list(img_names or []):
+        shutil.copy(src / "img" / n, out / "img" / n)

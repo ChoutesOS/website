@@ -1,243 +1,202 @@
 <!doctype html>
-<html lang="en" data-title-ms="Muat turun - Choutes Project">
+<html lang="en" data-title-en="Download | Choutes Project" data-title-ms="Muat turun | Choutes Project">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download - Choutes Project</title>
-<meta name="description" content="Download Choutes Project 2026.11.14: system requirements, checksum, and how to install it from a USB drive.">
-<meta name="theme-color" content="#120E22">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Download | Choutes Project</title>
+<meta name="description" content="Download Choutes Project 2026.11.14: one free installation image for 64-bit desktop and laptop computers.">
+<meta name="theme-color" content="#140E33">
 <link rel="canonical" href="https://choutes.com/download.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Choutes Project">
-<meta property="og:title" content="Download - Choutes Project">
-<meta property="og:description" content="Download Choutes Project 2026.11.14: system requirements, checksum, and how to install it from a USB drive.">
+<meta property="og:title" content="Download | Choutes Project">
+<meta property="og:description" content="Download Choutes Project 2026.11.14: one free installation image for 64-bit desktop and laptop computers.">
 <meta property="og:url" content="https://choutes.com/download.html">
-<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg">
+<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.14-20">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.14-20">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/fonts/Poppins-Medium.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=2026.11.14-6">
+<link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=2026.11.14-20">
 <script>
-  // Malay before the page is drawn, when it was chosen before (no English flash).
   try {
-    var l = localStorage.getItem("choutes-lang");
-    var q = location.search.match(/[?&]lang=(en|ms)\b/);
+    var l = localStorage.getItem("choutes-lang"), q = location.search.match(/[?&]lang=(en|ms)\b/);
     if (q) l = q[1];
     if (l === "ms") document.documentElement.lang = "ms";
   } catch (e) {}
 </script>
+<script>
+  // Loading screen: when a visitor arrives from outside or loads the page again (not between pages).
+  (function () {
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      var type = nav ? nav.type : "navigate", inside = false;
+      try { inside = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
+      if (type === "back_forward" || (type === "navigate" && inside)) return;
+      document.documentElement.classList.add("splash-on");
+      setTimeout(function () { document.documentElement.classList.remove("splash-on"); }, 9000);
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><canvas></canvas></div>
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="ms">Langkau ke kandungan</span></a>
-<header class="site-header">
-  <div class="topbar">
-    <div class="wrap">
-      <div class="social"><a href="https://discord.gg/nYdsKv7Fra" title="Discord" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9.5h8M8 12.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://github.com/Choutes-Project" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0112 6.84c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0022 12.25C22 6.58 17.52 2 12 2z" fill="currentColor"/></svg></a><a href="https://help.choutes.com" title="Help Center" aria-label="Help Center"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 015.5 4H11v16H5.5A1.5 1.5 0 014 18.5zM20 5.5A1.5 1.5 0 0018.5 4H13v16h5.5a1.5 1.5 0 001.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="donate.html" title="Donate" aria-label="Donate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.3 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-label="Choutes Project">
+      <img src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a class="nav-link" href="features.html"><span lang="en">Features</span><span lang="ms">Ciri</span></a><a class="nav-link" href="download.html" aria-current="page"><span lang="en">Download</span><span lang="ms">Muat turun</span></a><a class="nav-link" href="community.html"><span lang="en">Community</span><span lang="ms">Komuniti</span></a><a class="nav-link" href="https://help.choutes.com/"><span lang="en">Help Center</span><span lang="ms">Pusat Bantuan</span></a><a class="nav-link" href="about.html"><span lang="en">About</span><span lang="ms">Perihal</span></a>
+      <a class="nav-link nav-only-mobile" href="donate.html"><span lang="en">Donate</span><span lang="ms">Derma</span></a>
+    </nav>
+    <div class="bar-end">
       <div class="lang" role="group" aria-label="Language / Bahasa">
         <button type="button" data-set-lang="en" aria-pressed="true" title="English">EN</button>
         <button type="button" data-set-lang="ms" aria-pressed="false" title="Bahasa Melayu">BM</button>
       </div>
-    </div>
-  </div>
-  <div class="mainbar">
-    <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Choutes Project">
-        <img src="assets/img/logo-white.png" width="148" height="44" alt="Choutes Project">
-      </a>
-      <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="skip"><span lang="en">Menu</span><span lang="ms">Menu</span></span>
-      </button>
-      <nav class="nav" id="nav" aria-label="Main">
-        <a class="nav-link" href="index.html"><span lang="en">Home</span><span lang="ms">Utama</span></a>
-        <div class="dd" data-active="true">
-        <button class="dd-toggle" type="button" aria-expanded="false" aria-controls="dd-download"><span lang="en">Download</span><span lang="ms">Muat turun</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="dd-panel" id="dd-download"><a href="download.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Download Choutes Project</span><span lang="ms">Muat turun Choutes Project</span></span></a><a href="download.html#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 015.5 4H11v16H5.5A1.5 1.5 0 014 18.5zM20 5.5A1.5 1.5 0 0018.5 4H13v16h5.5a1.5 1.5 0 001.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Installation guide</span><span lang="ms">Panduan pemasangan</span></span></a><a href="download.html#requirements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">System requirements</span><span lang="ms">Keperluan sistem</span></span></a><a href="https://github.com/Choutes-Project/Choutes-Project/releases/tag/2026.11.14"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Release notes</span><span lang="ms">Nota keluaran</span></span></a></div>
-      </div><div class="dd">
-        <button class="dd-toggle" type="button" aria-expanded="false" aria-controls="dd-project"><span lang="en">Project</span><span lang="ms">Projek</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="dd-panel" id="dd-project"><a href="features.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Features</span><span lang="ms">Ciri-ciri</span></span></a><a href="features.html#applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 016 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Software</span><span lang="ms">Software</span></span></a><a href="https://packages.choutes.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Package server</span><span lang="ms">Pelayan pakej</span></span></a><a href="https://github.com/Choutes-Project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Source code</span><span lang="ms">Kod sumber</span></span></a></div>
-      </div><div class="dd">
-        <button class="dd-toggle" type="button" aria-expanded="false" aria-controls="dd-about"><span lang="en">About</span><span lang="ms">Tentang</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="dd-panel" id="dd-about"><a href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 7.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">About Choutes Project</span><span lang="ms">Tentang Choutes Project</span></span></a><a href="about.html#goals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Our goals</span><span lang="ms">Matlamat kami</span></span></a><a href="community.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20a6.5 6.5 0 0113 0M16 4.3a3.5 3.5 0 010 6.4M18.5 14a6.5 6.5 0 013 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Community</span><span lang="ms">Komuniti</span></span></a><a href="about.html#licence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a3 3 0 005 0zM19 8l-2.5 6a3 3 0 005 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Licence</span><span lang="ms">Lesen</span></span></a></div>
-      </div>
-        <div class="dd dd-mega">
-        <button class="dd-toggle" type="button" aria-expanded="false" aria-controls="dd-links"><span lang="en">Links</span><span lang="ms">Pautan</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="dd-panel mega" id="dd-links">
-          <div class="mega-cols">
-            <div>
-              <p class="mega-title"><span lang="en">Official</span><span lang="ms">Rasmi</span></p>
-              <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Website</span><span lang="ms">Laman web</span> <span class="here"><span lang="en">Here</span><span lang="ms">Di sini</span></span></span></a>
-              <a href="https://help.choutes.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 015.5 4H11v16H5.5A1.5 1.5 0 014 18.5zM20 5.5A1.5 1.5 0 0018.5 4H13v16h5.5a1.5 1.5 0 001.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Help Center</span><span lang="ms">Pusat Bantuan</span></span></a>
-              <a href="https://packages.choutes.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Package server</span><span lang="ms">Pelayan pakej</span></span></a>
-              <a href="https://github.com/Choutes-Project/Choutes-Project/releases/tag/2026.11.14"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Release notes</span><span lang="ms">Nota keluaran</span></span></a>
-            </div>
-            <div>
-              <p class="mega-title"><span lang="en">Social</span><span lang="ms">Sosial</span></p>
-              <a href="https://discord.gg/nYdsKv7Fra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9.5h8M8 12.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Discord</span><span lang="ms">Discord</span></span></a>
-              <a href="https://github.com/Choutes-Project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0112 6.84c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0022 12.25C22 6.58 17.52 2 12 2z" fill="currentColor"/></svg><span><span lang="en">GitHub</span><span lang="ms">GitHub</span></span></a>
-            </div>
-            <div>
-              <p class="mega-title"><span lang="en">Help</span><span lang="ms">Bantuan</span></p>
-              <a href="community.html#help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.3a2.6 2.6 0 015 .9c0 1.8-2.5 2.2-2.5 3.8M12 17v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Get help</span><span lang="ms">Dapatkan bantuan</span></span></a>
-              <a href="community.html#bugs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9a4 4 0 018 0v5a4 4 0 01-8 0zM12 9v9M8 12H4M20 12h-4M5 7l3 2M19 7l-3 2M5 18l3-2M19 18l-3-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Report a problem</span><span lang="ms">Laporkan masalah</span></span></a>
-              <a href="https://github.com/Choutes-Project/.github/blob/main/SECURITY.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Security policy</span><span lang="ms">Polisi keselamatan</span></span></a>
-            </div>
-          </div>
-          <p lang="en" class="mega-note">Download Choutes Project only from choutes.com.</p><p lang="ms" class="mega-note">Muat turun Choutes Project hanya dari choutes.com.</p>
-        </div>
-      </div>
-        <a class="nav-donate" href="donate.html"><span lang="en">Donate</span><span lang="ms">Derma</span></a>
-      </nav>
+      <a class="btn btn-small btn-light bar-download" href="download.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download</span><span lang="ms">Muat turun</span></a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </header>
 <main id="main">
-<section class="page-head">
+<section class="night page-head" data-download>
+  <div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
-    <p lang="en" class="hero-eyebrow">Version 2026.11.14</p><p lang="ms" class="hero-eyebrow">Versi 2026.11.14</p>
-    <h1 lang="en">Download Choutes Project</h1><h1 lang="ms">Muat turun Choutes Project</h1>
-    <p lang="en" class="lead">One image for every computer: install it from a USB drive, with or without an internet connection.</p><p lang="ms" class="lead">Satu imej untuk setiap komputer: pasang daripada pemacu USB, dengan atau tanpa sambungan internet.</p>
-  </div>
-  <svg class="curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q720 120 1440 0V90H0z"/></svg>
-</section>
-<section class="section">
-  <div class="wrap release">
-    <div class="release-card">
-      <h2>Choutes Project <span data-release="version">2026.11.14</span></h2>
-      <p lang="en" class="sub">Released on 14 November 2026. Read the <a href="https://github.com/Choutes-Project/Choutes-Project/releases/tag/2026.11.14">release notes</a>.</p><p lang="ms" class="sub">Dikeluarkan pada 14 November 2026. Baca <a href="https://github.com/Choutes-Project/Choutes-Project/releases/tag/2026.11.14">nota keluaran</a>.</p>
-      <dl class="facts">
-        <dt><span lang="en">File</span><span lang="ms">Fail</span></dt><dd><code data-release="file">choutes-project-2026.11.14-stable-x86_64.iso</code></dd>
-        <dt><span lang="en">Size</span><span lang="ms">Saiz</span></dt><dd data-release="size"></dd>
-        <dt><span lang="en">Architecture</span><span lang="ms">Seni bina</span></dt><dd><span lang="en">64-bit (x86-64-v2)</span><span lang="ms">64-bit (x86-64-v2)</span></dd>
-        <dt><span lang="en">Kernel</span><span lang="ms">Kernel</span></dt><dd><span lang="en">XanMod, with LTS as a fallback</span><span lang="ms">XanMod, dengan LTS sebagai sandaran</span></dd>
-        <dt>SHA-256</dt>
-        <dd>
-          <div class="hash" data-when="hash" hidden><code id="sha256"></code><button class="copy" type="button" data-copy="sha256"><span lang="en">Copy</span><span lang="ms">Salin</span></button></div>
-          <span data-when="nohash"><span lang="en">Published together with the download</span><span lang="ms">Diterbitkan bersama muat turun</span></span>
-        </dd>
-      </dl>
+    <div class="dl">
+      <div class="dl-main">
+        <div class="dl-start">
+          <span lang="en" class="eyebrow">Download</span><span lang="ms" class="eyebrow">Muat turun</span>
+          <h1><small><span lang="en">Stable version</span><span lang="ms">Versi stabil</span> &middot; 2026.11.14</small>Choutes Project</h1>
+          <p lang="en" class="lead">One installation image for desktop and laptop computers. Free, with no account and no sign-up.</p><p lang="ms" class="lead">Satu imej pemasangan untuk komputer meja dan riba. Percuma, tanpa akaun dan tanpa pendaftaran.</p>
+          <div class="dl-meta">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8 3v6h7V3M8 21v-7h8v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>6.0 GB</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">64-bit PCs (x86-64-v2)</span><span lang="ms">PC 64-bit (x86-64-v2)</span></span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Released 14 November 2026</span><span lang="ms">Dikeluarkan 14 November 2026</span></span>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-light btn-big" href="https://sourceforge.net/projects/choutes-project/files/2026.11.14/choutes-project-2026.11.14-stable-x86_64.iso/download" data-start-download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download</span><span lang="ms">Muat turun</span></a>
+            <a class="btn btn-glass btn-big" href="https://github.com/Choutes-Project/Choutes-Project/releases/tag/2026.11.14"><span lang="en">Release notes</span><span lang="ms">Nota keluaran</span></a>
+          </div>
+          <p lang="en" class="hero-note">By downloading, you accept the <a href="terms.html">Terms of Use</a>.</p><p lang="ms" class="hero-note">Dengan memuat turun, anda menerima <a href="terms.html">Terma Penggunaan</a>.</p>
+        </div>
+        <div class="dl-thanks">
+          <h1 id="dl-thanks-title" tabindex="-1"><span class="light"><span lang="en">Thanks for downloading</span><span lang="ms">Terima kasih kerana memuat turun</span></span>Choutes Project 2026.11.14!</h1>
+          <p lang="en" class="lead">Your download opens in a new tab from SourceForge, which picks a server near you. Keep this tab open for the next steps.</p><p lang="ms" class="lead">Muat turun anda dibuka dalam tab baharu dari SourceForge, yang memilih pelayan berhampiran anda. Biarkan tab ini terbuka untuk langkah seterusnya.</p>
+          <p class="dl-fallback" id="dl-fallback" hidden><span lang="en">Nothing happened? <a href="https://sourceforge.net/projects/choutes-project/files/2026.11.14/choutes-project-2026.11.14-stable-x86_64.iso/download" target="_blank" rel="noopener">Start the download again</a>.</span><span lang="ms">Tiada apa berlaku? <a href="https://sourceforge.net/projects/choutes-project/files/2026.11.14/choutes-project-2026.11.14-stable-x86_64.iso/download" target="_blank" rel="noopener">Mulakan muat turun semula</a>.</span>
+          <span lang="en">Problems while downloading? <a href="https://help.choutes.com/download.html">Read the help</a>.</span><span lang="ms">Masalah semasa memuat turun? <a href="https://help.choutes.com/download.html">Baca bantuan</a>.</span></p>
+          <button class="btn btn-glass" type="button" id="other-servers" aria-expanded="false" aria-controls="servers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download from a different server…</span><span lang="ms">Muat turun dari pelayan lain…</span></button>
+          <div class="glass servers" id="servers">
+            <h2 lang="en">Choose another server</h2><h2 lang="ms">Pilih pelayan lain</h2>
+            <ul><li><a href="https://sourceforge.net/projects/choutes-project/files/" target="_blank" rel="noopener"><span class="srv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span><strong>SourceForge</strong><small><span lang="en">All files of every version</span><span lang="ms">Semua fail setiap versi</span></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://www.mediafire.com/folder/v1b82ib8yhqmj/Choutes_Project_2026.11.14" target="_blank" rel="noopener"><span class="srv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span><strong>MediaFire</strong><small><span lang="en">Folder of 2026.11.14</span><span lang="ms">Folder 2026.11.14</span></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://drive.google.com/drive/folders/1-DrCS4KStjpgJVQLzhucDle6EHaFpFBq?usp=sharing" target="_blank" rel="noopener"><span class="srv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span><strong>Google Drive</strong><small><span lang="en">Folder of 2026.11.14</span><span lang="ms">Folder 2026.11.14</span></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://gofile.io/d/EgYTfsT3" target="_blank" rel="noopener"><span class="srv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span><strong>Gofile</strong><small><span lang="en">Folder of 2026.11.14</span><span lang="ms">Folder 2026.11.14</span></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+          </div>
+        </div>
+      </div>
+      <aside class="glass dl-side">
+        <h2 lang="en">Your next step…</h2><h2 lang="ms">Langkah seterusnya…</h2>
+        <svg class="usb" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8F5BFF"/><stop offset="1" stop-color="#4A1DD0"/></linearGradient></defs>
+<rect x="38" y="8" width="44" height="30" rx="5" fill="#D8D2EE"/><rect x="48" y="16" width="8" height="8" rx="1.5" fill="#9A92BE"/><rect x="64" y="16" width="8" height="8" rx="1.5" fill="#9A92BE"/>
+<rect x="28" y="34" width="64" height="80" rx="14" fill="url(#ug)"/><path d="M60 58v26m0 0l-10-10m10 10l10-10" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <a class="next" href="https://help.choutes.com/installation.html"><span lang="en">How to install Choutes Project</span><span lang="ms">Cara memasang Choutes Project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="dl-sum">
+          <span>SHA-256</span>
+          <code>38d0f2b8cee0be8d2f74c3f9932dac780ace2a2da76d2a715fa102e3c4dcc465</code>
+          <button class="copy" type="button" data-copy="38d0f2b8cee0be8d2f74c3f9932dac780ace2a2da76d2a715fa102e3c4dcc465"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v13H8zM5 16V3h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Copy</span><span lang="ms">Salin</span></button>
+        </div>
+      </aside>
     </div>
-    <aside class="get" aria-label="Download">
-      <img class="mascot mascot-get" src="assets/img/mascot-wave.svg" width="200" height="300" alt="" aria-hidden="true">
-      <div class="status" data-when="waiting"><span lang="en">Coming soon</span><span lang="ms">Akan datang</span></div>
-      <div class="status ready" data-when="ready" hidden><span lang="en">Available</span><span lang="ms">Tersedia</span></div>
-      <a class="button primary" id="download-button" aria-disabled="true" tabindex="-1" role="link">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-when="ready" hidden><span lang="en">Download from MediaFire</span><span lang="ms">Muat turun dari MediaFire</span></span><span data-when="waiting"><span lang="en">Download not available yet</span><span lang="ms">Muat turun belum tersedia</span></span>
-      </a>
-      <a class="button outline mirror" id="mirror-button" href="https://drive.google.com/drive/folders/1-DrCS4KStjpgJVQLzhucDle6EHaFpFBq?usp=sharing" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download from Google Drive</span><span lang="ms">Muat turun dari Google Drive</span></a>
-      <a class="button outline mirror" id="mirror2-button" href="https://gofile.io/d/EgYTfsT3" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download from Gofile</span><span lang="ms">Muat turun dari Gofile</span></a>
-      <p data-when="waiting"><span lang="en">The download opens here soon. Join the <a href="https://discord.gg/nYdsKv7Fra">Choutes Project Discord server</a> to hear when it is ready.</span><span lang="ms">Muat turun akan dibuka di sini tidak lama lagi. Sertai <a href="https://discord.gg/nYdsKv7Fra">pelayan Discord Choutes Project</a> untuk mengetahui bila ia sedia.</span></p>
-      <p data-when="ready" hidden><span lang="en">After the download, check the SHA-256 checksum before you write the image to a USB drive.</span><span lang="ms">Selepas muat turun, semak checksum SHA-256 sebelum anda menulis imej ke pemacu USB.</span></p>
-    </aside>
   </div>
 </section>
 
-<section class="section" id="requirements">
+<section class="section white">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
+      <span lang="en" class="eyebrow">Before you start</span><span lang="ms" class="eyebrow">Sebelum bermula</span>
       <h2 lang="en">System requirements</h2><h2 lang="ms">Keperluan sistem</h2>
     </div>
-    <div class="table-scroll">
+    <div class="table-scroll reveal">
       <table class="req">
         <thead><tr><th scope="col"></th><th scope="col"><span lang="en">Minimum</span><span lang="ms">Minimum</span></th><th scope="col"><span lang="en">Recommended</span><span lang="ms">Disyorkan</span></th></tr></thead>
         <tbody>
-          <tr><th scope="row"><span lang="en">Processor</span><span lang="ms">Pemproses</span></th><td><span lang="en">64-bit with x86-64-v2: Intel Core i3 2nd generation, AMD FX, or newer</span><span lang="ms">64-bit dengan x86-64-v2: Intel Core i3 generasi ke-2, AMD FX, atau lebih baharu</span></td><td><span lang="en">Intel Core i5 8th generation, AMD Ryzen 5 2000 series, or newer</span><span lang="ms">Intel Core i5 generasi ke-8, AMD Ryzen 5 siri 2000, atau lebih baharu</span></td></tr>
+          <tr><th scope="row"><span lang="en">Processor</span><span lang="ms">Pemproses</span></th><td><span lang="en">64-bit with x86-64-v2: Intel Core i3 2nd generation, AMD FX, or newer</span><span lang="ms">64-bit dengan x86-64-v2: Intel Core i3 generasi ke-2, AMD FX atau lebih baharu</span></td><td><span lang="en">Intel Core i5 8th generation, AMD Ryzen 5 2000 series, or newer</span><span lang="ms">Intel Core i5 generasi ke-8, AMD Ryzen 5 siri 2000 atau lebih baharu</span></td></tr>
           <tr><th scope="row"><span lang="en">Memory</span><span lang="ms">Memori</span></th><td>4 GB</td><td><span lang="en">8 GB or more</span><span lang="ms">8 GB atau lebih</span></td></tr>
           <tr><th scope="row"><span lang="en">Storage</span><span lang="ms">Storan</span></th><td>40 GB</td><td><span lang="en">120 GB on an SSD</span><span lang="ms">120 GB pada SSD</span></td></tr>
-          <tr><th scope="row"><span lang="en">Graphics</span><span lang="ms">Grafik</span></th><td>OpenGL 3.3</td><td><span lang="en">Vulkan 1.3: AMD Radeon RX 400 series, Intel Iris Xe or Arc, NVIDIA GeForce 16 series, or newer</span><span lang="ms">Vulkan 1.3: AMD Radeon siri RX 400, Intel Iris Xe atau Arc, NVIDIA GeForce siri 16, atau lebih baharu</span></td></tr>
+          <tr><th scope="row"><span lang="en">Graphics</span><span lang="ms">Grafik</span></th><td>OpenGL 3.3</td><td><span lang="en">Vulkan 1.3: AMD Radeon RX 400 series, Intel Iris Xe or Arc, NVIDIA GeForce 16 series, or newer</span><span lang="ms">Vulkan 1.3: AMD Radeon siri RX 400, Intel Iris Xe atau Arc, NVIDIA GeForce siri 16 atau lebih baharu</span></td></tr>
           <tr><th scope="row"><span lang="en">Firmware</span><span lang="ms">Perisian tegar</span></th><td colspan="2"><span lang="en">UEFI or BIOS. Secure Boot must be turned off.</span><span lang="ms">UEFI atau BIOS. Secure Boot mesti dimatikan.</span></td></tr>
+          <tr><th scope="row"><span lang="en">USB drive</span><span lang="ms">Pemacu USB</span></th><td colspan="2"><span lang="en">8 GB or more (everything on it is erased)</span><span lang="ms">8 GB atau lebih (semua kandungannya dipadam)</span></td></tr>
         </tbody>
       </table>
     </div>
-    <p lang="en" class="measure" style="margin-top:16px;color:var(--muted)">The NVIDIA driver is not on the installation medium: NVIDIA graphics start with the open-source Nouveau driver, and Drivers installs the NVIDIA driver after the installation (an internet connection is needed).</p><p lang="ms" class="measure" style="margin-top:16px;color:var(--muted)">Pemacu NVIDIA tiada dalam media pemasangan: grafik NVIDIA bermula dengan pemacu sumber terbuka Nouveau, dan Drivers memasang pemacu NVIDIA selepas pemasangan (sambungan internet diperlukan).</p>
+    <p lang="en" class="muted" style="margin-top:16px">NVIDIA graphics start with the open-source Nouveau driver; Drivers installs the NVIDIA driver after the installation, with an internet connection.</p><p lang="ms" class="muted" style="margin-top:16px">Grafik NVIDIA bermula dengan pemacu sumber terbuka Nouveau; Drivers memasang pemacu NVIDIA selepas pemasangan, dengan sambungan internet.</p>
   </div>
 </section>
 
-<section class="section" id="install">
+<section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <h2 lang="en">How to install Choutes Project</h2><h2 lang="ms">Cara memasang Choutes Project</h2>
-      <p lang="en">You need a USB drive of 8 GB or more. Everything on it is erased. The <a href="https://help.choutes.com/installation.html">Help Center</a> explains every step with pictures.</p><p lang="ms">Anda memerlukan pemacu USB 8 GB atau lebih. Semua kandungannya akan dipadam. <a href="https://help.choutes.com/installation.html">Pusat Bantuan</a> menerangkan setiap langkah dengan gambar.</p>
+    <div class="section-head reveal">
+      <span lang="en" class="eyebrow">Install</span><span lang="ms" class="eyebrow">Pasang</span>
+      <h2 lang="en">From download to desktop</h2><h2 lang="ms">Dari muat turun ke desktop</h2>
     </div>
     <ol class="steps">
-      <li><div>
-        <h3 lang="en">Download the image</h3><h3 lang="ms">Muat turun imej</h3>
-        <p lang="en">Download <code>choutes-project-2026.11.14-stable-x86_64.iso</code> from MediaFire or Google Drive with the buttons on this page.</p><p lang="ms">Muat turun <code>choutes-project-2026.11.14-stable-x86_64.iso</code> dari MediaFire atau Google Drive menggunakan butang di halaman ini.</p>
-      </div></li>
-      <li><div>
-        <h3 lang="en">Check the download</h3><h3 lang="ms">Semak muat turun</h3>
-        <p lang="en">Compare the SHA-256 checksum of the file with the one above. If they differ, download the image again.</p><p lang="ms">Bandingkan checksum SHA-256 fail itu dengan yang di atas. Jika berbeza, muat turun imej sekali lagi.</p>
-        <p class="os">Windows (PowerShell)</p>
-        <pre><code>Get-FileHash .\choutes-project-2026.11.14-stable-x86_64.iso -Algorithm SHA256</code></pre>
-        <p class="os">Linux</p>
-        <pre><code>sha256sum choutes-project-2026.11.14-stable-x86_64.iso</code></pre>
-        <p class="os">macOS</p>
-        <pre><code>shasum -a 256 choutes-project-2026.11.14-stable-x86_64.iso</code></pre>
-      </div></li>
-      <li><div>
-        <h3 lang="en">Write the image to a USB drive</h3><h3 lang="ms">Tulis imej ke pemacu USB</h3>
-        <p lang="en">Use <a href="https://etcher.balena.io">balenaEtcher</a> on Windows, macOS, or Linux, or <a href="https://rufus.ie">Rufus</a> on Windows. In Rufus, choose <strong>DD Image mode</strong> when it asks.</p><p lang="ms">Gunakan <a href="https://etcher.balena.io">balenaEtcher</a> di Windows, macOS atau Linux, atau <a href="https://rufus.ie">Rufus</a> di Windows. Dalam Rufus, pilih <strong>DD Image mode</strong> apabila ditanya.</p>
-      </div></li>
-      <li><div>
-        <h3 lang="en">Start the computer from the USB drive</h3><h3 lang="ms">Hidupkan komputer daripada pemacu USB</h3>
-        <p lang="en">Turn off Secure Boot in the firmware settings, then open the boot menu (often F12, F11, F8, or Esc while the computer starts) and choose the USB drive.</p><p lang="ms">Matikan Secure Boot dalam tetapan perisian tegar, kemudian buka menu but (biasanya F12, F11, F8 atau Esc semasa komputer dihidupkan) dan pilih pemacu USB.</p>
-      </div></li>
-      <li><div>
-        <h3 lang="en">Install</h3><h3 lang="ms">Pasang</h3>
-        <p lang="en">The installer opens by itself. Choose whether to go online, your language, time zone, keyboard, and disk. When it is done, the computer restarts by itself; take out the USB drive.</p><p lang="ms">Pemasang dibuka dengan sendirinya. Pilih sama ada mahu dalam talian, bahasa, zon waktu, papan kekunci dan cakera anda. Apabila selesai, komputer dimulakan semula sendiri; keluarkan pemacu USB.</p>
-      </div></li>
-      <li><div>
-        <h3 lang="en">Create your account</h3><h3 lang="ms">Cipta akaun anda</h3>
-        <p lang="en">At the first start, create your account and choose light or dark and your accent colour. Welcome then helps you with the rest.</p><p lang="ms">Semasa kali pertama dihidupkan, cipta akaun anda dan pilih terang atau gelap serta warna aksen anda. Welcome kemudian membantu anda dengan yang lain.</p>
-      </div></li>
+      <li class="reveal"><h3 lang="en">Check the download</h3><h3 lang="ms">Semak muat turun</h3><p lang="en">Compare the SHA-256 checksum of the file with the one on this page. If they differ, download it again.</p><p lang="ms">Bandingkan checksum SHA-256 fail dengan yang ada di halaman ini. Jika berbeza, muat turun semula.</p></li><li class="reveal"><h3 lang="en">Write it to a USB drive</h3><h3 lang="ms">Tulis ke pemacu USB</h3><p lang="en">Use <a href="https://etcher.balena.io/">balenaEtcher</a>, <a href="https://rufus.ie/">Rufus</a> (DD mode), or <a href="https://www.ventoy.net/">Ventoy</a>.</p><p lang="ms">Gunakan <a href="https://etcher.balena.io/">balenaEtcher</a>, <a href="https://rufus.ie/">Rufus</a> (mod DD) atau <a href="https://www.ventoy.net/">Ventoy</a>.</p></li><li class="reveal"><h3 lang="en">Start from the USB drive</h3><h3 lang="ms">Mulakan dari pemacu USB</h3><p lang="en">Turn off Secure Boot, open the boot menu (often F12, F11, F8, or Esc), and choose the USB drive.</p><p lang="ms">Matikan Secure Boot, buka menu but (selalunya F12, F11, F8 atau Esc) dan pilih pemacu USB.</p></li><li class="reveal"><h3 lang="en">Go through the installer</h3><h3 lang="ms">Lalui pemasang</h3><p lang="en">Choose the internet connection, language, time zone, keyboard, and disk. The computer restarts by itself at the end.</p><p lang="ms">Pilih sambungan internet, bahasa, zon waktu, papan kekunci dan cakera. Komputer dimulakan semula sendiri pada akhirnya.</p></li><li class="reveal"><h3 lang="en">Create your account</h3><h3 lang="ms">Cipta akaun anda</h3><p lang="en">At the first start, create your account and choose light or dark and your accent colour.</p><p lang="ms">Pada permulaan pertama, cipta akaun anda dan pilih cerah atau gelap serta warna aksen.</p></li><li class="reveal"><h3 lang="en">Let Welcome help</h3><h3 lang="ms">Biar Welcome membantu</h3><p lang="en">Welcome takes you through drivers, updates, and apps. Enjoy!</p><p lang="ms">Welcome membawa anda melalui pemacu, kemas kini dan aplikasi. Selamat menikmati!</p></li>
     </ol>
+    <div class="center" style="margin-top: 36px">
+      <a class="btn btn-outline" href="https://help.choutes.com/installation.html"><span lang="en">The full installation guide</span><span lang="ms">Panduan pemasangan penuh</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
   </div>
 </section>
+
+<div class="check" id="check" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="check-title">
+  <form class="check-box" id="check-form" autocomplete="off">
+    <h2 lang="en" id="check-title">One quick check</h2><h2 lang="ms" id="check-title">Satu semakan ringkas</h2>
+    <p lang="en">Answer this sum to start the download. It keeps automated downloads away and saves our servers for people.</p><p lang="ms">Jawab soalan ini untuk memulakan muat turun. Ia menghalang muat turun automatik dan menjimatkan pelayan untuk pengguna sebenar.</p>
+    <div class="check-q">
+      <div class="sum" id="check-sum" aria-live="polite">? + ? = ?</div>
+      <input id="check-answer" type="text" inputmode="numeric" pattern="-?[0-9]*" maxlength="4" aria-label="Answer" required>
+    </div>
+    <p class="check-msg" id="check-msg" role="alert"></p>
+    <div class="btn-row">
+      <button class="btn btn-ghost btn-small" type="button" id="check-new"><span lang="en">Another sum</span><span lang="ms">Soalan lain</span></button>
+      <button class="btn btn-ghost btn-small" type="button" data-close><span lang="en">Cancel</span><span lang="ms">Batal</span></button>
+      <button class="btn btn-violet btn-small" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download</span><span lang="ms">Muat turun</span></button>
+    </div>
+  </form>
+</div>
+<script>window.CHOUTES_RELEASE = {"version": "2026.11.14", "download": "https://sourceforge.net/projects/choutes-project/files/2026.11.14/choutes-project-2026.11.14-stable-x86_64.iso/download"};</script>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <img src="assets/img/logo-white.png" width="135" height="40" alt="Choutes Project">
-        <p lang="en">A Linux distribution for gaming and everyday computing.</p><p lang="ms">Distribusi Linux untuk permainan dan kegunaan harian.</p>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="./"><img src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project" loading="lazy"></a>
+        <p lang="en">A free Linux system for gaming and everyday computing, built on Arch Linux.</p><p lang="ms">Sistem Linux percuma untuk permainan dan kegunaan harian, dibina di atas Arch Linux.</p>
+        <div class="social"><a href="https://discord.gg/nYdsKv7Fra" title="Discord" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9.5h8M8 12.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://github.com/Choutes-Project" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0112 6.84c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0022 12.25C22 6.58 17.52 2 12 2z" fill="currentColor"/></svg></a><a href="mailto:admin@choutes.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
-      <div>
-        <h2>Choutes Project</h2>
-        <ul>
-          <li><a href="features.html"><span lang="en">Features</span><span lang="ms">Ciri-ciri</span></a></li>
-          <li><a href="download.html"><span lang="en">Download</span><span lang="ms">Muat turun</span></a></li>
-          <li><a href="https://help.choutes.com"><span lang="en">Help Center</span><span lang="ms">Pusat Bantuan</span></a></li>
-          <li><a href="about.html"><span lang="en">About</span><span lang="ms">Tentang</span></a></li>
-        </ul>
-      </div>
-      <div>
-        <h2><span lang="en">Community</span><span lang="ms">Komuniti</span></h2>
-        <ul>
-          <li><a href="https://discord.gg/nYdsKv7Fra">Discord</a></li>
-          <li><a href="https://github.com/Choutes-Project">GitHub</a></li>
-          <li><a href="mailto:admin@choutes.com">admin@choutes.com</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2><span lang="en">Support</span><span lang="ms">Sokongan</span></h2>
-        <ul>
-          <li><a href="donate.html"><span lang="en">Donate</span><span lang="ms">Derma</span></a></li>
-          <li><a href="community.html#help"><span lang="en">Get help</span><span lang="ms">Dapatkan bantuan</span></a></li>
-          <li><a href="community.html#bugs"><span lang="en">Report a problem</span><span lang="ms">Laporkan masalah</span></a></li>
-        </ul>
+      <div class="foot-cta">
+        <p lang="en">Questions, ideas, or just want to say hello? The community is on Discord.</p><p lang="ms">Ada soalan, idea, atau sekadar mahu menegur? Komuniti kami ada di Discord.</p>
+        <a class="btn btn-violet" href="https://discord.gg/nYdsKv7Fra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9.5h8M8 12.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Join the Discord server</span><span lang="ms">Sertai pelayan Discord</span></a>
       </div>
     </div>
+    <div class="foot-cols"><div class="foot-col"><h2 lang="en">Choutes Project</h2><h2 lang="ms">Choutes Project</h2><ul><li><a href="features.html"><span lang="en">Features</span><span lang="ms">Ciri</span></a></li><li><a href="download.html"><span lang="en">Download</span><span lang="ms">Muat turun</span></a></li><li><a href="https://github.com/Choutes-Project/Choutes-Project/releases/tag/2026.11.14"><span lang="en">Release notes</span><span lang="ms">Nota keluaran</span></a></li><li><a href="https://packages.choutes.com/"><span lang="en">Package server</span><span lang="ms">Pelayan pakej</span></a></li></ul></div><div class="foot-col"><h2 lang="en">Help</h2><h2 lang="ms">Bantuan</h2><ul><li><a href="https://help.choutes.com/"><span lang="en">Help Center</span><span lang="ms">Pusat Bantuan</span></a></li><li><a href="https://help.choutes.com/installation.html"><span lang="en">How to install</span><span lang="ms">Cara memasang</span></a></li><li><a href="https://help.choutes.com/system-requirements.html"><span lang="en">System requirements</span><span lang="ms">Keperluan sistem</span></a></li><li><a href="https://github.com/Choutes-Project/Choutes-Project/issues/new?template=bug_report.yml"><span lang="en">Report a problem</span><span lang="ms">Laporkan masalah</span></a></li></ul></div><div class="foot-col"><h2 lang="en">Community</h2><h2 lang="ms">Komuniti</h2><ul><li><a href="https://discord.gg/nYdsKv7Fra"><span lang="en">Discord</span><span lang="ms">Discord</span></a></li><li><a href="https://github.com/Choutes-Project"><span lang="en">GitHub</span><span lang="ms">GitHub</span></a></li><li><a href="community.html"><span lang="en">Get involved</span><span lang="ms">Sertai kami</span></a></li><li><a href="donate.html"><span lang="en">Donate</span><span lang="ms">Derma</span></a></li></ul></div><div class="foot-col"><h2 lang="en">Project</h2><h2 lang="ms">Projek</h2><ul><li><a href="about.html"><span lang="en">About</span><span lang="ms">Perihal</span></a></li><li><a href="terms.html"><span lang="en">Terms of Use</span><span lang="ms">Terma Penggunaan</span></a></li><li><a href="privacy.html"><span lang="en">Privacy Policy</span><span lang="ms">Dasar Privasi</span></a></li><li><a href="cookies.html"><span lang="en">Cookie Policy</span><span lang="ms">Dasar Kuki</span></a></li></ul></div></div>
     <div class="legal">
-      <p lang="en">Choutes Project is copyrighted since 2026. The Choutes Project name and logo are trademarks of Choutes Project. All rights reserved.</p><p lang="ms">Choutes Project dilindungi hak cipta sejak 2026. Nama dan logo Choutes Project ialah tanda dagangan Choutes Project. Hak cipta terpelihara.</p>
-      <p lang="en">Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. Choutes Project is an independent project, not affiliated with Arch Linux.</p><p lang="ms">Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. Choutes Project ialah projek bebas, tidak bergabung dengan Arch Linux.</p>
-      <p lang="en">Thanks to your <a href="donate.html">donations</a>, Choutes Project is completely free of charge. We hope you'll enjoy using it as much as we enjoy working on it.</p><p lang="ms">Terima kasih atas <a href="donate.html">derma</a> anda, Choutes Project percuma sepenuhnya. Kami harap anda seronok menggunakannya sebagaimana kami seronok membinanya.</p>
-      <p lang="en">Almost all the packages we distribute are open source. You can find their source code on <a href="https://archlinux.org/packages/">archlinux.org/packages</a>, <a href="https://aur.archlinux.org">aur.archlinux.org</a>, or <a href="https://packages.choutes.com">packages.choutes.com</a>. If you can't find what you're looking for, <a href="mailto:admin@choutes.com">contact us</a>.</p><p lang="ms">Hampir semua pakej yang kami edarkan adalah sumber terbuka. Kod sumbernya boleh didapati di <a href="https://archlinux.org/packages/">archlinux.org/packages</a>, <a href="https://aur.archlinux.org">aur.archlinux.org</a> atau <a href="https://packages.choutes.com">packages.choutes.com</a>. Jika anda tidak menjumpai apa yang dicari, <a href="mailto:admin@choutes.com">hubungi kami</a>.</p>
+      <p lang="en">&copy; 2026 Choutes Project. The Choutes Project name, its logo, and its stick figure are trademarks of Choutes Project.</p><p lang="ms">&copy; 2026 Choutes Project. Nama Choutes Project, logonya dan watak orang lidinya ialah tanda dagangan Choutes Project.</p>
+      <p lang="en">Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. Choutes Project is built on Arch Linux and is not affiliated with or endorsed by the Arch Linux project. KDE&reg; is a registered trademark of KDE e.V. Other names and logos belong to their owners.</p><p lang="ms">Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. Choutes Project dibina di atas Arch Linux dan tidak bergabung dengan atau disokong oleh projek Arch Linux. KDE&reg; ialah tanda dagangan berdaftar KDE e.V. Nama dan logo lain milik pemiliknya masing-masing.</p>
+      <p lang="en">Choutes Project costs nothing and shows no advertising; it is kept alive by its users' <a href="donate.html">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="https://packages.choutes.com/">Choutes Project package server</a>. Missing a piece of source code? <a href="mailto:admin@choutes.com">Write to us</a>.</p><p lang="ms">Choutes Project tidak dikenakan bayaran dan tidak memaparkan iklan; ia bertahan atas <a href="donate.html">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="https://packages.choutes.com/">pelayan pakej Choutes Project</a>. Kod sumber yang dicari tiada? <a href="mailto:admin@choutes.com">Tulis kepada kami</a>.</p>
     </div>
   </div>
 </footer>
-<script src="assets/js/release.js?v=2026.11.14-6"></script>
-<script src="assets/js/site.js?v=2026.11.14-6"></script>
+<script src="assets/js/splash.js?v=2026.11.14-20" defer></script>
+<script src="assets/js/site.js?v=2026.11.14-20" defer></script>
 </body>
 </html>

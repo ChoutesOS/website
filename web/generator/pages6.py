@@ -1,0 +1,628 @@
+#!/usr/bin/env python3
+"""Builds choutes.com (design of 2026.11.14, second edition): pages6.py [OUT].
+The assets (CSS, JavaScript, fonts, pictures) are kept in OUT/assets; this writes the pages."""
+import json
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+exec(compile((HERE / "common6.py").read_text(encoding="utf-8"), str(HERE / "common6.py"), "exec"))
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "site6"
+set_site("main")
+
+SHA = REL["sha256"]
+SIZE = REL["size"]
+
+
+def mesh():
+    return '<div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
+
+
+def tick_list(items):
+    return '<ul class="ticks">' + "".join(f'<li>{svg(I["check"])}<span>{t(en, ms)}</span></li>' for en, ms in items) + "</ul>"
+
+
+def card(icon, en_h, ms_h, en_p, ms_p, href=None, more=None):
+    inner = (f'<div class="tile">{svg(I[icon])}</div>{b("h3", en_h, ms_h)}{b("p", en_p, ms_p)}'
+             + (f'<span class="more">{t(*more)}{svg(I["arrow"])}</span>' if more else ""))
+    if href:
+        return f'<a class="card reveal" href="{href}">{inner}</a>'
+    return f'<div class="card reveal">{inner}</div>'
+
+
+def shot(name, alt_en, extra=""):
+    return (f'<figure class="shot {extra}"><img src="assets/img/{name}.webp" srcset="assets/img/{name}-800.webp 800w, assets/img/{name}.webp 1600w" '
+            f'sizes="(max-width: 880px) 100vw, 640px" width="1600" height="818" alt="{alt_en}" loading="lazy"></figure>')
+
+
+def page_head(eyebrow, h1, lead, extra="", center=False):
+    c = " center" if center else ""
+    return f"""<section class="night page-head{c}">
+  {mesh()}
+  <div class="wrap">
+    {b("span", eyebrow[0], eyebrow[1], 'class="eyebrow"') if eyebrow else ""}
+    {b("h1", h1[0], h1[1])}
+    {b("p", lead[0], lead[1], 'class="lead"')}
+    {extra}
+  </div>
+</section>"""
+
+
+DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</a>'
+
+# ================================================================================================
+# Home
+# ================================================================================================
+home = f"""<section class="night hero">
+  {mesh()}
+  <div class="wrap">
+    <div class="lockup">
+      <div class="logo3d" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="l3">
+          <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-14px)">
+          <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-10px)">
+          <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-6px)">
+          <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-3px)">
+          <img class="face" src="assets/img/logo-icon.webp" alt="">
+          <div class="shine"></div>
+        </div>
+      </div>
+      <img class="word" src="assets/img/logo-text.webp" width="352" height="147" alt="Choutes Project">
+    </div>
+    {b("h1", "Built for play. Ready for everything else.", "Dibina untuk bermain. Sedia untuk segalanya.")}
+    {b("p", "A free Linux system for your PC, built on Arch Linux, with a KDE Plasma desktop of its own, Steam ready to go, and the right drivers found for you.",
+           "Sistem Linux percuma untuk PC anda, dibina di atas Arch Linux, dengan desktop KDE Plasma tersendiri, Steam yang sedia digunakan, dan pemacu yang betul dicarikan untuk anda.", 'class="lead"')}
+    <div class="btn-row">
+      {DL_BTN}
+      <a class="btn btn-glass btn-big" href="features.html">{t("See what is inside", "Lihat isinya")}</a>
+    </div>
+    {b("p", f"Version {VERSION} &middot; free for everyone &middot; 64-bit PCs", f"Versi {VERSION} &middot; percuma untuk semua &middot; PC 64-bit", 'class="hero-note"')}
+  </div>
+  <a class="scroll-cue" href="#start" aria-label="Scroll down">{svg("M6 9l6 6 6-6")}</a>
+</section>
+
+<section class="section white" id="start">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("span", "Day one", "Hari pertama", 'class="eyebrow"')}
+      {b("h2", "Switch it on and get going", "Hidupkan dan terus guna")}
+      {b("p", "Choutes Project comes with the everyday apps, the multimedia codecs, and the gaming tools already installed. After the first start, Welcome points you to drivers, updates, and apps in a few clicks.",
+             "Choutes Project disertakan dengan aplikasi harian, codec multimedia dan alat permainan yang sudah dipasang. Selepas permulaan pertama, Welcome membawa anda kepada pemacu, kemas kini dan aplikasi dalam beberapa klik.")}
+    </div>
+    <div class="shot-big reveal">{shot("desktop", "The Choutes Project desktop in dark mode")}</div>
+    <div class="cards" style="margin-top: clamp(40px, 6vw, 64px)">
+      {card("chip", "Drivers, found for you", "Pemacu, dicarikan untuk anda",
+            "Drivers looks at your graphics card, Wi-Fi, printers, and game controllers, and installs what is missing, including the NVIDIA driver.",
+            "Drivers memeriksa kad grafik, Wi-Fi, pencetak dan pengawal permainan anda, lalu memasang apa yang tiada, termasuk pemacu NVIDIA.")}
+      {card("bag", "Every app in one place", "Semua aplikasi di satu tempat",
+            "Software brings apps and games from Flathub and the AUR, and the updates of the whole system, into one window.",
+            "Software menghimpunkan aplikasi dan permainan dari Flathub dan AUR, serta kemas kini seluruh sistem, dalam satu tetingkap.")}
+      {card("undo", "Updates you can take back", "Kemas kini yang boleh dibatalkan",
+            "On Btrfs, a snapshot is saved before and after every system update, so a bad update can be undone from the boot menu.",
+            "Pada Btrfs, snapshot disimpan sebelum dan selepas setiap kemas kini sistem, jadi kemas kini yang bermasalah boleh dibatalkan dari menu but.")}
+    </div>
+  </div>
+</section>
+
+<section class="night section">
+  {mesh()}
+  <div class="wrap">
+    <div class="split">
+      <div class="split-text reveal">
+        {b("span", "Gaming", "Permainan", 'class="eyebrow"')}
+        {b("h2", "Your library, ready to launch", "Koleksi anda, sedia dimainkan")}
+        {b("p", "Steam and Proton run thousands of Windows games out of the box. When a game starts, GameMode gives it the speed of the whole computer, and the XanMod kernel keeps the system quick to respond.",
+               "Steam dan Proton menjalankan ribuan permainan Windows terus. Apabila permainan bermula, GameMode memberikan kelajuan penuh komputer kepadanya, dan kernel XanMod memastikan sistem cepat bertindak balas.")}
+        {tick_list([
+            ("Steam, Proton, and Wine, with ProtonPlus for newer Proton versions", "Steam, Proton dan Wine, dengan ProtonPlus untuk versi Proton yang lebih baharu"),
+            ("GameMode, MangoHud, and Gamescope", "GameMode, MangoHud dan Gamescope"),
+            ("Faugus Launcher, Prism Launcher for Minecraft, and Sober for Roblox", "Faugus Launcher, Prism Launcher untuk Minecraft dan Sober untuk Roblox"),
+            ("Windows programs open with a double-click", "Program Windows dibuka dengan dua klik"),
+        ])}
+      </div>
+      <div class="frame reveal">
+        {shot("game-1", "A game running on Choutes Project")}
+        {shot("game-3", "Another game on Choutes Project")}
+      </div>
+    </div>
+    <div class="facts reveal">
+      <div class="fact"><strong>XanMod</strong>{t("kernel by default", "kernel lalai")}</div>
+      <div class="fact"><strong>LTS</strong>{t("kernel as a fallback", "kernel sandaran")}</div>
+      <div class="fact"><strong>Btrfs</strong>{t("with snapshots", "dengan snapshot")}</div>
+      <div class="fact"><strong>0</strong>{t("ads, accounts, or fees", "iklan, akaun atau bayaran")}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split reverse">
+      <div class="split-text reveal">
+        {b("span", "Make it yours", "Jadikan milik anda", 'class="eyebrow"')}
+        {b("h2", "Light or dark, in your colour", "Cerah atau gelap, dalam warna anda")}
+        {b("p", "Pick light or dark and an accent colour at the first start. The panel, the folders, the login screen, the boot screen, and the Choutes Project apps all follow, and you can change your mind any time in System Settings.",
+               "Pilih cerah atau gelap dan warna aksen semasa permulaan pertama. Panel, folder, skrin log masuk, skrin but dan aplikasi Choutes Project semuanya mengikut, dan anda boleh menukarnya bila-bila masa dalam System Settings.")}
+        <ul class="chips">
+          <li>{t("Choutes Dark", "Choutes Dark")}</li><li>{t("Choutes Light", "Choutes Light")}</li><li>{t("8 accent colours", "8 warna aksen")}</li><li>Wayland</li>
+        </ul>
+      </div>
+      <div class="reveal">{shot("desktop-light", "The Choutes Project desktop in light mode")}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section white">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-text reveal">
+        {b("span", "Software", "Software", 'class="eyebrow"')}
+        {b("h2", "Find it, install it, keep it current", "Cari, pasang, sentiasa terkini")}
+        {b("p", "Browse editor's picks, games, and categories, see the download size before you install, and cancel at any time. Updates of the system and of your apps are checked in the background and installed together.",
+               "Layari pilihan editor, permainan dan kategori, lihat saiz muat turun sebelum memasang, dan batalkan bila-bila masa. Kemas kini sistem dan aplikasi anda disemak di latar belakang dan dipasang bersama.")}
+        <a class="btn btn-outline" href="features.html#software">{t("More about Software", "Lagi tentang Software")}{svg(I["arrow"])}</a>
+      </div>
+      <div class="reveal">{shot("software", "Software, the app store of Choutes Project")}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("span", "Peace of mind", "Ketenangan fikiran", 'class="eyebrow"')}
+      {b("h2", "Looked after, so you do not have to", "Dijaga, jadi anda tidak perlu risau")}
+    </div>
+    <div class="cards">
+      {card("lock", "Signed packages", "Pakej bertandatangan",
+            "Every Choutes Project package is signed, and the system checks the signature before it installs anything.",
+            "Setiap pakej Choutes Project ditandatangani, dan sistem menyemak tandatangan sebelum memasang apa-apa.")}
+      {card("shield", "Tested desktop updates", "Kemas kini desktop yang diuji",
+            "A new KDE Plasma version reaches your computer only after it has been tested with the Choutes Project look.",
+            "Versi KDE Plasma baharu hanya sampai ke komputer anda selepas diuji dengan rupa Choutes Project.")}
+      {card("refresh", "Updates at restart", "Kemas kini semasa mula semula",
+            "System updates are installed while the computer restarts, so nothing changes under the apps you have open.",
+            "Kemas kini sistem dipasang semasa komputer dimulakan semula, jadi tiada apa berubah di bawah aplikasi yang sedang dibuka.")}
+      {card("broom", "Cleaner", "Cleaner",
+            "Old packages, unused runtimes, old logs, and caches are cleared once a week by themselves.",
+            "Pakej lama, runtime yang tidak digunakan, log lama dan cache dibersihkan sendiri seminggu sekali.")}
+      {card("sparkle", "Welcome", "Welcome",
+            "After the first login, Welcome shows the first steps: drivers, updates, apps, and the look.",
+            "Selepas log masuk pertama, Welcome menunjukkan langkah pertama: pemacu, kemas kini, aplikasi dan rupa.")}
+      {card("undo", "Reset System", "Reset System",
+            "Brings the computer back to a fresh, up-to-date Choutes Project, after clear warnings.",
+            "Mengembalikan komputer kepada Choutes Project yang baharu dan terkini, selepas amaran yang jelas.")}
+    </div>
+  </div>
+</section>
+
+<section class="section white">
+  <div class="wrap center">
+    <div class="section-head reveal">
+      {b("span", "Included", "Disertakan", 'class="eyebrow"')}
+      {b("h2", "The apps people use every day", "Aplikasi yang digunakan setiap hari")}
+      {b("p", "Installed and ready on the first start, with thousands more in Software.",
+             "Dipasang dan sedia pada permulaan pertama, dengan ribuan lagi dalam Software.")}
+    </div>
+    <ul class="chips reveal" style="justify-content: center; max-width: 860px; margin: 0 auto;">
+      <li>Helium</li><li>ONLYOFFICE</li><li>Spotify</li><li>Vesktop</li><li>ZapZap</li><li>Steam</li>
+      <li>{t("Files", "Files")}</li><li>Konsole</li><li>GNOME Boxes</li><li>Faugus Launcher</li><li>Prism Launcher</li><li>Sober</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="night cta reveal">
+      {mesh()}
+      <div class="mascot-pair"><img class="wave-in" src="assets/img/mascot-wave.svg" alt="" width="62" height="92"><img src="assets/img/mascot-celebrate.svg" alt="" width="62" height="92"></div>
+      {b("h2", "Ready when you are", "Sedia bila-bila masa")}
+      {b("p", f"Download Choutes Project {VERSION}, write it to a USB drive, and install it in a few steps. It is free, today and later.",
+             f"Muat turun Choutes Project {VERSION}, tulis ke pemacu USB dan pasang dalam beberapa langkah. Ia percuma, hari ini dan kemudian.", 'class="lead"')}
+      <div class="btn-row" style="justify-content: center">
+        {DL_BTN}
+        <a class="btn btn-glass btn-big" href="{HELP}installation.html">{t("How to install", "Cara memasang")}</a>
+      </div>
+    </div>
+  </div>
+</section>"""
+page(OUT, "index.html", "Choutes Project", "Choutes Project",
+     "Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux with a KDE Plasma desktop of its own.",
+     home, current="index.html")
+
+# ================================================================================================
+# Features
+# ================================================================================================
+feat_sections = [
+    ("installer", "Installation", "Pemasangan", "An installer that works with or without internet", "Pemasang yang berfungsi dengan atau tanpa internet",
+     "Connect to Wi-Fi in the installer to get the newest fixes, or install without a connection: every application and the multimedia codecs are on the installation medium. When the installation is done, the computer restarts by itself.",
+     "Sambung ke Wi-Fi dalam pemasang untuk mendapat pembaikan terbaharu, atau pasang tanpa sambungan: setiap aplikasi dan codec multimedia ada pada media pemasangan. Apabila pemasangan selesai, komputer dimulakan semula dengan sendirinya.",
+     "welcome", [("Erase a disk, install next to Windows, or choose partitions yourself", "Padam cakera, pasang bersebelahan Windows, atau pilih partisyen sendiri"),
+                 ("Btrfs with snapshots by default; ext4 and XFS are possible", "Btrfs dengan snapshot sebagai lalai; ext4 dan XFS juga boleh"),
+                 ("Optional encryption of the whole system", "Penyulitan seluruh sistem sebagai pilihan")]),
+    ("software", "Software", "Software", "Apps and updates in one window", "Aplikasi dan kemas kini dalam satu tetingkap",
+     "Software finds applications and games on Flathub and in the AUR, with screenshots, download sizes, and the names of the people who make them. It also checks for system updates in the background and installs them with your apps.",
+     "Software mencari aplikasi dan permainan di Flathub dan AUR, dengan tangkapan skrin, saiz muat turun dan nama pembuatnya. Ia juga menyemak kemas kini sistem di latar belakang dan memasangnya bersama aplikasi anda.",
+     "software", [("Editor's picks, games, and categories", "Pilihan editor, permainan dan kategori"),
+                  ("Cancel an installation at any time", "Batalkan pemasangan bila-bila masa"),
+                  ("System updates are installed at the next restart", "Kemas kini sistem dipasang pada mula semula seterusnya")]),
+    ("drivers", "Drivers", "Drivers", "The right drivers without searching", "Pemacu yang betul tanpa perlu mencari",
+     "Drivers groups your hardware, shows what is missing or out of date, and installs it in one click. Search for any driver you need, such as printers or game controllers.",
+     "Drivers mengumpulkan perkakasan anda, menunjukkan apa yang tiada atau lapuk, dan memasangnya dengan satu klik. Cari mana-mana pemacu yang anda perlukan, seperti pencetak atau pengawal permainan.",
+     "drivers", [("The NVIDIA driver, installed after the installation", "Pemacu NVIDIA, dipasang selepas pemasangan"),
+                 ("Wi-Fi, printers, processors, and game controllers", "Wi-Fi, pencetak, pemproses dan pengawal permainan")]),
+    ("desktop", "Desktop", "Desktop", "KDE Plasma with a look of its own", "KDE Plasma dengan rupa tersendiri",
+     "Choutes Dark and Choutes Light, eight accent colours, and wallpapers in a light and a dark version. The login screen, the boot screen, and the Choutes Project apps follow your choice.",
+     "Choutes Dark dan Choutes Light, lapan warna aksen, dan kertas dinding dalam versi cerah dan gelap. Skrin log masuk, skrin but dan aplikasi Choutes Project mengikut pilihan anda.",
+     "desktop-light", [("Wayland with smooth animations", "Wayland dengan animasi yang lancar"),
+                       ("Helium, ONLYOFFICE, Spotify, Vesktop, ZapZap, Files, Konsole, GNOME Boxes", "Helium, ONLYOFFICE, Spotify, Vesktop, ZapZap, Files, Konsole, GNOME Boxes")]),
+]
+feat_html = ""
+for i, (anchor, eb_en, eb_ms, h_en, h_ms, p_en, p_ms, img, ticks) in enumerate(feat_sections):
+    rev = " reverse" if i % 2 else ""
+    bg = " white" if i % 2 == 0 else ""
+    feat_html += f"""<section class="section{bg}" id="{anchor}">
+  <div class="wrap">
+    <div class="split{rev}">
+      <div class="split-text reveal">
+        {b("span", eb_en, eb_ms, 'class="eyebrow"')}
+        {b("h2", h_en, h_ms)}
+        {b("p", p_en, p_ms)}
+        {tick_list(ticks)}
+      </div>
+      <div class="reveal">{shot(img, h_en)}</div>
+    </div>
+  </div>
+</section>
+"""
+features = page_head(("Features", "Ciri"), ("Everything in Choutes Project", "Segala-galanya dalam Choutes Project"),
+                     ("A closer look at the installer, the apps, the desktop, and the tools that keep it all running.",
+                      "Tinjauan lebih dekat pada pemasang, aplikasi, desktop dan alat yang memastikan semuanya berjalan lancar."),
+                     f'<div class="btn-row">{DL_BTN}</div>') + feat_html + f"""
+<section class="night section" id="gaming">
+  {mesh()}
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("span", "Gaming", "Permainan", 'class="eyebrow"')}
+      {b("h2", "Ready for your games", "Sedia untuk permainan anda")}
+      {b("p", "Everything needed to play is installed before the first start.", "Semua yang diperlukan untuk bermain sudah dipasang sebelum permulaan pertama.")}
+    </div>
+    <div class="cards">
+      {card("gamepad", "Steam and Proton", "Steam dan Proton", "Windows games from your Steam library, with ProtonPlus for newer Proton versions.", "Permainan Windows dari koleksi Steam anda, dengan ProtonPlus untuk versi Proton yang lebih baharu.")}
+      {card("bolt", "GameMode", "GameMode", "Switches on by itself when a game starts and gives it the full speed of the computer.", "Dihidupkan sendiri apabila permainan bermula dan memberikan kelajuan penuh komputer.")}
+      {card("eye", "MangoHud and Gamescope", "MangoHud dan Gamescope", "Frame rate and temperatures on screen, and a compositor made for games.", "Kadar bingkai dan suhu di skrin, serta compositor khas untuk permainan.")}
+      {card("window", "Windows programs", "Program Windows", "Open .exe files with a double-click through Wine.", "Buka fail .exe dengan dua klik melalui Wine.")}
+      {card("box", "Launchers", "Pelancar", "Faugus Launcher, Prism Launcher for Minecraft, and Sober for Roblox.", "Faugus Launcher, Prism Launcher untuk Minecraft dan Sober untuk Roblox.")}
+      {card("chip", "XanMod kernel", "Kernel XanMod", "Tuned for a quick desktop and games, with the Linux LTS kernel as a fallback.", "Ditala untuk desktop dan permainan yang pantas, dengan kernel Linux LTS sebagai sandaran.")}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("span", "Under the hood", "Di sebalik tabir", 'class="eyebrow"')}
+      {b("h2", "Built on Arch Linux", "Dibina di atas Arch Linux")}
+      {b("p", "Choutes Project uses the packages of Arch Linux and adds its own from a signed repository. It is a rolling system: new versions arrive as normal updates, so you never have to reinstall to stay current.",
+             "Choutes Project menggunakan pakej Arch Linux dan menambah pakejnya sendiri dari repositori bertandatangan. Ia sistem bergulir: versi baharu tiba sebagai kemas kini biasa, jadi anda tidak perlu memasang semula untuk kekal terkini.")}
+    </div>
+    <div class="cards">
+      {card("undo", "Snapshots", "Snapshot", "Before and after every system update on Btrfs, ready in the boot menu.", "Sebelum dan selepas setiap kemas kini sistem pada Btrfs, sedia dalam menu but.")}
+      {card("lock", "Signed repository", "Repositori bertandatangan", "Choutes Project packages are signed and checked by pacman.", "Pakej Choutes Project ditandatangani dan disemak oleh pacman.", PKGS, ("Package server", "Pelayan pakej"))}
+      {card("shield", "Tested Plasma", "Plasma yang diuji", "A new KDE Plasma version is released to Choutes Project after testing.", "Versi KDE Plasma baharu dilepaskan kepada Choutes Project selepas diuji.")}
+      {card("bolt", "zram", "zram", "Compressed memory instead of a swap partition by default.", "Memori termampat sebagai ganti partisyen swap secara lalai.")}
+      {card("broom", "Cleaner", "Cleaner", "Clears old packages, unused runtimes, logs, and caches once a week.", "Membersihkan pakej lama, runtime yang tidak digunakan, log dan cache seminggu sekali.")}
+      {card("refresh", "Reset System", "Reset System", "A fresh, up-to-date system from the factory copy kept at installation.", "Sistem baharu dan terkini daripada salinan kilang yang disimpan semasa pemasangan.")}
+    </div>
+  </div>
+</section>
+
+<section class="section white">
+  <div class="wrap">
+    <div class="section-head reveal">{b("h2", "A closer look", "Tinjauan lebih dekat")}</div>
+    <div class="gallery">
+      {"".join(f'<figure class="reveal">{shot(n, en)}<figcaption>{t(en, ms)}</figcaption></figure>' for n, en, ms in [
+          ("desktop", "Desktop, dark", "Desktop, gelap"), ("welcome", "Welcome", "Welcome"), ("software", "Software", "Software"),
+          ("drivers", "Drivers", "Drivers"), ("files", "Files", "Files"), ("office", "ONLYOFFICE", "ONLYOFFICE"),
+          ("browser", "Helium browser", "Pelayar Helium"), ("settings", "System Settings", "System Settings"), ("fastfetch", "Konsole with Fastfetch", "Konsole dengan Fastfetch")])}
+    </div>
+  </div>
+</section>"""
+page(OUT, "features.html", "Features", "Ciri",
+     "The installer, Software, Drivers, the desktop, gaming, and the tools of Choutes Project.", features)
+
+# ================================================================================================
+# Download
+# ================================================================================================
+USB = """<svg class="usb" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8F5BFF"/><stop offset="1" stop-color="#4A1DD0"/></linearGradient></defs>
+<rect x="38" y="8" width="44" height="30" rx="5" fill="#D8D2EE"/><rect x="48" y="16" width="8" height="8" rx="1.5" fill="#9A92BE"/><rect x="64" y="16" width="8" height="8" rx="1.5" fill="#9A92BE"/>
+<rect x="28" y="34" width="64" height="80" rx="14" fill="url(#ug)"/><path d="M60 58v26m0 0l-10-10m10 10l10-10" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>"""
+
+servers = "".join(f"""<li><a href="{s['url']}" target="_blank" rel="noopener"><span class="srv-icon">{svg(I["server"])}</span>
+  <span><strong>{s['name']}</strong><small>{t(s['note_en'], s['note_ms'])}</small></span>{svg(I["external"])}</a></li>""" for s in REL["servers"])
+release_js = json.dumps({"version": VERSION, "download": REL["download"]})
+
+download = f"""<section class="night page-head" data-download>
+  {mesh()}
+  <div class="wrap">
+    <div class="dl">
+      <div class="dl-main">
+        <div class="dl-start">
+          {b("span", "Download", "Muat turun", 'class="eyebrow"')}
+          <h1><small>{t("Stable version", "Versi stabil")} &middot; {VERSION}</small>Choutes Project</h1>
+          {b("p", "One installation image for desktop and laptop computers. Free, with no account and no sign-up.",
+                 "Satu imej pemasangan untuk komputer meja dan riba. Percuma, tanpa akaun dan tanpa pendaftaran.", 'class="lead"')}
+          <div class="dl-meta">
+            <span>{svg(I["disk"])}{SIZE}</span>
+            <span>{svg(I["chip"])}{t("64-bit PCs (x86-64-v2)", "PC 64-bit (x86-64-v2)")}</span>
+            <span>{svg(I["notes"])}{t("Released 14 November 2026", "Dikeluarkan 14 November 2026")}</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-light btn-big" href="{REL['download']}" data-start-download>{svg(I["download"])}{t("Download", "Muat turun")}</a>
+            <a class="btn btn-glass btn-big" href="{RELEASE_NOTES}">{t("Release notes", "Nota keluaran")}</a>
+          </div>
+          {b("p", 'By downloading, you accept the <a href="terms.html">Terms of Use</a>.', 'Dengan memuat turun, anda menerima <a href="terms.html">Terma Penggunaan</a>.', 'class="hero-note"')}
+        </div>
+        <div class="dl-thanks">
+          <h1 id="dl-thanks-title" tabindex="-1"><span class="light">{t("Thanks for downloading", "Terima kasih kerana memuat turun")}</span>Choutes Project {VERSION}!</h1>
+          {b("p", "Your download opens in a new tab from SourceForge, which picks a server near you. Keep this tab open for the next steps.",
+                 "Muat turun anda dibuka dalam tab baharu dari SourceForge, yang memilih pelayan berhampiran anda. Biarkan tab ini terbuka untuk langkah seterusnya.", 'class="lead"')}
+          <p class="dl-fallback" id="dl-fallback" hidden>{t(f'Nothing happened? <a href="{REL["download"]}" target="_blank" rel="noopener">Start the download again</a>.', f'Tiada apa berlaku? <a href="{REL["download"]}" target="_blank" rel="noopener">Mulakan muat turun semula</a>.')}
+          {t(f'Problems while downloading? <a href="{HELP}download.html">Read the help</a>.', f'Masalah semasa memuat turun? <a href="{HELP}download.html">Baca bantuan</a>.')}</p>
+          <button class="btn btn-glass" type="button" id="other-servers" aria-expanded="false" aria-controls="servers">{svg(I["server"])}{t("Download from a different server…", "Muat turun dari pelayan lain…")}</button>
+          <div class="glass servers" id="servers">
+            {b("h2", "Choose another server", "Pilih pelayan lain")}
+            <ul>{servers}</ul>
+          </div>
+        </div>
+      </div>
+      <aside class="glass dl-side">
+        {b("h2", "Your next step…", "Langkah seterusnya…")}
+        {USB}
+        <a class="next" href="{HELP}installation.html">{t("How to install Choutes Project", "Cara memasang Choutes Project")}{svg(I["arrow"])}</a>
+        <div class="dl-sum">
+          <span>SHA-256</span>
+          <code>{SHA}</code>
+          <button class="copy" type="button" data-copy="{SHA}">{svg(I["copy"])}{t("Copy", "Salin")}</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section white">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("span", "Before you start", "Sebelum bermula", 'class="eyebrow"')}
+      {b("h2", "System requirements", "Keperluan sistem")}
+    </div>
+    <div class="table-scroll reveal">
+      <table class="req">
+        <thead><tr><th scope="col"></th><th scope="col">{t("Minimum", "Minimum")}</th><th scope="col">{t("Recommended", "Disyorkan")}</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">{t("Processor", "Pemproses")}</th><td>{t("64-bit with x86-64-v2: Intel Core i3 2nd generation, AMD FX, or newer", "64-bit dengan x86-64-v2: Intel Core i3 generasi ke-2, AMD FX atau lebih baharu")}</td><td>{t("Intel Core i5 8th generation, AMD Ryzen 5 2000 series, or newer", "Intel Core i5 generasi ke-8, AMD Ryzen 5 siri 2000 atau lebih baharu")}</td></tr>
+          <tr><th scope="row">{t("Memory", "Memori")}</th><td>4 GB</td><td>{t("8 GB or more", "8 GB atau lebih")}</td></tr>
+          <tr><th scope="row">{t("Storage", "Storan")}</th><td>40 GB</td><td>{t("120 GB on an SSD", "120 GB pada SSD")}</td></tr>
+          <tr><th scope="row">{t("Graphics", "Grafik")}</th><td>OpenGL 3.3</td><td>{t("Vulkan 1.3: AMD Radeon RX 400 series, Intel Iris Xe or Arc, NVIDIA GeForce 16 series, or newer", "Vulkan 1.3: AMD Radeon siri RX 400, Intel Iris Xe atau Arc, NVIDIA GeForce siri 16 atau lebih baharu")}</td></tr>
+          <tr><th scope="row">{t("Firmware", "Perisian tegar")}</th><td colspan="2">{t("UEFI or BIOS. Secure Boot must be turned off.", "UEFI atau BIOS. Secure Boot mesti dimatikan.")}</td></tr>
+          <tr><th scope="row">{t("USB drive", "Pemacu USB")}</th><td colspan="2">{t("8 GB or more (everything on it is erased)", "8 GB atau lebih (semua kandungannya dipadam)")}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    {b("p", "NVIDIA graphics start with the open-source Nouveau driver; Drivers installs the NVIDIA driver after the installation, with an internet connection.",
+           "Grafik NVIDIA bermula dengan pemacu sumber terbuka Nouveau; Drivers memasang pemacu NVIDIA selepas pemasangan, dengan sambungan internet.", 'class="muted" style="margin-top:16px"')}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("span", "Install", "Pasang", 'class="eyebrow"')}
+      {b("h2", "From download to desktop", "Dari muat turun ke desktop")}
+    </div>
+    <ol class="steps">
+      {"".join(f'<li class="reveal">{b("h3", h_en, h_ms)}{b("p", p_en, p_ms)}</li>' for h_en, h_ms, p_en, p_ms in [
+          ("Check the download", "Semak muat turun", "Compare the SHA-256 checksum of the file with the one on this page. If they differ, download it again.", "Bandingkan checksum SHA-256 fail dengan yang ada di halaman ini. Jika berbeza, muat turun semula."),
+          ("Write it to a USB drive", "Tulis ke pemacu USB", f'Use <a href="https://etcher.balena.io/">balenaEtcher</a>, <a href="https://rufus.ie/">Rufus</a> (DD mode), or <a href="https://www.ventoy.net/">Ventoy</a>.', f'Gunakan <a href="https://etcher.balena.io/">balenaEtcher</a>, <a href="https://rufus.ie/">Rufus</a> (mod DD) atau <a href="https://www.ventoy.net/">Ventoy</a>.'),
+          ("Start from the USB drive", "Mulakan dari pemacu USB", "Turn off Secure Boot, open the boot menu (often F12, F11, F8, or Esc), and choose the USB drive.", "Matikan Secure Boot, buka menu but (selalunya F12, F11, F8 atau Esc) dan pilih pemacu USB."),
+          ("Go through the installer", "Lalui pemasang", "Choose the internet connection, language, time zone, keyboard, and disk. The computer restarts by itself at the end.", "Pilih sambungan internet, bahasa, zon waktu, papan kekunci dan cakera. Komputer dimulakan semula sendiri pada akhirnya."),
+          ("Create your account", "Cipta akaun anda", "At the first start, create your account and choose light or dark and your accent colour.", "Pada permulaan pertama, cipta akaun anda dan pilih cerah atau gelap serta warna aksen."),
+          ("Let Welcome help", "Biar Welcome membantu", "Welcome takes you through drivers, updates, and apps. Enjoy!", "Welcome membawa anda melalui pemacu, kemas kini dan aplikasi. Selamat menikmati!")])}
+    </ol>
+    <div class="center" style="margin-top: 36px">
+      <a class="btn btn-outline" href="{HELP}installation.html">{t("The full installation guide", "Panduan pemasangan penuh")}{svg(I["arrow"])}</a>
+    </div>
+  </div>
+</section>
+
+<div class="check" id="check" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="check-title">
+  <form class="check-box" id="check-form" autocomplete="off">
+    {b("h2", "One quick check", "Satu semakan ringkas", 'id="check-title"')}
+    {b("p", "Answer this sum to start the download. It keeps automated downloads away and saves our servers for people.",
+           "Jawab soalan ini untuk memulakan muat turun. Ia menghalang muat turun automatik dan menjimatkan pelayan untuk pengguna sebenar.")}
+    <div class="check-q">
+      <div class="sum" id="check-sum" aria-live="polite">? + ? = ?</div>
+      <input id="check-answer" type="text" inputmode="numeric" pattern="-?[0-9]*" maxlength="4" aria-label="Answer" required>
+    </div>
+    <p class="check-msg" id="check-msg" role="alert"></p>
+    <div class="btn-row">
+      <button class="btn btn-ghost btn-small" type="button" id="check-new">{t("Another sum", "Soalan lain")}</button>
+      <button class="btn btn-ghost btn-small" type="button" data-close>{t("Cancel", "Batal")}</button>
+      <button class="btn btn-violet btn-small" type="submit">{svg(I["download"])}{t("Download", "Muat turun")}</button>
+    </div>
+  </form>
+</div>
+<script>window.CHOUTES_RELEASE = {release_js};</script>"""
+page(OUT, "download.html", "Download", "Muat turun",
+     f"Download Choutes Project {VERSION}: one free installation image for 64-bit desktop and laptop computers.", download)
+
+# ================================================================================================
+# Community
+# ================================================================================================
+community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih baik bersama"),
+                      ("Ask for help, share what you made with Choutes Project, and tell us what to improve.",
+                       "Minta bantuan, kongsikan hasil anda dengan Choutes Project, dan beritahu kami apa yang perlu diperbaiki.")) + f"""
+<section class="section">
+  <div class="wrap">
+    <div class="cards">
+      {card("chat", "Discord", "Discord", "Chat with other users, get help, and hear about new updates first.", "Berbual dengan pengguna lain, dapatkan bantuan dan dengar tentang kemas kini baharu terlebih dahulu.", DISCORD, ("Join the server", "Sertai pelayan"))}
+      {card("guide", "Help Center", "Pusat Bantuan", "Guides for installing, gaming, updating, and fixing common problems.", "Panduan untuk memasang, bermain, mengemas kini dan membaiki masalah biasa.", HELP, ("Open the Help Center", "Buka Pusat Bantuan"))}
+      {card("bug", "Report a problem", "Laporkan masalah", "Found a bug? Tell us on GitHub, with the report of choutes-diag.", "Jumpa pepijat? Beritahu kami di GitHub, bersama laporan choutes-diag.", f"{HUB}/issues/new?template=bug_report.yml", ("Open an issue", "Buka isu"))}
+      {card("sparkle", "Suggest an idea", "Cadangkan idea", "A feature you miss, or something that could work better.", "Ciri yang anda perlukan, atau sesuatu yang boleh berfungsi lebih baik.", f"{HUB}/issues/new?template=suggestion.yml", ("Share your idea", "Kongsi idea anda"))}
+      {card("shield", "Security", "Keselamatan", "Report security problems privately, never in a public issue.", "Laporkan masalah keselamatan secara peribadi, bukan dalam isu awam.", SECURITY, ("Security policy", "Dasar keselamatan"))}
+      {card("heart", "Support the project", "Sokong projek", "Donations keep Choutes Project free and help test more hardware.", "Derma memastikan Choutes Project kekal percuma dan membantu menguji lebih banyak perkakasan.", "donate.html", ("Donate", "Derma"))}
+    </div>
+  </div>
+</section>
+<section class="section white">
+  <div class="wrap narrow center">
+    {b("h2", "Help without writing code", "Bantu tanpa menulis kod")}
+    {b("p", "Try Choutes Project on your computer and tell us on Discord what works and what does not, answer questions from new users, and share it with friends who play on PC. Please follow the Code of Conduct in every community space.",
+           "Cuba Choutes Project pada komputer anda dan beritahu kami di Discord apa yang berfungsi dan apa yang tidak, jawab soalan pengguna baharu, dan kongsikan dengan rakan yang bermain di PC. Sila patuhi Kod Etika di setiap ruang komuniti.", 'class="lead"')}
+    <div class="btn-row" style="justify-content:center"><a class="btn btn-outline" href="{CONDUCT}">{t("Code of Conduct", "Kod Etika")}{svg(I["arrow"])}</a></div>
+  </div>
+</section>"""
+page(OUT, "community.html", "Community", "Komuniti", "Discord, the Help Center, problem reports, and ways to help Choutes Project.", community)
+
+# ================================================================================================
+# About
+# ================================================================================================
+about = page_head(("About", "Perihal"), ("Why Choutes Project exists", "Mengapa Choutes Project wujud"),
+                  ("So that anyone can play their games and do their daily work on Linux, without spending an evening setting the system up.",
+                   "Supaya sesiapa sahaja boleh bermain permainan dan membuat kerja harian di Linux, tanpa menghabiskan masa semalaman menyediakan sistem.")) + f"""
+<section class="section white">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-text reveal">
+        {b("h2", "Arch Linux, made ready", "Arch Linux, dijadikan sedia")}
+        {b("p", "Arch Linux is fast, current, and flexible, but it starts as a blank page. Choutes Project keeps those strengths and adds what most people want from day one: an installer, the drivers, the gaming tools, the everyday apps, and a desktop with its own identity.",
+               "Arch Linux pantas, terkini dan fleksibel, tetapi bermula sebagai halaman kosong. Choutes Project mengekalkan kekuatan itu dan menambah apa yang kebanyakan orang mahukan dari hari pertama: pemasang, pemacu, alat permainan, aplikasi harian dan desktop dengan identiti tersendiri.")}
+        {b("p", "It stays free to download and use, with no advertising and no account.",
+               "Ia kekal percuma untuk dimuat turun dan digunakan, tanpa iklan dan tanpa akaun.")}
+      </div>
+      <div class="reveal">{shot("fastfetch", "Fastfetch on Choutes Project")}</div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">{b("h2", "Standing on the shoulders of giants", "Berdiri di atas bahu gergasi")}
+      {b("p", "Choutes Project would not exist without the work of thousands of people. Thank you.", "Choutes Project tidak akan wujud tanpa kerja ribuan orang. Terima kasih.")}</div>
+    <div class="cards">
+      {card("terminal", "The Linux kernel", "Kernel Linux", "Created by Linus Torvalds in 1991 and developed by thousands of contributors.", "Dicipta oleh Linus Torvalds pada 1991 dan dibangunkan oleh ribuan penyumbang.")}
+      {card("box", "Arch Linux", "Arch Linux", "The base of Choutes Project: its packages, pacman, and the AUR community.", "Asas Choutes Project: pakejnya, pacman dan komuniti AUR.")}
+      {card("window", "KDE", "KDE", "The KDE Plasma desktop and the KDE applications.", "Desktop KDE Plasma dan aplikasi KDE.")}
+      {card("chip", "XanMod", "XanMod", "The kernel that Choutes Project uses by default.", "Kernel yang digunakan Choutes Project secara lalai.")}
+      {card("gamepad", "Valve, Wine, and Proton", "Valve, Wine dan Proton", "The work that lets Windows games run on Linux.", "Kerja yang membolehkan permainan Windows berjalan di Linux.")}
+      {card("bag", "Flathub and Calamares", "Flathub dan Calamares", "The app store behind Software, and the installer framework.", "Kedai aplikasi di sebalik Software, dan rangka kerja pemasang.")}
+    </div>
+  </div>
+</section>
+<section class="section white">
+  <div class="wrap">
+    <div class="cards two">
+      <div class="card reveal">
+        <div class="tile">{svg(I["globe"])}</div>
+        {b("h3", "Made in Malaysia", "Dibuat di Malaysia")}
+        {b("p", "Choutes Project is created and maintained in Malaysia, with ideas from its community around the world.", "Choutes Project dicipta dan diselenggara di Malaysia, dengan idea daripada komunitinya di seluruh dunia.")}
+      </div>
+      <div class="card reveal">
+        <div class="tile">{svg(I["mail"])}</div>
+        {b("h3", "Contact", "Hubungi")}
+        {b("p", f'Write to <a href="mailto:{EMAIL}">{EMAIL}</a>. For help, the <a href="{DISCORD}">Discord server</a> is the fastest way.', f'Tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>. Untuk bantuan, <a href="{DISCORD}">pelayan Discord</a> ialah cara paling pantas.')}
+      </div>
+      <div class="card reveal">
+        <div class="tile">{svg(I["scale"])}</div>
+        {b("h3", "Licences", "Lesen")}
+        {b("p", "The Choutes Project packages are licensed under the GNU General Public License, version 3 or later; the artwork has its own licence. Every other component keeps the licence of its authors.",
+               "Pakej Choutes Project dilesenkan di bawah GNU General Public License, versi 3 atau lebih baharu; karya seninya mempunyai lesen sendiri. Setiap komponen lain kekal dengan lesen pengarangnya.")}
+      </div>
+      <div class="card reveal">
+        <div class="tile">{svg(I["lock"])}</div>
+        {b("h3", "Package signing key", "Kunci tandatangan pakej")}
+        {b("p", "<code>45EE 66CD 70D6 F24F 3188 C04B 9E96 425D 7F3A 3F8A</code>", "<code>45EE 66CD 70D6 F24F 3188 C04B 9E96 425D 7F3A 3F8A</code>")}
+      </div>
+    </div>
+  </div>
+</section>"""
+page(OUT, "about.html", "About", "Perihal", "Why Choutes Project exists, how it is built, and who it thanks.", about)
+
+# ================================================================================================
+# Donate
+# ================================================================================================
+donate = page_head(("Donate", "Derma"), ("Keep Choutes Project free", "Pastikan Choutes Project kekal percuma"),
+                   ("Choutes Project has no advertising, sells no data, and asks no fee. Donations from people who use it are what keep it going.",
+                    "Choutes Project tiada iklan, tidak menjual data dan tidak mengenakan bayaran. Derma daripada penggunanya yang memastikan ia terus bergerak."),
+                   f'<div class="btn-row"><a class="btn btn-light btn-big" href="{DONATE_EXT}">{svg(I["heart"])}{t("Donate through Sociabuzz", "Derma melalui Sociabuzz")}</a></div>') + f"""
+<section class="section">
+  <div class="wrap">
+    <div class="cards">
+      {card("bolt", "More time for development", "Lebih masa untuk pembangunan", "New features, fixes, and faster answers to problem reports.", "Ciri baharu, pembaikan dan jawapan lebih pantas kepada laporan masalah.")}
+      {card("chip", "Testing on more hardware", "Ujian pada lebih banyak perkakasan", "Graphics cards, laptops, and controllers that we cannot test today.", "Kad grafik, komputer riba dan pengawal yang belum dapat kami uji hari ini.")}
+      {card("globe", "Websites and downloads", "Laman web dan muat turun", "The domain, the websites, and the download servers.", "Domain, laman web dan pelayan muat turun.")}
+    </div>
+    <div class="note-box reveal" style="margin-top: 32px">
+      {b("p", "Donations are voluntary gifts. They do not buy a product, a service, or priority support, and Choutes Project stays the same for everyone whether they donate or not. The payment is handled by Sociabuzz under its own terms.",
+             "Derma ialah pemberian sukarela. Ia tidak membeli produk, perkhidmatan atau sokongan keutamaan, dan Choutes Project kekal sama untuk semua sama ada mereka menderma atau tidak. Bayaran dikendalikan oleh Sociabuzz di bawah termanya sendiri.")}
+    </div>
+  </div>
+</section>
+<section class="section white">
+  <div class="wrap narrow center">
+    {b("h2", "Other ways to help", "Cara lain untuk membantu")}
+    {b("p", f'Tell your friends about Choutes Project, help other users on the <a href="{DISCORD}">Discord server</a>, and report problems so they can be fixed.',
+           f'Beritahu rakan anda tentang Choutes Project, bantu pengguna lain di <a href="{DISCORD}">pelayan Discord</a>, dan laporkan masalah supaya ia boleh dibaiki.', 'class="lead"')}
+  </div>
+</section>"""
+page(OUT, "donate.html", "Donate", "Derma", "Donations keep Choutes Project free, without advertising.", donate)
+
+# ================================================================================================
+# Legal pages (texts in legal6.py)
+# ================================================================================================
+exec(compile((HERE / "legal6.py").read_text(encoding="utf-8"), str(HERE / "legal6.py"), "exec"))
+for name, title_en, title_ms, desc, lead_en, lead_ms, sections in LEGAL:
+    toc = "".join(f'<li><a href="#{a}">{t(en, ms)}</a></li>' for a, en, ms, _, _ in sections)
+    body = "".join(f'<h2 id="{a}">{t(en, ms)}</h2><div lang="en">{ben}</div><div lang="ms">{bms}</div>' for a, en, ms, ben, bms in sections)
+    meta = f'<div class="doc-meta">{svg(I["notes"])}{t("Effective " + LEGAL_DATE_EN, "Berkuat kuasa " + LEGAL_DATE_MS)}</div>'
+    html = page_head(None, (title_en, title_ms), (lead_en, lead_ms), meta) + f"""
+<section class="section">
+  <div class="wrap">
+    <article class="doc">
+      <nav class="toc" aria-label="Contents">{b("h2", "Contents", "Kandungan")}<ol>{toc}</ol></nav>
+      {body}
+    </article>
+  </div>
+</section>"""
+    page(OUT, name, title_en, title_ms, desc, html)
+
+# ================================================================================================
+# 404
+# ================================================================================================
+nf = f"""<section class="night page-head center" style="min-height: 80svh; display:flex; align-items:center">
+  {mesh()}
+  <div class="wrap">
+    <img class="wave-in" src="assets/img/mascot-stand.svg" alt="" width="80" height="120" style="margin: 0 auto 18px">
+    {b("h1", "This page does not exist", "Halaman ini tidak wujud")}
+    {b("p", "It may have moved, or the address has a typo.", "Ia mungkin telah dipindahkan, atau alamatnya salah ejaan.", 'class="lead"')}
+    <div class="btn-row" style="justify-content:center"><a class="btn btn-light" href="/">{t("Go to the home page", "Pergi ke laman utama")}</a><a class="btn btn-glass" href="{HELP}">{t("Help Center", "Pusat Bantuan")}</a></div>
+  </div>
+</section>"""
+page(OUT, "404.html", "Page not found", "Halaman tidak ditemui", "This page does not exist.", nf, noindex=True)
+
+# ---- files for search engines and Cloudflare ----
+pages = ["", "features.html", "download.html", "community.html", "about.html", "donate.html", "terms.html", "privacy.html", "cookies.html"]
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                 + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>2026-11-14</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+(OUT / "_headers").write_text("""/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+/*.html
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=604800
+""", encoding="utf-8")
+print(f"choutes.com written to {OUT}")

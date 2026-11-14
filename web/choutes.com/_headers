@@ -1,11 +1,10 @@
-# Cloudflare Pages: browsers always ask for the newest pages and download details.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
 /*.html
   Cache-Control: no-cache
 /
   Cache-Control: no-cache
-/assets/js/*
-  Cache-Control: no-cache
-/assets/css/*
-  Cache-Control: no-cache
-/assets/video/*
+/assets/*
   Cache-Control: public, max-age=604800
