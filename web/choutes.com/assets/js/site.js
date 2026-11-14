@@ -6,8 +6,24 @@
   var root = document.documentElement;
   root.classList.remove("no-js");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function store(key, value) { try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); } catch (e) {} }
-  function stored(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  // Settings live in a cookie of choutes.com (shared by choutes.com, help.choutes.com, and
+  // packages.choutes.com, so all three follow the same choice) and in local storage.
+  var SHARED = /(^|\.)choutes\.com$/.test(location.hostname) ? "; Domain=choutes.com" : "";
+  function cookie(key, value) {
+    try {
+      document.cookie = key + "=" + (value === null ? "" : encodeURIComponent(value)) + SHARED + "; Path=/; SameSite=Lax" +
+        (location.protocol === "https:" ? "; Secure" : "") + (value === null ? "; Max-Age=0" : "; Max-Age=31536000");
+    } catch (e) {}
+  }
+  function store(key, value) {
+    cookie(key, value);
+    try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); } catch (e) {}
+  }
+  function stored(key) {
+    var m = document.cookie.match(new RegExp("(?:^|; )" + key + "=([^;]*)"));
+    if (m) return decodeURIComponent(m[1]);
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
   function isMs() { return root.getAttribute("lang") === "ms"; }
 
   // ---- language ----
@@ -50,6 +66,11 @@
     }).observe(document.documentElement, { childList: true, subtree: true });
   }
   var asked = (location.search.match(/[?&]lang=(en|ms)\b/) || [])[1];
+  // Settings saved before the shared cookie existed: copied into it once.
+  ["choutes-lang", "choutes-theme", "choutes-cookie-notice"].forEach(function (k) {
+    if (document.cookie.indexOf(k + "=") >= 0) return;
+    try { var v = localStorage.getItem(k); if (v) cookie(k, v); } catch (e) {}
+  });
   setLang(asked || stored("choutes-lang") || "en", !!asked);
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-set-lang]");

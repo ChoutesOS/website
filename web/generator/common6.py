@@ -27,7 +27,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.14-43"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.14-44"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -272,7 +272,9 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 <script>
   (function () {
     var d = document.documentElement, l = null, p = null;
-    try { l = localStorage.getItem("choutes-lang"); p = localStorage.getItem("choutes-theme"); } catch (e) {}
+    // The cookie of choutes.com is shared by the three websites; local storage is the fallback.
+    function ck(n) { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? m[1] : null; }
+    try { l = ck("choutes-lang") || localStorage.getItem("choutes-lang"); p = ck("choutes-theme") || localStorage.getItem("choutes-theme"); } catch (e) {}
     var q = location.search.match(/[?&]lang=(en|ms)\\b/);
     if (q) l = q[1];
     if (l === "ms") d.lang = "ms";

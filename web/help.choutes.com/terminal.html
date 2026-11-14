@@ -11,21 +11,23 @@
 <meta property="og:title" content="Software in the terminal — Choutes Project Help Center">
 <meta property="og:description" content="What you can do with pacman, paru, and flatpak in Konsole, and what is reserved for Software.">
 <meta property="og:url" content="https://help.choutes.com/terminal.html">
-<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.14-43">
+<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.14-44">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=2026.11.14-43">
-<link rel="stylesheet" href="assets/css/wiki.css?v=2026.11.14-43">
+<link rel="stylesheet" href="assets/css/site.css?v=2026.11.14-44">
+<link rel="stylesheet" href="assets/css/wiki.css?v=2026.11.14-44">
 <meta name="theme-color" content="#08080C" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <script>
   (function () {
     var d = document.documentElement, l = null, p = null;
-    try { l = localStorage.getItem("choutes-lang"); p = localStorage.getItem("choutes-theme"); } catch (e) {}
+    // The cookie of choutes.com is shared by the three websites; local storage is the fallback.
+    function ck(n) { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? m[1] : null; }
+    try { l = ck("choutes-lang") || localStorage.getItem("choutes-lang"); p = ck("choutes-theme") || localStorage.getItem("choutes-theme"); } catch (e) {}
     var q = location.search.match(/[?&]lang=(en|ms)\b/);
     if (q) l = q[1];
     if (l === "ms") d.lang = "ms";
@@ -133,9 +135,9 @@ flatpak uninstall --unused     # remove runtimes that nothing needs</code></pre>
     </div>
   </div>
 </footer>
-<script src="assets/js/splash.js?v=2026.11.14-43" defer></script>
-<script src="assets/js/wiki-index.js?v=2026.11.14-43"></script>
-<script src="assets/js/site.js?v=2026.11.14-43" defer></script>
-<script src="assets/js/wiki.js?v=2026.11.14-43" defer></script>
+<script src="assets/js/splash.js?v=2026.11.14-44" defer></script>
+<script src="assets/js/wiki-index.js?v=2026.11.14-44"></script>
+<script src="assets/js/site.js?v=2026.11.14-44" defer></script>
+<script src="assets/js/wiki.js?v=2026.11.14-44" defer></script>
 </body>
 </html>
