@@ -23,7 +23,7 @@ def tick_list(items):
 
 
 def card(icon, en_h, ms_h, en_p, ms_p, href=None, more=None):
-    inner = (f'<div class="tile">{svg(I[icon])}</div>{b("h3", en_h, ms_h)}{b("p", en_p, ms_p)}'
+    inner = (f'<div class="tile">{icon if icon.startswith("<svg") else svg(I[icon])}</div>{b("h3", en_h, ms_h)}{b("p", en_p, ms_p)}'
              + (f'<span class="more">{t(*more)}{svg(I["arrow"])}</span>' if more else ""))
     if href:
         return f'<a class="card reveal" href="{href}">{inner}</a>'
@@ -588,8 +588,12 @@ community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih
                        "Minta bantuan, kongsikan hasil anda dengan Choutes Project, dan beritahu kami apa yang perlu diperbaiki.")) + f"""
 <section class="section">
   <div class="wrap">
-    <div class="cards">
+    <div class="cards two">
       {card("chat", "Discord", "Discord", "Chat with other users, get help, and hear about new updates first.", "Berbual dengan pengguna lain, dapatkan bantuan dan dengar tentang kemas kini baharu terlebih dahulu.", DISCORD, ("Join the server", "Sertai pelayan"))}
+      {card(svg(TIKTOK_MARK, fill=True), "TikTok", "TikTok", "Short videos of Choutes Project: new features, games, and tips.", "Video pendek Choutes Project: ciri baharu, permainan dan tip.", TIKTOK, ("Follow on TikTok", "Ikuti di TikTok"))}
+    </div>
+    <div class="cards" style="margin-top:16px">
+      {card(svg(GITHUB_MARK, fill=True), "Source code", "Kod sumber", "The packages, settings, and applications of Choutes Project, open on GitHub.", "Pakej, tetapan dan aplikasi Choutes Project, terbuka di GitHub.", GITHUB, ("Open GitHub", "Buka GitHub"))}
       {card("guide", "Help Center", "Pusat Bantuan", "Guides for installing, gaming, updating, and fixing common problems.", "Panduan untuk memasang, bermain, mengemas kini dan membaiki masalah biasa.", HELP, ("Open the Help Center", "Buka Pusat Bantuan"))}
       {card("bug", "Report a problem", "Laporkan masalah", "Found a bug? Tell us on GitHub, with the report of choutes-diag.", "Jumpa pepijat? Beritahu kami di GitHub, bersama laporan choutes-diag.", f"{HUB}/issues/new?template=bug_report.yml", ("Open an issue", "Buka isu"))}
       {card("sparkle", "Suggest an idea", "Cadangkan idea", "A feature you miss, or something that could work better.", "Ciri yang anda perlukan, atau sesuatu yang boleh berfungsi lebih baik.", f"{HUB}/issues/new?template=suggestion.yml", ("Share your idea", "Kongsi idea anda"))}

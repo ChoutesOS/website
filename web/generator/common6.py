@@ -16,6 +16,7 @@ SITE = "https://choutes.com/"
 HELP = "https://help.choutes.com/"
 PKGS = "https://packages.choutes.com/"
 DISCORD = "https://discord.gg/nYdsKv7Fra"
+TIKTOK = "https://www.tiktok.com/@choutes"
 GITHUB = "https://github.com/Choutes-Project"
 HUB = "https://github.com/Choutes-Project/Choutes-Project"
 DONATE_EXT = "https://sociabuzz.com/choutesproject/tribe"
@@ -99,6 +100,12 @@ GITHUB_MARK = ("M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.
                "-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0112 6.84c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05"
                " 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9"
                " 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0022 12.25C22 6.58 17.52 2 12 2z")
+TIKTOK_MARK = ("M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03"
+               "c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94"
+               "-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49"
+               ".18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37"
+               "-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61"
+               ".19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z")
 ICON_MENU = svg("M4 7h16M4 12h16M4 17h16")
 ICON_CLOSE = svg("M6 6l12 12M18 6L6 18")
 CURVE = ""   # the earlier design drew a curve under the page head; kept for the Help Center generator
@@ -203,6 +210,7 @@ def footer():
         ]),
         col("Community", "Komuniti", [
             (DISCORD, "Discord", "Discord"),
+            (TIKTOK, "TikTok", "TikTok"),
             (GITHUB, "GitHub", "GitHub"),
             (link("main", "community.html"), "Get involved", "Sertai kami"),
             (link("main", "donate.html"), "Donate", "Derma"),
@@ -217,6 +225,7 @@ def footer():
     ])
     social = "".join(f'<a href="{h}" title="{n}" aria-label="{n}">{ic}</a>' for h, n, ic in [
         (DISCORD, "Discord", svg(I["chat"])),
+        (TIKTOK, "TikTok", svg(TIKTOK_MARK, fill=True)),
         (GITHUB, "GitHub", svg(GITHUB_MARK, fill=True)),
         (f"mailto:{EMAIL}", "Email", svg(I["mail"])),
     ])
