@@ -284,7 +284,7 @@ home = f"""<section class="hero">
       <details class="faq-item reveal"><summary>{t("How do updates work?", "Bagaimana kemas kini berfungsi?")}{svg(I["chev"])}</summary>
         {b("p", "Software checks for updates in the background. System updates are installed while the computer restarts, and a new version of Choutes Project arrives the same way: no reinstall." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>", "Software menyemak kemas kini di latar belakang. Kemas kini sistem dipasang semasa komputer dimulakan semula, dan versi baharu Choutes Project tiba dengan cara yang sama: tiada pemasangan semula." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
       <details class="faq-item reveal"><summary>{t("What does my computer need?", "Apa yang komputer saya perlukan?")}{svg(I["chev"])}</summary>
-        {b("p", "A 64-bit PC with 4 GB of memory and 40 GB of storage at least; 8 GB of memory and an SSD are recommended." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>", "PC 64-bit dengan sekurang-kurangnya memori 4 GB dan storan 40 GB; memori 8 GB dan SSD disyorkan." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
+        {b("p", "At least a 64-bit PC with 2 cores, 4 GB of memory, and 40 GB of storage. For games, 8 GB of memory or more, a graphics card with Vulkan 1.3, and an SSD of 250 GB or more are recommended." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>", "Sekurang-kurangnya PC 64-bit dengan 2 teras, memori 4 GB dan storan 40 GB. Untuk permainan, memori 8 GB atau lebih, kad grafik dengan Vulkan 1.3 dan SSD 250 GB atau lebih disyorkan." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
     </div>
   </div>
 </section>
@@ -444,7 +444,7 @@ download = f"""<section class="page-head" data-download>
                  "Satu imej pemasangan untuk komputer meja dan riba. Percuma untuk dimuat turun dan digunakan.", 'class="lead"')}
           <div class="dl-meta">
             <span>{svg(I["disk"])}{SIZE}</span>
-            <span>{svg(I["chip"])}{t("64-bit PCs (x86-64-v2)", "PC 64-bit (x86-64-v2)")}</span>
+            <span>{svg(I["chip"])}{t("64-bit PCs, 4 GB of memory", "PC 64-bit, memori 4 GB")}</span>
             <span>{svg(I["notes"])}{t("Released 14 November 2026", "Dikeluarkan 14 November 2026")}</span>
           </div>
           <div class="btn-row">
@@ -490,17 +490,19 @@ download = f"""<section class="page-head" data-download>
       <table class="req">
         <thead><tr><th scope="col"></th><th scope="col">{t("Minimum", "Minimum")}</th><th scope="col">{t("Recommended", "Disyorkan")}</th></tr></thead>
         <tbody>
-          <tr><th scope="row">{t("Processor", "Pemproses")}</th><td>{t("64-bit with x86-64-v2: Intel Core i3 2nd generation, AMD FX, or newer", "64-bit dengan x86-64-v2: Intel Core i3 generasi ke-2, AMD FX atau lebih baharu")}</td><td>{t("Intel Core i5 8th generation, AMD Ryzen 5 2000 series, or newer", "Intel Core i5 generasi ke-8, AMD Ryzen 5 siri 2000 atau lebih baharu")}</td></tr>
-          <tr><th scope="row">{t("Memory", "Memori")}</th><td>4 GB</td><td>{t("8 GB or more", "8 GB atau lebih")}</td></tr>
-          <tr><th scope="row">{t("Storage", "Storan")}</th><td>40 GB</td><td>{t("120 GB on an SSD", "120 GB pada SSD")}</td></tr>
-          <tr><th scope="row">{t("Graphics", "Grafik")}</th><td>OpenGL 3.3</td><td>{t("Vulkan 1.3: AMD Radeon RX 400 series, Intel Iris Xe or Arc, NVIDIA GeForce 16 series, or newer", "Vulkan 1.3: AMD Radeon siri RX 400, Intel Iris Xe atau Arc, NVIDIA GeForce siri 16 atau lebih baharu")}</td></tr>
-          <tr><th scope="row">{t("Firmware", "Perisian tegar")}</th><td colspan="2">{t("UEFI or BIOS. Secure Boot must be turned off.", "UEFI atau BIOS. Secure Boot mesti dimatikan.")}</td></tr>
-          <tr><th scope="row">{t("USB drive", "Pemacu USB")}</th><td colspan="2">{t("8 GB or more (everything on it is erased)", "8 GB atau lebih (semua kandungannya dipadam)")}</td></tr>
+          <tr><th scope="row">{t("Processor", "Pemproses")}</th><td>{t("64-bit (x86-64) with 2 cores", "64-bit (x86-64) dengan 2 teras")}</td><td>{t("4 cores or more with x86-64-v2: Intel Core i5 8th generation, AMD Ryzen 5 2000 series, or newer", "4 teras atau lebih dengan x86-64-v2: Intel Core i5 generasi ke-8, AMD Ryzen 5 siri 2000 atau lebih baharu")}</td></tr>
+          <tr><th scope="row">{t("Memory", "Memori")}</th><td>4 GB</td><td>{t("8 GB; 16 GB for recent games", "8 GB; 16 GB untuk permainan terkini")}</td></tr>
+          <tr><th scope="row">{t("Storage", "Storan")}</th><td>40 GB</td><td>{t("250 GB or more on an SSD", "250 GB atau lebih pada SSD")}</td></tr>
+          <tr><th scope="row">{t("Graphics", "Grafik")}</th><td>{t("OpenGL 3.3: Intel HD Graphics 2000, AMD Radeon HD 5000, NVIDIA GeForce 400, or newer", "OpenGL 3.3: Intel HD Graphics 2000, AMD Radeon HD 5000, NVIDIA GeForce 400 atau lebih baharu")}</td><td>{t("Vulkan 1.3: AMD Radeon RX 400 series, Intel Iris Xe or Arc, NVIDIA GeForce GTX 16 or RTX 20 series, or newer", "Vulkan 1.3: AMD Radeon siri RX 400, Intel Iris Xe atau Arc, NVIDIA GeForce siri GTX 16 atau RTX 20 atau lebih baharu")}</td></tr>
+          <tr><th scope="row">{t("Display", "Paparan")}</th><td>1366 &times; 768</td><td>{t("1920 &times; 1080 or more", "1920 &times; 1080 atau lebih")}</td></tr>
+          <tr><th scope="row">{t("Internet", "Internet")}</th><td>{t("Not needed for the installation", "Tidak diperlukan untuk pemasangan")}</td><td>{t("Broadband, for updates, Software, and the NVIDIA driver", "Jalur lebar, untuk kemas kini, Software dan pemacu NVIDIA")}</td></tr>
+          <tr><th scope="row">{t("Firmware", "Perisian tegar")}</th><td>{t("UEFI or BIOS, Secure Boot turned off", "UEFI atau BIOS, Secure Boot dimatikan")}</td><td>UEFI</td></tr>
+          <tr><th scope="row">{t("USB drive", "Pemacu USB")}</th><td>{t("8 GB (everything on it is erased)", "8 GB (semua kandungannya dipadam)")}</td><td>{t("USB 3, 16 GB", "USB 3, 16 GB")}</td></tr>
         </tbody>
       </table>
     </div>
-    {b("p", "NVIDIA graphics start with the open-source Nouveau driver; Drivers installs the NVIDIA driver after the installation, with an internet connection.",
-           "Grafik NVIDIA bermula dengan pemacu sumber terbuka Nouveau; Drivers memasang pemacu NVIDIA selepas pemasangan, dengan sambungan internet.", 'class="muted" style="margin-top:16px"')}
+    {b("p", "Processors without x86-64-v2 (before about 2009) start with the Linux LTS kernel instead of XanMod. NVIDIA graphics start with the open-source Nouveau driver; after the installation, Drivers installs the NVIDIA driver for GeForce 900 series and newer, with an internet connection.",
+           "Pemproses tanpa x86-64-v2 (sebelum kira-kira 2009) bermula dengan kernel Linux LTS dan bukan XanMod. Grafik NVIDIA bermula dengan pemacu sumber terbuka Nouveau; selepas pemasangan, Drivers memasang pemacu NVIDIA untuk GeForce siri 900 dan lebih baharu, dengan sambungan internet.", 'class="muted" style="margin-top:16px"')}
   </div>
 </section>
 

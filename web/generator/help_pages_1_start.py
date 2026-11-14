@@ -7,31 +7,34 @@ page("system-requirements", "start", "System requirements", "Keperluan sistem",
      "Apa yang diperlukan oleh komputer untuk menjalankan Choutes Project, dan cara menyemaknya sebelum memasang.",
      TABLE([("", ""), ("Minimum", "Minimum"), ("Recommended", "Disyorkan")], [
          [("Processor", "Pemproses"),
-          ("64-bit (x86-64). Intel Core i3 2nd generation, AMD FX, or newer", "64-bit (x86-64). Intel Core i3 generasi ke-2, AMD FX atau lebih baharu"),
-          ("x86-64-v2 or newer: Intel Core i5 8th generation, AMD Ryzen 5 2000 series, or newer", "x86-64-v2 atau lebih baharu: Intel Core i5 generasi ke-8, AMD Ryzen 5 siri 2000 atau lebih baharu")],
-         [("Memory", "Memori"), ("4 GB (the installer needs 3 GB)", "4 GB (pemasang memerlukan 3 GB)"), ("8 GB or more", "8 GB atau lebih")],
-         [("Storage", "Storan"), ("40 GB (checked by the installer)", "40 GB (disemak oleh pemasang)"), ("120 GB or more on an SSD", "120 GB atau lebih pada SSD")],
-         [("Graphics", "Grafik"), ("OpenGL 3.3", "OpenGL 3.3"),
-          ("Vulkan 1.3: AMD Radeon RX 400 series, Intel Iris Xe or Arc, NVIDIA GeForce 16 series, or newer",
-           "Vulkan 1.3: AMD Radeon siri RX 400, Intel Iris Xe atau Arc, NVIDIA GeForce siri 16 atau lebih baharu")],
+          ("64-bit (x86-64) with 2 cores", "64-bit (x86-64) dengan 2 teras"),
+          ("4 cores or more with x86-64-v2: Intel Core i5 8th generation, AMD Ryzen 5 2000 series, or newer", "4 teras atau lebih dengan x86-64-v2: Intel Core i5 generasi ke-8, AMD Ryzen 5 siri 2000 atau lebih baharu")],
+         [("Memory", "Memori"), ("4 GB (the installer itself needs 3 GB)", "4 GB (pemasang sendiri memerlukan 3 GB)"), ("8 GB; 16 GB for recent games", "8 GB; 16 GB untuk permainan terkini")],
+         [("Storage", "Storan"), ("40 GB (checked by the installer)", "40 GB (disemak oleh pemasang)"), ("250 GB or more on an SSD", "250 GB atau lebih pada SSD")],
+         [("Graphics", "Grafik"),
+          ("OpenGL 3.3: Intel HD Graphics 2000, AMD Radeon HD 5000, NVIDIA GeForce 400, or newer", "OpenGL 3.3: Intel HD Graphics 2000, AMD Radeon HD 5000, NVIDIA GeForce 400 atau lebih baharu"),
+          ("Vulkan 1.3: AMD Radeon RX 400 series, Intel Iris Xe or Arc, NVIDIA GeForce GTX 16 or RTX 20 series, or newer",
+           "Vulkan 1.3: AMD Radeon siri RX 400, Intel Iris Xe atau Arc, NVIDIA GeForce siri GTX 16 atau RTX 20 atau lebih baharu")],
+         [("Display", "Paparan"), ("1366 &times; 768", "1366 &times; 768"), ("1920 &times; 1080 or more", "1920 &times; 1080 atau lebih")],
+         [("Internet", "Internet"), ("Not needed for the installation", "Tidak diperlukan untuk pemasangan"), ("Broadband, for updates, Software, and the NVIDIA driver", "Jalur lebar, untuk kemas kini, Software dan pemacu NVIDIA")],
          [("Firmware", "Perisian tegar"), ("UEFI or BIOS; Secure Boot turned off", "UEFI atau BIOS; Secure Boot dimatikan"), ("UEFI", "UEFI")],
-         [("Installation medium", "Media pemasangan"), ("USB drive of 8 GB", "Pemacu USB 8 GB"), ("USB 3 drive of 8 GB or more", "Pemacu USB 3 sebanyak 8 GB atau lebih")],
+         [("Installation medium", "Media pemasangan"), ("USB drive of 8 GB (everything on it is erased)", "Pemacu USB 8 GB (semua kandungannya dipadam)"), ("USB 3 drive of 16 GB", "Pemacu USB 3 sebanyak 16 GB")],
      ])
      + H2("processor", "Processor and kernel", "Pemproses dan kernel")
-     + P("Choutes Project starts with the XanMod kernel built for <strong>x86-64-v2</strong>, a level of the x86-64 processor family that almost every processor since about 2009 reaches (it needs the instructions SSE4.2, SSSE3, POPCNT, and CMPXCHG16B). On an older processor, the installer notices it and makes the Linux LTS kernel the default, so Choutes Project still starts.",
-         "Choutes Project bermula dengan kernel XanMod yang dibina untuk <strong>x86-64-v2</strong>, satu tahap keluarga pemproses x86-64 yang dicapai oleh hampir semua pemproses sejak kira-kira 2009 (ia memerlukan arahan SSE4.2, SSSE3, POPCNT dan CMPXCHG16B). Pada pemproses yang lebih lama, pemasang mengesannya dan menjadikan kernel Linux LTS sebagai lalai, supaya Choutes Project masih boleh dimulakan.")
+     + P("Choutes Project starts with the XanMod kernel built for <strong>x86-64-v2</strong>, a level of the x86-64 processor family that almost every processor since about 2009 reaches (it needs the instructions SSE4.2, SSSE3, POPCNT, and CMPXCHG16B). On an older processor, choose <strong>Choutes Project, LTS kernel</strong> in the start menu of the installation medium; the installer notices the processor and makes the Linux LTS kernel the default, so the installed system starts too.",
+         "Choutes Project bermula dengan kernel XanMod yang dibina untuk <strong>x86-64-v2</strong>, satu tahap keluarga pemproses x86-64 yang dicapai oleh hampir semua pemproses sejak kira-kira 2009 (ia memerlukan arahan SSE4.2, SSSE3, POPCNT dan CMPXCHG16B). Pada pemproses yang lebih lama, pilih <strong>Choutes Project, LTS kernel</strong> dalam menu permulaan media pemasangan; pemasang mengesan pemproses itu dan menjadikan kernel Linux LTS sebagai lalai, supaya sistem yang dipasang juga boleh dimulakan.")
      + P("To check a processor from another Linux system, run:", "Untuk menyemak pemproses dari sistem Linux lain, jalankan:")
      + CODE("/lib/ld-linux-x86-64.so.2 --help | grep x86-64-v")
      + P("The line <code>x86-64-v2 (supported, searched)</code> means the processor is ready for the XanMod kernel.",
          "Baris <code>x86-64-v2 (supported, searched)</code> bermaksud pemproses sedia untuk kernel XanMod.")
      + H2("memory", "Memory", "Memori")
-     + P("Choutes Project uses <strong>zram</strong>: compressed memory used as swap, as large as the memory of the computer (at most 8 GB). Because zstd compresses about three to one, a computer with 4 GB has noticeably more room before programs slow down. 8 GB or more is recommended for modern games and a browser with many tabs.",
-         "Choutes Project menggunakan <strong>zram</strong>: memori termampat yang digunakan sebagai swap, sebesar memori komputer (paling banyak 8 GB). Oleh sebab zstd memampatkan kira-kira tiga kepada satu, komputer 4 GB mempunyai lebih banyak ruang sebelum program menjadi perlahan. 8 GB atau lebih disyorkan untuk permainan moden dan pelayar dengan banyak tab.")
+     + P("Choutes Project uses <strong>zram</strong>: compressed memory used as swap, as large as the memory of the computer (at most 8 GB). Because zstd compresses about three to one, a computer with 4 GB has noticeably more room before programs slow down. 8 GB is recommended for a browser with many tabs and most games, and 16 GB for recent games.",
+         "Choutes Project menggunakan <strong>zram</strong>: memori termampat yang digunakan sebagai swap, sebesar memori komputer (paling banyak 8 GB). Oleh sebab zstd memampatkan kira-kira tiga kepada satu, komputer 4 GB mempunyai lebih banyak ruang sebelum program menjadi perlahan. 8 GB disyorkan untuk pelayar dengan banyak tab dan kebanyakan permainan, dan 16 GB untuk permainan terkini.")
      + H2("graphics", "Graphics", "Grafik")
      + UL(("<strong>AMD and Intel</strong>: the open-source Mesa drivers (OpenGL, Vulkan, video decoding) are included and work from the first start.",
            "<strong>AMD dan Intel</strong>: pemacu sumber terbuka Mesa (OpenGL, Vulkan, penyahkodan video) disertakan dan berfungsi sejak permulaan pertama."),
-          ("<strong>NVIDIA</strong>: Choutes Project starts with the open-source Nouveau driver. Drivers installs the NVIDIA driver after the installation (GeForce 900 and newer); an internet connection is needed for that.",
-           "<strong>NVIDIA</strong>: Choutes Project bermula dengan pemacu sumber terbuka Nouveau. Drivers memasang pemacu NVIDIA selepas pemasangan (GeForce 900 dan lebih baharu); sambungan internet diperlukan untuk itu."),
+          ("<strong>NVIDIA</strong>: Choutes Project starts with the open-source Nouveau driver. After the installation, Drivers installs the NVIDIA driver with an internet connection: the driver with the open kernel modules for GeForce GTX 16, RTX 20, and newer, and the 580 legacy driver for GeForce 900 and 10 series. Older cards stay on Nouveau.",
+           "<strong>NVIDIA</strong>: Choutes Project bermula dengan pemacu sumber terbuka Nouveau. Selepas pemasangan, Drivers memasang pemacu NVIDIA dengan sambungan internet: pemacu dengan modul kernel terbuka untuk GeForce GTX 16, RTX 20 dan lebih baharu, dan pemacu legasi 580 untuk GeForce siri 900 dan 10. Kad yang lebih lama kekal dengan Nouveau."),
           ("<strong>Two graphics processors</strong> (most gaming laptops): Choutes Project notices them during the installation, and Plasma can start an application on the dedicated one.",
            "<strong>Dua pemproses grafik</strong> (kebanyakan komputer riba permainan): Choutes Project mengesannya semasa pemasangan, dan Plasma boleh memulakan aplikasi pada pemproses grafik khusus."))
      + H2("firmware", "Firmware and Secure Boot", "Perisian tegar dan Secure Boot")
