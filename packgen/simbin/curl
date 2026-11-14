@@ -1,0 +1,2 @@
+#!/bin/bash
+echo '{"results":[{"Version":"7.2.18-1"}]}'

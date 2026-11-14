@@ -1,0 +1,3 @@
+#!/bin/bash
+[[ "$1 $2" == "repo clone" ]] || exit 1
+git clone -q "${SIMREMOTE}/${3#Choutes-Project/}" "$4"

@@ -1,0 +1,19 @@
+#!/bin/bash
+# Fake gh for the simulation of pack 94: GitHub is $SIMREMOTE (bare repositories).
+echo "gh $*" >> "${SIMLOG}"
+R=""; args=("$@")
+for ((i=0; i<${#args[@]}; i++)); do [[ "${args[i]}" == -R ]] && R="${args[i+1]#Choutes-Project/}"; done
+case "$1 $2" in
+  "auth status") exit 0 ;;
+  "repo view") n="${3#Choutes-Project/}"
+     [[ -d "${SIMREMOTE}/${n}.git" ]] || exit 1
+     [[ "$*" == *repositoryTopics* ]] && echo choutesos; exit 0 ;;
+  "repo rename") mv "${SIMREMOTE}/${R}.git" "${SIMREMOTE}/$3.git"; exit 0 ;;
+  "repo clone") git clone -q "${SIMREMOTE}/${3#Choutes-Project/}.git" "$4"; exit $? ;;
+  "release list") case "${R}" in packages) printf 'repo-x86_64\nrepo-x86_64-test\n' ;; choutes|Choutes-Project) [[ -f "${SIMREMOTE}/.hubrel" ]] || echo 2026.11.07 ;; esac; exit 0 ;;
+  "release view") [[ "$3" == repo-x86_64 ]] && { printf 'choutesos.db\nchoutesos-store-3.3.0-1-any.pkg.tar.zst\nchoutes.db\n'; exit 0; }
+     [[ "$3" == 2026.11.14 && -f "${SIMREMOTE}/.hubrel" ]] && exit 0; exit 1 ;;
+  "release create") touch "${SIMREMOTE}/.hubrel"; exit 0 ;;
+  "release delete") exit 0 ;;
+  *) exit 0 ;;
+esac

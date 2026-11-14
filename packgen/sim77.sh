@@ -1,0 +1,25 @@
+#!/bin/bash
+# Simulation of pack 77 on a computer at the state after pack 76 (and with another XanMod pin).
+set -e
+R=/var/tmp/sim77; rm -rf "$R"; mkdir -p "$R/home"
+P=/tmp/claude-0/-home-claude/849c2748-1050-5344-b494-7bef77c17ec6/scratchpad/choutes-pack-77
+W="$R/home/choutesos-work/v5"; mkdir -p "$W/src" "$W/state"
+for pair in "pkgs:choutes-pkgs" "iso:choutesos-iso" "cal:choutesos-calamares-config"; do
+  IFS=: read -r src name <<<"$pair"
+  git clone -q /home/claude/v5/$src "$W/src/$name"
+  git -C "$W/src/$name" checkout -q -B v5-test p76
+done
+# This computer kept an older XanMod after a failed download.
+y="$W/src/choutesos-iso/profile/applications.yaml"
+sed -i -E 's/(\{base: linux-xanmod-linux-bin-x64v2, version: )[^,]+,/\17.2.14-1,/' "$y"
+git -C "$W/src/choutesos-iso" -c user.name=x -c user.email=x@x commit -qam "chore(image): XanMod 7.2.14-1"
+for m in apply p70e p71 p72 p73 p74 p75 p76 checks packages iso; do touch "$W/state/$m.done"; done
+lr="$R/home/choutesos-work/localrepo/x86_64"; mkdir -p "$lr"
+python3 /home/claude/v5/iso/scripts/manifest.py "$y" aur | while read -r b v pkgs; do
+  for p in $pkgs; do touch "$lr/$p-$v-x86_64.pkg.tar.zst"; done
+done
+cp -r "$P" "$R/pack"
+id simuser >/dev/null 2>&1 || useradd -m simuser
+chown -R simuser "$R"
+run() { su simuser -c "export HOME=$R/home PATH=/home/claude/v5/packgen/simbin:\$PATH CHOUTES_SIM=1; cd \$HOME && bash $R/pack/pack77.sh" 2>&1; }
+run; echo "=== second run"; run | tail -8

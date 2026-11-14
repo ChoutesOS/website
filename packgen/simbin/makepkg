@@ -1,0 +1,28 @@
+#!/bin/bash
+# fake makepkg for the simulation: checks sha256sums, runs package(), writes a plain tar
+set -e
+. ./PKGBUILD
+srcdir="${BUILDDIR}/${pkgbase:-${pkgname}}/src"; rm -rf "$srcdir"; mkdir -p "$srcdir"
+i=0
+for s in "${source[@]}"; do
+  sum="${sha256sums[$i]}"; i=$((i+1))
+  if [[ "$s" == *"::git+"* ]]; then
+    name="${s%%::*}"; url="${s#*::git+}"; commit="${url##*#commit=}"; url="${url%%#*}"
+    [[ "$url" == https://github.com/vinceliuice/* ]] && url=/var/tmp/ws-mirror
+    git clone -q "${url#file://}" "$srcdir/$name"; git -C "$srcdir/$name" checkout -q "$commit"
+    [[ "$sum" == SKIP ]] || { echo "git source needs SKIP"; exit 1; }
+    continue
+  fi
+  [[ -f "$s" ]] || { echo "missing source $s"; exit 1; }
+  got="$(sha256sum "$s" | cut -d' ' -f1)"; [[ "$got" == "$sum" ]] || { echo "checksum mismatch: $s"; exit 1; }
+  cp -a "$s" "$srcdir/"; [[ "$s" == *.tar.gz ]] && tar xzf "$s" -C "$srcdir"
+done
+ver="${pkgver}-${pkgrel}"; [[ -n "${epoch:-}" ]] && ver="${epoch}:${ver}"
+names=("${pkgname[@]}")
+for p in "${names[@]}"; do
+  pkgdir="${BUILDDIR}/pkg/$p"; rm -rf "$pkgdir"; mkdir -p "$pkgdir"
+  depends=()
+  if declare -F "package_$p" >/dev/null; then (cd "$srcdir" && "package_$p" && printf 'pkgname = %s\npkgver = %s\n' "$p" "$ver" > "$pkgdir/.PKGINFO" && for d in "${depends[@]}"; do echo "depend = $d"; done >> "$pkgdir/.PKGINFO")
+  else (cd "$srcdir" && package && printf 'pkgname = %s\npkgver = %s\n' "$p" "$ver" > "$pkgdir/.PKGINFO" && for d in "${depends[@]}"; do echo "depend = $d"; done >> "$pkgdir/.PKGINFO"); fi
+  tar -cf "${PKGDEST}/${p}-${ver}-any.pkg.tar.zst" -C "$pkgdir" .
+done

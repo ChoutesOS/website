@@ -1,0 +1,2 @@
+#!/bin/bash
+[[ "$1" == -q ]] && shift; db="$1"; shift; tar -czf "$db" --files-from /dev/null; ln -sf "$(basename "$db")" "${db%.tar.gz}"

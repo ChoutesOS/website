@@ -1,0 +1,5 @@
+# Addresses of pages that were renamed in 2026.11.14 (links in older versions keep working).
+/choutesos-store.html /software.html 301
+/choutesos-store /software 301
+/driver-manager.html /drivers.html 301
+/driver-manager /drivers 301
