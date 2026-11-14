@@ -322,6 +322,52 @@
     return function () { stopped = true; };
   }
 
+  // ---- confetti: two bursts from the lower corners and one from the middle ----
+  function confetti() {
+    if (reduce) return;
+    var c = document.createElement("canvas"), ctx = c.getContext("2d");
+    if (!ctx) return;
+    c.className = "confetti";
+    c.setAttribute("aria-hidden", "true");
+    document.body.appendChild(c);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W, H;
+    function size() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size();
+    window.addEventListener("resize", size);
+    var colours = ["#8B5CF6", "#A78BFA", "#6366F1", "#EC4899", "#F59E0B", "#34D399", "#38BDF8", "#FFFFFF"];
+    var bits = [];
+    function burst(x, y, angle, spread, count, speed) {
+      for (var i = 0; i < count; i++) {
+        var a = (angle + (Math.random() - .5) * spread) * Math.PI / 180, v = speed * (.55 + Math.random() * .6);
+        bits.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 6 + Math.random() * 6, h: 4 + Math.random() * 6,
+                    r: Math.random() * 6.28, vr: (Math.random() - .5) * .35, t: Math.random() * 6.28,
+                    col: colours[(Math.random() * colours.length) | 0], round: Math.random() < .3 });
+      }
+    }
+    var s = Math.max(W, H) / 900;
+    burst(0, H, -60, 40, 110, 22 * s);
+    burst(W, H, -120, 40, 110, 22 * s);
+    var mid = document.querySelector(".start-party"), m = mid ? mid.getBoundingClientRect() : null;
+    burst(m ? m.left + m.width / 2 : W / 2, m ? m.top + m.height / 2 : H / 2.6, -90, 360, 90, 12 * s);
+    var start = performance.now();
+    (function frame(now) {
+      var life = (now - start) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      bits.forEach(function (p) {
+        p.vy += .38; p.vx *= .985; p.vy *= .985; p.x += p.vx + Math.sin(p.t) * .6; p.y += p.vy; p.r += p.vr; p.t += .08;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, 4.2 - life));
+        ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, Math.cos(p.t));
+        ctx.fillStyle = p.col;
+        if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.h / 2, 0, 6.28); ctx.fill(); }
+        else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      if (life < 4.3) requestAnimationFrame(frame);
+      else { window.removeEventListener("resize", size); c.remove(); }
+    })(start);
+  }
+
   // ---- is the download link working? (asked through /api/link of choutes.com) ----
   function linkCheck(server) {
     if (!window.fetch) return Promise.resolve({ ok: true, status: 0 });
@@ -361,13 +407,18 @@
     var result = linkCheck(pick >= 0 && pick < list.length ? pick : -1), failed = false;
     var fail = function (r) { failed = true; showFailure(startBox, r, url); startBox.classList.add("failed"); };
     result.then(function (r) { if (!r.ok) { stop(); fail(r); } else step("link", "done"); });
-    // The download starts only when the count reaches zero; after that, a link to start it again.
+    // At zero: a small celebration for three seconds, then the download; after that, a link to start it again.
     var go = function () {
       result.then(function (r) {
         if (!r.ok) { fail(r); return; }
-        step("go", "done");
-        startBox.classList.add("started");
-        location.href = url;
+        startBox.classList.add("ready");
+        confetti();
+        setTimeout(function () {
+          step("go", "done");
+          startBox.classList.remove("ready");
+          startBox.classList.add("started");
+          location.href = url;
+        }, 3000);
       });
     };
     var stop = countdown(startBox, left, go);

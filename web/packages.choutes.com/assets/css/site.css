@@ -624,7 +624,17 @@ html.splash-on body { overflow: hidden; }
 .start-done { display: none; width: 132px; height: 132px; margin: 0 auto 22px; place-items: center; border-radius: 50%;
   background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
 .start-done svg { width: 52px; height: 52px; }
-.start-card .done-only { display: none; }
+.start-card .done-only, .start-card .ready-only { display: none; }
+.start-party { display: none; width: 132px; height: 132px; margin: 0 auto 22px; place-items: center; border-radius: 50%;
+  background: linear-gradient(135deg, #8B5CF6, #EC4899 55%, #F59E0B); color: #fff; box-shadow: 0 18px 50px -12px rgba(139, 92, 246, .65); }
+.start-party svg { width: 58px; height: 58px; }
+.start-card.ready .wait-only, .start-card.ready .ring { display: none; }
+.start-card.ready .ready-only { display: block; animation: rise .4s var(--ease); }
+.start-card.ready .start-party { display: grid; animation: party-pop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
+.start-card.ready .start-party svg { animation: party-spin 1.6s var(--ease) .2s both; }
+@keyframes party-pop { 0% { transform: scale(.2); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes party-spin { from { transform: rotate(-120deg) scale(.6); } to { transform: none; } }
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 .start-card.started .wait-only, .start-card.started .ring { display: none; }
 .start-card.started .done-only { display: block; }
 .start-card.started .start-done { display: grid; animation: rise .35s var(--ease); }

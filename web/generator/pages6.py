@@ -570,10 +570,13 @@ start = f"""<section class="start-page">
       </div>
       <div class="start-main" aria-live="polite">
         <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg><div class="num"><div class="digits" data-digits></div></div></div>
+        <div class="start-party" aria-hidden="true">{svg(I["sparkle"])}</div>
         <div class="start-done" aria-hidden="true">{svg(I["download"])}</div>
         <h1 class="wait-only">{t("Preparing your download", "Menyediakan muat turun anda")}</h1>
+        <h1 class="ready-only">{t("Thank you for choosing Choutes Project!", "Terima kasih kerana memilih Choutes Project!")}</h1>
         <h1 class="done-only">{t("Your download has started", "Muat turun anda telah bermula")}</h1>
         {b("p", "Please wait. The download starts by itself in this tab.", "Sila tunggu. Muat turun bermula sendiri dalam tab ini.", 'class="wait-only"')}
+        {b("p", "Your download is about to begin.", "Muat turun anda akan bermula sebentar lagi.", 'class="ready-only"')}
         <p class="done-only">{t("Nothing happened?", "Tiada apa-apa berlaku?")} <a href="{REL['download']}" data-start-again>{t("Start the download again", "Mulakan muat turun semula")}</a></p>
       </div>
       <ol class="start-steps">
@@ -590,7 +593,7 @@ start = f"""<section class="start-page">
     </div>
     {FAIL_VIEW}
   </div>
-  <p class="start-foot"><a href="download.html#servers">{t("Other servers", "Pelayan lain")}</a><span aria-hidden="true">&middot;</span><a href="index.html">choutes.com</a></p>
+  <p class="start-foot"><a href="download.html#servers">{t("Other servers", "Pelayan lain")}</a></p>
 </section>"""
 page(OUT, "download-start.html", "Starting your download", "Memulakan muat turun",
      f"Your download of Choutes Project {VERSION} is starting.", start, noindex=True, bare=True)
