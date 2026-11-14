@@ -167,7 +167,12 @@
   // ---- the page in the new tab: counts down, then goes to SourceForge ----
   var startBox = document.querySelector("[data-start]");
   if (startBox) {
-    var url = startBox.getAttribute("data-url");
+    var url = startBox.getAttribute("data-url"), list = [];
+    try { list = JSON.parse(startBox.getAttribute("data-servers") || "[]"); } catch (e) {}
+    var pick = parseInt((location.search.match(/[?&]s=(\d+)/) || [])[1], 10);
+    if (pick >= 0 && pick < list.length) url = list[pick];
+    var nowLink = startBox.querySelector("[data-start-now]");
+    if (nowLink) nowLink.setAttribute("href", url);
     var at = parseInt((location.search.match(/[?&]at=(\d+)/) || [])[1], 10);
     var left = at ? Math.min(SECONDS, Math.max(0.2, (at - Date.now()) / 1000)) : SECONDS;
     var go = function () { location.replace(url); };
@@ -183,7 +188,8 @@
   var REL = window.CHOUTES_RELEASE || {};
   var dlg = document.getElementById("check"), box = dlg.querySelector(".check-box");
   var qEl = document.getElementById("check-q"), opts = document.getElementById("check-opts"), msg = document.getElementById("check-msg");
-  var answer = null, used = {}, tab = null, stopCount = null, opener = null;
+  var answer = null, used = {}, tab = null, stopCount = null, opener = null, server = -1;
+  function target() { return server >= 0 && REL.servers && REL.servers[server] ? REL.servers[server] : REL.download; }
 
   function rand(min, max) {
     var span = max - min + 1, v;
@@ -251,10 +257,10 @@
     // Opened now, while the click still counts as the visitor's: the new tab shows the same
     // countdown and then goes to SourceForge by itself.
     var at = Date.now() + SECONDS * 1000;
-    try { tab = window.open("download-start.html?at=" + at + (isMs() ? "&lang=ms" : ""), "_blank"); } catch (e) { tab = null; }
+    try { tab = window.open("download-start.html?at=" + at + (server >= 0 ? "&s=" + server : "") + (isMs() ? "&lang=ms" : ""), "_blank"); } catch (e) { tab = null; }
     dlg.classList.add("counting");
     stopCount = countdown(dlg.querySelector(".count-view"), SECONDS, function () {
-      if (!tab) { try { window.open(REL.download, "_blank", "noopener"); } catch (e) {} }
+      if (!tab) { try { window.open(target(), "_blank", "noopener"); } catch (e) {} }
       tab = null;
       finish();
     });
@@ -275,13 +281,18 @@
     setTimeout(newQuestion, 380);
   });
   document.querySelectorAll("[data-start-download]").forEach(function (b) {
-    b.addEventListener("click", function (e) { e.preventDefault(); openCheck(); });
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      var n = b.getAttribute("data-server");
+      server = n === null ? -1 : parseInt(n, 10);
+      openCheck();
+    });
   });
   document.getElementById("check-new").addEventListener("click", function () { newQuestion(); msg.textContent = ""; });
   document.getElementById("count-now").addEventListener("click", function () {
     if (stopCount) { stopCount(); stopCount = null; }
-    if (tab) { try { tab.location.href = REL.download; } catch (e) { window.open(REL.download, "_blank", "noopener"); } }
-    else { window.open(REL.download, "_blank", "noopener"); }
+    if (tab) { try { tab.location.href = target(); } catch (e) { window.open(target(), "_blank", "noopener"); } }
+    else { window.open(target(), "_blank", "noopener"); }
     tab = null;
     finish();
   });

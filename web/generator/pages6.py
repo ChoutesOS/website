@@ -76,7 +76,7 @@ home = f"""<section class="hero">
     </div>
     {b("p", f"Version {VERSION} &middot; Free, no account &middot; 64-bit PCs", f"Versi {VERSION} &middot; Percuma, tanpa akaun &middot; PC 64-bit", 'class="hero-note"')}
     <div class="hero-shot">
-      <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="window"><div class="window-bar" aria-hidden="true"><span class="wt">Choutes Project</span><span class="wc"><svg viewBox="0 0 16 16"><path d="M4 6.5l4 4 4-4"/></svg><svg viewBox="0 0 16 16"><path d="M4 9.5l4-4 4 4"/></svg><svg class="x" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></span></div>
         <img src="assets/img/desktop.webp" srcset="assets/img/desktop-800.webp 800w, assets/img/desktop.webp 1600w" sizes="(max-width: 1140px) 100vw, 1100px" width="1600" height="818" alt="The Choutes Project desktop">
       </div>
     </div>
@@ -345,9 +345,9 @@ USB = """<svg class="usb" viewBox="0 0 120 120" aria-hidden="true"><defs><linear
 <rect x="38" y="8" width="44" height="30" rx="5" fill="#D8D2EE"/><rect x="48" y="16" width="8" height="8" rx="1.5" fill="#9A92BE"/><rect x="64" y="16" width="8" height="8" rx="1.5" fill="#9A92BE"/>
 <rect x="28" y="34" width="64" height="80" rx="14" fill="url(#ug)"/><path d="M60 58v26m0 0l-10-10m10 10l10-10" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>"""
 
-servers = "".join(f"""<li><a href="{s['url']}" target="_blank" rel="noopener"><span class="srv-icon">{svg(I["server"])}</span>
-  <span><strong>{s['name']}</strong><small>{t(s['note_en'], s['note_ms'])}</small></span>{svg(I["external"])}</a></li>""" for s in REL["servers"])
-release_js = json.dumps({"version": VERSION, "download": REL["download"]})
+servers = "".join(f"""<li><a href="{s['url']}" target="_blank" rel="noopener" data-start-download data-server="{i}"><span class="srv-icon">{svg(I["server"])}</span>
+  <span><strong>{s['name']}</strong><small>{t(s['note_en'], s['note_ms'])}</small></span>{svg(I["external"])}</a></li>""" for i, s in enumerate(REL["servers"]))
+release_js = json.dumps({"version": VERSION, "download": REL["download"], "servers": [s["url"] for s in REL["servers"]]})
 
 download = f"""<section class="page-head" data-download>
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
@@ -458,8 +458,8 @@ download = f"""<section class="page-head" data-download>
     <div class="count-view" aria-live="polite">
       <span class="ok-mark">{svg(I["check"])}{t("Verified", "Disahkan")}</span>
       <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg><div class="num"><div class="digits" data-digits></div></div></div>
-      {b("h2", 'Your download is starting in <span class="sec">10</span>&hellip;', 'Muat turun anda bermula dalam <span class="sec">10</span>&hellip;')}
-      {b("p", "SourceForge opens in a new tab and picks a server near you.", "SourceForge dibuka dalam tab baharu dan memilih pelayan berhampiran anda.")}
+      {b("h2", "Your download is starting", "Muat turun anda akan bermula")}
+      {b("p", "It opens in a new tab when the count reaches zero.", "Ia dibuka dalam tab baharu apabila kiraan sampai ke sifar.", 'class="count-note"')}
       <div class="btn-row" style="justify-content:center">
         <button class="btn btn-light" type="button" id="count-now">{svg(I["download"])}{t("Start now", "Mulakan sekarang")}</button>
         <button class="btn btn-ghost" type="button" data-close>{t("Cancel", "Batal")}</button>
@@ -476,11 +476,11 @@ page(OUT, "download.html", "Download", "Muat turun",
 # ================================================================================================
 start = f"""<section class="start-page">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
-  <div class="start-card" data-start data-url="{REL['download']}">
+  <div class="start-card" data-start data-url="{REL['download']}" data-servers='{json.dumps([s["url"] for s in REL["servers"]])}'>
     <img class="mark" src="assets/img/icon.svg" width="60" height="60" alt="Choutes Project">
     <span class="ok-mark">{svg(I["check"])}{t("Verified", "Disahkan")}</span>
-    {b("h1", 'Your download is starting in <span class="sec">10</span>&hellip;', 'Muat turun anda bermula dalam <span class="sec">10</span>&hellip;')}
-    {b("p", f"Choutes Project {VERSION} &middot; {SIZE}. SourceForge picks a server near you.", f"Choutes Project {VERSION} &middot; {SIZE}. SourceForge memilih pelayan berhampiran anda.")}
+    {b("h1", "Your download is starting", "Muat turun anda akan bermula")}
+    {b("p", f"Choutes Project {VERSION} &middot; {SIZE}", f"Choutes Project {VERSION} &middot; {SIZE}")}
     <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg><div class="num"><div class="digits" data-digits></div></div></div>
     <div class="btn-row">
       <a class="btn btn-light" href="{REL['download']}" data-start-now>{svg(I["download"])}{t("Download now", "Muat turun sekarang")}</a>
