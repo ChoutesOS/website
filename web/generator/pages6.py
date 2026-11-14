@@ -76,7 +76,7 @@ home = f"""<section class="hero">
     </div>
     {b("p", f"Version {VERSION} &middot; Free to download and use &middot; 64-bit PCs", f"Versi {VERSION} &middot; Percuma untuk dimuat turun dan digunakan &middot; PC 64-bit", 'class="hero-note"')}
     <div class="hero-shot">
-      <div class="window"><div class="window-bar" aria-hidden="true"><span class="wt">Choutes Project</span><span class="wc"><svg viewBox="0 0 16 16"><path d="M4 6.5l4 4 4-4"/></svg><svg viewBox="0 0 16 16"><path d="M4 9.5l4-4 4 4"/></svg><svg class="x" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></span></div>
+      <div class="window"><div class="window-bar" aria-hidden="true"><span class="wt">Choutes Project</span><span class="wc"><svg viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg><svg viewBox="0 0 16 16"><path d="M3.5 10.5L8 6l4.5 4.5"/></svg><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></span></div>
         <img src="assets/img/desktop.webp" srcset="assets/img/desktop-800.webp 800w, assets/img/desktop.webp 1600w" sizes="(max-width: 1140px) 100vw, 1100px" width="1600" height="818" alt="The Choutes Project desktop">
       </div>
     </div>
