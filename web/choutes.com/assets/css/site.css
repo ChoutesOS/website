@@ -560,3 +560,16 @@ html.splash-on body { overflow: hidden; }
   .ring .digits span.enter, .ring .digits span.leave { animation-duration: .01s; }
   #splash { transition: none; }
 }
+
+/* a download link that does not work */
+.fail-view { display: none; }
+.check.failed .ask-view, .check.failed .count-view { display: none; }
+.check.failed .fail-view { display: block; animation: rise .35s var(--ease); }
+.start-card.failed .ok-view { display: none; }
+.start-card.failed .fail-view { display: block; animation: rise .35s var(--ease); }
+.check-badge.bad { background: rgba(248, 113, 113, .14); color: var(--bad); }
+.start-card .fail-view .check-badge { margin-top: 4px; }
+.start-card .fail-view h2 { font-size: clamp(1.4rem, 3.6vw, 1.8rem); }
+.fail-code { color: var(--faint); white-space: nowrap; }
+.fail-more { margin: 16px 0 0; font-size: .92rem; }
+.check-box .fail-view p { margin-bottom: 20px; }

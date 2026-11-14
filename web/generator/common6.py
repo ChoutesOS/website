@@ -27,7 +27,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.14-31"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.14-32"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -287,8 +287,8 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None, extra_head="",
          scripts=("site.js",), body_class="", noindex=False, bare=False):
     """bare: no header, footer, or loading screen (the page that starts the download)."""
-    full_en = f"{title_en} | Choutes Project" if title_en != "Choutes Project" else "Choutes Project: Linux for gaming and everyday computing"
-    full_ms = f"{title_ms} | Choutes Project" if title_ms != "Choutes Project" else "Choutes Project: Linux untuk permainan dan kegunaan harian"
+    full_en = f"{title_en} — Choutes Project" if title_en != "Choutes Project" else "Choutes Project — Linux for gaming and everyday computing"
+    full_ms = f"{title_ms} — Choutes Project" if title_ms != "Choutes Project" else "Choutes Project — Linux untuk permainan dan kegunaan harian"
     base = {"main": SITE, "help": HELP, "pkgs": PKGS}[CURRENT_SITE]
     canon = canonical if canonical is not None else base + ("" if name == "index.html" else name)
     base_tag = '<base href="/">\n' if name == "404.html" else ""

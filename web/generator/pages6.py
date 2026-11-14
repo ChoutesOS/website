@@ -74,7 +74,7 @@ home = f"""<section class="hero">
       {DL_BTN}
       <a class="btn btn-glass btn-big" href="features.html">{t("Explore the features", "Terokai ciri-cirinya")}{svg(I["arrow"])}</a>
     </div>
-    {b("p", f"Version {VERSION} &middot; Free, no account &middot; 64-bit PCs", f"Versi {VERSION} &middot; Percuma, tanpa akaun &middot; PC 64-bit", 'class="hero-note"')}
+    {b("p", f"Version {VERSION} &middot; Free to download and use &middot; 64-bit PCs", f"Versi {VERSION} &middot; Percuma untuk dimuat turun dan digunakan &middot; PC 64-bit", 'class="hero-note"')}
     <div class="hero-shot">
       <div class="window"><div class="window-bar" aria-hidden="true"><span class="wt">Choutes Project</span><span class="wc"><svg viewBox="0 0 16 16"><path d="M4 6.5l4 4 4-4"/></svg><svg viewBox="0 0 16 16"><path d="M4 9.5l4-4 4 4"/></svg><svg class="x" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></span></div>
         <img src="assets/img/desktop.webp" srcset="assets/img/desktop-800.webp 800w, assets/img/desktop.webp 1600w" sizes="(max-width: 1140px) 100vw, 1100px" width="1600" height="818" alt="The Choutes Project desktop">
@@ -137,7 +137,7 @@ home = f"""<section class="hero">
       <div class="fact"><strong>XanMod</strong>{t("kernel by default", "kernel lalai")}</div>
       <div class="fact"><strong>LTS</strong>{t("kernel as a fallback", "kernel sandaran")}</div>
       <div class="fact"><strong>Btrfs</strong>{t("with snapshots", "dengan snapshot")}</div>
-      <div class="fact"><strong>0</strong>{t("ads, accounts, or fees", "iklan, akaun atau bayaran")}</div>
+      <div class="fact"><strong>{t("Free", "Percuma")}</strong>{t("to download and use", "untuk dimuat turun dan digunakan")}</div>
     </div>
   </div>
 </section>
@@ -347,7 +347,19 @@ USB = """<svg class="usb" viewBox="0 0 120 120" aria-hidden="true"><defs><linear
 
 servers = "".join(f"""<li><a href="{s['url']}" target="_blank" rel="noopener" data-start-download data-server="{i}"><span class="srv-icon">{svg(I["server"])}</span>
   <span><strong>{s['name']}</strong><small>{t(s['note_en'], s['note_ms'])}</small></span>{svg(I["external"])}</a></li>""" for i, s in enumerate(REL["servers"]))
-release_js = json.dumps({"version": VERSION, "download": REL["download"], "servers": [s["url"] for s in REL["servers"]]})
+release_js = json.dumps({"version": VERSION, "download": REL["download"], "servers": [s["url"] for s in REL["servers"]],
+                         "names": [s["name"] for s in REL["servers"]]})
+
+FAIL_VIEW = f"""<div class="fail-view" role="alert">
+      <div class="check-badge bad">{svg(I["info"])}</div>
+      {b("h2", "This download link is temporarily unavailable", "Pautan muat turun ini tidak tersedia buat sementara waktu")}
+      {b("p", 'Please report it so we can fix it, and try another server in the meantime. <span class="fail-code"></span>', 'Sila laporkan supaya kami dapat membaikinya, dan cuba pelayan lain buat masa ini. <span class="fail-code"></span>')}
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-light" data-report href="mailto:{EMAIL}">{svg(I["mail"])}{t("Report the problem", "Laporkan masalah")}</a>
+        <a class="btn btn-glass" href="{DISCORD}" target="_blank" rel="noopener">{svg(I["chat"])}Discord</a>
+      </div>
+      <p class="fail-more"><a href="download.html#servers" data-other>{t("Choose another server", "Pilih pelayan lain")}</a></p>
+    </div>"""
 
 download = f"""<section class="page-head" data-download>
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
@@ -357,8 +369,8 @@ download = f"""<section class="page-head" data-download>
         <div class="dl-start">
           {b("span", "Download", "Muat turun", 'class="eyebrow"')}
           <h1><small>{t("Stable version", "Versi stabil")} &middot; {VERSION}</small>Choutes Project</h1>
-          {b("p", "One installation image for desktop and laptop computers. Free, with no account and no sign-up.",
-                 "Satu imej pemasangan untuk komputer meja dan riba. Percuma, tanpa akaun dan tanpa pendaftaran.", 'class="lead"')}
+          {b("p", "One installation image for desktop and laptop computers. Free to download and use.",
+                 "Satu imej pemasangan untuk komputer meja dan riba. Percuma untuk dimuat turun dan digunakan.", 'class="lead"')}
           <div class="dl-meta">
             <span>{svg(I["disk"])}{SIZE}</span>
             <span>{svg(I["chip"])}{t("64-bit PCs (x86-64-v2)", "PC 64-bit (x86-64-v2)")}</span>
@@ -465,6 +477,7 @@ download = f"""<section class="page-head" data-download>
         <button class="btn btn-ghost" type="button" data-close>{t("Cancel", "Batal")}</button>
       </div>
     </div>
+    {FAIL_VIEW}
   </div>
 </div>
 <script>window.CHOUTES_RELEASE = {release_js};</script>"""
@@ -478,6 +491,7 @@ start = f"""<section class="start-page">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="start-card" data-start data-url="{REL['download']}" data-servers='{json.dumps([s["url"] for s in REL["servers"]])}'>
     <img class="mark" src="assets/img/icon.svg" width="60" height="60" alt="Choutes Project">
+    <div class="ok-view">
     <span class="ok-mark">{svg(I["check"])}{t("Verified", "Disahkan")}</span>
     {b("h1", "Your download is starting", "Muat turun anda akan bermula")}
     {b("p", f"Choutes Project {VERSION} &middot; {SIZE}", f"Choutes Project {VERSION} &middot; {SIZE}")}
@@ -486,6 +500,8 @@ start = f"""<section class="start-page">
       <a class="btn btn-light" href="{REL['download']}" data-start-now>{svg(I["download"])}{t("Download now", "Muat turun sekarang")}</a>
       <a class="btn btn-glass" href="download.html#servers">{svg(I["server"])}{t("Other servers", "Pelayan lain")}</a>
     </div>
+    </div>
+    {FAIL_VIEW}
   </div>
 </section>"""
 page(OUT, "download-start.html", "Starting your download", "Memulakan muat turun",
@@ -532,8 +548,8 @@ about = page_head(("About", "Perihal"), ("Why Choutes Project exists", "Mengapa 
         {b("h2", "Arch Linux, made ready", "Arch Linux, dijadikan sedia")}
         {b("p", "Arch Linux is fast, current, and flexible, but it starts as a blank page. Choutes Project keeps those strengths and adds what most people want from day one: an installer, the drivers, the gaming tools, the everyday apps, and a desktop with its own identity.",
                "Arch Linux pantas, terkini dan fleksibel, tetapi bermula sebagai halaman kosong. Choutes Project mengekalkan kekuatan itu dan menambah apa yang kebanyakan orang mahukan dari hari pertama: pemasang, pemacu, alat permainan, aplikasi harian dan desktop dengan identiti tersendiri.")}
-        {b("p", "It stays free to download and use, with no advertising and no account.",
-               "Ia kekal percuma untuk dimuat turun dan digunakan, tanpa iklan dan tanpa akaun.")}
+        {b("p", "It stays free to download and use, with no advertising.",
+               "Ia kekal percuma untuk dimuat turun dan digunakan, tanpa iklan.")}
       </div>
       <div class="reveal">{shot("fastfetch", "Fastfetch on Choutes Project")}</div>
     </div>
@@ -649,6 +665,70 @@ pages = ["", "features.html", "download.html", "community.html", "about.html", "
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                  + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>2026-11-14</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+# ---- _worker.js: the link check (/api/link) and the pages ----
+LINKS = [REL["download"]] + [x["url"] for x in REL["servers"]]
+(OUT / "_worker.js").write_text("""// choutes.com (Cloudflare Pages): the pages, and /api/link, which checks a download link before the
+// download starts. The browser cannot read the answer of another website, so this worker asks the
+// download host and tells the page whether the link works. Only the links of the download page
+// are checked (LINKS); nothing about the visitor is sent to the host.
+const LINKS = """ + json.dumps(LINKS) + """;
+const SECURITY = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+};
+
+function json(body, maxAge) {
+  return new Response(JSON.stringify(body), { headers: {
+    "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${maxAge}`, ...SECURITY } });
+}
+
+async function check(index, ctx) {
+  const url = LINKS[index];
+  const cache = caches.default;
+  const key = new Request(`https://choutes.com/api/link?s=${index}&v=${encodeURIComponent(url)}`);
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  let status = 0;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch(url, { method: "GET", redirect: "manual", signal: ctl.signal, headers: {
+      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
+      "accept": "text/html,application/xhtml+xml,*/*;q=0.8" } });
+    status = r.status;
+    if (r.body) r.body.cancel();
+  } catch (e) {
+    status = 0;
+  }
+  clearTimeout(timer);
+  // 404, 410, other client errors, and server errors (500, 502, 503, ...): the link does not work.
+  // 401, 403, 405, and 429 come from the protection of some hosts against automated requests: a
+  // person in a browser still gets the file, so they count as working. No answer at all: unknown.
+  const bad = status >= 400 && ![401, 403, 405, 429].includes(status);
+  const res = json({ ok: !bad, status }, bad ? 60 : 300);
+  ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/link") {
+      const index = parseInt(url.searchParams.get("s") || "-1", 10) + 1;
+      if (!(index >= 0 && index < LINKS.length)) return json({ ok: false, status: 400 }, 0);
+      return check(index, ctx);
+    }
+    const res = await env.ASSETS.fetch(request);
+    const out = new Response(res.body, res);
+    for (const [k, v] of Object.entries(SECURITY)) out.headers.set(k, v);
+    const type = out.headers.get("content-type") || "";
+    if (type.startsWith("text/html")) out.headers.set("cache-control", "no-cache");
+    else if (url.pathname.startsWith("/assets/")) out.headers.set("cache-control", "public, max-age=604800");
+    return out;
+  },
+};
+""", encoding="utf-8")
 (OUT / "_headers").write_text("""/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

@@ -130,8 +130,10 @@ def search_box():
 
 
 def write(filename, title_en, title_ms, description, eyebrow, h1_en, h1_ms, lead_en, lead_ms, current, article):
-    full_en = f"{title_en} - Choutes Project Help Center"
-    full_ms = f"{title_ms} - Choutes Project Help Center"
+    full_en = f"{title_en} — Choutes Project Help Center"
+    full_ms = f"{title_ms} — Pusat Bantuan Choutes Project"
+    if filename == "index.html":
+        full_en, full_ms = "Choutes Project Help Center", "Pusat Bantuan Choutes Project"
     url = WIKI_URL + ("" if filename == "index.html" else filename)
     eb = b("p", eyebrow[0], eyebrow[1], 'class="hero-eyebrow"') if eyebrow else ""
     doc = f"""<!doctype html>

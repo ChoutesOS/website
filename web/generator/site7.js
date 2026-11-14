@@ -164,6 +164,26 @@
     return function () { stopped = true; };
   }
 
+  // ---- is the download link working? (asked through /api/link of choutes.com) ----
+  function linkCheck(server) {
+    if (!window.fetch) return Promise.resolve({ ok: true, status: 0 });
+    return fetch("/api/link?s=" + server, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : { ok: true, status: 0 }; })
+      .then(function (j) { return { ok: j.ok !== false, status: j.status || 0 }; },
+            function () { return { ok: true, status: 0 }; });      // no answer: do not stop the download
+  }
+  function showFailure(box, result, url) {
+    var code = result.status ? (isMs() ? "(Ralat " : "(Error ") + result.status + ")" : (isMs() ? "(Tiada jawapan)" : "(No answer)");
+    box.querySelectorAll(".fail-code").forEach(function (el) { el.textContent = code; });
+    var rep = box.querySelector("[data-report]");
+    if (rep) {
+      var subject = "Download link not working (" + (result.status || "no answer") + ")";
+      var body = "This download link of Choutes Project does not work:\n" + url + "\n\nAnswer of the server: " +
+        (result.status || "none") + "\nPage: " + location.href + "\n";
+      rep.setAttribute("href", "mailto:admin@choutes.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body));
+    }
+  }
+
   // ---- the page in the new tab: counts down, then goes to SourceForge ----
   var startBox = document.querySelector("[data-start]");
   if (startBox) {
@@ -175,10 +195,16 @@
     if (nowLink) nowLink.setAttribute("href", url);
     var at = parseInt((location.search.match(/[?&]at=(\d+)/) || [])[1], 10);
     var left = at ? Math.min(SECONDS, Math.max(0.2, (at - Date.now()) / 1000)) : SECONDS;
-    var go = function () { location.replace(url); };
+    var result = linkCheck(pick >= 0 && pick < list.length ? pick : -1), failed = false;
+    var fail = function (r) { failed = true; showFailure(startBox, r, url); startBox.classList.add("failed"); };
+    result.then(function (r) { if (!r.ok) { stop(); fail(r); } });
+    var go = function () { result.then(function (r) { if (r.ok) location.replace(url); else fail(r); }); };
     var stop = countdown(startBox, left, go);
     var now = startBox.querySelector("[data-start-now]");
-    if (now) now.addEventListener("click", function () { stop(); });
+    if (now) now.addEventListener("click", function (e) {
+      e.preventDefault(); stop();
+      result.then(function (r) { if (r.ok) location.href = url; else fail(r); });
+    });
     return;
   }
 
@@ -188,7 +214,7 @@
   var REL = window.CHOUTES_RELEASE || {};
   var dlg = document.getElementById("check"), box = dlg.querySelector(".check-box");
   var qEl = document.getElementById("check-q"), opts = document.getElementById("check-opts"), msg = document.getElementById("check-msg");
-  var answer = null, used = {}, tab = null, stopCount = null, opener = null, server = -1;
+  var answer = null, used = {}, tab = null, stopCount = null, opener = null, server = -1, checked = null;
   function target() { return server >= 0 && REL.servers && REL.servers[server] ? REL.servers[server] : REL.download; }
 
   function rand(min, max) {
@@ -227,7 +253,8 @@
     });
   }
   function openCheck() {
-    dlg.classList.remove("counting");
+    checked = linkCheck(server);     // asked while the visitor answers
+    dlg.classList.remove("counting", "failed");
     newQuestion();
     msg.textContent = "";
     dlg.classList.add("show");
@@ -238,7 +265,7 @@
   function closeCheck() {
     if (stopCount) { stopCount(); stopCount = null; }
     if (tab && dlg.classList.contains("counting")) { try { tab.close(); } catch (e) {} tab = null; }
-    dlg.classList.remove("show", "counting");
+    dlg.classList.remove("show", "counting", "failed");
     dlg.setAttribute("aria-hidden", "true");
     if (opener && opener.focus) opener.focus();
   }
@@ -253,16 +280,28 @@
     var h = document.getElementById("dl-thanks-title");
     if (h) h.focus({ preventScroll: true });
   }
+  function failed(r) {
+    // The new tab says the same by itself (it asks too); this window offers the other servers.
+    if (stopCount) { stopCount(); stopCount = null; }
+    tab = null;
+    showFailure(dlg, r, target());
+    dlg.classList.remove("counting");
+    dlg.classList.add("failed");
+  }
   function verified() {
     // Opened now, while the click still counts as the visitor's: the new tab shows the same
     // countdown and then goes to SourceForge by itself.
     var at = Date.now() + SECONDS * 1000;
     try { tab = window.open("download-start.html?at=" + at + (server >= 0 ? "&s=" + server : "") + (isMs() ? "&lang=ms" : ""), "_blank"); } catch (e) { tab = null; }
     dlg.classList.add("counting");
+    checked.then(function (r) { if (!r.ok) failed(r); });
     stopCount = countdown(dlg.querySelector(".count-view"), SECONDS, function () {
-      if (!tab) { try { window.open(target(), "_blank", "noopener"); } catch (e) {} }
-      tab = null;
-      finish();
+      checked.then(function (r) {
+        if (!r.ok) { failed(r); return; }
+        if (!tab) { try { window.open(target(), "_blank", "noopener"); } catch (e) {} }
+        tab = null;
+        finish();
+      });
     });
     var now = document.getElementById("count-now");
     if (now) now.focus();
@@ -291,10 +330,22 @@
   document.getElementById("check-new").addEventListener("click", function () { newQuestion(); msg.textContent = ""; });
   document.getElementById("count-now").addEventListener("click", function () {
     if (stopCount) { stopCount(); stopCount = null; }
+    checked.then(function (r) { if (r.ok) startNow(); else failed(r); });
+  });
+  function startNow() {
     if (tab) { try { tab.location.href = target(); } catch (e) { window.open(target(), "_blank", "noopener"); } }
     else { window.open(target(), "_blank", "noopener"); }
     tab = null;
     finish();
+  }
+  dlg.querySelectorAll("[data-other]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      closeCheck();
+      page.classList.add("dl-done");
+      showServers(true);
+      if (list) list.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    });
   });
   dlg.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", closeCheck); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) closeCheck(); });
