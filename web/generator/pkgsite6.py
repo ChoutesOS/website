@@ -60,18 +60,32 @@ body = f"""<section class="section">
       {b("p", "The packages that are published now. Computers with Choutes Project get them as updates in Software; nothing needs to be downloaded by hand.",
              "Pakej yang diterbitkan sekarang. Komputer dengan Choutes Project mendapatnya sebagai kemas kini dalam Software; tiada apa yang perlu dimuat turun secara manual.")}
     </div>
+    <form class="pk-tools" id="pk-search" role="search">
+      <label class="pk-field pk-q">{t("Package name or description", "Nama atau keterangan pakej")}
+        <input id="pk-q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. choutes-store" data-placeholder-en="e.g. choutes-store" data-placeholder-ms="cth. choutes-store"></label>
+      <label class="pk-field">{t("Architecture", "Seni bina")}
+        <select id="pk-arch"><option value="">All / Semua</option><option value="any">any</option><option value="x86_64">x86_64</option></select></label>
+      <div class="pk-actions"><button class="btn btn-light" type="submit">{t("Search", "Cari")}</button><button class="btn btn-ghost" type="button" id="pk-reset">{t("Reset", "Set semula")}</button></div>
+    </form>
+    <p class="pk-info" id="pk-info" aria-live="polite"></p>
     <div class="table-scroll">
       <table class="req pk-table">
         <thead><tr>
           <th scope="col">{t("Package", "Pakej")}</th>
           <th scope="col">{t("Version", "Versi")}</th>
+          <th scope="col">{t("Architecture", "Seni bina")}</th>
           <th scope="col">{t("Size", "Saiz")}</th>
-          <th scope="col">{t("Updated", "Dikemas kini")}</th>
+          <th scope="col">{t("Last updated", "Kemas kini terakhir")}</th>
+          <th scope="col"><span class="sr-only">{t("Download", "Muat turun")}</span></th>
         </tr></thead>
         <tbody id="pk-list">
-          <tr><td colspan="4">{t("Loading the list of packages…", "Memuatkan senarai pakej…")}</td></tr>
+          <tr><td colspan="6">{t("Loading the list of packages…", "Memuatkan senarai pakej…")}</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="pk-foot">
+      <label class="pk-per">{t("Rows per page", "Baris setiap halaman")} <select id="pk-per"><option>15</option><option>30</option><option>50</option><option value="all">All / Semua</option></select></label>
+      <nav class="pk-pager" id="pk-pager" aria-label="Pages"></nav>
     </div>
     {b("p", f'The files are also listed on <a href="{RELEASE}">GitHub</a>.',
            f'Fail-fail ini juga disenaraikan di <a href="{RELEASE}">GitHub</a>.', 'class="pk-note"')}
@@ -99,6 +113,16 @@ Include = /etc/pacman.d/choutes-mirrorlist</code></pre>
   </div>
 </section>
 """
+write("package.html", "Package", "Pakej",
+      "A package of the Choutes Project repository: its details, dependencies, files, and download.",
+      "Package", "Pakej", "Loading…", "Memuatkan…",
+      f"""<section class="section pk-detail-section">
+  <div class="wrap">
+    <a class="pk-back" href="./#packages">{svg("M19 12H5M11 18l-6-6 6-6")}{t("Back to the packages", "Kembali ke senarai pakej")}</a>
+    <div class="pk-card" id="pk-detail"><p class="pk-note">{t("Loading the details…", "Memuatkan butiran…")}</p></div>
+  </div>
+</section>""")
+
 write("index.html", "Package server", "Pelayan pakej",
       "The Choutes Project package server: the signed choutes repository for x86_64.",
       "Package server", "Pelayan pakej",
@@ -137,96 +161,82 @@ write("404.html", "Page not found", "Halaman tidak ditemui", "This page does not
   .pk-status > p { grid-column: 2; margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .pk-status .pk-mascot { animation: none; } }
-""", encoding="utf-8")
-
-(OUT / "assets/js/packages.js").write_text("""/* packages.choutes.com: the list of packages, from /api/packages.json (made by _worker.js). */
-(function () {
-  var list = document.getElementById("pk-list");
-  if (!list) return;
-  function both(en, ms) { return '<span lang="en">' + en + '</span><span lang="ms">' + ms + '</span>'; }
-  function size(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
-  function day(s) { return s ? s.slice(0, 10) : ""; }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  fetch("/api/packages.json", {cache: "no-store"}).then(function (r) {
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }).then(function (data) {
-    var p = data.packages || [];
-    document.getElementById("pk-count").textContent = p.length;
-    document.getElementById("pk-updated").textContent = day(data.updated) || "-";
-    list.innerHTML = p.map(function (x) {
-      return "<tr><td>" + esc(x.name) + "</td><td>" + esc(x.version) + "</td><td>" + size(x.size) + "</td><td>" + day(x.updated) + "</td></tr>";
-    }).join("") || "<tr><td colspan=\\"4\\">" + both("No packages are published.", "Tiada pakej diterbitkan.") + "</td></tr>";
-  }).catch(function () {
-    list.innerHTML = "<tr><td colspan=\\"4\\">" + both("The list cannot be loaded right now. The packages are listed on GitHub (link below).",
-      "Senarai tidak dapat dimuatkan sekarang. Pakej disenaraikan di GitHub (pautan di bawah).") + "</td></tr>";
-  });
-})();
-""", encoding="utf-8")
-
-(OUT / "_worker.js").write_text("""// packages.choutes.com (Cloudflare Pages): the package files of the choutes repository are kept
-// in the GitHub release repo-x86_64 of Choutes-Project/packages. This worker sends every request for
-// a file of the repository there, gives the list of packages as JSON, and serves the pages.
-const OWNER_REPO = "Choutes-Project/packages";
-const TAG = "repo-x86_64";
-const FILES = `https://github.com/${OWNER_REPO}/releases/download/${TAG}/`;
-const API = `https://api.github.com/repos/${OWNER_REPO}/releases/tags/${TAG}`;
-
-function json(body, status, maxAge) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      "content-type": "application/json; charset=utf-8",
-      "cache-control": `public, max-age=${maxAge || 0}`,
-      "access-control-allow-origin": "*",
-    },
-  });
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pk-tools { display: grid; grid-template-columns: 2fr 1fr auto; gap: 14px; align-items: end; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); }
+.pk-field { display: grid; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--muted); min-width: 0; }
+.pk-field input, .pk-field select, .pk-per select {
+  height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text);
+  font: 500 .95rem var(--font-text); width: 100%; min-width: 0;
 }
-
-async function packages(ctx) {
-  const cache = caches.default;
-  const key = new Request("https://packages.choutes.com/api/packages.json");
-  const hit = await cache.match(key);
-  if (hit) return hit;
-  let release;
-  try {
-    const r = await fetch(API, {
-      headers: { "user-agent": "packages.choutes.com", accept: "application/vnd.github+json" },
-    });
-    if (!r.ok) return json({ error: "GitHub answered " + r.status }, 503);
-    release = await r.json();
-  } catch (e) {
-    return json({ error: "GitHub could not be reached" }, 503);
-  }
-  // The newest file of every package of the repository (the release can also hold older files).
-  const newest = new Map();
-  for (const a of release.assets || []) {
-    const m = a.name.match(/^(.+)-([^-]+)-([^-]+)-(any|x86_64)\\.pkg\\.tar\\.zst$/);
-    if (!m || !/^(choutes-.+|plasma-setup)$/.test(m[1])) continue;
-    const p = { name: m[1], version: `${m[2]}-${m[3]}`, arch: m[4], size: a.size, updated: a.updated_at };
-    const seen = newest.get(p.name);
-    if (!seen || p.updated > seen.updated) newest.set(p.name, p);
-  }
-  const list = [...newest.values()].sort((x, y) => x.name.localeCompare(y.name));
-  const updated = list.reduce((d, p) => (p.updated > d ? p.updated : d), "");
-  const res = json({ repository: "choutes", arch: "x86_64", updated, packages: list }, 200, 900);
-  ctx.waitUntil(cache.put(key, res.clone()));
-  return res;
+.pk-field input:focus, .pk-field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pk-actions { display: flex; gap: 8px; }
+.pk-info { color: var(--muted); font-size: .92rem; margin: 18px 2px 12px; }
+.pk-table td { vertical-align: middle; }
+.pk-table td:first-child { font-family: var(--font-text); white-space: normal; }
+.pk-name { font: 600 .95rem var(--font-mono); text-decoration: none; }
+.pk-name:hover { text-decoration: underline; }
+.pk-desc { display: block; color: var(--muted); font-size: .85rem; margin-top: 2px; white-space: normal; }
+.pk-get { width: 56px; text-align: right; }
+.pk-get .icon-btn { color: var(--accent-text); }
+.pk-empty { text-align: center; color: var(--muted); padding: 28px !important; }
+.pk-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+.pk-per { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .9rem; }
+.pk-per select { width: auto; height: 38px; }
+.pk-pager { display: flex; gap: 4px; flex-wrap: wrap; }
+.pk-pager button { min-width: 38px; height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--text); font: 600 .9rem var(--font-text); cursor: pointer; }
+.pk-pager button:hover:not(:disabled) { background: var(--tint); }
+.pk-pager button[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+.pk-pager button:disabled { opacity: .35; cursor: default; }
+.pk-pager .gap { display: grid; place-items: center; min-width: 26px; color: var(--muted); }
+.pk-back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; text-decoration: none; font-weight: 600; font-size: .92rem; }
+.pk-back svg { width: 16px; height: 16px; }
+.pk-card { border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); padding: 8px 26px; }
+.pk-dlist { margin: 0; }
+.pk-row { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.pk-row:last-child { border-bottom: 0; }
+.pk-row dt { font-weight: 600; color: var(--muted); }
+.pk-row dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.pk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-block; padding: 3px 10px; border-radius: 8px; background: var(--tint); border: 1px solid var(--line); font: 500 .82rem var(--font-mono); color: var(--text); text-decoration: none; }
+a.chip:hover { border-color: var(--accent); color: var(--text); }
+.chip.own { background: var(--tint-strong); color: var(--accent-text); }
+.pk-na { color: var(--faint); }
+.pk-opt { margin: 0; padding-left: 1.1em; }
+.pk-opt li { margin-bottom: 4px; color: var(--muted); }
+.pk-opt code { color: var(--text); }
+.pk-dl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.pk-dl .btn svg { width: 16px; height: 16px; }
+.pk-url { display: block; font-size: .85rem; overflow-wrap: anywhere; }
+.pk-sum { font-size: .82rem; overflow-wrap: anywhere; }
+.pk-count { margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
+.pk-files { max-height: 420px; overflow: auto; font-size: .82rem; line-height: 1.6; margin: 0; white-space: pre; }
+@media (max-width: 820px) {
+  .pk-tools { grid-template-columns: 1fr 1fr; }
+  .pk-tools .pk-q { grid-column: 1 / -1; }
+  .pk-actions .btn { flex: 1; }
 }
-
-export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    // pacman: https://packages.choutes.com/choutes/x86_64/<file>
-    const file = url.pathname.match(/^\\/choutes\\/x86_64\\/([A-Za-z0-9@._+:-]+)$/);
-    if (file) return Response.redirect(FILES + file[1], 302);
-    // The address of the repository itself (also with pacman's $arch): the page that explains it.
-    if (/^\\/choutes(\\/|$)/.test(url.pathname)) return Response.redirect(url.origin + "/#use", 302);
-    if (url.pathname === "/api/packages.json") return packages(ctx);
-    return env.ASSETS.fetch(request);
-  },
-};
+@media (max-width: 640px) {
+  .pk-tools { grid-template-columns: 1fr; padding: 14px; }
+  .pk-actions { width: 100%; }
+  .pk-row { grid-template-columns: 1fr; gap: 6px; }
+  .pk-card { padding: 4px 16px; }
+  .pk-get { text-align: left; width: auto; }
+  .pk-foot { justify-content: center; }
+  .pk-files { white-space: pre-wrap; }
+  /* the list: one compact card per package (name and description, then version, architecture, size, date) */
+  .pk-table tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 12px 14px; }
+  .pk-table td { padding: 0 !important; }
+  .pk-table td[data-label]::before { display: none; }
+  .pk-table td:first-child { flex: 1 1 0; min-width: 0; }
+  .pk-table td.pk-get { order: 1; flex: none; }
+  .pk-table tr::after { content: ""; order: 1; flex-basis: 100%; }
+  .pk-table td:not(:first-child):not(.pk-get) { order: 2; font-size: .82rem; color: var(--muted); }
+  .pk-table td.pk-empty { flex-basis: 100%; }
+}
 """, encoding="utf-8")
+
+shutil.copy(HERE_DIR / "pkgs-page.js", OUT / "assets/js/packages.js")
+shutil.copy(HERE_DIR / "pkgs-worker.js", OUT / "_worker.js")
 (OUT / "_headers").write_text("/*.html\n  Cache-Control: no-cache\n/\n  Cache-Control: no-cache\n", encoding="utf-8")
 (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
 print(f"package server written to {OUT}")

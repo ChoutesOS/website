@@ -114,18 +114,32 @@
       <h2 lang="en">Packages</h2><h2 lang="ms">Pakej</h2>
       <p lang="en">The packages that are published now. Computers with Choutes Project get them as updates in Software; nothing needs to be downloaded by hand.</p><p lang="ms">Pakej yang diterbitkan sekarang. Komputer dengan Choutes Project mendapatnya sebagai kemas kini dalam Software; tiada apa yang perlu dimuat turun secara manual.</p>
     </div>
+    <form class="pk-tools" id="pk-search" role="search">
+      <label class="pk-field pk-q"><span lang="en">Package name or description</span><span lang="ms">Nama atau keterangan pakej</span>
+        <input id="pk-q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. choutes-store" data-placeholder-en="e.g. choutes-store" data-placeholder-ms="cth. choutes-store"></label>
+      <label class="pk-field"><span lang="en">Architecture</span><span lang="ms">Seni bina</span>
+        <select id="pk-arch"><option value="">All / Semua</option><option value="any">any</option><option value="x86_64">x86_64</option></select></label>
+      <div class="pk-actions"><button class="btn btn-light" type="submit"><span lang="en">Search</span><span lang="ms">Cari</span></button><button class="btn btn-ghost" type="button" id="pk-reset"><span lang="en">Reset</span><span lang="ms">Set semula</span></button></div>
+    </form>
+    <p class="pk-info" id="pk-info" aria-live="polite"></p>
     <div class="table-scroll">
       <table class="req pk-table">
         <thead><tr>
           <th scope="col"><span lang="en">Package</span><span lang="ms">Pakej</span></th>
           <th scope="col"><span lang="en">Version</span><span lang="ms">Versi</span></th>
+          <th scope="col"><span lang="en">Architecture</span><span lang="ms">Seni bina</span></th>
           <th scope="col"><span lang="en">Size</span><span lang="ms">Saiz</span></th>
-          <th scope="col"><span lang="en">Updated</span><span lang="ms">Dikemas kini</span></th>
+          <th scope="col"><span lang="en">Last updated</span><span lang="ms">Kemas kini terakhir</span></th>
+          <th scope="col"><span class="sr-only"><span lang="en">Download</span><span lang="ms">Muat turun</span></span></th>
         </tr></thead>
         <tbody id="pk-list">
-          <tr><td colspan="4"><span lang="en">Loading the list of packages…</span><span lang="ms">Memuatkan senarai pakej…</span></td></tr>
+          <tr><td colspan="6"><span lang="en">Loading the list of packages…</span><span lang="ms">Memuatkan senarai pakej…</span></td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="pk-foot">
+      <label class="pk-per"><span lang="en">Rows per page</span><span lang="ms">Baris setiap halaman</span> <select id="pk-per"><option>15</option><option>30</option><option>50</option><option value="all">All / Semua</option></select></label>
+      <nav class="pk-pager" id="pk-pager" aria-label="Pages"></nav>
     </div>
     <p lang="en" class="pk-note">The files are also listed on <a href="https://github.com/Choutes-Project/packages/releases/tag/repo-x86_64">GitHub</a>.</p><p lang="ms" class="pk-note">Fail-fail ini juga disenaraikan di <a href="https://github.com/Choutes-Project/packages/releases/tag/repo-x86_64">GitHub</a>.</p>
   </div>
