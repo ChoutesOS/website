@@ -226,6 +226,22 @@
     window.addEventListener("resize", function () { if (mode === "max") place(); });
   });
 
+  // ---- home: the light and dark look, and the light that follows the pointer on the tiles ----
+  document.querySelectorAll("[data-look]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var light = b.getAttribute("data-look") === "light";
+      document.querySelectorAll("[data-look-shots]").forEach(function (s) { s.classList.toggle("light", light); });
+      document.querySelectorAll("[data-look]").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+    });
+  });
+  document.querySelectorAll(".bento-tile").forEach(function (tile) {
+    tile.addEventListener("pointermove", function (e) {
+      var r = tile.getBoundingClientRect();
+      tile.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      tile.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
   // ---- copy buttons ----
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-copy]");

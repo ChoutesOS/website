@@ -99,16 +99,29 @@ home = f"""<section class="hero">
       {b("p", "Choutes Project comes with the everyday apps, the multimedia codecs, and the gaming tools already installed. After the first start, Welcome points you to drivers, updates, and apps in a few clicks.",
              "Choutes Project disertakan dengan aplikasi harian, codec multimedia dan alat permainan yang sudah dipasang. Selepas permulaan pertama, Welcome membawa anda kepada pemacu, kemas kini dan aplikasi dalam beberapa klik.")}
     </div>
-    <div class="cards">
-      {card("chip", "Drivers, found for you", "Pemacu, dicarikan untuk anda",
-            "Drivers looks at your graphics card, Wi-Fi, printers, and game controllers, and installs what is missing, including the NVIDIA driver.",
-            "Drivers memeriksa kad grafik, Wi-Fi, pencetak dan pengawal permainan anda, lalu memasang apa yang tiada, termasuk pemacu NVIDIA.")}
-      {card("bag", "Every app in one place", "Semua aplikasi di satu tempat",
-            "Software brings apps and games from Flathub and the AUR, and the updates of the whole system, into one window.",
-            "Software menghimpunkan aplikasi dan permainan dari Flathub dan AUR, serta kemas kini seluruh sistem, dalam satu tetingkap.")}
-      {card("undo", "Updates you can take back", "Kemas kini yang boleh dibatalkan",
-            "On Btrfs, a snapshot is saved before and after every system update, so a bad update can be undone from the boot menu.",
-            "Pada Btrfs, snapshot disimpan sebelum dan selepas setiap kemas kini sistem, jadi kemas kini yang bermasalah boleh dibatalkan dari menu but.")}
+    <div class="bento">
+      <a class="bento-tile b-big reveal" href="features.html#drivers">
+        <div class="bt-text">{svg(I["chip"], cls="bt-icon")}{b("h3", "Drivers, found for you", "Pemacu, dicarikan untuk anda")}
+          {b("p", "Drivers looks at your graphics card, Wi-Fi, printers, and game controllers, and installs what is missing, including the NVIDIA driver.",
+                 "Drivers memeriksa kad grafik, Wi-Fi, pencetak dan pengawal permainan anda, lalu memasang apa yang tiada, termasuk pemacu NVIDIA.")}</div>
+        <div class="bt-shot"><img src="assets/img/drivers-800.webp" width="800" height="409" alt="Drivers" loading="lazy"></div>
+      </a>
+      <a class="bento-tile b-wide reveal" href="features.html#software">
+        <div class="bt-text">{svg(I["bag"], cls="bt-icon")}{b("h3", "Every app in one place", "Semua aplikasi di satu tempat")}
+          {b("p", "Software brings apps and games from Flathub and the AUR, and the updates of the whole system, into one window.",
+                 "Software menghimpunkan aplikasi dan permainan dari Flathub dan AUR, serta kemas kini seluruh sistem, dalam satu tetingkap.")}</div>
+        <div class="bt-shot side"><img src="assets/img/software-800.webp" width="800" height="409" alt="Software" loading="lazy"></div>
+      </a>
+      <div class="bento-tile reveal">
+        {svg(I["undo"], cls="bt-icon")}{b("h3", "Updates you can take back", "Kemas kini yang boleh dibatalkan")}
+        {b("p", "On Btrfs, a snapshot is saved before and after every system update.", "Pada Btrfs, snapshot disimpan sebelum dan selepas setiap kemas kini sistem.")}
+        <div class="snap" aria-hidden="true"><span class="dot"></span><i></i><span class="dot up"></span><i></i><span class="dot"></span>
+          <small>{t("Before", "Sebelum")}</small><small>{t("Update", "Kemas kini")}</small><small>{t("After", "Selepas")}</small></div>
+      </div>
+      <div class="bento-tile stat reveal">
+        <strong>XanMod</strong>
+        {b("p", "A kernel tuned for desktops and games, with the LTS kernel as a fallback.", "Kernel yang ditala untuk desktop dan permainan, dengan kernel LTS sebagai sandaran.")}
+      </div>
     </div>
   </div>
 </section>
@@ -153,11 +166,17 @@ home = f"""<section class="hero">
         {b("h2", "Light or dark, in your colour", "Cerah atau gelap, dalam warna anda")}
         {b("p", "Pick light or dark and an accent colour at the first start. The panel, the folders, the login screen, the boot screen, and the Choutes Project apps all follow, and you can change your mind any time in System Settings.",
                "Pilih cerah atau gelap dan warna aksen semasa permulaan pertama. Panel, folder, skrin log masuk, skrin but dan aplikasi Choutes Project semuanya mengikut, dan anda boleh menukarnya bila-bila masa dalam System Settings.")}
+        <div class="look-switch" role="group" aria-label="Look">
+          <button type="button" data-look="dark" aria-pressed="true">{svg(I["moon"])}Choutes Dark</button>
+          <button type="button" data-look="light" aria-pressed="false">{svg(I["sun"])}Choutes Light</button>
+        </div>
         <ul class="chips">
-          <li>{t("Choutes Dark", "Choutes Dark")}</li><li>{t("Choutes Light", "Choutes Light")}</li><li>{t("8 accent colours", "8 warna aksen")}</li><li>Wayland</li>
+          <li>{t("8 accent colours", "8 warna aksen")}</li><li>Wayland</li><li>KDE Plasma</li>
         </ul>
       </div>
-      <div class="reveal">{shot("desktop-light", "The Choutes Project desktop in light mode")}</div>
+      <div class="reveal look-shots" data-look-shots>
+        <figure class="shot"><img class="look-dark" src="assets/img/desktop.webp" srcset="assets/img/desktop-800.webp 800w, assets/img/desktop.webp 1600w" sizes="(max-width: 880px) 100vw, 640px" width="1600" height="818" alt="The Choutes Project desktop in dark mode" loading="lazy"><img class="look-light" src="assets/img/desktop-light.webp" srcset="assets/img/desktop-light-800.webp 800w, assets/img/desktop-light.webp 1600w" sizes="(max-width: 880px) 100vw, 640px" width="1600" height="818" alt="The Choutes Project desktop in light mode" loading="lazy"></figure>
+      </div>
     </div>
   </div>
 </section>
@@ -207,17 +226,64 @@ home = f"""<section class="hero">
 </section>
 
 <section class="section white">
-  <div class="wrap center">
+  <div class="wrap">
     <div class="section-head reveal">
       {b("span", "Included", "Disertakan", 'class="eyebrow"')}
       {b("h2", "The apps people use every day", "Aplikasi yang digunakan setiap hari")}
       {b("p", "Installed and ready on the first start, with thousands more in Software.",
              "Dipasang dan sedia pada permulaan pertama, dengan ribuan lagi dalam Software.")}
     </div>
-    <ul class="chips reveal" style="justify-content: center; max-width: 860px; margin: 0 auto;">
-      <li>Helium</li><li>ONLYOFFICE</li><li>Spotify</li><li>Vesktop</li><li>ZapZap</li><li>Steam</li>
-      <li>{t("Files", "Files")}</li><li>Konsole</li><li>GNOME Boxes</li><li>Faugus Launcher</li><li>Prism Launcher</li><li>Sober</li>
+    <ul class="apps">
+      <li class="app reveal"><span class="mono" style="--h:0">H</span><span><strong>Helium</strong>{t("Web browser", "Pelayar web")}</span></li>
+      <li class="app reveal"><span class="mono" style="--h:29">O</span><span><strong>ONLYOFFICE</strong>{t("Documents, sheets, slides", "Dokumen, hamparan, slaid")}</span></li>
+      <li class="app reveal"><span class="mono" style="--h:58">S</span><span><strong>Spotify</strong>{t("Music", "Muzik")}</span></li>
+      <li class="app reveal"><span class="mono" style="--h:87">V</span><span><strong>Vesktop</strong>{t("Discord, for Linux", "Discord, untuk Linux")}</span></li>
+      <li class="app reveal"><span class="mono" style="--h:116">Z</span><span><strong>ZapZap</strong>{t("WhatsApp", "WhatsApp")}</span></li>
+      <li class="app reveal"><span class="mono" style="--h:145">S</span><span><strong>Steam</strong>{t("Games", "Permainan")}</span></li>
+      <li class="app reveal"><span class="mono" style="--h:174">D</span><span><strong>Dolphin</strong>{t("Files", "Fail")}</span></li>
+      <li class="app reveal"><span class="mono" style="--h:203">K</span><span><strong>Konsole</strong>{t("Terminal", "Terminal")}</span></li>
+      <li class="app reveal"><span class="mono" style="--h:232">G</span><span><strong>GNOME Boxes</strong>{t("Virtual machines", "Mesin maya")}</span></li>
+      <li class="app reveal"><span class="mono" style="--h:261">F</span><span><strong>Faugus Launcher</strong>{t("Windows games", "Permainan Windows")}</span></li>
+      <li class="app reveal"><span class="mono" style="--h:290">P</span><span><strong>Prism Launcher</strong>{t("Minecraft", "Minecraft")}</span></li>
+      <li class="app reveal"><span class="mono" style="--h:319">S</span><span><strong>Sober</strong>{t("Roblox", "Roblox")}</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("span", "Install", "Pasang", 'class="eyebrow"')}
+      {b("h2", "From download to desktop", "Daripada muat turun ke desktop")}
+    </div>
+    <ol class="journey">
+      <li class="reveal">{svg(I["download"])}{b("h3", "Download", "Muat turun")}{b("p", f"One image of {SIZE} for every PC.", f"Satu imej {SIZE} untuk setiap PC.")}</li>
+      <li class="reveal">{svg(I["usb"])}{b("h3", "Write it to USB", "Tulis ke USB")}{b("p", "With balenaEtcher or Rufus, in a few minutes.", "Dengan balenaEtcher atau Rufus, dalam beberapa minit.")}</li>
+      <li class="reveal">{svg(I["chip"])}{b("h3", "Install", "Pasang")}{b("p", "Alone or next to Windows, online or offline.", "Sendirian atau bersebelahan Windows, dalam talian atau luar talian.")}</li>
+      <li class="reveal">{svg(I["sparkle"])}{b("h3", "Play and work", "Main dan bekerja")}{b("p", "Welcome takes you through the first steps.", "Welcome membawa anda melalui langkah pertama.")}</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section white">
+  <div class="wrap faq-wrap">
+    <div class="section-head left reveal">
+      {b("span", "Questions", "Soalan", 'class="eyebrow"')}
+      {b("h2", "Good to know", "Perlu tahu")}
+      {b("p", f'More answers are in the <a href="{HELP}faq.html">Help Center</a>.', f'Lebih banyak jawapan dalam <a href="{HELP}faq.html">Pusat Bantuan</a>.')}
+    </div>
+    <div class="faq">
+      <details class="faq-item reveal"><summary>{t("Is Choutes Project really free?", "Adakah Choutes Project benar-benar percuma?")}{svg(I["chev"])}</summary>
+        {b("p", "Yes. It costs nothing to download and use, and shows no advertising. Donations keep it going, but they never change what you get.", "Ya. Ia percuma untuk dimuat turun dan digunakan, dan tiada iklan. Derma membantu projek ini, tetapi tidak sekali-kali mengubah apa yang anda dapat.")}</details>
+      <details class="faq-item reveal"><summary>{t("Can I keep Windows?", "Bolehkah saya mengekalkan Windows?")}{svg(I["chev"])}</summary>
+        {b("p", "Yes. The installer can put Choutes Project next to Windows, and you choose the system at every start." + " <a href=\"" + HELP + "dual-boot.html\">" + t("Read more", "Baca lagi") + "</a>", "Ya. Pemasang boleh meletakkan Choutes Project bersebelahan Windows, dan anda memilih sistem pada setiap permulaan." + " <a href=\"" + HELP + "dual-boot.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
+      <details class="faq-item reveal"><summary>{t("Will my games run?", "Adakah permainan saya boleh dimainkan?")}{svg(I["chev"])}</summary>
+        {b("p", "Most Steam games run through Proton, and Faugus Launcher opens other Windows games. Online games with kernel anti-cheat may not run on Linux at all." + " <a href=\"" + HELP + "gaming.html\">" + t("Read more", "Baca lagi") + "</a>", "Kebanyakan permainan Steam berjalan melalui Proton, dan Faugus Launcher membuka permainan Windows lain. Permainan dalam talian dengan anti-tipu kernel mungkin langsung tidak berjalan di Linux." + " <a href=\"" + HELP + "gaming.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
+      <details class="faq-item reveal"><summary>{t("How do updates work?", "Bagaimana kemas kini berfungsi?")}{svg(I["chev"])}</summary>
+        {b("p", "Software checks for updates in the background. System updates are installed while the computer restarts, and a new version of Choutes Project arrives the same way: no reinstall." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>", "Software menyemak kemas kini di latar belakang. Kemas kini sistem dipasang semasa komputer dimulakan semula, dan versi baharu Choutes Project tiba dengan cara yang sama: tiada pemasangan semula." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
+      <details class="faq-item reveal"><summary>{t("What does my computer need?", "Apa yang komputer saya perlukan?")}{svg(I["chev"])}</summary>
+        {b("p", "A 64-bit PC with 4 GB of memory and 40 GB of storage at least; 8 GB of memory and an SSD are recommended." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>", "PC 64-bit dengan sekurang-kurangnya memori 4 GB dan storan 40 GB; memori 8 GB dan SSD disyorkan." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
+    </div>
   </div>
 </section>
 

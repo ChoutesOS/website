@@ -27,7 +27,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.14-40"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.14-41"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -90,6 +90,7 @@ I = {
     "moon": "M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z",
     "monitor": "M3 4.5h18v12H3zM8.5 20h7M12 16.5V20",
     "chev": "M9 6l6 6-6 6",
+    "usb": "M9 2h6v6H9zM7 8h10v9a5 5 0 01-10 0zM11 4h.01M13 4h.01",
     "eye": "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 15a3 3 0 100-6 3 3 0 000 6z",
 }
 GITHUB_MARK = ("M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73"
