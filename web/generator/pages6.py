@@ -629,6 +629,109 @@ donate = page_head(("Donate", "Derma"), ("Keep Choutes Project free", "Pastikan 
 page(OUT, "donate.html", "Donate", "Derma", "Donations keep Choutes Project free, without advertising.", donate)
 
 # ================================================================================================
+# Press kit
+# ================================================================================================
+import shutil as _sh, zipfile as _zf
+_pdir = OUT / "assets" / "press"
+_pdir.mkdir(parents=True, exist_ok=True)
+for _f in sorted((HERE / "press").iterdir()):
+    _sh.copy(_f, _pdir / _f.name)
+MARKS = [
+    ("choutes-logomark", "Logomark", "Logomark", "On light or dark backgrounds", "Untuk latar cerah atau gelap", "light"),
+    ("choutes-logomark-white", "Logomark White", "Logomark Putih", "On dark or coloured backgrounds", "Untuk latar gelap atau berwarna", "dark"),
+    ("choutes-logomark-black", "Logomark Black", "Logomark Hitam", "On light backgrounds, one colour", "Untuk latar cerah, satu warna", "light"),
+    ("choutes-logotype-dark", "Logotype Dark", "Logotype Gelap", "On light backgrounds", "Untuk latar cerah", "light"),
+    ("choutes-logotype-white", "Logotype White", "Logotype Putih", "On dark backgrounds", "Untuk latar gelap", "dark"),
+]
+SHOTS = [("desktop", "Desktop, dark", "Desktop, gelap"), ("desktop-light", "Desktop, light", "Desktop, cerah"),
+         ("software", "Software", "Software"), ("drivers", "Drivers", "Drivers"), ("welcome", "Welcome", "Welcome"),
+         ("game-1", "Gaming", "Permainan")]
+with _zf.ZipFile(_pdir / "choutes-project-press-kit.zip", "w", _zf.ZIP_DEFLATED) as _z:
+    for _n, *_ in MARKS:
+        _z.write(_pdir / f"{_n}.svg", f"logos/{_n}.svg")
+        _z.write(_pdir / f"{_n}.png", f"logos/{_n}.png")
+    for _n, *_ in SHOTS:
+        _z.write(OUT / "assets" / "img" / f"{_n}.webp", f"screenshots/{_n}.webp")
+    _z.writestr("README.txt", """Choutes Project press kit
+
+logos/        the logomark (the C with its dots) and the logotype, in SVG (vector) and PNG
+screenshots/  screenshots of Choutes Project
+
+Colours: Violet #6A2DEB, Indigo #4A2AD8, Orchid #B05AEA, Lilac #CDB0FF, Night #120B45
+Typefaces: Poppins Bold (headings), Inter (text)
+
+Please keep the logo as it is: do not change its colours or proportions, do not remove the dots
+of the C, and leave space around it. The name is written Choutes Project.
+Use the logo to refer to Choutes Project; do not use it in a way that suggests that Choutes
+Project made, endorses, or sponsors your product. Questions: admin@choutes.com
+Terms of Use: https://choutes.com/terms.html
+""")
+
+def _mark(n, en, ms, uen, ums, bg):
+    return f"""<article class="mark reveal{' wide' if 'logotype' in n else ''}">
+  <div class="mark-art {bg}"><img src="assets/press/{n}.svg" alt="{en}" loading="lazy"></div>
+  <div class="mark-body">{b("h3", en, ms)}{b("p", uen, ums)}
+    <div class="mark-dl"><a class="btn btn-small btn-glass" href="assets/press/{n}.svg" download>{svg(I["download"])}SVG</a><a class="btn btn-small btn-glass" href="assets/press/{n}.png" download>{svg(I["download"])}PNG</a></div>
+  </div>
+</article>"""
+
+COLOURS = [("Violet", "#6A2DEB"), ("Indigo", "#4A2AD8"), ("Orchid", "#B05AEA"), ("Lilac", "#CDB0FF"), ("Night", "#120B45")]
+press = page_head(("Press kit", "Kit media"), ("Brand assets", "Aset jenama"),
+                  ("Logos, colours, and screenshots of Choutes Project for articles, videos, and community posts.",
+                   "Logo, warna dan tangkapan skrin Choutes Project untuk artikel, video dan hantaran komuniti."),
+                  f'<div class="btn-row"><a class="btn btn-light btn-big" href="assets/press/choutes-project-press-kit.zip" download>{svg(I["download"])}{t("Download everything (ZIP)", "Muat turun semua (ZIP)")}</a>'
+                  f'<a class="btn btn-glass btn-big" href="#guidelines">{t("Brand guidelines", "Garis panduan jenama")}</a></div>') + f"""
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("h2", "Brand marks", "Tanda jenama")}
+      {b("p", "Available in vector (SVG) and raster (PNG) formats.", "Tersedia dalam format vektor (SVG) dan raster (PNG).")}
+    </div>
+    <div class="marks">{"".join(_mark(*m) for m in MARKS)}</div>
+  </div>
+</section>
+<section class="section white">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("h2", "Colours", "Warna")}
+      {b("p", "The violet of the logo, with the colours around it.", "Ungu logo, bersama warna-warna di sekelilingnya.")}
+    </div>
+    <div class="swatches">{"".join(f'<button type="button" class="swatch reveal" data-copy="{hx}" title="Copy {hx}"><span class="chip" style="background:{hx}"></span><strong>{nm}</strong><code>{hx}</code></button>' for nm, hx in COLOURS)}</div>
+    <div class="cards two" style="margin-top:28px">
+      <div class="card reveal"><div class="type-sample" style="font-family:var(--font-display);font-weight:700">Aa</div>{b("h3", "Poppins Bold", "Poppins Bold")}{b("p", 'Headings and the logotype. <a href="https://fonts.google.com/specimen/Poppins">Google Fonts</a>, SIL Open Font License.', 'Tajuk dan logotype. <a href="https://fonts.google.com/specimen/Poppins">Google Fonts</a>, SIL Open Font License.')}</div>
+      <div class="card reveal"><div class="type-sample" style="font-family:var(--font-text);font-weight:500">Aa</div>{b("h3", "Inter", "Inter")}{b("p", 'Text and the apps of Choutes Project. <a href="https://fonts.google.com/specimen/Inter">Google Fonts</a>, SIL Open Font License.', 'Teks dan aplikasi Choutes Project. <a href="https://fonts.google.com/specimen/Inter">Google Fonts</a>, SIL Open Font License.')}</div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">{b("h2", "Screenshots", "Tangkapan skrin")}</div>
+    <div class="gallery">
+      {"".join(f'<figure class="reveal">{shot(n, en)}<figcaption>{t(en, ms)} &middot; <a href="assets/img/{n}.webp" download>{t("Download", "Muat turun")}</a></figcaption></figure>' for n, en, ms in SHOTS)}
+    </div>
+  </div>
+</section>
+<section class="section white" id="guidelines">
+  <div class="wrap">
+    <div class="section-head reveal">{b("h2", "Brand guidelines", "Garis panduan jenama")}</div>
+    <div class="cards two">
+      <div class="card reveal guide do"><div class="tile">{svg(I["check"])}</div>{b("h3", "Please do", "Sila lakukan")}
+        {b("ul", "<li>Use the files of this page as they are.</li><li>Keep the dots of the C and the proportions of the logo.</li><li>Leave space around the logo, at least the width of its dot on every side.</li><li>Write the name as <strong>Choutes Project</strong>.</li>",
+                 "<li>Gunakan fail di halaman ini seperti adanya.</li><li>Kekalkan titik-titik pada C dan perkadaran logo.</li><li>Biarkan ruang di sekeliling logo, sekurang-kurangnya selebar titiknya di setiap sisi.</li><li>Tulis nama sebagai <strong>Choutes Project</strong>.</li>")}
+      </div>
+      <div class="card reveal guide dont"><div class="tile">{svg("M6 6l12 12M18 6L6 18")}</div>{b("h3", "Please do not", "Sila jangan")}
+        {b("ul", "<li>Change the colours, stretch, rotate, or redraw the logo.</li><li>Add shadows, outlines, or other effects.</li><li>Use the logo in the name or logo of your own product.</li><li>Suggest that Choutes Project made, endorses, or sponsors your product.</li>",
+                 "<li>Menukar warna, meregang, memutar atau melukis semula logo.</li><li>Menambah bayang, garis luar atau kesan lain.</li><li>Menggunakan logo dalam nama atau logo produk anda sendiri.</li><li>Membayangkan bahawa Choutes Project membuat, menyokong atau menaja produk anda.</li>")}
+      </div>
+    </div>
+    {b("p", f'The Choutes Project name, its logo, and its stick figure are trademarks of Choutes Project; see the <a href="terms.html#trademarks">Terms of Use</a>. For any other use, write to <a href="mailto:{EMAIL}">{EMAIL}</a>.',
+           f'Nama Choutes Project, logonya dan watak orang lidinya ialah tanda dagangan Choutes Project; lihat <a href="terms.html#trademarks">Terma Penggunaan</a>. Untuk kegunaan lain, tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>.', 'class="muted center" style="margin-top:28px"')}
+  </div>
+</section>"""
+page(OUT, "press.html", "Press Kit", "Kit Media",
+     "Logos, colours, typefaces, and screenshots of Choutes Project for articles, videos, and community posts.", press)
+
+# ================================================================================================
 # Legal pages (texts in legal6.py)
 # ================================================================================================
 exec(compile((HERE / "legal6.py").read_text(encoding="utf-8"), str(HERE / "legal6.py"), "exec"))
@@ -662,7 +765,7 @@ nf = f"""<section class="page-head center" style="min-height: 80svh; display:fle
 page(OUT, "404.html", "Page not found", "Halaman tidak ditemui", "This page does not exist.", nf, noindex=True)
 
 # ---- files for search engines and Cloudflare ----
-pages = ["", "features.html", "download.html", "community.html", "about.html", "donate.html", "terms.html", "privacy.html", "cookies.html"]
+pages = ["", "features.html", "download.html", "community.html", "about.html", "donate.html", "press.html", "terms.html", "privacy.html", "cookies.html"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                  + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>2026-11-14</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")

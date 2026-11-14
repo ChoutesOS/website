@@ -27,7 +27,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.14-35"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.14-36"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -208,6 +208,7 @@ def footer():
         ]),
         col("Project", "Projek", [
             (link("main", "about.html"), "About", "Perihal"),
+            (link("main", "press.html"), "Press kit", "Kit media"),
             (link("main", "terms.html"), "Terms of Use", "Terma Penggunaan"),
             (link("main", "privacy.html"), "Privacy Policy", "Dasar Privasi"),
             (link("main", "cookies.html"), "Cookie Policy", "Dasar Kuki"),

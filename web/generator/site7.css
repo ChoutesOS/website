@@ -600,3 +600,33 @@ html.splash-on body { overflow: hidden; }
 .fail-code { color: var(--faint); white-space: nowrap; }
 .fail-more { margin: 16px 0 0; font-size: .92rem; }
 .check-box .fail-view p { margin-bottom: 20px; }
+
+/* press kit */
+.marks { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.marks .mark { grid-column: span 2; }
+.marks .mark.wide { grid-column: span 3; }
+.mark.wide .mark-art { aspect-ratio: 16 / 7; }
+.mark.wide .mark-art img { max-width: 62%; }
+.mark { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.mark-art { aspect-ratio: 16 / 10; display: grid; place-items: center; padding: 28px; border-bottom: 1px solid var(--line); }
+.mark-art.light { background: #F4F3F8; }
+.mark-art.dark { background: #15131F; }
+.mark-art img { max-width: 78%; max-height: 100%; width: auto; height: auto; }
+.mark-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.mark-body h3 { margin-bottom: 4px; }
+.mark-body p { color: var(--muted); font-size: .92rem; margin: 0 0 14px; }
+.mark-dl { display: flex; gap: 8px; margin-top: auto; }
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.swatch { display: grid; gap: 4px; text-align: left; padding: 10px 10px 14px; border-radius: var(--radius-m); border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; font: inherit; }
+.swatch:hover { border-color: var(--line-strong); }
+.swatch .chip { display: block; height: 72px; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--line); }
+.swatch strong { font-size: .95rem; }
+.swatch code { background: none; padding: 0; color: var(--muted); font-size: .82rem; }
+.swatch.copied code { color: var(--ok); }
+.type-sample { font-size: 3.4rem; line-height: 1; margin-bottom: 14px; color: var(--accent-text); }
+.guide ul { margin: 6px 0 0; padding-left: 1.2em; color: var(--muted); }
+.guide li { margin-bottom: 6px; }
+.guide.do .tile { color: var(--ok); }
+.guide.dont .tile { color: var(--bad); }
+@media (max-width: 980px) { .marks { grid-template-columns: 1fr 1fr; } .marks .mark, .marks .mark.wide { grid-column: auto; } .mark.wide .mark-art { aspect-ratio: 16 / 10; } .swatches { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .marks { grid-template-columns: 1fr; } .marks .mark:last-child { grid-column: auto; } .swatches { grid-template-columns: repeat(2, 1fr); } }
