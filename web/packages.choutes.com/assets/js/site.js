@@ -368,6 +368,49 @@
     })(start);
   }
 
+  // ---- the sound of the surprise: a party popper, a rising sparkle, a bright chord, glitter ----
+  // Made with Web Audio (no sound file). Browsers play sound only after a click on the page, so the
+  // sound is prepared when the visitor answers the question (on download.html) and played at zero.
+  var audio = null;
+  function unlockAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audio) audio = new AC();
+      if (audio.state === "suspended") audio.resume();
+    } catch (e) { audio = null; }
+    return audio;
+  }
+  function partySound() {
+    var ac = audio || unlockAudio();
+    if (!ac || ac.state !== "running") return;
+    var t = ac.currentTime + 0.02;
+    var out = ac.createGain(); out.gain.value = 0.75;
+    var comp = ac.createDynamicsCompressor(); out.connect(comp); comp.connect(ac.destination);
+    // party popper: a short burst of noise, high and quick
+    var len = Math.floor(ac.sampleRate * 0.25), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    var pop = ac.createBufferSource(); pop.buffer = buf;
+    var bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(1800, t); bp.frequency.exponentialRampToValueAtTime(5200, t + 0.12); bp.Q.value = 0.9;
+    var pg = ac.createGain(); pg.gain.setValueAtTime(2.2, t); pg.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+    pop.connect(bp); bp.connect(pg); pg.connect(out); pop.start(t); pop.stop(t + 0.25);
+    function note(freq, at, dur, type, vol) {
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || "sine"; o.frequency.setValueAtTime(freq, at);
+      g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      o.connect(g); g.connect(out); o.start(at); o.stop(at + dur + 0.05);
+    }
+    // rising sparkle (C6 E6 G6 C7 E7)
+    [1046.5, 1318.5, 1568, 2093, 2637].forEach(function (f, n) { note(f, t + 0.1 + n * 0.07, 0.35, "triangle", 0.22); });
+    // bright chord (C5 E5 G5 C6), a bell: the note and a soft octave above
+    [523.25, 659.25, 783.99, 1046.5].forEach(function (f) {
+      note(f, t + 0.48, 1.9, "sine", 0.16); note(f * 2, t + 0.48, 1.1, "sine", 0.05);
+    });
+    // glitter: small random pings while the confetti falls
+    for (var k = 0; k < 14; k++) note(2000 + Math.random() * 2600, t + 0.6 + Math.random() * 1.9, 0.18, "sine", 0.05 + Math.random() * 0.05);
+  }
+
   // ---- is the download link working? (asked through /api/link of choutes.com) ----
   function linkCheck(server) {
     if (!window.fetch) return Promise.resolve({ ok: true, status: 0 });
@@ -413,6 +456,7 @@
         if (!r.ok) { fail(r); return; }
         startBox.classList.add("ready");
         confetti();
+        if (!window.opener) partySound();
         setTimeout(function () {
           step("go", "done");
           startBox.classList.remove("ready");
@@ -508,6 +552,7 @@
   function verified() {
     // Opened now, while the click still counts as the visitor's: the new tab shows the same
     // countdown and then goes to SourceForge by itself.
+    unlockAudio();
     var at = Date.now() + SECONDS * 1000;
     try { tab = window.open("download-start.html?at=" + at + (server >= 0 ? "&s=" + server : "") + (isMs() ? "&lang=ms" : ""), "_blank"); } catch (e) { tab = null; }
     dlg.classList.add("counting");
@@ -515,6 +560,7 @@
     stopCount = countdown(dlg.querySelector(".count-view"), SECONDS, function () {
       checked.then(function (r) {
         if (!r.ok) { failed(r); return; }
+        partySound();
         if (!tab) { try { window.open(target(), "_blank", "noopener"); } catch (e) {} }
         tab = null;
         finish();
