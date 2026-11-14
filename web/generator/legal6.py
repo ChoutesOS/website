@@ -1,7 +1,7 @@
 """The Terms of Use, the Privacy Policy, and the Cookie Policy of Choutes Project (English and Malay).
 Facts they rest on (keep them true when something changes):
 - the websites are static pages on Cloudflare Pages; no analytics, no advertising, no accounts,
-  no forms; the language and theme choices are kept in localStorage ("choutes-lang", "choutes-theme");
+  no forms; the language and theme choices and the closed cookie notice are kept in localStorage ("choutes-lang", "choutes-theme", "choutes-cookie-notice");
 - packages.choutes.com asks GitHub for its list of packages from the Cloudflare server, not from
   the visitor's browser;
 - downloads are served by SourceForge (the Download button) and the other hosts on download.html;
@@ -81,8 +81,8 @@ PRIVACY = [
      "<p>Laman web tidak memuatkan skrip, fon, iklan atau butang media sosial pihak ketiga; semuanya datang daripada laman web itu sendiri. Soalan matematik sebelum muat turun disemak dalam pelayar anda dan tiada apa dihantar.</p>"
      "<p>Halaman packages.choutes.com memaparkan senarai pakej dengan bertanya kepada GitHub dari pelayan Cloudflare, bukan dari pelayar anda, jadi pelayar anda tidak menghubungi GitHub untuknya.</p>"),
     ("storage", "What is stored in your browser", "Apa yang disimpan dalam pelayar anda",
-     "<p>Only two settings are kept in the local storage of your browser: your language (English or Malay) and, if you picked one, your theme (light or dark), so the websites open the same way next time. They never leave your browser. See the <a href=\"cookies.html\">Cookie Policy</a>.</p>",
-     "<p>Hanya dua tetapan disimpan dalam storan tempatan pelayar anda: bahasa anda (Inggeris atau Melayu) dan, jika anda memilihnya, tema anda (cerah atau gelap), supaya laman web dibuka dengan cara yang sama pada kali seterusnya. Ia tidak pernah keluar dari pelayar anda. Lihat <a href=\"cookies.html\">Dasar Kuki</a>.</p>"),
+     "<p>Only three small settings are kept in the local storage of your browser: your language (English or Malay), your theme (light or dark) if you picked one, and that you closed the cookie notice, so the websites open the same way next time. They never leave your browser. See the <a href=\"cookies.html\">Cookie Policy</a>.</p>",
+     "<p>Hanya tiga tetapan kecil disimpan dalam storan tempatan pelayar anda: bahasa anda (Inggeris atau Melayu), tema anda (cerah atau gelap) jika anda memilihnya, dan bahawa anda telah menutup notis kuki, supaya laman web dibuka dengan cara yang sama pada kali seterusnya. Ia tidak pernah keluar dari pelayar anda. Lihat <a href=\"cookies.html\">Dasar Kuki</a>.</p>"),
     ("downloads", "When you download Choutes Project", "Apabila anda memuat turun Choutes Project",
      "<p>The Download button opens SourceForge in a new tab; the other download servers are listed on the download page. These hosts receive your request directly and handle it under their own privacy policies, which each of them links at the bottom of its pages.</p>"
      "<p>Before a download starts, the website checks from the servers of Cloudflare whether the chosen download link still works. That check is a request from Cloudflare to the download host; it carries nothing about you.</p>",
@@ -114,17 +114,19 @@ PRIVACY = [
 
 COOKIES = [
     ("summary", "In short", "Secara ringkas",
-     "<p>The Choutes Project websites set no cookies of their own, and they use no advertising or tracking cookies. They keep two settings in your browser: your language and your theme.</p>",
-     "<p>Laman web Choutes Project tidak menetapkan kuki mereka sendiri, dan tidak menggunakan kuki pengiklanan atau penjejakan. Ia menyimpan dua tetapan dalam pelayar anda: bahasa dan tema anda.</p>"),
+     "<p>The Choutes Project websites set no cookies of their own, and they use no advertising or tracking cookies. They keep three settings in your browser: your language, your theme, and that you closed the cookie notice.</p>",
+     "<p>Laman web Choutes Project tidak menetapkan kuki mereka sendiri, dan tidak menggunakan kuki pengiklanan atau penjejakan. Ia menyimpan tiga tetapan dalam pelayar anda: bahasa, tema anda, dan bahawa anda telah menutup notis kuki.</p>"),
     ("stored", "What is stored", "Apa yang disimpan",
      "<table class=\"data-table\"><thead><tr><th>Name</th><th>Where</th><th>Purpose</th><th>How long</th></tr></thead><tbody>"
      "<tr><td><code>choutes-lang</code></td><td>Local storage of your browser (not a cookie)</td><td>Remembers whether you chose English or Malay</td><td>Until you clear the data of the site</td></tr>"
      "<tr><td><code>choutes-theme</code></td><td>Local storage of your browser (not a cookie), only when you pick light or dark</td><td>Remembers your theme; without it the websites follow the theme of your device</td><td>Until you clear the data of the site</td></tr>"
+     "<tr><td><code>choutes-cookie-notice</code></td><td>Local storage of your browser (not a cookie), after you press Got it</td><td>Remembers that you closed the cookie notice, so it is not shown again</td><td>Until you clear the data of the site</td></tr>"
      "<tr><td><code>__cf_bm</code>, <code>cf_clearance</code></td><td>Cookies of Cloudflare, only when its protection is active</td><td>Tell people and automated traffic apart, and keep the websites safe from attacks; strictly necessary</td><td>30 minutes (<code>__cf_bm</code>) or as set by Cloudflare</td></tr>"
      "</tbody></table>",
      "<table class=\"data-table\"><thead><tr><th>Nama</th><th>Di mana</th><th>Tujuan</th><th>Berapa lama</th></tr></thead><tbody>"
      "<tr><td><code>choutes-lang</code></td><td>Storan tempatan pelayar anda (bukan kuki)</td><td>Mengingati sama ada anda memilih bahasa Inggeris atau Melayu</td><td>Sehingga anda mengosongkan data laman</td></tr>"
      "<tr><td><code>choutes-theme</code></td><td>Storan tempatan pelayar anda (bukan kuki), hanya apabila anda memilih cerah atau gelap</td><td>Mengingati tema anda; tanpanya laman web mengikut tema peranti anda</td><td>Sehingga anda mengosongkan data laman</td></tr>"
+     "<tr><td><code>choutes-cookie-notice</code></td><td>Storan tempatan pelayar anda (bukan kuki), selepas anda menekan Faham</td><td>Mengingati bahawa anda telah menutup notis kuki, supaya ia tidak dipaparkan lagi</td><td>Sehingga anda mengosongkan data laman</td></tr>"
      "<tr><td><code>__cf_bm</code>, <code>cf_clearance</code></td><td>Kuki Cloudflare, hanya apabila perlindungannya aktif</td><td>Membezakan manusia daripada trafik automatik, dan melindungi laman web daripada serangan; benar-benar perlu</td><td>30 minit (<code>__cf_bm</code>) atau seperti ditetapkan oleh Cloudflare</td></tr>"
      "</tbody></table>"),
     ("thirdparty", "Other websites", "Laman web lain",

@@ -809,3 +809,18 @@ a.bento-tile:hover { transform: translateY(-3px); }
 @property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes spin { to { --spin: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .cta::after { animation: none; } .look-shots .shot img { transition: none; } }
+
+/* the cookie notice */
+.cookie-note {
+  position: fixed; left: 16px; bottom: 16px; z-index: 250; width: min(440px, calc(100% - 32px));
+  display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; align-items: start; padding: 16px 18px;
+  background: var(--raised); color: var(--text); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow-l);
+  opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .35s ease, transform .4s var(--ease);
+}
+.cookie-note.show { opacity: 1; transform: none; pointer-events: auto; }
+.cookie-note > svg { width: 26px; height: 26px; color: var(--accent-text); margin-top: 2px; }
+.cookie-note p { margin: 0; font-size: .88rem; line-height: 1.5; color: var(--muted); }
+.cookie-note a { white-space: nowrap; }
+.cookie-note .btn { grid-column: 2; justify-self: start; }
+@media (max-width: 520px) { .cookie-note { left: 12px; right: 12px; bottom: 12px; width: auto; } .cookie-note .btn { grid-column: 1 / -1; justify-self: stretch; } }
+@media (prefers-reduced-motion: reduce) { .cookie-note { transition: none; } }

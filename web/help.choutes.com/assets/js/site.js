@@ -242,6 +242,29 @@
     });
   });
 
+  // ---- the cookie notice: shown until "Got it" is pressed (remembered in this browser) ----
+  (function () {
+    if (!document.querySelector("[data-header]") || stored("choutes-cookie-notice") === "ok") return;
+    var main = /(^|\.)choutes\.com$/.test(location.hostname) && location.hostname !== "choutes.com" ? "https://choutes.com/" : "";
+    var bar = document.createElement("div");
+    bar.className = "cookie-note";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Cookies");
+    bar.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5A9 9 0 1111.5 3a3 3 0 003.5 3.5 3 3 0 003.5 3.5 3 3 0 002.5 2.5z"/><path d="M8.5 9h.01M15.5 14.5h.01M9 15h.01M12 12h.01"/></svg>' +
+      '<p><span lang="en">This website uses only the cookies and browser storage it needs to work: your language and theme, and the protection of Cloudflare. No tracking, no ads. </span>' +
+      '<span lang="ms">Laman web ini hanya menggunakan kuki dan storan pelayar yang diperlukan untuk berfungsi: bahasa dan tema anda, serta perlindungan Cloudflare. Tiada penjejakan, tiada iklan. </span>' +
+      '<a href="' + main + 'cookies.html"><span lang="en">Cookie Policy</span><span lang="ms">Dasar Kuki</span></a></p>' +
+      '<button type="button" class="btn btn-light btn-small"><span lang="en">Got it</span><span lang="ms">Faham</span></button>';
+    document.body.appendChild(bar);
+    setTimeout(function () { bar.classList.add("show"); }, 900);
+    bar.querySelector("button").addEventListener("click", function () {
+      store("choutes-cookie-notice", "ok");
+      bar.classList.remove("show");
+      setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 400);
+    });
+  })();
+
   // ---- copy buttons ----
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-copy]");
