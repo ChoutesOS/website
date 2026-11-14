@@ -128,6 +128,70 @@
     requestAnimationFrame(tick);
   });
 
+  // ---- the window on the home page: drag it, minimise, maximise, close; after 5 seconds without
+  //      a touch it goes back to its place by itself ----
+  document.querySelectorAll("[data-win]").forEach(function (win) {
+    var bar = win.querySelector(".window-bar"), home = win.parentNode;
+    var dx = 0, dy = 0, mode = "normal", drag = null, idle = null, IDLE = 5000;
+    function place() {
+      var t = "";
+      if (mode === "max") {
+        // Fills the browser window, measured from its own place on the page.
+        var r = home.getBoundingClientRect(), w = win.offsetWidth, h = win.offsetHeight;
+        var s = Math.min((window.innerWidth - 24) / w, (window.innerHeight - 24) / h);
+        var tx = window.innerWidth / 2 - (r.left + w / 2), ty = window.innerHeight / 2 - (r.top + h / 2);
+        t = "translate(" + tx + "px," + ty + "px) scale(" + s.toFixed(3) + ")";
+      } else if (mode === "min") {
+        t = "translate(" + dx + "px," + (dy + win.offsetHeight * 0.6) + "px) scale(.15)";
+      } else if (mode === "closed") {
+        t = "translate(" + dx + "px," + dy + "px) scale(.92)";
+      } else if (dx || dy) {
+        t = "translate(" + dx + "px," + dy + "px)";
+      }
+      win.style.transform = t;
+      win.classList.toggle("is-max", mode === "max");
+      win.classList.toggle("is-min", mode === "min");
+      win.classList.toggle("is-closed", mode === "closed");
+      win.classList.toggle("floating", mode !== "normal" || !!(dx || dy));
+    }
+    function wait() {
+      clearTimeout(idle);
+      if (mode === "normal" && !dx && !dy) return;
+      idle = setTimeout(function () { mode = "normal"; dx = 0; dy = 0; place(); }, IDLE);
+    }
+    function set(m) { mode = mode === m ? "normal" : m; place(); wait(); }
+    win.querySelector("[data-win-min]").addEventListener("click", function () { set("min"); });
+    win.querySelector("[data-win-max]").addEventListener("click", function () { set("max"); });
+    win.querySelector("[data-win-close]").addEventListener("click", function () { set("closed"); });
+    bar.addEventListener("dblclick", function (e) { if (!e.target.closest("button")) set("max"); });
+    bar.addEventListener("pointerdown", function (e) {
+      if (e.button > 0 || e.target.closest("button") || mode !== "normal") return;
+      drag = { x: e.clientX - dx, y: e.clientY - dy, id: e.pointerId };
+      bar.setPointerCapture(e.pointerId);
+      win.classList.add("dragging");
+      clearTimeout(idle);
+    });
+    bar.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      // It can move anywhere, but never further than the browser window.
+      var r = home.getBoundingClientRect();
+      dx = Math.max(-r.right + 80, Math.min(window.innerWidth - r.left - 80, e.clientX - drag.x));
+      dy = Math.max(-r.top, Math.min(window.innerHeight - r.top - 40, e.clientY - drag.y));
+      place();
+    });
+    function end(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      drag = null;
+      win.classList.remove("dragging");
+      wait();
+    }
+    bar.addEventListener("pointerup", end);
+    bar.addEventListener("pointercancel", end);
+    win.addEventListener("pointermove", function () { if (!drag && mode !== "normal") wait(); });
+    window.addEventListener("scroll", function () { if (mode === "max") place(); }, { passive: true });
+    window.addEventListener("resize", function () { if (mode === "max") place(); });
+  });
+
   // ---- copy buttons ----
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-copy]");
