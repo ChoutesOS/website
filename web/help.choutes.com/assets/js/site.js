@@ -349,20 +349,28 @@
     try { list = JSON.parse(startBox.getAttribute("data-servers") || "[]"); } catch (e) {}
     var pick = parseInt((location.search.match(/[?&]s=(\d+)/) || [])[1], 10);
     if (pick >= 0 && pick < list.length) url = list[pick];
-    var nowLink = startBox.querySelector("[data-start-now]");
-    if (nowLink) nowLink.setAttribute("href", url);
+    var again = startBox.querySelector("[data-start-again]");
+    if (again) again.setAttribute("href", url);
+    var step = function (name, state) {
+      var li = startBox.querySelector('[data-step="' + name + '"]');
+      if (li) { li.classList.remove("active"); li.classList.add(state); }
+    };
+    step("link", "active");
     var at = parseInt((location.search.match(/[?&]at=(\d+)/) || [])[1], 10);
     var left = at ? Math.min(SECONDS, Math.max(0.2, (at - Date.now()) / 1000)) : SECONDS;
     var result = linkCheck(pick >= 0 && pick < list.length ? pick : -1), failed = false;
     var fail = function (r) { failed = true; showFailure(startBox, r, url); startBox.classList.add("failed"); };
-    result.then(function (r) { if (!r.ok) { stop(); fail(r); } });
-    var go = function () { result.then(function (r) { if (r.ok) location.replace(url); else fail(r); }); };
+    result.then(function (r) { if (!r.ok) { stop(); fail(r); } else step("link", "done"); });
+    // The download starts only when the count reaches zero; after that, a link to start it again.
+    var go = function () {
+      result.then(function (r) {
+        if (!r.ok) { fail(r); return; }
+        step("go", "done");
+        startBox.classList.add("started");
+        location.href = url;
+      });
+    };
     var stop = countdown(startBox, left, go);
-    var now = startBox.querySelector("[data-start-now]");
-    if (now) now.addEventListener("click", function (e) {
-      e.preventDefault(); stop();
-      result.then(function (r) { if (r.ok) location.href = url; else fail(r); });
-    });
     return;
   }
 
@@ -461,8 +469,8 @@
         finish();
       });
     });
-    var now = document.getElementById("count-now");
-    if (now) now.focus();
+    var cancel = dlg.querySelector(".count-view [data-close]");
+    if (cancel) cancel.focus();
   }
   opts.addEventListener("click", function (e) {
     var bt = e.target.closest("button[data-answer]");
@@ -486,16 +494,6 @@
     });
   });
   document.getElementById("check-new").addEventListener("click", function () { newQuestion(); msg.textContent = ""; });
-  document.getElementById("count-now").addEventListener("click", function () {
-    if (stopCount) { stopCount(); stopCount = null; }
-    checked.then(function (r) { if (r.ok) startNow(); else failed(r); });
-  });
-  function startNow() {
-    if (tab) { try { tab.location.href = target(); } catch (e) { window.open(target(), "_blank", "noopener"); } }
-    else { window.open(target(), "_blank", "noopener"); }
-    tab = null;
-    finish();
-  }
   dlg.querySelectorAll("[data-other]").forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();

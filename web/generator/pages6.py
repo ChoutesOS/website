@@ -547,7 +547,6 @@ download = f"""<section class="page-head" data-download>
       {b("h2", "Your download is starting", "Muat turun anda akan bermula")}
       {b("p", "It opens in a new tab when the count reaches zero.", "Ia dibuka dalam tab baharu apabila kiraan sampai ke sifar.", 'class="count-note"')}
       <div class="btn-row" style="justify-content:center">
-        <button class="btn btn-light" type="button" id="count-now">{svg(I["download"])}{t("Start now", "Mulakan sekarang")}</button>
         <button class="btn btn-ghost" type="button" data-close>{t("Cancel", "Batal")}</button>
       </div>
     </div>
@@ -564,19 +563,34 @@ page(OUT, "download.html", "Download", "Muat turun",
 start = f"""<section class="start-page">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="start-card" data-start data-url="{REL['download']}" data-servers='{json.dumps([s["url"] for s in REL["servers"]])}'>
-    <img class="mark" src="assets/img/icon.svg" width="60" height="60" alt="Choutes Project">
     <div class="ok-view">
-    <span class="ok-mark">{svg(I["check"])}{t("Verified", "Disahkan")}</span>
-    {b("h1", "Your download is starting", "Muat turun anda akan bermula")}
-    {b("p", f"Choutes Project {VERSION} &middot; {SIZE}", f"Choutes Project {VERSION} &middot; {SIZE}")}
-    <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg><div class="num"><div class="digits" data-digits></div></div></div>
-    <div class="btn-row">
-      <a class="btn btn-light" href="{REL['download']}" data-start-now>{svg(I["download"])}{t("Download now", "Muat turun sekarang")}</a>
-      <a class="btn btn-glass" href="download.html#servers">{svg(I["server"])}{t("Other servers", "Pelayan lain")}</a>
-    </div>
+      <div class="start-head">
+        <img src="assets/img/icon.svg" width="44" height="44" alt="">
+        <div class="start-id"><strong>Choutes Project {VERSION}</strong><span>{SIZE} &middot; {t("64-bit installation image", "Imej pemasangan 64-bit")}</span></div>
+      </div>
+      <div class="start-main" aria-live="polite">
+        <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg><div class="num"><div class="digits" data-digits></div></div></div>
+        <div class="start-done" aria-hidden="true">{svg(I["download"])}</div>
+        <h1 class="wait-only">{t("Preparing your download", "Menyediakan muat turun anda")}</h1>
+        <h1 class="done-only">{t("Your download has started", "Muat turun anda telah bermula")}</h1>
+        {b("p", "Please wait. The download starts by itself in this tab.", "Sila tunggu. Muat turun bermula sendiri dalam tab ini.", 'class="wait-only"')}
+        <p class="done-only">{t("Nothing happened?", "Tiada apa-apa berlaku?")} <a href="{REL['download']}" data-start-again>{t("Start the download again", "Mulakan muat turun semula")}</a></p>
+      </div>
+      <ol class="start-steps">
+        <li class="done">{svg(I["check"])}{t("Verified", "Disahkan")}</li>
+        <li data-step="link">{svg(I["check"])}{t("Link checked", "Pautan disemak")}</li>
+        <li data-step="go">{svg(I["check"])}{t("Started", "Dimulakan")}</li>
+      </ol>
+      <div class="start-next">
+        {b("h2", "Next steps", "Langkah seterusnya")}
+        <a href="{HELP}download.html#check"><span class="ico">{svg(I["shield"])}</span><span>{b("strong", "Check the download", "Semak muat turun")}{b("small", "Compare the SHA-256 checksum", "Bandingkan checksum SHA-256")}</span>{svg(I["arrow"])}</a>
+        <a href="{HELP}usb.html"><span class="ico">{svg(I["usb"])}</span><span>{b("strong", "Create a USB drive", "Cipta pemacu USB")}{b("small", "With balenaEtcher, Rufus, or Ventoy", "Dengan balenaEtcher, Rufus atau Ventoy")}</span>{svg(I["arrow"])}</a>
+        <a href="{HELP}installation.html"><span class="ico">{svg(I["guide"])}</span><span>{b("strong", "Install Choutes Project", "Pasang Choutes Project")}{b("small", "Step by step through the installer", "Langkah demi langkah melalui pemasang")}</span>{svg(I["arrow"])}</a>
+      </div>
     </div>
     {FAIL_VIEW}
   </div>
+  <p class="start-foot"><a href="download.html#servers">{t("Other servers", "Pelayan lain")}</a><span aria-hidden="true">&middot;</span><a href="index.html">choutes.com</a></p>
 </section>"""
 page(OUT, "download-start.html", "Starting your download", "Memulakan muat turun",
      f"Your download of Choutes Project {VERSION} is starting.", start, noindex=True, bare=True)
