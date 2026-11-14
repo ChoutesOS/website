@@ -86,6 +86,13 @@ page("usb", "start", "Create a USB installation drive", "Cipta pemacu USB pemasa
              ("Start", "Start", "Press START.", "Tekan START."),
              ("DD Image mode", "DD Image mode", "When Rufus asks how to write the image, choose <strong>Write in DD Image mode</strong>. The ISO mode does not start Choutes Project.",
               "Apabila Rufus bertanya cara menulis imej, pilih <strong>Write in DD Image mode</strong>. Mod ISO tidak dapat memulakan Choutes Project."))
+     + H2("ventoy", "Ventoy", "Ventoy")
+     + P("A Ventoy drive can hold the Choutes Project image as a normal file. On UEFI computers, the default <strong>Boot in normal mode</strong> may stop before the installer starts: the boot logo stays on the screen, and " + KBD("Esc") + " shows a prompt <code>[rootfs ~]#</code> with the message <code>sh: can't access tty</code>.",
+         "Pemacu Ventoy boleh menyimpan imej Choutes Project sebagai fail biasa. Pada komputer UEFI, pilihan lalai <strong>Boot in normal mode</strong> mungkin berhenti sebelum pemasang bermula: logo but kekal di skrin, dan " + KBD("Esc") + " menunjukkan gesaan <code>[rootfs ~]#</code> dengan mesej <code>sh: can't access tty</code>.")
+     + STEPS(("Choose grub2 mode", "Pilih mod grub2", "In the Ventoy menu, choose the Choutes Project image, then <strong>Boot in grub2 mode</strong> instead of normal mode.",
+              "Dalam menu Ventoy, pilih imej Choutes Project, kemudian <strong>Boot in grub2 mode</strong> dan bukan normal mode."),
+             ("Still stops?", "Masih berhenti?", "Write the image to the drive with balenaEtcher, or with Rufus in DD Image mode (above). The installer then starts on every computer that can start from USB.",
+              "Tulis imej ke pemacu dengan balenaEtcher, atau dengan Rufus dalam DD Image mode (di atas). Pemasang kemudian bermula pada setiap komputer yang boleh dimulakan daripada USB."))
      + H2("linux", "Linux", "Linux")
      + P("In GNOME Disks, choose the USB drive, open the menu of the drive (the three dots), choose <strong>Restore Disk Image</strong>, and choose the image. In a terminal, find the drive with <code>lsblk</code> (for example <code>/dev/sdb</code>) and write the image to the whole drive, not to a partition such as <code>/dev/sdb1</code>:",
          "Dalam GNOME Disks, pilih pemacu USB, buka menu pemacu (tiga titik), pilih <strong>Restore Disk Image</strong> dan pilih imej. Dalam terminal, cari pemacu dengan <code>lsblk</code> (contohnya <code>/dev/sdb</code>) dan tulis imej ke seluruh pemacu, bukan ke partisyen seperti <code>/dev/sdb1</code>:")
@@ -97,7 +104,7 @@ page("usb", "start", "Create a USB installation drive", "Cipta pemacu USB pemasa
      + H2("reuse", "Use the drive normally again", "Gunakan pemacu seperti biasa semula")
      + P("After the installation, the USB drive keeps the Choutes Project image. To use it for files again, format it, for example with GNOME Disks (Format Disk, then create a partition) or with Windows Disk Management.",
          "Selepas pemasangan, pemacu USB masih mengandungi imej Choutes Project. Untuk menggunakannya bagi fail semula, format pemacu, contohnya dengan GNOME Disks (Format Disk, kemudian cipta partisyen) atau Windows Disk Management."),
-     "usb flash drive etcher rufus dd image mode gnome disks write lsblk hybrid format")
+     "usb flash drive etcher rufus dd image mode gnome disks write lsblk hybrid format ventoy grub2 mode normal mode rootfs can't access tty")
 
 page("before-installing", "start", "Before you install", "Sebelum memasang",
      "Back up your files and prepare the firmware and, for dual boot, Windows.",
@@ -111,6 +118,8 @@ page("before-installing", "start", "Before you install", "Sebelum memasang",
      + UL(("<strong>Secure Boot</strong>: turn it off. Choutes Project does not start with Secure Boot turned on.", "<strong>Secure Boot</strong>: matikan. Choutes Project tidak boleh dimulakan dengan Secure Boot dihidupkan."),
           ("<strong>Boot mode</strong>: keep UEFI if the computer has it. Install in the same mode as the other system for dual boot (UEFI with UEFI).", "<strong>Mod but</strong>: kekalkan UEFI jika komputer mempunyainya. Pasang dalam mod yang sama dengan sistem lain untuk dwi-but (UEFI dengan UEFI)."),
           ("<strong>SATA mode</strong>: if the installer finds no disk, change Intel RST, RAID, or Optane to <strong>AHCI</strong>. Windows needs preparation for this change; ask on Discord first if Windows is installed.", "<strong>Mod SATA</strong>: jika pemasang tidak menjumpai cakera, tukar Intel RST, RAID atau Optane kepada <strong>AHCI</strong>. Windows memerlukan persediaan untuk perubahan ini; tanya di Discord dahulu jika Windows dipasang."))
+     + NOTE("info", "Older UEFI computers (around 2011 to 2013): if the boot logo stays on the screen, see " + A("troubleshooting.html#logo-stays", "Troubleshooting", "Penyelesaian masalah") + ". With Ventoy, choose Boot in grub2 mode; see " + A("usb.html#ventoy", "Ventoy", "Ventoy") + ".",
+            "Komputer UEFI lama (sekitar 2011 hingga 2013): jika logo but kekal di skrin, lihat " + A("troubleshooting.html#logo-stays", "Troubleshooting", "Penyelesaian masalah") + ". Dengan Ventoy, pilih Boot in grub2 mode; lihat " + A("usb.html#ventoy", "Ventoy", "Ventoy") + ".")
      + H2("windows", "With Windows on the same computer", "Dengan Windows pada komputer yang sama")
      + STEPS(("Turn off Fast Startup", "Matikan Fast Startup", "Control Panel &gt; Power Options &gt; Choose what the power buttons do &gt; Change settings that are currently unavailable, then clear Turn on fast startup. Otherwise Windows leaves its disk locked, and its time and files can be wrong after switching systems.",
               "Control Panel &gt; Power Options &gt; Choose what the power buttons do &gt; Change settings that are currently unavailable, kemudian kosongkan Turn on fast startup. Jika tidak, Windows membiarkan cakeranya terkunci, dan masa serta failnya boleh menjadi salah selepas bertukar sistem."),

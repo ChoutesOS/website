@@ -23,6 +23,27 @@
       el.setAttribute("placeholder", el.getAttribute("data-placeholder-" + lang));
     });
     if (remember) store("choutes-lang", lang);
+    labelTables();
+  }
+  // On phones a table is shown as cards: every cell gets the heading of its column.
+  function labelTables() {
+    document.querySelectorAll("table.req").forEach(function (table) {
+      var lang = root.getAttribute("lang") === "ms" ? "ms" : "en";
+      var heads = [].map.call(table.querySelectorAll("thead th"), function (th) {
+        var own = th.querySelector('[lang="' + lang + '"]');
+        return (own || th).textContent.trim();
+      });
+      table.querySelectorAll("tbody tr").forEach(function (tr) {
+        [].forEach.call(tr.children, function (cell, i) {
+          if (cell.tagName === "TD" && heads[i]) cell.setAttribute("data-label", heads[i]);
+        });
+      });
+    });
+  }
+  if ("MutationObserver" in window) {
+    new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) if (list[i].target.closest && list[i].target.closest("table.req")) { labelTables(); return; }
+    }).observe(document.documentElement, { childList: true, subtree: true });
   }
   var asked = (location.search.match(/[?&]lang=(en|ms)\b/) || [])[1];
   setLang(asked || stored("choutes-lang") || "en", !!asked);

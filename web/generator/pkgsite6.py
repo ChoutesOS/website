@@ -127,7 +127,14 @@ write("404.html", "Page not found", "Halaman tidak ditemui", "This page does not
 .pk-grid p code { overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   .pk-grid { grid-template-columns: 1fr; }
-  .pk-status { flex-direction: column; align-items: flex-start; }
+  /* the stick figure stands beside the heading, not alone above it */
+  .pk-status { display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; align-items: center; }
+  .pk-status > div { display: contents; }
+  .pk-status .pk-mascot { width: 52px; grid-row: 1; }
+  .pk-status h2 { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.5rem; }
+  .pk-status > div > :not(h2) { grid-column: 1 / -1; }
+  .pk-status > div > p:first-of-type, .pk-status > p { margin-top: 14px; }
+  .pk-status > p { grid-column: 2; margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .pk-status .pk-mascot { animation: none; } }
 """, encoding="utf-8")

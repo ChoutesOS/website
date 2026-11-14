@@ -679,6 +679,14 @@ def _mark(n, en, ms, uen, ums, bg):
   </div>
 </article>"""
 
+
+def use_tile(kind, how, n, en, ms, bg):
+    extra = '<span class="mini-mark"><img src="assets/press/choutes-logomark.svg" alt=""><b>MyApp</b></span>' if bg == "mix" else ""
+    art = "" if bg == "mix" else f'<img class="u-{how or "plain"}" src="assets/press/{n}.svg" alt="" loading="lazy">'
+    badge = svg(I["check"]) if kind == "ok" else svg("M6 6l12 12M18 6L6 18")
+    return f"""<figure class="use {kind} reveal"><div class="use-art {bg}">{'<span class="clear-box">' + art + '</span>' if how == "clear" else art}{extra}</div>
+  <figcaption><span class="use-badge">{badge}</span>{t(en, ms)}</figcaption></figure>"""
+
 COLOURS = [("Violet", "#6A2DEB"), ("Indigo", "#4A2AD8"), ("Orchid", "#B05AEA"), ("Lilac", "#CDB0FF"), ("Night", "#120B45")]
 press = page_head(("Press kit", "Kit media"), ("Brand assets", "Aset jenama"),
                   ("Logos, colours, and screenshots of Choutes Project for articles, videos, and community posts.",
@@ -717,19 +725,32 @@ press = page_head(("Press kit", "Kit media"), ("Brand assets", "Aset jenama"),
 </section>
 <section class="section white" id="guidelines">
   <div class="wrap">
-    <div class="section-head reveal">{b("h2", "Brand guidelines", "Garis panduan jenama")}</div>
-    <div class="cards two">
-      <div class="card reveal guide do"><div class="tile">{svg(I["check"])}</div>{b("h3", "Please do", "Sila lakukan")}
-        {b("ul", "<li>Use the files of this page as they are.</li><li>Keep the dots of the C and the proportions of the logo.</li><li>Leave space around the logo, at least the width of its dot on every side.</li><li>Write the name as <strong>Choutes Project</strong>.</li>",
-                 "<li>Gunakan fail di halaman ini seperti adanya.</li><li>Kekalkan titik-titik pada C dan perkadaran logo.</li><li>Biarkan ruang di sekeliling logo, sekurang-kurangnya selebar titiknya di setiap sisi.</li><li>Tulis nama sebagai <strong>Choutes Project</strong>.</li>")}
-      </div>
-      <div class="card reveal guide dont"><div class="tile">{svg("M6 6l12 12M18 6L6 18")}</div>{b("h3", "Please do not", "Sila jangan")}
-        {b("ul", "<li>Change the colours, stretch, rotate, or redraw the logo.</li><li>Add shadows, outlines, or other effects.</li><li>Use the logo in the name or logo of your own product.</li><li>Suggest that Choutes Project made, endorses, or sponsors your product.</li>",
-                 "<li>Menukar warna, meregang, memutar atau melukis semula logo.</li><li>Menambah bayang, garis luar atau kesan lain.</li><li>Menggunakan logo dalam nama atau logo produk anda sendiri.</li><li>Membayangkan bahawa Choutes Project membuat, menyokong atau menaja produk anda.</li>")}
-      </div>
+    <div class="section-head reveal">
+      {b("h2", "Using the logo", "Menggunakan logo")}
+      {b("p", "A few simple rules keep the logo recognisable wherever it appears.", "Beberapa peraturan mudah memastikan logo mudah dikenali di mana sahaja ia muncul.")}
+    </div>
+    <h3 class="use-title ok reveal">{svg(I["check"])}{t("Do", "Lakukan")}</h3>
+    <div class="use-grid do">
+      {use_tile("ok", "clear", "choutes-logomark", "Leave space around it", "Biarkan ruang di sekelilingnya", "light")}
+      {use_tile("ok", "", "choutes-logotype-dark", "Dark logo on light backgrounds", "Logo gelap pada latar cerah", "light")}
+      {use_tile("ok", "", "choutes-logotype-white", "White logo on dark backgrounds", "Logo putih pada latar gelap", "dark")}
+      {use_tile("ok", "", "choutes-logomark-white", "White logomark on colour", "Logomark putih pada warna", "violet")}
+    </div>
+    <h3 class="use-title bad reveal">{svg("M6 6l12 12M18 6L6 18")}{t("Don't", "Jangan")}</h3>
+    <div class="use-grid dont">
+      {use_tile("bad", "stretch", "choutes-logomark", "Stretch or squeeze it", "Meregang atau memampatkannya", "light")}
+      {use_tile("bad", "recolour", "choutes-logomark", "Change its colours", "Menukar warnanya", "light")}
+      {use_tile("bad", "rotate", "choutes-logotype-dark", "Rotate or tilt it", "Memutar atau mencondongkannya", "light")}
+      {use_tile("bad", "effects", "choutes-logomark", "Add shadows or effects", "Menambah bayang atau kesan", "light")}
+      {use_tile("bad", "contrast", "choutes-logotype-dark", "Put it on a background it disappears in", "Meletakkannya pada latar yang menenggelamkannya", "dark")}
+      {use_tile("bad", "", "choutes-logomark", "Use it in the name or logo of your product", "Menggunakannya dalam nama atau logo produk anda", "mix")}
+    </div>
+    <div class="name-rule reveal">
+      <div>{b("h3", "The name", "Nama")}{b("p", "Write <strong>Choutes Project</strong>: two words, with a capital C and P. Do not suggest that Choutes Project made, endorses, or sponsors your product.", "Tulis <strong>Choutes Project</strong>: dua perkataan, dengan huruf besar C dan P. Jangan membayangkan bahawa Choutes Project membuat, menyokong atau menaja produk anda.")}</div>
+      <div class="name-sample">Choutes Project</div>
     </div>
     {b("p", f'The Choutes Project name, its logo, and its stick figure are trademarks of Choutes Project; see the <a href="terms.html#trademarks">Terms of Use</a>. For any other use, write to <a href="mailto:{EMAIL}">{EMAIL}</a>.',
-           f'Nama Choutes Project, logonya dan watak orang lidinya ialah tanda dagangan Choutes Project; lihat <a href="terms.html#trademarks">Terma Penggunaan</a>. Untuk kegunaan lain, tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>.', 'class="muted center" style="margin-top:28px"')}
+           f'Nama Choutes Project, logonya dan watak orang lidinya ialah tanda dagangan Choutes Project; lihat <a href="terms.html#trademarks">Terma Penggunaan</a>. Untuk kegunaan lain, tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>.', 'class="muted center" style="margin-top:28px;font-size:.92rem"')}
   </div>
 </section>"""
 page(OUT, "press.html", "Press Kit", "Kit Media",
