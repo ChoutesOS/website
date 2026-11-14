@@ -135,13 +135,12 @@ def write(filename, title_en, title_ms, description, eyebrow, h1_en, h1_ms, lead
     url = WIKI_URL + ("" if filename == "index.html" else filename)
     eb = b("p", eyebrow[0], eyebrow[1], 'class="hero-eyebrow"') if eyebrow else ""
     doc = f"""<!doctype html>
-<html lang="en" data-title-en="{full_en}" data-title-ms="{full_ms}">
+<html lang="en" data-theme="dark" data-theme-pref="system" data-title-en="{full_en}" data-title-ms="{full_ms}">
 <head>
 <meta charset="utf-8">
 {'<base href="/">' + chr(10) if filename == "404.html" else ""}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full_en}</title>
 <meta name="description" content="{html.escape(description)}">
-<meta name="theme-color" content="#140E33">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Choutes Project Help Center">
@@ -157,20 +156,12 @@ def write(filename, title_en, title_ms, description, eyebrow, h1_en, h1_ms, lead
 <link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={WIKI_V}">
 <link rel="stylesheet" href="assets/css/wiki.css?v={WIKI_V}">
-<script>
-  try {{
-    var l = localStorage.getItem("choutes-lang");
-    var q = location.search.match(/[?&]lang=(en|ms)\\b/);
-    if (q) l = q[1];
-    if (l === "ms") document.documentElement.lang = "ms";
-  }} catch (e) {{}}
-</script>
-{SPLASH_HEAD}</head>
+{HEAD_SCRIPT}{SPLASH_HEAD}</head>
 <body>
 {SPLASH_BODY}{HEADER}
 <main id="main">
-<section class="night page-head wiki-head">
-  {MESH}
+<section class="page-head wiki-head">
+  {MESH}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     {eb}
     {b("h1", h1_en, h1_ms)}

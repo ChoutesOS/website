@@ -1,34 +1,42 @@
 <!doctype html>
-<html lang="en" data-title-en="Cookie Policy | Choutes Project" data-title-ms="Dasar Kuki | Choutes Project">
+<html lang="en" data-theme="dark" data-theme-pref="system" data-title-en="Cookie Policy | Choutes Project" data-title-ms="Dasar Kuki | Choutes Project">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cookie Policy | Choutes Project</title>
 <meta name="description" content="The cookies and browser storage of the Choutes Project websites.">
-<meta name="theme-color" content="#140E33">
+
 <link rel="canonical" href="https://choutes.com/cookies.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Choutes Project">
 <meta property="og:title" content="Cookie Policy | Choutes Project">
 <meta property="og:description" content="The cookies and browser storage of the Choutes Project websites.">
 <meta property="og:url" content="https://choutes.com/cookies.html">
-<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.14-20">
+<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.14-30">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.14-20">
+<meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.14-30">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=2026.11.14-20">
+<link rel="stylesheet" href="assets/css/site.css?v=2026.11.14-30">
+<meta name="theme-color" content="#08080C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <script>
-  try {
-    var l = localStorage.getItem("choutes-lang"), q = location.search.match(/[?&]lang=(en|ms)\b/);
+  (function () {
+    var d = document.documentElement, l = null, p = null;
+    try { l = localStorage.getItem("choutes-lang"); p = localStorage.getItem("choutes-theme"); } catch (e) {}
+    var q = location.search.match(/[?&]lang=(en|ms)\b/);
     if (q) l = q[1];
-    if (l === "ms") document.documentElement.lang = "ms";
-  } catch (e) {}
+    if (l === "ms") d.lang = "ms";
+    if (p !== "light" && p !== "dark") p = "system";
+    var light = p === "light" || (p === "system" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
+    d.setAttribute("data-theme", light ? "light" : "dark");
+    d.setAttribute("data-theme-pref", p);
+  })();
 </script>
 <script>
   // Loading screen: when a visitor arrives from outside or loads the page again (not between pages).
@@ -49,26 +57,34 @@
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="ms">Langkau ke kandungan</span></a>
 <header class="site-header" data-header>
   <div class="wrap bar">
-    <a class="brand" href="./" aria-label="Choutes Project">
-      <img src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project">
-    </a>
+    <a class="brand" href="./" aria-label="Choutes Project"><img class="logo-dark" src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project"><img class="logo-light" src="assets/img/logo-dark.png" width="149" height="44" alt="Choutes Project"></a>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a class="nav-link" href="features.html"><span lang="en">Features</span><span lang="ms">Ciri</span></a><a class="nav-link" href="download.html"><span lang="en">Download</span><span lang="ms">Muat turun</span></a><a class="nav-link" href="community.html"><span lang="en">Community</span><span lang="ms">Komuniti</span></a><a class="nav-link" href="https://help.choutes.com/"><span lang="en">Help Center</span><span lang="ms">Pusat Bantuan</span></a><a class="nav-link" href="about.html"><span lang="en">About</span><span lang="ms">Perihal</span></a>
-      <a class="nav-link nav-only-mobile" href="donate.html"><span lang="en">Donate</span><span lang="ms">Derma</span></a>
+      <a class="nav-link" href="features.html"><span lang="en">Features</span><span lang="ms">Ciri</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nav-link" href="download.html"><span lang="en">Download</span><span lang="ms">Muat turun</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nav-link" href="community.html"><span lang="en">Community</span><span lang="ms">Komuniti</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nav-link" href="https://help.choutes.com/"><span lang="en">Help Center</span><span lang="ms">Pusat Bantuan</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nav-link" href="about.html"><span lang="en">About</span><span lang="ms">Perihal</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nav-link nav-only-mobile" href="donate.html"><span lang="en">Donate</span><span lang="ms">Derma</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="nav-foot">
+        <div class="row"><span lang="en">Language</span><span lang="ms">Bahasa</span><div class="lang" role="group" aria-label="Language / Bahasa">
+        <button type="button" data-set-lang="en" aria-pressed="true" title="English">EN</button>
+        <button type="button" data-set-lang="ms" aria-pressed="false" title="Bahasa Melayu">BM</button>
+      </div></div>
+        <a class="btn btn-light btn-big" href="download.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download Choutes Project</span><span lang="ms">Muat turun Choutes Project</span></a>
+      </div>
     </nav>
     <div class="bar-end">
       <div class="lang" role="group" aria-label="Language / Bahasa">
         <button type="button" data-set-lang="en" aria-pressed="true" title="English">EN</button>
         <button type="button" data-set-lang="ms" aria-pressed="false" title="Bahasa Melayu">BM</button>
       </div>
+      <div class="theme" data-theme-picker>
+        <button class="icon-btn theme-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Theme / Tema" aria-label="Theme / Tema"><svg class="ti ti-system" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18v12H3zM8.5 20h7M12 16.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ti ti-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16a4 4 0 100-8 4 4 0 000 8zM12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ti ti-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="theme-menu" role="menu"><li><button type="button" role="menuitemradio" aria-checked="false" data-set-theme="system"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18v12H3zM8.5 20h7M12 16.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">System</span><span lang="ms">Sistem</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button type="button" role="menuitemradio" aria-checked="false" data-set-theme="light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16a4 4 0 100-8 4 4 0 000 8zM12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Light</span><span lang="ms">Cerah</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li><button type="button" role="menuitemradio" aria-checked="false" data-set-theme="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Dark</span><span lang="ms">Gelap</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul>
+      </div>
       <a class="btn btn-small btn-light bar-download" href="download.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download</span><span lang="ms">Muat turun</span></a>
-      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </header>
 <main id="main">
-<section class="night page-head">
-  <div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<section class="page-head">
+  <div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     
     <h1 lang="en">Cookie Policy</h1><h1 lang="ms">Dasar Kuki</h1>
@@ -80,7 +96,7 @@
   <div class="wrap">
     <article class="doc">
       <nav class="toc" aria-label="Contents"><h2 lang="en">Contents</h2><h2 lang="ms">Kandungan</h2><ol><li><a href="#summary"><span lang="en">In short</span><span lang="ms">Secara ringkas</span></a></li><li><a href="#stored"><span lang="en">What is stored</span><span lang="ms">Apa yang disimpan</span></a></li><li><a href="#thirdparty"><span lang="en">Other websites</span><span lang="ms">Laman web lain</span></a></li><li><a href="#control"><span lang="en">Your choice</span><span lang="ms">Pilihan anda</span></a></li><li><a href="#contact"><span lang="en">Contact</span><span lang="ms">Hubungi</span></a></li></ol></nav>
-      <h2 id="summary"><span lang="en">In short</span><span lang="ms">Secara ringkas</span></h2><div lang="en"><p>The Choutes Project websites set no cookies of their own, and they use no advertising or tracking cookies. They keep one setting in your browser: your language.</p></div><div lang="ms"><p>Laman web Choutes Project tidak menetapkan kuki mereka sendiri, dan tidak menggunakan kuki pengiklanan atau penjejakan. Ia menyimpan satu tetapan dalam pelayar anda: bahasa anda.</p></div><h2 id="stored"><span lang="en">What is stored</span><span lang="ms">Apa yang disimpan</span></h2><div lang="en"><table class="data-table"><thead><tr><th>Name</th><th>Where</th><th>Purpose</th><th>How long</th></tr></thead><tbody><tr><td><code>choutes-lang</code></td><td>Local storage of your browser (not a cookie)</td><td>Remembers whether you chose English or Malay</td><td>Until you clear the data of the site</td></tr><tr><td><code>__cf_bm</code>, <code>cf_clearance</code></td><td>Cookies of Cloudflare, only when its protection is active</td><td>Tell people and automated traffic apart, and keep the websites safe from attacks; strictly necessary</td><td>30 minutes (<code>__cf_bm</code>) or as set by Cloudflare</td></tr></tbody></table></div><div lang="ms"><table class="data-table"><thead><tr><th>Nama</th><th>Di mana</th><th>Tujuan</th><th>Berapa lama</th></tr></thead><tbody><tr><td><code>choutes-lang</code></td><td>Storan tempatan pelayar anda (bukan kuki)</td><td>Mengingati sama ada anda memilih bahasa Inggeris atau Melayu</td><td>Sehingga anda mengosongkan data laman</td></tr><tr><td><code>__cf_bm</code>, <code>cf_clearance</code></td><td>Kuki Cloudflare, hanya apabila perlindungannya aktif</td><td>Membezakan manusia daripada trafik automatik, dan melindungi laman web daripada serangan; benar-benar perlu</td><td>30 minit (<code>__cf_bm</code>) atau seperti ditetapkan oleh Cloudflare</td></tr></tbody></table></div><h2 id="thirdparty"><span lang="en">Other websites</span><span lang="ms">Laman web lain</span></h2><div lang="en"><p>When you follow a link to another website, such as SourceForge, the other download servers, Discord, GitHub, or Sociabuzz, that website may set its own cookies under its own policy.</p></div><div lang="ms"><p>Apabila anda mengikuti pautan ke laman web lain, seperti SourceForge, pelayan muat turun lain, Discord, GitHub atau Sociabuzz, laman web itu mungkin menetapkan kukinya sendiri di bawah dasarnya sendiri.</p></div><h2 id="control"><span lang="en">Your choice</span><span lang="ms">Pilihan anda</span></h2><div lang="en"><p>Because there are no optional cookies, the websites do not ask for consent. You can clear the language setting and any cookies at any time in the settings of your browser, or block cookies completely; the websites keep working, and only the language choice is forgotten.</p></div><div lang="ms"><p>Oleh sebab tiada kuki pilihan, laman web tidak meminta kebenaran. Anda boleh mengosongkan tetapan bahasa dan sebarang kuki bila-bila masa dalam tetapan pelayar anda, atau menyekat kuki sepenuhnya; laman web terus berfungsi, dan hanya pilihan bahasa dilupakan.</p></div><h2 id="contact"><span lang="en">Contact</span><span lang="ms">Hubungi</span></h2><div lang="en"><p>Questions about cookies or this policy: <a href="mailto:admin@choutes.com">admin@choutes.com</a>.</p></div><div lang="ms"><p>Soalan tentang kuki atau dasar ini: <a href="mailto:admin@choutes.com">admin@choutes.com</a>.</p></div>
+      <h2 id="summary"><span lang="en">In short</span><span lang="ms">Secara ringkas</span></h2><div lang="en"><p>The Choutes Project websites set no cookies of their own, and they use no advertising or tracking cookies. They keep two settings in your browser: your language and your theme.</p></div><div lang="ms"><p>Laman web Choutes Project tidak menetapkan kuki mereka sendiri, dan tidak menggunakan kuki pengiklanan atau penjejakan. Ia menyimpan dua tetapan dalam pelayar anda: bahasa dan tema anda.</p></div><h2 id="stored"><span lang="en">What is stored</span><span lang="ms">Apa yang disimpan</span></h2><div lang="en"><table class="data-table"><thead><tr><th>Name</th><th>Where</th><th>Purpose</th><th>How long</th></tr></thead><tbody><tr><td><code>choutes-lang</code></td><td>Local storage of your browser (not a cookie)</td><td>Remembers whether you chose English or Malay</td><td>Until you clear the data of the site</td></tr><tr><td><code>choutes-theme</code></td><td>Local storage of your browser (not a cookie), only when you pick light or dark</td><td>Remembers your theme; without it the websites follow the theme of your device</td><td>Until you clear the data of the site</td></tr><tr><td><code>__cf_bm</code>, <code>cf_clearance</code></td><td>Cookies of Cloudflare, only when its protection is active</td><td>Tell people and automated traffic apart, and keep the websites safe from attacks; strictly necessary</td><td>30 minutes (<code>__cf_bm</code>) or as set by Cloudflare</td></tr></tbody></table></div><div lang="ms"><table class="data-table"><thead><tr><th>Nama</th><th>Di mana</th><th>Tujuan</th><th>Berapa lama</th></tr></thead><tbody><tr><td><code>choutes-lang</code></td><td>Storan tempatan pelayar anda (bukan kuki)</td><td>Mengingati sama ada anda memilih bahasa Inggeris atau Melayu</td><td>Sehingga anda mengosongkan data laman</td></tr><tr><td><code>choutes-theme</code></td><td>Storan tempatan pelayar anda (bukan kuki), hanya apabila anda memilih cerah atau gelap</td><td>Mengingati tema anda; tanpanya laman web mengikut tema peranti anda</td><td>Sehingga anda mengosongkan data laman</td></tr><tr><td><code>__cf_bm</code>, <code>cf_clearance</code></td><td>Kuki Cloudflare, hanya apabila perlindungannya aktif</td><td>Membezakan manusia daripada trafik automatik, dan melindungi laman web daripada serangan; benar-benar perlu</td><td>30 minit (<code>__cf_bm</code>) atau seperti ditetapkan oleh Cloudflare</td></tr></tbody></table></div><h2 id="thirdparty"><span lang="en">Other websites</span><span lang="ms">Laman web lain</span></h2><div lang="en"><p>When you follow a link to another website, such as SourceForge, the other download servers, Discord, GitHub, or Sociabuzz, that website may set its own cookies under its own policy.</p></div><div lang="ms"><p>Apabila anda mengikuti pautan ke laman web lain, seperti SourceForge, pelayan muat turun lain, Discord, GitHub atau Sociabuzz, laman web itu mungkin menetapkan kukinya sendiri di bawah dasarnya sendiri.</p></div><h2 id="control"><span lang="en">Your choice</span><span lang="ms">Pilihan anda</span></h2><div lang="en"><p>Because there are no optional cookies, the websites do not ask for consent. You can clear the language setting and any cookies at any time in the settings of your browser, or block cookies completely; the websites keep working, and only the language choice is forgotten.</p></div><div lang="ms"><p>Oleh sebab tiada kuki pilihan, laman web tidak meminta kebenaran. Anda boleh mengosongkan tetapan bahasa dan sebarang kuki bila-bila masa dalam tetapan pelayar anda, atau menyekat kuki sepenuhnya; laman web terus berfungsi, dan hanya pilihan bahasa dilupakan.</p></div><h2 id="contact"><span lang="en">Contact</span><span lang="ms">Hubungi</span></h2><div lang="en"><p>Questions about cookies or this policy: <a href="mailto:admin@choutes.com">admin@choutes.com</a>.</p></div><div lang="ms"><p>Soalan tentang kuki atau dasar ini: <a href="mailto:admin@choutes.com">admin@choutes.com</a>.</p></div>
     </article>
   </div>
 </section>
@@ -89,7 +105,7 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a href="./"><img src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project" loading="lazy"></a>
+        <a href="./" aria-label="Choutes Project"><img class="logo-dark" src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project" loading="lazy"><img class="logo-light" src="assets/img/logo-dark.png" width="149" height="44" alt="Choutes Project" loading="lazy"></a>
         <p lang="en">A free Linux system for gaming and everyday computing, built on Arch Linux.</p><p lang="ms">Sistem Linux percuma untuk permainan dan kegunaan harian, dibina di atas Arch Linux.</p>
         <div class="social"><a href="https://discord.gg/nYdsKv7Fra" title="Discord" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9.5h8M8 12.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="https://github.com/Choutes-Project" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0112 6.84c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0022 12.25C22 6.58 17.52 2 12 2z" fill="currentColor"/></svg></a><a href="mailto:admin@choutes.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
@@ -106,7 +122,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/splash.js?v=2026.11.14-20" defer></script>
-<script src="assets/js/site.js?v=2026.11.14-20" defer></script>
+<script src="assets/js/splash.js?v=2026.11.14-30" defer></script>
+<script src="assets/js/site.js?v=2026.11.14-30" defer></script>
 </body>
 </html>

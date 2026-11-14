@@ -1,11 +1,14 @@
-/* choutes.com, help.choutes.com, packages.choutes.com: language (English or Malay), the menu, the
-   header on scroll, sections that appear on scroll, the 3D logo, and the download. */
+/* choutes.com, help.choutes.com, packages.choutes.com: language (English or Malay), theme (the
+   device's, light, or dark), the menu, the header on scroll, sections that appear on scroll, the
+   3D logo, and the download (a quick check, then a countdown, then SourceForge in a new tab). */
 (function () {
   "use strict";
   var root = document.documentElement;
   root.classList.remove("no-js");
-  var KEY = "choutes-lang";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function store(key, value) { try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); } catch (e) {} }
+  function stored(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function isMs() { return root.getAttribute("lang") === "ms"; }
 
   // ---- language ----
   function setLang(lang, remember) {
@@ -19,29 +22,74 @@
     document.querySelectorAll("[data-placeholder-" + lang + "]").forEach(function (el) {
       el.setAttribute("placeholder", el.getAttribute("data-placeholder-" + lang));
     });
-    if (remember) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
+    if (remember) store("choutes-lang", lang);
   }
-  var asked = (location.search.match(/[?&]lang=(en|ms)\b/) || [])[1], saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
-  setLang(asked || saved || "en", !!asked);
+  var asked = (location.search.match(/[?&]lang=(en|ms)\b/) || [])[1];
+  setLang(asked || stored("choutes-lang") || "en", !!asked);
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-set-lang]");
     if (b) setLang(b.getAttribute("data-set-lang"), true);
   });
 
-  // ---- menu and header ----
-  var head = document.querySelector("[data-header]"), toggle = document.querySelector(".menu-toggle");
-  if (toggle && head) {
-    toggle.addEventListener("click", function () {
-      var open = !head.classList.contains("open");
-      head.classList.toggle("open", open);
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && head.classList.contains("open")) { head.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+  // ---- theme: "system" follows the device (dark when the device has no preference) ----
+  var lightQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  function applyTheme(pref, animate) {
+    if (pref !== "light" && pref !== "dark") pref = "system";
+    var theme = pref === "system" ? (lightQuery && lightQuery.matches ? "light" : "dark") : pref;
+    if (animate && !reduce) {
+      root.classList.add("theme-anim");
+      clearTimeout(applyTheme.t);
+      applyTheme.t = setTimeout(function () { root.classList.remove("theme-anim"); }, 400);
+    }
+    root.setAttribute("data-theme", theme);
+    root.setAttribute("data-theme-pref", pref);
+    document.querySelectorAll("[data-set-theme]").forEach(function (b) {
+      b.setAttribute("aria-checked", b.getAttribute("data-set-theme") === pref ? "true" : "false");
     });
   }
-  function onScroll() { if (head) head.classList.toggle("scrolled", window.scrollY > 12); }
+  applyTheme(stored("choutes-theme") || "system", false);
+  if (lightQuery) {
+    var follow = function () { if (root.getAttribute("data-theme-pref") === "system") applyTheme("system", true); };
+    if (lightQuery.addEventListener) lightQuery.addEventListener("change", follow);
+    else if (lightQuery.addListener) lightQuery.addListener(follow);
+  }
+  document.querySelectorAll("[data-theme-picker]").forEach(function (picker) {
+    var btn = picker.querySelector(".theme-btn");
+    function close() { picker.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = !picker.classList.contains("open");
+      picker.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    picker.querySelectorAll("[data-set-theme]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var pref = b.getAttribute("data-set-theme");
+        store("choutes-theme", pref === "system" ? null : pref);
+        applyTheme(pref, true);
+        close();
+        btn.focus();
+      });
+    });
+    document.addEventListener("click", function (e) { if (!picker.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && picker.classList.contains("open")) { close(); btn.focus(); } });
+  });
+
+  // ---- menu and header ----
+  var head = document.querySelector("[data-header]"), toggle = document.querySelector(".menu-toggle");
+  function setMenu(open) {
+    if (!head || !toggle) return;
+    head.classList.toggle("open", open);
+    root.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (toggle && head) {
+    toggle.addEventListener("click", function () { setMenu(!head.classList.contains("open")); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && head.classList.contains("open")) { setMenu(false); toggle.focus(); } });
+    head.querySelectorAll(".nav a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    window.addEventListener("resize", function () { if (window.innerWidth > 980 && head.classList.contains("open")) setMenu(false); });
+  }
+  function onScroll() { if (head) head.classList.toggle("scrolled", window.scrollY > 8); }
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -59,8 +107,8 @@
   // ---- the 3D logo: follows the pointer, and sways by itself when the pointer is away ----
   document.querySelectorAll(".logo3d").forEach(function (logo) {
     var layer = logo.querySelector(".l3"), area = logo.closest(".hero") || logo;
-    var tx = 0, ty = 0, cx = 0, cy = 0, lastMove = 0, MAX = 16;
-    if (reduce) return;
+    var tx = 0, ty = 0, cx = 0, cy = 0, lastMove = 0, MAX = 18;
+    if (reduce || !layer) return;
     area.addEventListener("pointermove", function (e) {
       var r = logo.getBoundingClientRect();
       var dx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
@@ -69,9 +117,7 @@
       lastMove = performance.now();
     });
     function tick(now) {
-      if (now - lastMove > 2500) {          // nobody moves the pointer: a slow sway
-        tx = Math.sin(now / 2100) * 0.55; ty = Math.cos(now / 2700) * 0.35;
-      }
+      if (now - lastMove > 2500) { tx = Math.sin(now / 2100) * 0.55; ty = Math.cos(now / 2700) * 0.35; }
       cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
       layer.style.setProperty("--ry", (cx * MAX).toFixed(2) + "deg");
       layer.style.setProperty("--rx", (-cy * MAX).toFixed(2) + "deg");
@@ -86,18 +132,58 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-copy]");
     if (!b) return;
-    var text = b.getAttribute("data-copy");
     var done = function () { b.classList.add("copied"); setTimeout(function () { b.classList.remove("copied"); }, 1600); };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+    if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute("data-copy")).then(done, function () {});
   });
 
-  // ---- download: a random sum first, then SourceForge in a new tab ----
+  // ---- a countdown with rolling numbers, in a ring ----
+  var SECONDS = 10, ARC = 289;
+  function countdown(box, seconds, done) {
+    var digits = box.querySelector("[data-digits]"), arc = box.querySelector(".arc");
+    var secs = box.querySelectorAll(".sec"), start = performance.now(), shown = null, stopped = false;
+    if (digits) digits.innerHTML = "";
+    function show(n) {
+      secs.forEach(function (s) { s.textContent = n; });
+      if (!digits) return;
+      var old = digits.querySelector("span:not(.leave)");
+      if (old) { old.classList.remove("enter"); old.classList.add("leave"); setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); }, 520); }
+      var el = document.createElement("span");
+      el.textContent = n;
+      el.className = old ? "enter" : "";
+      digits.appendChild(el);
+    }
+    function frame(now) {
+      if (stopped) return;
+      var gone = (now - start) / 1000, left = Math.max(0, seconds - gone), n = Math.ceil(left);
+      if (n !== shown) { shown = n; show(n); }
+      if (arc) arc.style.strokeDashoffset = (ARC * (1 - left / seconds)).toFixed(1);
+      if (left <= 0) { stopped = true; done(); return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    return function () { stopped = true; };
+  }
+
+  // ---- the page in the new tab: counts down, then goes to SourceForge ----
+  var startBox = document.querySelector("[data-start]");
+  if (startBox) {
+    var url = startBox.getAttribute("data-url");
+    var at = parseInt((location.search.match(/[?&]at=(\d+)/) || [])[1], 10);
+    var left = at ? Math.min(SECONDS, Math.max(0.2, (at - Date.now()) / 1000)) : SECONDS;
+    var go = function () { location.replace(url); };
+    var stop = countdown(startBox, left, go);
+    var now = startBox.querySelector("[data-start-now]");
+    if (now) now.addEventListener("click", function () { stop(); });
+    return;
+  }
+
+  // ---- download: a quick check, a countdown, then SourceForge in a new tab ----
   var page = document.querySelector("[data-download]");
   if (!page) return;
   var REL = window.CHOUTES_RELEASE || {};
-  var dlg = document.getElementById("check"), box = dlg && dlg.querySelector(".check-box");
-  var sumEl = document.getElementById("check-sum"), input = document.getElementById("check-answer");
-  var msg = document.getElementById("check-msg"), answer = null, last = "";
+  var dlg = document.getElementById("check"), box = dlg.querySelector(".check-box");
+  var qEl = document.getElementById("check-q"), opts = document.getElementById("check-opts"), msg = document.getElementById("check-msg");
+  var answer = null, used = {}, tab = null, stopCount = null, opener = null;
 
   function rand(min, max) {
     var span = max - min + 1, v;
@@ -105,32 +191,55 @@
     else v = Math.floor(Math.random() * span);
     return min + v;
   }
+  function shuffle(list) {
+    for (var i = list.length - 1; i > 0; i--) { var j = rand(0, i), x = list[i]; list[i] = list[j]; list[j] = x; }
+    return list;
+  }
   function newQuestion() {
-    var q, a, b, kind, text;
+    var a, b, op, q, key, tries = 0;
     do {
-      kind = rand(0, 2);
-      if (kind === 0) { a = rand(3, 29); b = rand(2, 19); q = a + b; text = a + " + " + b; }
-      else if (kind === 1) { a = rand(12, 39); b = rand(2, a - 3); q = a - b; text = a + " − " + b; }
-      else { a = rand(2, 9); b = rand(2, 9); q = a * b; text = a + " × " + b; }
-    } while (text === last);
-    last = text; answer = q;
-    sumEl.textContent = text + " = ?";
-    input.value = "";
+      var kind = rand(0, 2);
+      if (kind === 0) { a = rand(3, 29); b = rand(2, 19); op = "+"; q = a + b; }
+      else if (kind === 1) { a = rand(12, 39); b = rand(2, a - 3); op = "−"; q = a - b; }
+      else { a = rand(2, 9); b = rand(2, 9); op = "×"; q = a * b; }
+      key = a + op + b;
+    } while (used[key] && ++tries < 50);
+    used[key] = true; answer = q;
+    qEl.classList.remove("flip"); void qEl.offsetWidth; qEl.classList.add("flip");
+    qEl.innerHTML = '<span class="n">' + a + '</span><span class="op">' + op + '</span><span class="n">' + b +
+      '</span><span class="eq">=</span><span class="n ask">?</span>';
+    var choices = [q], d;
+    while (choices.length < 4) {
+      d = q + (rand(0, 1) ? 1 : -1) * rand(1, 6);
+      if (d >= 0 && choices.indexOf(d) < 0) choices.push(d);
+    }
+    opts.innerHTML = "";
+    shuffle(choices).forEach(function (c) {
+      var bt = document.createElement("button");
+      bt.type = "button"; bt.textContent = c; bt.setAttribute("data-answer", c);
+      opts.appendChild(bt);
+    });
   }
   function openCheck() {
+    dlg.classList.remove("counting");
     newQuestion();
     msg.textContent = "";
     dlg.classList.add("show");
     dlg.setAttribute("aria-hidden", "false");
-    setTimeout(function () { input.focus(); }, 60);
+    opener = document.activeElement;
+    setTimeout(function () { var f = opts.querySelector("button"); if (f) f.focus(); }, 80);
   }
   function closeCheck() {
-    dlg.classList.remove("show");
+    if (stopCount) { stopCount(); stopCount = null; }
+    if (tab && dlg.classList.contains("counting")) { try { tab.close(); } catch (e) {} tab = null; }
+    dlg.classList.remove("show", "counting");
     dlg.setAttribute("aria-hidden", "true");
+    if (opener && opener.focus) opener.focus();
   }
-  function startDownload() {
-    var w = null;
-    try { w = window.open(REL.download, "_blank", "noopener"); } catch (e) {}
+  function finish() {
+    stopCount = null;
+    dlg.classList.remove("show", "counting");
+    dlg.setAttribute("aria-hidden", "true");
     page.classList.add("dl-done");
     var fb = document.getElementById("dl-fallback");
     if (fb) fb.hidden = false;
@@ -138,27 +247,55 @@
     var h = document.getElementById("dl-thanks-title");
     if (h) h.focus({ preventScroll: true });
   }
+  function verified() {
+    // Opened now, while the click still counts as the visitor's: the new tab shows the same
+    // countdown and then goes to SourceForge by itself.
+    var at = Date.now() + SECONDS * 1000;
+    try { tab = window.open("download-start.html?at=" + at + (isMs() ? "&lang=ms" : ""), "_blank"); } catch (e) { tab = null; }
+    dlg.classList.add("counting");
+    stopCount = countdown(dlg.querySelector(".count-view"), SECONDS, function () {
+      if (!tab) { try { window.open(REL.download, "_blank", "noopener"); } catch (e) {} }
+      tab = null;
+      finish();
+    });
+    var now = document.getElementById("count-now");
+    if (now) now.focus();
+  }
+  opts.addEventListener("click", function (e) {
+    var bt = e.target.closest("button[data-answer]");
+    if (!bt || dlg.classList.contains("counting")) return;
+    if (parseInt(bt.getAttribute("data-answer"), 10) === answer) {
+      bt.classList.add("right");
+      verified();
+      return;
+    }
+    bt.classList.add("wrong");
+    msg.textContent = isMs() ? "Belum tepat. Cuba soalan baharu ini." : "Not quite. Try this new one.";
+    box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+    setTimeout(newQuestion, 380);
+  });
   document.querySelectorAll("[data-start-download]").forEach(function (b) {
     b.addEventListener("click", function (e) { e.preventDefault(); openCheck(); });
   });
-  document.getElementById("check-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var given = parseInt(String(input.value).trim().replace(/^−/, "-"), 10);
-    if (given === answer) { closeCheck(); startDownload(); return; }
-    var ms = root.getAttribute("lang") === "ms";
-    msg.textContent = ms ? "Jawapan itu tidak betul. Cuba soalan baharu ini." : "That answer is not right. Try this new one.";
-    box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
-    newQuestion();
-    input.focus();
+  document.getElementById("check-new").addEventListener("click", function () { newQuestion(); msg.textContent = ""; });
+  document.getElementById("count-now").addEventListener("click", function () {
+    if (stopCount) { stopCount(); stopCount = null; }
+    if (tab) { try { tab.location.href = REL.download; } catch (e) { window.open(REL.download, "_blank", "noopener"); } }
+    else { window.open(REL.download, "_blank", "noopener"); }
+    tab = null;
+    finish();
   });
-  document.getElementById("check-new").addEventListener("click", function () { newQuestion(); msg.textContent = ""; input.focus(); });
   dlg.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", closeCheck); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) closeCheck(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && dlg.classList.contains("show")) closeCheck(); });
+
   var other = document.getElementById("other-servers"), list = document.getElementById("servers");
-  if (other && list) other.addEventListener("click", function () {
-    var show = !list.classList.contains("show");
+  function showServers(show) {
     list.classList.toggle("show", show);
     other.setAttribute("aria-expanded", show ? "true" : "false");
-  });
+  }
+  if (other && list) {
+    other.addEventListener("click", function () { showServers(!list.classList.contains("show")); });
+    if (location.hash === "#servers") { page.classList.add("dl-done"); showServers(true); }
+  }
 })();

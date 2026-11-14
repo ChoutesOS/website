@@ -19,8 +19,8 @@ MESH = '<div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
 
 
 def write(name, title_en, title_ms, desc, h1_en, h1_ms, lead_en, lead_ms, body):
-    head = f"""<section class="night page-head">
-  {MESH}
+    head = f"""<section class="page-head">
+  {MESH}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     {b("span", "Choutes Project", "Choutes Project", 'class="eyebrow"')}
     {b("h1", h1_en, h1_ms)}

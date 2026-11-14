@@ -37,8 +37,8 @@ def shot(name, alt_en, extra=""):
 
 def page_head(eyebrow, h1, lead, extra="", center=False):
     c = " center" if center else ""
-    return f"""<section class="night page-head{c}">
-  {mesh()}
+    return f"""<section class="page-head{c}">
+  {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     {b("span", eyebrow[0], eyebrow[1], 'class="eyebrow"') if eyebrow else ""}
     {b("h1", h1[0], h1[1])}
@@ -53,34 +53,42 @@ DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["downloa
 # ================================================================================================
 # Home
 # ================================================================================================
-home = f"""<section class="night hero">
-  {mesh()}
+home = f"""<section class="hero">
+  {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="lockup">
-      <div class="logo3d" aria-hidden="true">
-        <div class="glow"></div>
-        <div class="l3">
-          <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-14px)">
-          <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-10px)">
-          <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-6px)">
-          <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-3px)">
-          <img class="face" src="assets/img/logo-icon.webp" alt="">
-          <div class="shine"></div>
-        </div>
+    <a class="pill" href="{RELEASE_NOTES}">{t(f"New: version {VERSION}", f"Baharu: versi {VERSION}")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
+    <div class="logo3d" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="l3">
+        <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-12px)">
+        <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-8px)">
+        <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-4px)">
+        <img class="face" src="assets/img/logo-icon.webp" alt="">
+        <div class="shine"></div>
       </div>
-      <img class="word" src="assets/img/logo-text.webp" width="352" height="147" alt="Choutes Project">
     </div>
-    {b("h1", "Built for play. Ready for everything else.", "Dibina untuk bermain. Sedia untuk segalanya.")}
+    {b("h1", 'Built for play. <span class="grad">Ready for everything else.</span>', 'Dibina untuk bermain. <span class="grad">Sedia untuk segalanya.</span>')}
     {b("p", "A free Linux system for your PC, built on Arch Linux, with a KDE Plasma desktop of its own, Steam ready to go, and the right drivers found for you.",
            "Sistem Linux percuma untuk PC anda, dibina di atas Arch Linux, dengan desktop KDE Plasma tersendiri, Steam yang sedia digunakan, dan pemacu yang betul dicarikan untuk anda.", 'class="lead"')}
     <div class="btn-row">
       {DL_BTN}
-      <a class="btn btn-glass btn-big" href="features.html">{t("See what is inside", "Lihat isinya")}</a>
+      <a class="btn btn-glass btn-big" href="features.html">{t("Explore the features", "Terokai ciri-cirinya")}{svg(I["arrow"])}</a>
     </div>
-    {b("p", f"Version {VERSION} &middot; free for everyone &middot; 64-bit PCs", f"Versi {VERSION} &middot; percuma untuk semua &middot; PC 64-bit", 'class="hero-note"')}
+    {b("p", f"Version {VERSION} &middot; Free, no account &middot; 64-bit PCs", f"Versi {VERSION} &middot; Percuma, tanpa akaun &middot; PC 64-bit", 'class="hero-note"')}
+    <div class="hero-shot">
+      <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="assets/img/desktop.webp" srcset="assets/img/desktop-800.webp 800w, assets/img/desktop.webp 1600w" sizes="(max-width: 1140px) 100vw, 1100px" width="1600" height="818" alt="The Choutes Project desktop">
+      </div>
+    </div>
   </div>
-  <a class="scroll-cue" href="#start" aria-label="Scroll down">{svg("M6 9l6 6 6-6")}</a>
 </section>
+<div class="trust"><div class="wrap trust-row">
+  <span>{svg(I["box"])}{t("Built on Arch Linux", "Dibina di atas Arch Linux")}</span>
+  <span>{svg(I["chip"])}{t("XanMod kernel", "Kernel XanMod")}</span>
+  <span>{svg(I["window"])}KDE Plasma</span>
+  <span>{svg(I["lock"])}{t("Signed packages", "Pakej bertandatangan")}</span>
+  <span>{svg(I["heart"])}{t("No ads, no tracking", "Tiada iklan, tiada penjejakan")}</span>
+</div></div>
 
 <section class="section white" id="start">
   <div class="wrap">
@@ -90,8 +98,7 @@ home = f"""<section class="night hero">
       {b("p", "Choutes Project comes with the everyday apps, the multimedia codecs, and the gaming tools already installed. After the first start, Welcome points you to drivers, updates, and apps in a few clicks.",
              "Choutes Project disertakan dengan aplikasi harian, codec multimedia dan alat permainan yang sudah dipasang. Selepas permulaan pertama, Welcome membawa anda kepada pemacu, kemas kini dan aplikasi dalam beberapa klik.")}
     </div>
-    <div class="shot-big reveal">{shot("desktop", "The Choutes Project desktop in dark mode")}</div>
-    <div class="cards" style="margin-top: clamp(40px, 6vw, 64px)">
+    <div class="cards">
       {card("chip", "Drivers, found for you", "Pemacu, dicarikan untuk anda",
             "Drivers looks at your graphics card, Wi-Fi, printers, and game controllers, and installs what is missing, including the NVIDIA driver.",
             "Drivers memeriksa kad grafik, Wi-Fi, pencetak dan pengawal permainan anda, lalu memasang apa yang tiada, termasuk pemacu NVIDIA.")}
@@ -342,8 +349,8 @@ servers = "".join(f"""<li><a href="{s['url']}" target="_blank" rel="noopener"><s
   <span><strong>{s['name']}</strong><small>{t(s['note_en'], s['note_ms'])}</small></span>{svg(I["external"])}</a></li>""" for s in REL["servers"])
 release_js = json.dumps({"version": VERSION, "download": REL["download"]})
 
-download = f"""<section class="night page-head" data-download>
-  {mesh()}
+download = f"""<section class="page-head" data-download>
+  {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="dl">
       <div class="dl-main">
@@ -436,25 +443,53 @@ download = f"""<section class="night page-head" data-download>
 </section>
 
 <div class="check" id="check" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="check-title">
-  <form class="check-box" id="check-form" autocomplete="off">
-    {b("h2", "One quick check", "Satu semakan ringkas", 'id="check-title"')}
-    {b("p", "Answer this sum to start the download. It keeps automated downloads away and saves our servers for people.",
-           "Jawab soalan ini untuk memulakan muat turun. Ia menghalang muat turun automatik dan menjimatkan pelayan untuk pengguna sebenar.")}
-    <div class="check-q">
-      <div class="sum" id="check-sum" aria-live="polite">? + ? = ?</div>
-      <input id="check-answer" type="text" inputmode="numeric" pattern="-?[0-9]*" maxlength="4" aria-label="Answer" required>
+  <div class="check-box">
+    <button class="icon-btn check-x" type="button" data-close aria-label="Close">{ICON_CLOSE}</button>
+    <div class="ask-view">
+      <div class="check-badge">{svg(I["shield"])}</div>
+      {b("h2", "Quick check", "Semakan ringkas", 'id="check-title"')}
+      {b("p", "Pick the right answer to start your download. This keeps automated downloads off our servers.",
+             "Pilih jawapan yang betul untuk memulakan muat turun. Ini menghalang muat turun automatik daripada pelayan kami.")}
+      <div class="check-q" id="check-q" aria-live="polite"></div>
+      <div class="check-opts" id="check-opts" role="group" aria-label="Answers"></div>
+      <p class="check-msg" id="check-msg" role="alert"></p>
+      <div class="check-foot"><button class="btn btn-ghost btn-small" type="button" id="check-new">{svg(I["refresh"])}{t("Another question", "Soalan lain")}</button></div>
     </div>
-    <p class="check-msg" id="check-msg" role="alert"></p>
-    <div class="btn-row">
-      <button class="btn btn-ghost btn-small" type="button" id="check-new">{t("Another sum", "Soalan lain")}</button>
-      <button class="btn btn-ghost btn-small" type="button" data-close>{t("Cancel", "Batal")}</button>
-      <button class="btn btn-violet btn-small" type="submit">{svg(I["download"])}{t("Download", "Muat turun")}</button>
+    <div class="count-view" aria-live="polite">
+      <span class="ok-mark">{svg(I["check"])}{t("Verified", "Disahkan")}</span>
+      <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg><div class="num"><div class="digits" data-digits></div></div></div>
+      {b("h2", 'Your download is starting in <span class="sec">10</span>&hellip;', 'Muat turun anda bermula dalam <span class="sec">10</span>&hellip;')}
+      {b("p", "SourceForge opens in a new tab and picks a server near you.", "SourceForge dibuka dalam tab baharu dan memilih pelayan berhampiran anda.")}
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn btn-light" type="button" id="count-now">{svg(I["download"])}{t("Start now", "Mulakan sekarang")}</button>
+        <button class="btn btn-ghost" type="button" data-close>{t("Cancel", "Batal")}</button>
+      </div>
     </div>
-  </form>
+  </div>
 </div>
 <script>window.CHOUTES_RELEASE = {release_js};</script>"""
 page(OUT, "download.html", "Download", "Muat turun",
      f"Download Choutes Project {VERSION}: one free installation image for 64-bit desktop and laptop computers.", download)
+
+# ================================================================================================
+# The page that starts the download (opened in a new tab after the check)
+# ================================================================================================
+start = f"""<section class="start-page">
+  {mesh()}<div class="grid-bg" aria-hidden="true"></div>
+  <div class="start-card" data-start data-url="{REL['download']}">
+    <img class="mark" src="assets/img/icon.svg" width="60" height="60" alt="Choutes Project">
+    <span class="ok-mark">{svg(I["check"])}{t("Verified", "Disahkan")}</span>
+    {b("h1", 'Your download is starting in <span class="sec">10</span>&hellip;', 'Muat turun anda bermula dalam <span class="sec">10</span>&hellip;')}
+    {b("p", f"Choutes Project {VERSION} &middot; {SIZE}. SourceForge picks a server near you.", f"Choutes Project {VERSION} &middot; {SIZE}. SourceForge memilih pelayan berhampiran anda.")}
+    <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg><div class="num"><div class="digits" data-digits></div></div></div>
+    <div class="btn-row">
+      <a class="btn btn-light" href="{REL['download']}" data-start-now>{svg(I["download"])}{t("Download now", "Muat turun sekarang")}</a>
+      <a class="btn btn-glass" href="download.html#servers">{svg(I["server"])}{t("Other servers", "Pelayan lain")}</a>
+    </div>
+  </div>
+</section>"""
+page(OUT, "download-start.html", "Starting your download", "Memulakan muat turun",
+     f"Your download of Choutes Project {VERSION} is starting.", start, noindex=True, bare=True)
 
 # ================================================================================================
 # Community
@@ -598,8 +633,8 @@ for name, title_en, title_ms, desc, lead_en, lead_ms, sections in LEGAL:
 # ================================================================================================
 # 404
 # ================================================================================================
-nf = f"""<section class="night page-head center" style="min-height: 80svh; display:flex; align-items:center">
-  {mesh()}
+nf = f"""<section class="page-head center" style="min-height: 80svh; display:flex; align-items:center">
+  {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     <img class="wave-in" src="assets/img/mascot-stand.svg" alt="" width="80" height="120" style="margin: 0 auto 18px">
     {b("h1", "This page does not exist", "Halaman ini tidak wujud")}

@@ -27,7 +27,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.14-20"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.14-30"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -86,6 +86,10 @@ I = {
     "mail": "M3 6h18v12H3zM3 6l9 7 9-7",
     "cookie": "M20.5 12.5A8.5 8.5 0 1111.5 3.5a3 3 0 003.5 3.5 3 3 0 003.5 3.5 3 3 0 002 2zM8.5 9.5h.01M9 15h.01M14 15.5h.01",
     "scale": "M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a3 3 0 005 0zM19 8l-2.5 6a3 3 0 005 0z",
+    "sun": "M12 16a4 4 0 100-8 4 4 0 000 8zM12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4",
+    "moon": "M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z",
+    "monitor": "M3 4.5h18v12H3zM8.5 20h7M12 16.5V20",
+    "chev": "M9 6l6 6-6 6",
     "eye": "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 15a3 3 0 100-6 3 3 0 000 6z",
 }
 GITHUB_MARK = ("M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73"
@@ -117,11 +121,36 @@ def set_site(name):
 
 
 # ---- header ------------------------------------------------------------------------------------
+def theme_picker():
+    """The theme button: System (the theme of the device), Light, or Dark."""
+    opts = "".join(
+        f'<li><button type="button" role="menuitemradio" aria-checked="false" data-set-theme="{k}">{svg(I[ic])}{t(en, ms)}{svg(I["check"], cls="tick")}</button></li>'
+        for k, ic, en, ms in [("system", "monitor", "System", "Sistem"), ("light", "sun", "Light", "Cerah"), ("dark", "moon", "Dark", "Gelap")])
+    return f"""<div class="theme" data-theme-picker>
+        <button class="icon-btn theme-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Theme / Tema" aria-label="Theme / Tema">{svg(I["monitor"], cls="ti ti-system")}{svg(I["sun"], cls="ti ti-light")}{svg(I["moon"], cls="ti ti-dark")}</button>
+        <ul class="theme-menu" role="menu">{opts}</ul>
+      </div>"""
+
+
+LANG_SWITCH = """<div class="lang" role="group" aria-label="Language / Bahasa">
+        <button type="button" data-set-lang="en" aria-pressed="true" title="English">EN</button>
+        <button type="button" data-set-lang="ms" aria-pressed="false" title="Bahasa Melayu">BM</button>
+      </div>"""
+
+
+def logo_imgs(lazy=False):
+    lz = ' loading="lazy"' if lazy else ""
+    return (f'<img class="logo-dark" src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project"{lz}>'
+            f'<img class="logo-light" src="assets/img/logo-dark.png" width="149" height="44" alt="Choutes Project"{lz}>')
+
+
 def header(current):
     """The bar at the top of every page. `current` is the page name, or "help" / "pkgs"."""
-    def nav(href, en, ms, key):
+    chev = svg(I["chev"])
+
+    def nav(href, en, ms, key, cls="nav-link"):
         cur = ' aria-current="page"' if key == current else ""
-        return f'<a class="nav-link" href="{href}"{cur}>{t(en, ms)}</a>'
+        return f'<a class="{cls}" href="{href}"{cur}>{t(en, ms)}{chev}</a>'
 
     links = "".join([
         nav(link("main", "features.html"), "Features", "Ciri", "features.html"),
@@ -129,24 +158,24 @@ def header(current):
         nav(link("main", "community.html"), "Community", "Komuniti", "community.html"),
         nav(link("help", ""), "Help Center", "Pusat Bantuan", "help"),
         nav(link("main", "about.html"), "About", "Perihal", "about.html"),
+        nav(link("main", "donate.html"), "Donate", "Derma", "donate.html", "nav-link nav-only-mobile"),
     ])
     return f"""<a class="skip" href="#main">{t("Skip to content", "Langkau ke kandungan")}</a>
 <header class="site-header" data-header>
   <div class="wrap bar">
-    <a class="brand" href="{link("main", "")}" aria-label="Choutes Project">
-      <img src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project">
-    </a>
-    <nav class="nav" id="site-nav" aria-label="{'Main'}">
+    <a class="brand" href="{link("main", "")}" aria-label="Choutes Project">{logo_imgs()}</a>
+    <nav class="nav" id="site-nav" aria-label="Main">
       {links}
-      <a class="nav-link nav-only-mobile" href="{link("main", "donate.html")}">{t("Donate", "Derma")}</a>
+      <div class="nav-foot">
+        <div class="row">{t("Language", "Bahasa")}{LANG_SWITCH}</div>
+        <a class="btn btn-light btn-big" href="{link("main", "download.html")}">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</a>
+      </div>
     </nav>
     <div class="bar-end">
-      <div class="lang" role="group" aria-label="Language / Bahasa">
-        <button type="button" data-set-lang="en" aria-pressed="true" title="English">EN</button>
-        <button type="button" data-set-lang="ms" aria-pressed="false" title="Bahasa Melayu">BM</button>
-      </div>
+      {LANG_SWITCH}
+      {theme_picker()}
       <a class="btn btn-small btn-light bar-download" href="{link("main", "download.html")}">{svg(I["download"])}{t("Download", "Muat turun")}</a>
-      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">{ICON_MENU}{ICON_CLOSE}</button>
+      <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">{ICON_MENU}{ICON_CLOSE}</button>
     </div>
   </div>
 </header>"""
@@ -193,7 +222,7 @@ def footer():
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a href="{link("main", "")}"><img src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project" loading="lazy"></a>
+        <a href="{link("main", "")}" aria-label="Choutes Project">{logo_imgs(True)}</a>
         {b("p", "A free Linux system for gaming and everyday computing, built on Arch Linux.",
                "Sistem Linux percuma untuk permainan dan kegunaan harian, dibina di atas Arch Linux.")}
         <div class="social">{social}</div>
@@ -235,9 +264,29 @@ SPLASH_HEAD = """<script>
 SPLASH_BODY = '<div id="splash" aria-hidden="true"><canvas></canvas></div>\n'
 
 
+# ---- before the page is drawn: language and theme ----------------------------------------------
+HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<script>
+  (function () {
+    var d = document.documentElement, l = null, p = null;
+    try { l = localStorage.getItem("choutes-lang"); p = localStorage.getItem("choutes-theme"); } catch (e) {}
+    var q = location.search.match(/[?&]lang=(en|ms)\\b/);
+    if (q) l = q[1];
+    if (l === "ms") d.lang = "ms";
+    if (p !== "light" && p !== "dark") p = "system";
+    var light = p === "light" || (p === "system" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
+    d.setAttribute("data-theme", light ? "light" : "dark");
+    d.setAttribute("data-theme-pref", p);
+  })();
+</script>
+"""
+
+
 # ---- the page frame ----------------------------------------------------------------------------
 def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None, extra_head="",
-         scripts=("site.js",), body_class="", noindex=False):
+         scripts=("site.js",), body_class="", noindex=False, bare=False):
+    """bare: no header, footer, or loading screen (the page that starts the download)."""
     full_en = f"{title_en} | Choutes Project" if title_en != "Choutes Project" else "Choutes Project: Linux for gaming and everyday computing"
     full_ms = f"{title_ms} | Choutes Project" if title_ms != "Choutes Project" else "Choutes Project: Linux untuk permainan dan kegunaan harian"
     base = {"main": SITE, "help": HELP, "pkgs": PKGS}[CURRENT_SITE]
@@ -247,13 +296,13 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
     js = "".join(f'<script src="assets/js/{s}?v={ASSET_V}" defer></script>\n' for s in scripts)
     bc = f' class="{body_class}"' if body_class else ""
     html = f"""<!doctype html>
-<html lang="en" data-title-en="{full_en}" data-title-ms="{full_ms}">
+<html lang="en" data-theme="dark" data-theme-pref="system" data-title-en="{full_en}" data-title-ms="{full_ms}">
 <head>
 <meta charset="utf-8">
 {base_tag}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{full_en}</title>
 <meta name="description" content="{desc}">
-{robots}<meta name="theme-color" content="#140E33">
+{robots}
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Choutes Project">
@@ -271,21 +320,14 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={ASSET_V}">
-{extra_head}<script>
-  try {{
-    var l = localStorage.getItem("choutes-lang"), q = location.search.match(/[?&]lang=(en|ms)\\b/);
-    if (q) l = q[1];
-    if (l === "ms") document.documentElement.lang = "ms";
-  }} catch (e) {{}}
-</script>
-{SPLASH_HEAD}</head>
+{extra_head}{HEAD_SCRIPT}{"" if bare else SPLASH_HEAD}</head>
 <body{bc}>
-{SPLASH_BODY}{header(current or name)}
+{"" if bare else SPLASH_BODY + header(current or name)}
 <main id="main">
 {body}
 </main>
-{footer()}
-<script src="assets/js/splash.js?v={ASSET_V}" defer></script>
+{"" if bare else footer()}
+{"" if bare else f'<script src="assets/js/splash.js?v={ASSET_V}" defer></script>'}
 {js}</body>
 </html>
 """
@@ -299,11 +341,13 @@ def copy_assets(out, img_names=None):
     import shutil
     src = HERE6.parent / "site6" / "assets"
     out = _pl.Path(out) / "assets"
-    for d in ("css", "fonts", "img/splash"):
+    for d in ("fonts", "img/splash"):
         shutil.copytree(src / d, out / d, dirs_exist_ok=True)
+    (out / "css").mkdir(parents=True, exist_ok=True)
+    shutil.copy(HERE6 / "site7.css", out / "css" / "site.css")
     (out / "js").mkdir(parents=True, exist_ok=True)
-    for n in ("site.js", "splash.js"):
-        shutil.copy(src / "js" / n, out / "js" / n)
+    shutil.copy(HERE6 / "site7.js", out / "js" / "site.js")
+    shutil.copy(src / "js" / "splash.js", out / "js" / "splash.js")
     (out / "img").mkdir(parents=True, exist_ok=True)
     for n in ["logo-white.png", "logo-dark.png", "icon.svg", "favicon-32.png", "apple-touch-icon.png",
               "mascot-stand.svg", "mascot-wave.svg", "mascot-celebrate.svg"] + list(img_names or []):
