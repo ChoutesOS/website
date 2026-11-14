@@ -590,7 +590,7 @@ community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih
   <div class="wrap">
     <div class="cards two">
       {card("chat", "Discord", "Discord", "Chat with other users, get help, and hear about new updates first.", "Berbual dengan pengguna lain, dapatkan bantuan dan dengar tentang kemas kini baharu terlebih dahulu.", DISCORD, ("Join the server", "Sertai pelayan"))}
-      {card(svg(TIKTOK_MARK, fill=True), "TikTok", "TikTok", "Short videos of Choutes Project: new features, games, and tips.", "Video pendek Choutes Project: ciri baharu, permainan dan tip.", TIKTOK, ("Follow on TikTok", "Ikuti di TikTok"))}
+      {card(svg(TIKTOK_MARK, fill=True), "TikTok", "TikTok", "Choutes Project on TikTok.", "Choutes Project di TikTok.", TIKTOK, ("Follow on TikTok", "Ikuti di TikTok"))}
     </div>
     <div class="cards" style="margin-top:16px">
       {card(svg(GITHUB_MARK, fill=True), "Source code", "Kod sumber", "The packages, settings, and applications of Choutes Project, open on GitHub.", "Pakej, tetapan dan aplikasi Choutes Project, terbuka di GitHub.", GITHUB, ("Open GitHub", "Buka GitHub"))}
