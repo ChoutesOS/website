@@ -27,7 +27,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.14-38"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.14-39"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 

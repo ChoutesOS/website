@@ -22,6 +22,10 @@
     document.querySelectorAll("[data-placeholder-" + lang + "]").forEach(function (el) {
       el.setAttribute("placeholder", el.getAttribute("data-placeholder-" + lang));
     });
+    // Texts that cannot hold two languages (such as the choices of a list): swapped here.
+    document.querySelectorAll("[data-text-" + lang + "]").forEach(function (el) {
+      el.textContent = el.getAttribute("data-text-" + lang);
+    });
     if (remember) store("choutes-lang", lang);
     labelTables();
   }

@@ -64,7 +64,7 @@ body = f"""<section class="section">
       <label class="pk-field pk-q">{t("Package name or description", "Nama atau keterangan pakej")}
         <input id="pk-q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. choutes-store" data-placeholder-en="e.g. choutes-store" data-placeholder-ms="cth. choutes-store"></label>
       <label class="pk-field">{t("Architecture", "Seni bina")}
-        <select id="pk-arch"><option value="">All / Semua</option><option value="any">any</option><option value="x86_64">x86_64</option></select></label>
+        <select id="pk-arch"><option value="" data-text-en="All architectures" data-text-ms="Semua seni bina">All architectures</option><option value="any">any</option><option value="x86_64">x86_64</option></select></label>
       <div class="pk-actions"><button class="btn btn-light" type="submit">{t("Search", "Cari")}</button><button class="btn btn-ghost" type="button" id="pk-reset">{t("Reset", "Set semula")}</button></div>
     </form>
     <p class="pk-info" id="pk-info" aria-live="polite"></p>
@@ -84,7 +84,7 @@ body = f"""<section class="section">
       </table>
     </div>
     <div class="pk-foot">
-      <label class="pk-per">{t("Rows per page", "Baris setiap halaman")} <select id="pk-per"><option>15</option><option>30</option><option>50</option><option value="all">All / Semua</option></select></label>
+      <label class="pk-per">{t("Rows per page", "Baris setiap halaman")} <select id="pk-per"><option>15</option><option>30</option><option>50</option><option value="all" data-text-en="All" data-text-ms="Semua">All</option></select></label>
       <nav class="pk-pager" id="pk-pager" aria-label="Pages"></nav>
     </div>
     {b("p", f'The files are also listed on <a href="{RELEASE}">GitHub</a>.',
