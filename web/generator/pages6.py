@@ -234,19 +234,21 @@ home = f"""<section class="hero">
              "Dipasang dan sedia pada permulaan pertama, dengan ribuan lagi dalam Software.")}
     </div>
     <ul class="apps">
-      <li class="app reveal"><span class="mono" style="--h:0">H</span><span><strong>Helium</strong>{t("Web browser", "Pelayar web")}</span></li>
-      <li class="app reveal"><span class="mono" style="--h:29">O</span><span><strong>ONLYOFFICE</strong>{t("Documents, sheets, slides", "Dokumen, hamparan, slaid")}</span></li>
-      <li class="app reveal"><span class="mono" style="--h:58">S</span><span><strong>Spotify</strong>{t("Music", "Muzik")}</span></li>
-      <li class="app reveal"><span class="mono" style="--h:87">V</span><span><strong>Vesktop</strong>{t("Discord, for Linux", "Discord, untuk Linux")}</span></li>
-      <li class="app reveal"><span class="mono" style="--h:116">Z</span><span><strong>ZapZap</strong>{t("WhatsApp", "WhatsApp")}</span></li>
-      <li class="app reveal"><span class="mono" style="--h:145">S</span><span><strong>Steam</strong>{t("Games", "Permainan")}</span></li>
-      <li class="app reveal"><span class="mono" style="--h:174">D</span><span><strong>Dolphin</strong>{t("Files", "Fail")}</span></li>
-      <li class="app reveal"><span class="mono" style="--h:203">K</span><span><strong>Konsole</strong>{t("Terminal", "Terminal")}</span></li>
-      <li class="app reveal"><span class="mono" style="--h:232">G</span><span><strong>GNOME Boxes</strong>{t("Virtual machines", "Mesin maya")}</span></li>
-      <li class="app reveal"><span class="mono" style="--h:261">F</span><span><strong>Faugus Launcher</strong>{t("Windows games", "Permainan Windows")}</span></li>
-      <li class="app reveal"><span class="mono" style="--h:290">P</span><span><strong>Prism Launcher</strong>{t("Minecraft", "Minecraft")}</span></li>
-      <li class="app reveal"><span class="mono" style="--h:319">S</span><span><strong>Sober</strong>{t("Roblox", "Roblox")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/helium.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Helium</strong>{t("Web browser", "Pelayar web")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/onlyoffice.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>ONLYOFFICE</strong>{t("Documents, sheets, slides", "Dokumen, hamparan, slaid")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/spotify.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Spotify</strong>{t("Music", "Muzik")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/vesktop.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Vesktop</strong>{t("Discord, for Linux", "Discord, untuk Linux")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/zapzap.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>ZapZap</strong>{t("WhatsApp", "WhatsApp")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/steam.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Steam</strong>{t("Games", "Permainan")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/dolphin.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Dolphin</strong>{t("Files", "Fail")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/konsole.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Konsole</strong>{t("Terminal", "Terminal")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/boxes.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>GNOME Boxes</strong>{t("Virtual machines", "Mesin maya")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/faugus.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Faugus Launcher</strong>{t("Windows games", "Permainan Windows")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/prism.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Prism Launcher</strong>{t("Minecraft", "Minecraft")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/sober.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Sober</strong>{t("Roblox", "Roblox")}</span></li>
     </ul>
+    {b("p", "The names and icons of these apps belong to their owners and are shown only to name the apps that come with Choutes Project. Choutes Project is not affiliated with or endorsed by them.",
+           "Nama dan ikon aplikasi ini milik pemiliknya dan ditunjukkan hanya untuk menamakan aplikasi yang disertakan dengan Choutes Project. Choutes Project tidak bergabung dengan atau disokong oleh mereka.", 'class="shot-credit center"')}
   </div>
 </section>
 
@@ -702,6 +704,10 @@ page(OUT, "donate.html", "Donate", "Derma", "Donations keep Choutes Project free
 # Press kit
 # ================================================================================================
 import shutil as _sh, zipfile as _zf
+_adir = OUT / "assets" / "img" / "apps"
+_adir.mkdir(parents=True, exist_ok=True)
+for _f in sorted((HERE / "apps").iterdir()):
+    _sh.copy(_f, _adir / _f.name)
 _pdir = OUT / "assets" / "press"
 _pdir.mkdir(parents=True, exist_ok=True)
 for _f in sorted((HERE / "press").iterdir()):
