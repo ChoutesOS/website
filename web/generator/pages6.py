@@ -130,9 +130,11 @@ home = f"""<section class="hero">
         ])}
       </div>
       <div class="frame reveal">
-        {shot("game-1", "A game running on Choutes Project")}
-        {shot("game-3", "Another game on Choutes Project")}
+        {shot("game-1", "Zenless Zone Zero running on Choutes Project")}
+        {shot("game-3", "Roblox running on Choutes Project")}
       </div>
+      {b("p", "Screenshots: Zenless Zone Zero &copy; COGNOSPHERE (HoYoverse); Roblox &copy; Roblox Corporation. Choutes Project is not affiliated with, endorsed by, or sponsored by the owners of these games.",
+             "Tangkapan skrin: Zenless Zone Zero &copy; COGNOSPHERE (HoYoverse); Roblox &copy; Roblox Corporation. Choutes Project tidak bergabung dengan, disokong oleh atau ditaja oleh pemilik permainan ini.", 'class="shot-credit"')}
     </div>
     <div class="facts reveal">
       <div class="fact"><strong>XanMod</strong>{t("kernel by default", "kernel lalai")}</div>
@@ -568,6 +570,8 @@ about = page_head(("About", "Perihal"), ("Why Choutes Project exists", "Mengapa 
       {card("gamepad", "Valve, Wine, and Proton", "Valve, Wine dan Proton", "The work that lets Windows games run on Linux.", "Kerja yang membolehkan permainan Windows berjalan di Linux.")}
       {card("bag", "Flathub and Calamares", "Flathub dan Calamares", "The app store behind Software, and the installer framework.", "Kedai aplikasi di sebalik Software, dan rangka kerja pemasang.")}
     </div>
+    {b("p", "Games in the screenshots of these websites: Zenless Zone Zero &copy; COGNOSPHERE (HoYoverse); Grand Theft Auto V &copy; Rockstar Games and Take-Two Interactive; Roblox &copy; Roblox Corporation; BeamNG.drive &copy; BeamNG GmbH. The screenshots were taken on Choutes Project only to show these games running on it. Choutes Project is not affiliated with, endorsed by, or sponsored by the owners of these games.",
+           "Permainan dalam tangkapan skrin laman web ini: Zenless Zone Zero &copy; COGNOSPHERE (HoYoverse); Grand Theft Auto V &copy; Rockstar Games dan Take-Two Interactive; Roblox &copy; Roblox Corporation; BeamNG.drive &copy; BeamNG GmbH. Tangkapan skrin diambil pada Choutes Project hanya untuk menunjukkan permainan ini berjalan padanya. Choutes Project tidak bergabung dengan, disokong oleh atau ditaja oleh pemilik permainan ini.", 'class="muted center shot-credit" style="margin-top:28px"')}
   </div>
 </section>
 <section class="section white">
@@ -645,7 +649,7 @@ MARKS = [
 ]
 SHOTS = [("desktop", "Desktop, dark", "Desktop, gelap"), ("desktop-light", "Desktop, light", "Desktop, cerah"),
          ("software", "Software", "Software"), ("drivers", "Drivers", "Drivers"), ("welcome", "Welcome", "Welcome"),
-         ("game-1", "Gaming", "Permainan")]
+         ]
 with _zf.ZipFile(_pdir / "choutes-project-press-kit.zip", "w", _zf.ZIP_DEFLATED) as _z:
     for _n, *_ in MARKS:
         _z.write(_pdir / f"{_n}.svg", f"logos/{_n}.svg")

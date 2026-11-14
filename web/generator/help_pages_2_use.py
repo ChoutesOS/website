@@ -224,7 +224,9 @@ page("cleaner", "use", "Cleaner", "Cleaner",
 page("gaming", "use", "Gaming", "Permainan",
      "Play Steam, Windows, Minecraft, and Roblox games, and get the most out of your computer.",
      "Main permainan Steam, Windows, Minecraft dan Roblox, dan dapatkan prestasi terbaik daripada komputer anda.",
-     SHOT("game-1", "Faugus Launcher and ProtonPlus", "Faugus Launcher dan ProtonPlus")
+     SHOT("game-1", "Zenless Zone Zero running on Choutes Project", "Zenless Zone Zero berjalan pada Choutes Project",
+          ("Zenless Zone Zero &copy; COGNOSPHERE (HoYoverse). Choutes Project is not affiliated with, endorsed by, or sponsored by the owners of these games.",
+           "Zenless Zone Zero &copy; COGNOSPHERE (HoYoverse). Choutes Project tidak bergabung dengan, disokong oleh atau ditaja oleh pemilik permainan ini."))
      + H2("included", "Included", "Disertakan")
      + TABLE([("Program", "Program"), ("What it is for", "Kegunaannya")], [
          [("Steam", "Steam"), ("Steam games; Windows games run through Proton", "Permainan Steam; permainan Windows berjalan melalui Proton")],

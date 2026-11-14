@@ -72,11 +72,12 @@ def TABLE(head, rows):
     return f'<div class="table-scroll"><table class="req"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def SHOT(name, en, ms):
+def SHOT(name, en, ms, credit=None):
     img = lambda alt, lang: (f'<img lang="{lang}" src="assets/img/{name}.webp" '
                              f'srcset="assets/img/{name}-800.webp 800w, assets/img/{name}.webp 1600w" '
                              f'sizes="(max-width: 860px) 100vw, 760px" width="1600" height="818" alt="{alt}" loading="lazy">')
-    return f'<figure class="wiki-shot">{img(en, "en")}{img(ms, "ms")}</figure>'
+    cap = f'<figcaption class="shot-credit">{t(*credit)}</figcaption>' if credit else ""
+    return f'<figure class="wiki-shot">{img(en, "en")}{img(ms, "ms")}{cap}</figure>'
 
 
 def A(href, en, ms=None):

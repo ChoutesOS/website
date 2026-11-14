@@ -630,3 +630,5 @@ html.splash-on body { overflow: hidden; }
 .guide.dont .tile { color: var(--bad); }
 @media (max-width: 980px) { .marks { grid-template-columns: 1fr 1fr; } .marks .mark, .marks .mark.wide { grid-column: auto; } .mark.wide .mark-art { aspect-ratio: 16 / 10; } .swatches { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 560px) { .marks { grid-template-columns: 1fr; } .marks .mark:last-child { grid-column: auto; } .swatches { grid-template-columns: repeat(2, 1fr); } }
+.shot-credit { font-size: .8rem; color: var(--faint); margin: 14px 0 0; line-height: 1.5; }
+figcaption.shot-credit { margin-top: 8px; }
