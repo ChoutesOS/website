@@ -134,35 +134,75 @@
       }).join("") + "</ul>";
     }
     function row(en, m, html) { return '<div class="pk-row"><dt>' + both(en, m) + "</dt><dd>" + html + "</dd></div>"; }
+    var ICON = {
+      pkg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>',
+      shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+      copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>',
+      mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+      bug: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9V7a3 3 0 016 0v2"/><rect x="6" y="9" width="12" height="11" rx="6"/><path d="M12 13v7M3 13h3M18 13h3M4 7l2.5 2.5M20 7l-2.5 2.5M4 20l2.5-2.5M20 20l-2.5-2.5"/></svg>'
+    };
+    var MAINTAINER = "Choutes Project <admin@choutes.com>";
+    function card(en, m, inner, extra) { return '<section class="pk-panel"' + (extra || "") + "><h2>" + both(en, m) + "</h2>" + inner + "</section>"; }
+    function copyCode(text) {
+      return '<div class="pk-code"><code>' + esc(text) + '</code><button type="button" class="copy" data-copy="' + esc(text) + '" aria-label="Copy">' + ICON.copy + both("Copy", "Salin") + "</button></div>";
+    }
     function show(p, d) {
       var own = {};
       (d.packages || []).forEach(function (x) { own[x.name] = true; });
       document.title = p.name + " — Choutes Project packages";
       if (title) title.innerHTML = esc(p.name);
-      if (lead) lead.innerHTML = both("Version " + esc(p.version) + " from choutes (" + esc(p.arch) + ")", "Versi " + esc(p.version) + " daripada choutes (" + esc(p.arch) + ")");
+      if (lead) lead.innerHTML = p.desc ? esc(p.desc) : both("A package of the Choutes Project repository.", "Pakej repositori Choutes Project.");
+      var head = document.querySelector(".page-head .wrap");
+      if (head && !document.getElementById("pk-head-extra")) {
+        var extra = document.createElement("div");
+        extra.id = "pk-head-extra";
+        extra.innerHTML = '<div class="pk-badges"><span class="pk-badge strong">' + esc(p.version) + '</span><span class="pk-badge">' + esc(p.arch) + '</span><span class="pk-badge">choutes</span>' +
+          '<span class="pk-badge ok">' + ICON.shield + both("Signed", "Bertandatangan") + "</span></div>" +
+          '<div class="btn-row"><a class="btn btn-light btn-big" href="' + esc(p.download) + '">' + ICON_DL + both("Download", "Muat turun") + ' <span class="pk-btn-size">' + size(p.csize || p.size) + "</span></a>" +
+          '<a class="btn btn-glass btn-big" href="' + esc(p.signature) + '">' + both("Signature", "Tandatangan") + "</a></div>";
+        head.appendChild(extra);
+      }
+      var packager = p.packager && !/unknown packager/i.test(p.packager) ? p.packager : "";
       var rows = "";
       if (p.desc) rows += row("Description", "Keterangan", esc(p.desc));
       if (p.url) rows += row("Homepage", "Laman utama", '<a href="' + esc(p.url) + '" rel="noopener">' + esc(p.url) + "</a>");
       if (p.licenses && p.licenses.length) rows += row("Licences", "Lesen", '<span class="pk-chips">' + p.licenses.map(function (l) { return '<span class="chip">' + esc(l) + "</span>"; }).join("") + "</span>");
+      rows += row("Maintainer", "Penyelenggara", '<a href="mailto:admin@choutes.com">' + esc(MAINTAINER) + "</a>");
+      if (packager && packager !== MAINTAINER) rows += row("Packager", "Pembungkus", esc(packager));
       rows += row("Build date", "Tarikh dibina", moment(p.updated));
-      if (p.packager) rows += row("Packager", "Pembungkus", esc(p.packager));
       rows += row("Package size", "Saiz pakej", size(p.csize || p.size));
       if (p.isize) rows += row("Installed size", "Saiz dipasang", size(p.isize));
-      rows += row("Download", "Muat turun",
-        '<span class="pk-dl"><a class="btn btn-light btn-small" href="' + esc(p.download) + '">' + ICON_DL + both("Download", "Muat turun") + "</a>" +
-        '<a class="btn btn-glass btn-small" href="' + esc(p.signature) + '">' + both("Signature (.sig)", "Tandatangan (.sig)") + "</a></span>" +
-        '<a class="pk-url" href="' + esc(p.download) + '">' + esc(p.download) + "</a>");
-      if (p.sha256) rows += row("SHA-256", "SHA-256", '<code class="pk-sum">' + esc(p.sha256) + "</code>");
+      rows += row("File", "Fail", '<a class="pk-url" href="' + esc(p.download) + '">' + esc(p.filename || p.download.split("/").pop()) + "</a>");
+      if (p.sha256) rows += row("SHA-256", "SHA-256", copyCode(p.sha256));
+      var main = card("Details", "Butiran", '<dl class="pk-dlist">' + rows + "</dl>");
       if (d.detailed) {
-        rows += row("Dependencies", "Kebergantungan", chips(p.depends, own));
-        rows += row("Optional dependencies", "Kebergantungan pilihan", optdeps(p.optdepends));
-        rows += row("Provides", "Menyediakan", chips(p.provides, own));
-        rows += row("Conflicts with", "Bercanggah dengan", chips(p.conflicts, own));
-        rows += row("Replaces", "Menggantikan", chips(p.replaces, own));
-        rows += row("Package files", "Fail pakej", '<button type="button" class="btn btn-glass btn-small" id="pk-files-btn">' + both("Show the files", "Tunjukkan fail") + '</button><div id="pk-files"></div>');
+        var deps = '<dl class="pk-dlist">' + row("Requires", "Memerlukan", chips(p.depends, own)) + row("Optional", "Pilihan", optdeps(p.optdepends));
+        if (p.provides && p.provides.length) deps += row("Provides", "Menyediakan", chips(p.provides, own));
+        if (p.conflicts && p.conflicts.length) deps += row("Conflicts with", "Bercanggah dengan", chips(p.conflicts, own));
+        if (p.replaces && p.replaces.length) deps += row("Replaces", "Menggantikan", chips(p.replaces, own));
+        main += card("Dependencies", "Kebergantungan", deps + "</dl>");
+        main += card("Files", "Fail", '<p class="pk-muted">' + both("Everything this package puts on the computer.", "Semua yang dipasang oleh pakej ini pada komputer.") +
+          '</p><button type="button" class="btn btn-glass btn-small" id="pk-files-btn">' + both("Show the files", "Tunjukkan fail") + '</button><div id="pk-files"></div>', ' id="files"');
+      } else {
+        main += '<p class="pk-note">' + both("The dependencies and the files of this package appear here in a moment.", "Kebergantungan dan fail pakej ini akan muncul di sini sebentar lagi.") + "</p>";
       }
-      box.innerHTML = '<dl class="pk-dlist">' + rows + "</dl>" + (d.detailed ? "" :
-        '<p class="pk-note">' + both("More details appear here after the next update of the repository.", "Butiran lanjut akan muncul di sini selepas kemas kini repositori seterusnya.") + "</p>");
+      var file = p.filename || p.download.split("/").pop();
+      var side =
+        card("At a glance", "Sekilas pandang", '<ul class="pk-facts-list">' +
+          "<li><span>" + both("Version", "Versi") + "</span><b>" + esc(p.version) + "</b></li>" +
+          "<li><span>" + both("Architecture", "Seni bina") + "</span><b>" + esc(p.arch) + "</b></li>" +
+          "<li><span>" + both("Repository", "Repositori") + "</span><b>choutes</b></li>" +
+          "<li><span>" + both("Package size", "Saiz pakej") + "</span><b>" + size(p.csize || p.size) + "</b></li>" +
+          (p.isize ? "<li><span>" + both("Installed size", "Saiz dipasang") + "</span><b>" + size(p.isize) + "</b></li>" : "") +
+          "<li><span>" + both("Last updated", "Kemas kini terakhir") + "</span><b>" + day(p.updated) + "</b></li></ul>") +
+        card("On Choutes Project", "Pada Choutes Project", '<p class="pk-muted">' + both("Installed on every Choutes Project computer that needs it, and kept up to date by Software. To see the installed version:",
+          "Dipasang pada setiap komputer Choutes Project yang memerlukannya, dan dikemas kini oleh Software. Untuk melihat versi yang dipasang:") + "</p>" + copyCode("pacman -Qi " + p.name)) +
+        card("Check the download", "Semak muat turun", '<p class="pk-muted">' + both("Download the file and its signature, then check them with the Choutes Project key:", "Muat turun fail dan tandatangannya, kemudian semak dengan kunci Choutes Project:") + "</p>" +
+          copyCode("gpg --verify " + file + ".sig " + file) + '<p class="pk-muted small"><a href="./#use">' + both("About the signing key", "Tentang kunci tandatangan") + "</a></p>") +
+        card("Something wrong?", "Ada masalah?", '<div class="pk-links"><a class="btn btn-glass btn-small" href="https://github.com/Choutes-Project/Choutes-Project/issues" rel="noopener">' + ICON.bug + both("Report on GitHub", "Lapor di GitHub") + "</a>" +
+          '<a class="btn btn-glass btn-small" href="mailto:admin@choutes.com?subject=' + encodeURIComponent("Package " + p.name + " " + p.version) + '">' + ICON.mail + "admin@choutes.com</a></div>");
+      box.className = "pk-layout";
+      box.innerHTML = '<div class="pk-main">' + main + '</div><aside class="pk-side">' + side + "</aside>";
       var fb = document.getElementById("pk-files-btn");
       if (fb) fb.addEventListener("click", function () {
         fb.disabled = true;

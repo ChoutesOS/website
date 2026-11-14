@@ -24,7 +24,8 @@ function json(body, status, maxAge) {
 
 // One answer kept for 15 minutes at the edge, so GitHub is asked rarely.
 async function cached(path, ctx, make) {
-  const key = new Request("https://packages.choutes.com" + path);
+  // The version in the key: an answer of an earlier worker is never used.
+  const key = new Request("https://packages.choutes.com" + path + "?v=2");
   const hit = await caches.default.match(key);
   if (hit) return hit;
   const res = await make();

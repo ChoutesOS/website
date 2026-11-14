@@ -119,7 +119,7 @@ write("package.html", "Package", "Pakej",
       f"""<section class="section pk-detail-section">
   <div class="wrap">
     <a class="pk-back" href="./#packages">{svg("M19 12H5M11 18l-6-6 6-6")}{t("Back to the packages", "Kembali ke senarai pakej")}</a>
-    <div class="pk-card" id="pk-detail"><p class="pk-note">{t("Loading the details…", "Memuatkan butiran…")}</p></div>
+    <div id="pk-detail"><p class="pk-note">{t("Loading the details…", "Memuatkan butiran…")}</p></div>
   </div>
 </section>""")
 
@@ -209,6 +209,39 @@ a.chip:hover { border-color: var(--accent); color: var(--text); }
 .pk-url { display: block; font-size: .85rem; overflow-wrap: anywhere; }
 .pk-sum { font-size: .82rem; overflow-wrap: anywhere; }
 .pk-count { margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
+.pk-detail-section { padding-top: clamp(28px, 4vw, 44px); }
+.pk-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.pk-main, .pk-side { display: grid; gap: 20px; min-width: 0; }
+.pk-panel { border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); padding: 20px 24px; min-width: 0; }
+.pk-panel h2 { font: 600 .78rem/1 var(--font-text); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.pk-panel .pk-dlist .pk-row { grid-template-columns: 160px 1fr; }
+.pk-side .pk-panel { padding: 18px 20px; }
+.pk-muted { color: var(--muted); font-size: .92rem; margin: 6px 0 12px; }
+.pk-muted.small { font-size: .85rem; margin: 10px 0 0; }
+.pk-facts-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.pk-facts-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .93rem; }
+.pk-facts-list li:last-child { border-bottom: 0; }
+.pk-facts-list span { color: var(--muted); }
+.pk-facts-list b { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.pk-code { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 10px; background: var(--code-bg); border: 1px solid var(--line); min-width: 0; }
+.pk-code code { flex: 1; min-width: 0; background: none; padding: 0; font-size: .82rem; overflow-wrap: anywhere; }
+.pk-code .copy { flex: none; height: 30px; }
+.pk-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.pk-links .btn svg { width: 16px; height: 16px; }
+.pk-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.pk-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); font: 500 .85rem var(--font-mono); color: var(--muted); }
+.pk-badge.strong { color: var(--accent-text); border-color: var(--accent); }
+.pk-badge.ok { color: var(--ok); font-family: var(--font-text); }
+.pk-badge svg { width: 15px; height: 15px; }
+#pk-head-extra .btn-row { margin-top: 22px; }
+.pk-btn-size { opacity: .75; font-weight: 500; }
+.page-head .lead { max-width: 52em; }
+@media (max-width: 980px) { .pk-layout { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .pk-panel { padding: 16px; }
+  .pk-panel .pk-dlist .pk-row { grid-template-columns: 1fr; }
+  #pk-head-extra .btn-row .btn { width: 100%; }
+}
 .pk-files { max-height: 420px; overflow: auto; font-size: .82rem; line-height: 1.6; margin: 0; white-space: pre; }
 @media (max-width: 820px) {
   .pk-tools { grid-template-columns: 1fr 1fr; }
