@@ -2,6 +2,7 @@
 """Builds choutes.com (design of 2026.11.14, second edition): pages6.py [OUT].
 The assets (CSS, JavaScript, fonts, pictures) are kept in OUT/assets; this writes the pages."""
 import json
+import shutil as _sh0
 import pathlib
 import sys
 
@@ -602,6 +603,21 @@ community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih
     </div>
   </div>
 </section>
+<section class="section" id="partners" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("span", "Partners", "Rakan kongsi", 'class="eyebrow"')}
+      {b("h2", "Our partners", "Rakan kongsi kami")}
+    </div>
+    <div class="partners">
+      <a class="partner reveal" href="https://tokyomc.xyz/" target="_blank" rel="noopener">
+        <span class="logo"><img src="assets/img/partners/tokyomc.webp" width="80" height="78" alt="TokyoMC" loading="lazy"></span>
+        <span class="info">{b("h3", "TokyoMC", "TokyoMC")}{b("p", "A Minecraft server with its own hub of plugins and mods for Paper, Spigot, Fabric, Forge, and more.", "Pelayan Minecraft dengan hab plugin dan mod sendiri untuk Paper, Spigot, Fabric, Forge dan banyak lagi.")}<span class="more">tokyomc.xyz{svg(I["arrow"])}</span></span>
+      </a>
+    </div>
+    {b("p", "Partners are independent projects; their own terms and privacy policies apply on their websites.", "Rakan kongsi ialah projek bebas; terma dan dasar privasi mereka sendiri terpakai di laman web mereka.", 'class="muted" style="margin-top:16px;font-size:.9rem;text-align:center"')}
+  </div>
+</section>
 <section class="section white">
   <div class="wrap narrow center">
     {b("h2", "Help without writing code", "Bantu tanpa menulis kod")}
@@ -610,7 +626,10 @@ community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih
     <div class="btn-row" style="justify-content:center"><a class="btn btn-outline" href="{CONDUCT}">{t("Code of Conduct", "Kod Etika")}{svg(I["arrow"])}</a></div>
   </div>
 </section>"""
-page(OUT, "community.html", "Community", "Komuniti", "Discord, the Help Center, problem reports, and ways to help Choutes Project.", community)
+page(OUT, "community.html", "Community", "Komuniti", "Discord, the Help Center, problem reports, partners, and ways to help Choutes Project.", community)
+(OUT / "assets/img/partners").mkdir(parents=True, exist_ok=True)
+for _p in (HERE / "partners").glob("*.webp"):
+    _sh0.copy(_p, OUT / "assets/img/partners" / _p.name)
 
 # ================================================================================================
 # About
