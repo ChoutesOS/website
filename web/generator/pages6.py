@@ -541,13 +541,13 @@ download = f"""<section class="page-head" data-download>
       <p class="check-msg" id="check-msg" role="alert"></p>
       <div class="check-foot"><button class="btn btn-ghost btn-small" type="button" id="check-new">{svg(I["refresh"])}{t("Another question", "Soalan lain")}</button></div>
     </div>
-    <div class="count-view" aria-live="polite">
+    <div class="moved-view" aria-live="polite">
       <span class="ok-mark">{svg(I["check"])}{t("Verified", "Disahkan")}</span>
-      <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg><div class="num"><div class="digits" data-digits></div></div></div>
-      {b("h2", "Your download is starting", "Muat turun anda akan bermula")}
-      {b("p", "It opens in a new tab when the count reaches zero.", "Ia dibuka dalam tab baharu apabila kiraan sampai ke sifar.", 'class="count-note"')}
+      <div class="moved-icon" aria-hidden="true">{svg(I["external"])}</div>
+      {b("h2", "Continue in the new tab", "Teruskan dalam tab baharu")}
+      {b("p", "Your download is waiting for you there.", "Muat turun anda sedang menunggu di sana.", 'class="count-note"')}
       <div class="btn-row" style="justify-content:center">
-        <button class="btn btn-ghost" type="button" data-close>{t("Cancel", "Batal")}</button>
+        <button class="btn btn-ghost" type="button" data-close>{t("Close", "Tutup")}</button>
       </div>
     </div>
     {FAIL_VIEW}

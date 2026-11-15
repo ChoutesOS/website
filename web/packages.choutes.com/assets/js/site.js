@@ -438,6 +438,7 @@
     try { list = JSON.parse(startBox.getAttribute("data-servers") || "[]"); } catch (e) {}
     var pick = parseInt((location.search.match(/[?&]s=(\d+)/) || [])[1], 10);
     if (pick >= 0 && pick < list.length) url = list[pick];
+    unlockAudio();     // made now, so it is ready (where the browser allows it) when the count reaches zero
     var again = startBox.querySelector("[data-start-again]");
     if (again) again.setAttribute("href", url);
     var step = function (name, state) {
@@ -456,7 +457,10 @@
         if (!r.ok) { fail(r); return; }
         startBox.classList.add("ready");
         confetti();
-        if (!window.opener) partySound();
+        // The sound plays in this tab; a browser that does not allow it here asks download.html,
+        // where the visitor clicked the answer.
+        if (audio && audio.state === "running") partySound();
+        else { try { if (window.opener) window.opener.postMessage("choutes-party-sound", location.origin); } catch (e) {} }
         setTimeout(function () {
           step("go", "done");
           startBox.classList.remove("ready");
@@ -526,7 +530,7 @@
   function closeCheck() {
     if (stopCount) { stopCount(); stopCount = null; }
     if (tab && dlg.classList.contains("counting")) { try { tab.close(); } catch (e) {} tab = null; }
-    dlg.classList.remove("show", "counting", "failed");
+    dlg.classList.remove("show", "counting", "failed", "moved");
     dlg.setAttribute("aria-hidden", "true");
     if (opener && opener.focus) opener.focus();
   }
@@ -550,28 +554,26 @@
     dlg.classList.add("failed");
   }
   function verified() {
-    // Opened now, while the click still counts as the visitor's: the new tab shows the same
-    // countdown and then goes to SourceForge by itself.
-    unlockAudio();
+    // Opened now, while the click still counts as the visitor's: the countdown, the surprise, and
+    // the download are all in the new tab; this window only says so. Without a new tab (a blocked
+    // pop-up), this tab goes there itself.
+    unlockAudio();     // only for a browser that lets the new tab ask this one to play the sound
     var at = Date.now() + SECONDS * 1000;
-    try { tab = window.open("download-start.html?at=" + at + (server >= 0 ? "&s=" + server : "") + (isMs() ? "&lang=ms" : ""), "_blank"); } catch (e) { tab = null; }
-    dlg.classList.add("counting");
-    checked.then(function (r) { if (!r.ok) failed(r); });
-    stopCount = countdown(dlg.querySelector(".count-view"), SECONDS, function () {
-      checked.then(function (r) {
-        if (!r.ok) { failed(r); return; }
-        partySound();
-        if (!tab) { try { window.open(target(), "_blank", "noopener"); } catch (e) {} }
-        tab = null;
-        finish();
-      });
-    });
-    var cancel = dlg.querySelector(".count-view [data-close]");
-    if (cancel) cancel.focus();
+    var href = "download-start.html?at=" + at + (server >= 0 ? "&s=" + server : "") + (isMs() ? "&lang=ms" : "");
+    try { tab = window.open(href, "_blank"); } catch (e) { tab = null; }
+    if (!tab) { location.href = href; return; }
+    tab = null;
+    dlg.classList.add("moved");
+    var close = dlg.querySelector(".moved-view [data-close]");
+    if (close) close.focus();
   }
+  // The new tab asks for the sound here only when its browser does not let it play it itself.
+  window.addEventListener("message", function (e) {
+    if (e.origin === location.origin && e.data === "choutes-party-sound") partySound();
+  });
   opts.addEventListener("click", function (e) {
     var bt = e.target.closest("button[data-answer]");
-    if (!bt || dlg.classList.contains("counting")) return;
+    if (!bt || dlg.classList.contains("counting") || dlg.classList.contains("moved")) return;
     if (parseInt(bt.getAttribute("data-answer"), 10) === answer) {
       bt.classList.add("right");
       verified();

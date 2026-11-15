@@ -511,9 +511,11 @@ html.no-js .reveal { opacity: 1; transform: none; }
 @media (max-width: 400px) { .check-opts { grid-template-columns: 1fr 1fr; } .check-q { font-size: 1.7rem; gap: 8px; } .check-q .n { min-width: 54px; height: 54px; } }
 
 /* the countdown */
-.count-view { display: none; }
-.check.counting .ask-view { display: none; }
-.check.counting .count-view { display: block; animation: rise .35s var(--ease); }
+.moved-view { display: none; text-align: center; }
+.check.moved .ask-view { display: none; }
+.check.moved .moved-view { display: block; animation: rise .35s var(--ease); }
+.moved-icon { display: grid; place-items: center; width: 84px; height: 84px; margin: 4px auto 18px; border-radius: 50%; background: var(--tint); color: var(--accent-text); }
+.moved-icon svg { width: 36px; height: 36px; }
 .ring { position: relative; width: 148px; height: 148px; margin: 4px auto 20px; }
 .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke-width: 7; }
@@ -528,7 +530,7 @@ html.no-js .reveal { opacity: 1; transform: none; }
 @keyframes digit-out { from { transform: none; opacity: 1; } to { transform: translateY(-80%); opacity: 0; filter: blur(4px); } }
 .ok-mark { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(52, 211, 153, .12); color: var(--ok); font-size: .85rem; font-weight: 600; margin-bottom: 16px; }
 .ok-mark svg { width: 16px; height: 16px; }
-.count-view h2 { margin-bottom: 6px; }
+.moved-view h2 { margin-bottom: 6px; }
 
 /* steps */
 .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -675,7 +677,7 @@ html.splash-on body { overflow: hidden; }
 
 /* a download link that does not work */
 .fail-view { display: none; }
-.check.failed .ask-view, .check.failed .count-view { display: none; }
+.check.failed .ask-view, .check.failed .moved-view { display: none; }
 .check.failed .fail-view { display: block; animation: rise .35s var(--ease); }
 .start-card.failed .ok-view { display: none; }
 .start-card.failed .fail-view { display: block; animation: rise .35s var(--ease); }
