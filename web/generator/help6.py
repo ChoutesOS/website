@@ -162,7 +162,6 @@ def write(filename, title_en, title_ms, description, eyebrow, h1_en, h1_ms, lead
 {HEAD_SCRIPT}{SPLASH_HEAD}</head>
 <body>
 {SPLASH_BODY}{HEADER}
-{NOTICE_MODAL}
 <main id="main">
 <section class="page-head wiki-head">
   {MESH}<div class="grid-bg" aria-hidden="true"></div>

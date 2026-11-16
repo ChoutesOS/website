@@ -540,9 +540,24 @@ whats_new = f"""<section class="page-head">
     {b("h2", "What is happening", "Apa yang sedang berlaku")}
     {b("p", "All downloads of Choutes Project are postponed. The Download buttons and the download links on our websites cannot be used for now.", "Semua muat turun Choutes Project ditunda. Butang Muat turun dan pautan muat turun di laman web kami tidak boleh digunakan buat masa ini.")}
     {b("h2", "If you use version " + VERSION, "Jika anda menggunakan versi " + VERSION)}
-    {b("p", f"Please get ready to move to the newest version when it is released. Version {VERSION} will not receive new updates any more.", f"Sila bersedia untuk berpindah ke versi terbaru apabila ia dikeluarkan. Versi {VERSION} tidak akan menerima kemas kini baharu lagi.")}
-    {b("h2", "Why", "Mengapa")}
-    {b("p", "Choutes Project is moving to an atomic system. It is no longer a rolling release, so the current version cannot keep receiving updates.", "Choutes Project akan berpindah kepada sistem atomic. Ia bukan lagi rolling, jadi versi semasa tidak dapat terus menerima kemas kini.")}
+    {b("p", f"Version {VERSION} will not receive new updates any more. Please get ready to move to the newest version when it is released, and plan to install again.", f"Versi {VERSION} tidak akan menerima kemas kini baharu lagi. Sila bersedia untuk berpindah ke versi terbaru apabila ia dikeluarkan, dan rancang untuk memasang semula.")}
+    {b("h2", "What is changing", "Apa yang berubah")}
+    {b("p", "Until now, Choutes Project has been a rolling release. Your system is built up package by package, and every update changes the running system in place. An atomic system works the other way round: the whole system comes as one complete image that is replaced as a whole at the next restart, and the previous one is kept, so you can go back if something goes wrong.", "Sehingga kini, Choutes Project ialah sistem rolling. Sistem anda dibina pakej demi pakej, dan setiap kemas kini mengubah sistem yang sedang berjalan di tempatnya. Sistem atomic berfungsi sebaliknya: seluruh sistem datang sebagai satu imej lengkap yang diganti sepenuhnya pada mula semula berikutnya, dan yang lama disimpan, jadi anda boleh kembali jika ada masalah.")}
+    {b("h2", "Why you need to install again", "Mengapa anda perlu memasang semula")}
+    {b("p", "The two kinds of system have a different foundation: how the system is laid out on the disk, how it starts, and how updates arrive. A new atomic system is made as a whole, so it cannot be built out of an old rolling one by installing a few new packages.", "Kedua-dua jenis sistem mempunyai asas yang berbeza: bagaimana sistem disusun pada cakera, bagaimana ia dimulakan, dan bagaimana kemas kini sampai. Sistem atomic yang baharu dibuat secara keseluruhan, jadi ia tidak boleh dibina daripada sistem rolling yang lama dengan memasang beberapa pakej baharu.")}
+    {b("h2", "Why it cannot be an update", "Mengapa ia tidak boleh dibuat sebagai kemas kini")}
+    <ul>
+      <li>{t("An update changes packages one by one. It cannot replace the foundation of a computer that is running on it.", "Kemas kini mengubah pakej satu demi satu. Ia tidak dapat menggantikan asas sebuah komputer yang sedang berjalan di atasnya.")}</li>
+      <li>{t("If a change of this size stops halfway, for example because of a power cut or a full disk, the computer may not start again, and there is nothing to go back to.", "Jika perubahan sebesar ini terhenti separuh jalan, contohnya kerana bekalan elektrik terputus atau cakera penuh, komputer mungkin tidak dapat dihidupkan semula, dan tiada apa untuk dikembalikan.")}</li>
+      <li>{t("Every rolling system is different: its own packages, drivers, settings, and years of changes. We cannot promise a safe result on every computer.", "Setiap sistem rolling berbeza: pakej, pemacu, tetapan dan perubahan bertahun-tahun yang tersendiri. Kami tidak dapat menjamin hasil yang selamat pada setiap komputer.")}</li>
+      <li>{t("A fresh installation is the one way that is safe and the same for everyone, and it starts you on a clean system that can be rolled back from then on.", "Pemasangan baharu ialah satu-satunya cara yang selamat dan sama untuk semua orang, dan ia memulakan anda dengan sistem yang bersih yang boleh dikembalikan selepas itu.")}</li>
+    </ul>
+    {b("h2", "What to do", "Apa yang perlu dibuat")}
+    <ul>
+      <li>{t("Keep using your computer as usual for now.", "Teruskan guna komputer anda seperti biasa buat masa ini.")}</li>
+      <li>{t("Copy your important files, game saves, and settings to another drive. A fresh installation can erase what is on the disk.", "Salin fail penting, simpanan permainan dan tetapan anda ke pemacu lain. Pemasangan baharu boleh memadam apa yang ada pada cakera.")}</li>
+      <li>{t("Wait for the announcement of the new version, then install it from the Download page.", "Tunggu pengumuman versi baharu, kemudian pasang dari halaman Muat turun.")}</li>
+    </ul>
     {b("h2", "Questions?", "Soalan?")}
     <p>{t(f'Ask us on <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.', f'Tanya kami di <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> atau tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>.')}</p>
   </div>
