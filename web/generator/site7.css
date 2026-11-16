@@ -933,3 +933,12 @@ a.bento-tile:hover { transform: translateY(-3px); }
 .news-list h2 { margin-top: 32px; }
 .news-list p, .news-list li { color: var(--muted); line-height: 1.7; }
 .news-list ul { padding-left: 1.2em; }
+
+/* ---- "New here?" box for visitors who come from outside ---- */
+.newhere {
+  display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; justify-content: space-between; text-align: left;
+  padding: 16px 18px; border-radius: 14px; margin: 0 0 22px; border: 1px solid var(--line-strong); background: var(--tint); color: var(--text);
+}
+.newhere > div { flex: 1 1 320px; }
+.newhere strong { display: block; margin-bottom: 4px; }
+.newhere p { margin: 0; color: var(--muted); line-height: 1.55; font-size: .95rem; }

@@ -443,6 +443,7 @@ download = f"""<section class="page-head">
           {b("span", "Download", "Muat turun", 'class="eyebrow"')}
           <h1><small>{t("Stable version", "Versi stabil")} &middot; {VERSION}</small>Choutes Project</h1>
           {NOTICE_BOX}
+    {NEWHERE_BOX}
           {b("p", "One installation image for desktop and laptop computers. Free to download and use.",
                  "Satu imej pemasangan untuk komputer meja dan riba. Percuma untuk dimuat turun dan digunakan.", 'class="lead"')}
           <div class="dl-meta">
@@ -537,6 +538,7 @@ whats_new = f"""<section class="page-head">
 <section class="section white">
   <div class="wrap news-list">
     {NOTICE_BOX}
+    {NEWHERE_BOX}
     {b("h2", "What is happening", "Apa yang sedang berlaku")}
     {b("p", "All downloads of Choutes Project are postponed. The Download buttons and the download links on our websites cannot be used for now.", "Semua muat turun Choutes Project ditunda. Butang Muat turun dan pautan muat turun di laman web kami tidak boleh digunakan buat masa ini.")}
     {b("h2", "If you use version " + VERSION, "Jika anda menggunakan versi " + VERSION)}

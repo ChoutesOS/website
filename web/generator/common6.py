@@ -28,7 +28,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.16-6"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.16-7"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -303,6 +303,10 @@ NOTICE_MS = (f"Semua muat turun ditunda. Semua pengguna pada versi {VERSION} per
              "kerana versi ini tidak akan menerima kemas kini baharu lagi: Choutes Project akan berpindah kepada sistem atomic dan bukan lagi rolling. Perpindahan ini memerlukan pemasangan semula; ia tidak boleh dilakukan sebagai kemas kini. Kami juga akan menukar kepada kernel kami sendiri, jadi Choutes Project tidak lagi bergantung pada XanMod. Versi baharu juga membawa lebih banyak lagi perkara baharu dan pembaikan pepijat.")
 NOTICE_BOX = (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("Downloads are postponed", "Muat turun ditunda")}</strong>'
               f'<p>{t(NOTICE_EN, NOTICE_MS)}</p></div></div>')
+
+NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini?")}</strong>'
+               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. Downloads are postponed for now. Join our Discord to find out when the new version is released.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turun ditunda buat masa ini. Sertai Discord kami untuk tahu bila versi baharu dikeluarkan.")}</p></div>'
+               f'<a class="btn btn-light" href="{DISCORD}" target="_blank" rel="noopener">{t("Join the Discord", "Sertai Discord")}</a></div>')
 
 # ---- the page frame ----------------------------------------------------------------------------
 def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None, extra_head="",
