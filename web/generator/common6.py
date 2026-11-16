@@ -176,13 +176,13 @@ def header(current):
       {links}
       <div class="nav-foot">
         <div class="row">{t("Language", "Bahasa")}{LANG_SWITCH}</div>
-        <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Coming Soon (Atomic Release)", "Akan Datang (Keluaran Atomic)")}</span>
+        <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</span>
       </div>
     </nav>
     <div class="bar-end">
       {LANG_SWITCH}
       {theme_picker()}
-      <span class="btn btn-small btn-light bar-download is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Coming Soon", "Akan Datang")}</span>
+      <span class="btn btn-small btn-light bar-download is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download", "Muat turun")}</span>
       <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">{ICON_MENU}{ICON_CLOSE}</button>
     </div>
   </div>
@@ -303,15 +303,16 @@ NOTICE_EN = (f"All ISO downloads are paused while we prepare the next major rele
 NOTICE_MS = (f"Semua muat turun ISO dijeda sementara kami menyediakan keluaran utama seterusnya. Choutes Project akan berpindah daripada sistem rolling kepada sistem atomic, "
              f"dan kepada kernel kami sendiri sebagai ganti XanMod. Versi {VERSION} masih menerima kemas kini melalui Software. "
              "Versi baharu akan memerlukan pemasangan baharu bagi kebanyakan pengguna; sistem yang disokong mungkin ditawarkan migrasi pilihan melalui Software.")
-NOTICE_BOX = (f'<div class="notice" role="status">{svg(I["info"])}<div>'
-  f'<strong>{t("Downloads Temporarily Paused — Transitioning to an Atomic System", "Muat Turun Dijeda Sementara — Beralih kepada Sistem Atomic")}</strong>'
-  f'<p>{t("All ISO downloads are paused while we prepare the biggest milestone in the history of Choutes Project. We are moving from a traditional rolling release to an atomic system, where the whole system is replaced as one image and the previous one is kept so you can go back. We are also switching to our own custom-built kernel, replacing XanMod.", "Semua muat turun ISO dijeda sementara kami menyediakan pencapaian terbesar dalam sejarah Choutes Project. Kami beralih daripada sistem rolling tradisional kepada sistem atomic, di mana seluruh sistem diganti sebagai satu imej dan yang lama disimpan supaya anda boleh kembali. Kami juga bertukar kepada kernel buatan kami sendiri, menggantikan XanMod.")}</p>'
-  f'<strong class="notice-sub">{t(f"What this means for current users (version {VERSION})", f"Maksudnya untuk pengguna semasa (versi {VERSION})")}</strong>'
-  f'<ul><li>{t(f"Version {VERSION} still receives updates through Software.", f"Versi {VERSION} masih menerima kemas kini melalui Software.")}</li>'
-  f'<li>{t("The new version changes the core of the system, so it cannot come as a normal update. Most users will need a fresh installation; systems that pass a check in Software may be offered an optional migration.", "Versi baharu mengubah teras sistem, jadi ia tidak boleh datang sebagai kemas kini biasa. Kebanyakan pengguna perlu memasang baharu; sistem yang lulus semakan dalam Software mungkin ditawarkan migrasi pilihan.")}</li>'
-  f'<li>{t("Please back up your important files and settings beforehand.", "Sila sandarkan fail dan tetapan penting anda terlebih dahulu.")}</li></ul>'
-  f'<p>{t("Stay tuned for the upcoming ISO, which also brings new features, better stability, and bug fixes.", "Nantikan ISO akan datang, yang turut membawa ciri baharu, kestabilan yang lebih baik dan pembaikan pepijat.")}</p>'
-  f'</div></div>')
+def _notice(more):
+    link = (f' <a href="whats-new.html">{t("Read the details", "Baca butirannya")}</a>' if more else "")
+    return (f'<div class="notice" role="status">{svg(I["info"])}<div>'
+            f'<strong>{t("Downloads Temporarily Paused — Transitioning to an Atomic System", "Muat Turun Dijeda Sementara — Beralih kepada Sistem Atomic")}</strong>'
+            f'<p>{t(f"ISO downloads are paused while we move Choutes Project to an atomic system with our own kernel, replacing XanMod. Version {VERSION} still receives updates through Software. The new version will need a fresh installation for most users, so please back up your important data.", f"Muat turun ISO dijeda sementara kami memindahkan Choutes Project kepada sistem atomic dengan kernel sendiri, menggantikan XanMod. Versi {VERSION} masih menerima kemas kini melalui Software. Versi baharu memerlukan pemasangan baharu bagi kebanyakan pengguna, jadi sila sandarkan data penting anda.")}{link}</p>'
+            f'</div></div>')
+
+
+NOTICE_BOX = _notice(True)
+NOTICE_BOX_PLAIN = _notice(False)
 
 NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini?")}</strong>'
                f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. Downloads are paused for now. Join our Discord to find out when the new version is released.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turun dijeda buat masa ini. Sertai Discord kami untuk tahu bila versi baharu dikeluarkan.")}</p></div>'

@@ -49,7 +49,7 @@ def page_head(eyebrow, h1, lead, extra="", center=False):
 </section>"""
 
 
-DL_BTN = f'<span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Coming Soon (Atomic Release)", "Akan Datang (Keluaran Atomic)")}</span>'
+DL_BTN = f'<span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</span>'
 
 # ================================================================================================
 # Home
@@ -452,7 +452,7 @@ download = f"""<section class="page-head">
             <span>{svg(I["notes"])}{t("Released 14 November 2026", "Dikeluarkan 14 November 2026")}</span>
           </div>
           <div class="btn-row">
-            <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Coming Soon (Atomic Release)", "Akan Datang (Keluaran Atomic)")}</span>
+            <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download", "Muat turun")}</span>
             <a class="btn btn-glass btn-big" href="whats-new.html">{t("What's new", "Apa yang baharu")}</a>
           </div>
           {b("p", 'Downloads are temporarily paused.', 'Muat turun dijeda sementara.', 'class="hero-note"')}
@@ -537,10 +537,10 @@ whats_new = f"""<section class="page-head">
 </section>
 <section class="section white">
   <div class="wrap news-list">
-    {NOTICE_BOX}
+    {NOTICE_BOX_PLAIN}
     {NEWHERE_BOX}
     {b("h2", "What is happening", "Apa yang sedang berlaku")}
-    {b("p", "All ISO downloads of Choutes Project are paused. The Download buttons and the download links on our websites cannot be used for now, and they show \"Coming Soon (Atomic Release)\".", "Semua muat turun ISO Choutes Project dijeda. Butang Muat turun dan pautan muat turun di laman web kami tidak boleh digunakan buat masa ini, dan ia memaparkan \"Akan Datang (Keluaran Atomic)\".")}
+    {b("p", "All ISO downloads of Choutes Project are paused. The Download buttons and the download links on our websites cannot be used for now.", "Semua muat turun ISO Choutes Project dijeda. Butang Muat turun dan pautan muat turun di laman web kami tidak boleh digunakan buat masa ini.")}
     {b("h2", "If you use version " + VERSION, "Jika anda menggunakan versi " + VERSION)}
     {b("p", f"Version {VERSION} still receives updates through Software. Please get ready to move to the newest version when it is released. The move is offered through Software as an optional migration for supported systems; other systems need a fresh installation.", f"Versi {VERSION} masih menerima kemas kini melalui Software. Sila bersedia untuk berpindah ke versi terbaru apabila ia dikeluarkan. Perpindahan ditawarkan melalui Software sebagai migrasi pilihan untuk sistem yang disokong; sistem lain memerlukan pemasangan semula.")}
     {b("h2", "What is changing", "Apa yang berubah")}
