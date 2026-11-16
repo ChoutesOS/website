@@ -559,6 +559,22 @@ whats_new = f"""<section class="page-head">
       <li>{t("Every rolling system is different: its own packages, drivers, settings, and years of changes. We cannot promise a safe result on every computer, so only supported systems are offered the migration.", "Setiap sistem rolling berbeza: pakej, pemacu, tetapan dan perubahan bertahun-tahun yang tersendiri. Kami tidak dapat menjamin hasil yang selamat pada setiap komputer, jadi hanya sistem yang disokong ditawarkan migrasi.")}</li>
       <li>{t("A fresh installation is the way that is safe and the same for everyone. It is needed for systems that are not supported, and it starts you on a clean system that can be rolled back from then on.", "Pemasangan baharu ialah cara yang selamat dan sama untuk semua orang. Ia diperlukan untuk sistem yang tidak disokong, dan ia memulakan anda dengan sistem yang bersih yang boleh dikembalikan selepas itu.")}</li>
     </ul>
+    {b("h2", "Is my system eligible?", "Adakah sistem saya layak?")}
+    {b("p", "Before anything is changed, Software checks your computer. The migration is offered only if all of these are true:", "Sebelum apa-apa diubah, Software menyemak komputer anda. Migrasi hanya ditawarkan jika semua ini benar:")}
+    <ul>
+      <li>{t("Your system uses Btrfs with snapshots, which is the default of every installation.", "Sistem anda menggunakan Btrfs dengan snapshot, iaitu lalai bagi setiap pemasangan.")}</li>
+      <li>{t("Your bootloader is one that we have tested for the migration.", "Bootloader anda ialah yang telah kami uji untuk migrasi.")}</li>
+      <li>{t("Your disk has enough free space.", "Cakera anda mempunyai ruang kosong yang mencukupi.")}</li>
+      <li>{t("If your disk is encrypted with LUKS, it is a setup that we have tested for the migration.", "Jika cakera anda disulitkan dengan LUKS, ia ialah persediaan yang telah kami uji untuk migrasi.")}</li>
+    </ul>
+    {b("p", "If any check fails, Software stops and changes nothing on your computer. It tells you the reason, and you need a fresh installation instead.", "Jika mana-mana semakan gagal, Software berhenti dan tidak mengubah apa-apa pada komputer anda. Ia memberitahu sebabnya, dan anda perlu memasang semula.")}
+    {b("h2", "What happens during the migration", "Apa yang berlaku semasa migrasi")}
+    <ul>
+      <li>{t("You confirm it yourself. Nothing starts on its own.", "Anda sahkan sendiri. Tiada apa bermula dengan sendirinya.")}</li>
+      <li>{t("Software asks you to back up your files first.", "Software meminta anda menyandarkan fail dahulu.")}</li>
+      <li>{t("A snapshot is taken before it starts. A snapshot helps, but it cannot restore the boot partition or the bootloader, so a tested boot recovery is part of the migration.", "Snapshot diambil sebelum bermula. Snapshot membantu, tetapi ia tidak dapat memulihkan partition boot atau bootloader, jadi pemulihan boot yang telah diuji ialah sebahagian daripada migrasi.")}</li>
+    </ul>
+    {b("p", "The exact list of supported systems will be confirmed when the new version is released.", "Senarai tepat sistem yang disokong akan disahkan apabila versi baharu dikeluarkan.")}
     {b("h2", "What to do", "Apa yang perlu dibuat")}
     <ul>
       <li>{t("Keep using your computer as usual for now.", "Teruskan guna komputer anda seperti biasa buat masa ini.")}</li>
