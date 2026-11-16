@@ -298,9 +298,9 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 
 
 NOTICE_EN = (f"All downloads are postponed. Everyone on version {VERSION} should get ready to move to the newest version, "
-             "because this version will not receive regular updates any more: Choutes Project is moving to an atomic system and is no longer a rolling release. The move is offered through Software as an optional migration for supported systems; other systems need a fresh installation. We are also switching to our own kernel, so Choutes Project will no longer depend on XanMod. The new version also brings many more new things and bug fixes.")
+             "because Choutes Project is moving to an atomic system and is no longer a rolling release. The move is offered through Software as an optional migration for supported systems; other systems need a fresh installation. We are also switching to our own kernel, so Choutes Project will no longer depend on XanMod. The new version also brings many more new things and bug fixes.")
 NOTICE_MS = (f"Semua muat turun ditunda. Semua pengguna pada versi {VERSION} perlu bersedia untuk berpindah ke versi terbaru, "
-             "kerana versi ini tidak akan menerima kemas kini biasa lagi: Choutes Project akan berpindah kepada sistem atomic dan bukan lagi rolling. Perpindahan ini ditawarkan melalui Software sebagai migrasi pilihan untuk sistem yang disokong; sistem lain memerlukan pemasangan semula. Kami juga akan menukar kepada kernel kami sendiri, jadi Choutes Project tidak lagi bergantung pada XanMod. Versi baharu juga membawa lebih banyak lagi perkara baharu dan pembaikan pepijat.")
+             "kerana Choutes Project akan berpindah kepada sistem atomic dan bukan lagi rolling. Perpindahan ini ditawarkan melalui Software sebagai migrasi pilihan untuk sistem yang disokong; sistem lain memerlukan pemasangan semula. Kami juga akan menukar kepada kernel kami sendiri, jadi Choutes Project tidak lagi bergantung pada XanMod. Versi baharu juga membawa lebih banyak lagi perkara baharu dan pembaikan pepijat.")
 NOTICE_BOX = (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("Downloads are postponed", "Muat turun ditunda")}</strong>'
               f'<p>{t(NOTICE_EN, NOTICE_MS)}</p></div></div>')
 
