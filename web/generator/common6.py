@@ -28,7 +28,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.16-4"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.16-5"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -298,9 +298,9 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 
 
 NOTICE_EN = (f"All downloads are postponed. Everyone on version {VERSION} should get ready to move to the newest version, "
-             "because this version will not receive new updates any more: Choutes Project is moving to an atomic system and is no longer a rolling release. The move needs a fresh installation; it cannot be done as an update.")
+             "because this version will not receive new updates any more: Choutes Project is moving to an atomic system and is no longer a rolling release. The move needs a fresh installation; it cannot be done as an update. We are also switching to our own kernel, so Choutes Project will no longer depend on XanMod.")
 NOTICE_MS = (f"Semua muat turun ditunda. Semua pengguna pada versi {VERSION} perlu bersedia untuk berpindah ke versi terbaru, "
-             "kerana versi ini tidak akan menerima kemas kini baharu lagi: Choutes Project akan berpindah kepada sistem atomic dan bukan lagi rolling. Perpindahan ini memerlukan pemasangan semula; ia tidak boleh dilakukan sebagai kemas kini.")
+             "kerana versi ini tidak akan menerima kemas kini baharu lagi: Choutes Project akan berpindah kepada sistem atomic dan bukan lagi rolling. Perpindahan ini memerlukan pemasangan semula; ia tidak boleh dilakukan sebagai kemas kini. Kami juga akan menukar kepada kernel kami sendiri, jadi Choutes Project tidak lagi bergantung pada XanMod.")
 NOTICE_BOX = (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("Downloads are postponed", "Muat turun ditunda")}</strong>'
               f'<p>{t(NOTICE_EN, NOTICE_MS)}</p></div></div>')
 
