@@ -411,9 +411,9 @@ page(OUT, "features.html", "Features", "Ciri",
      "The installer, Software, Drivers, the desktop, gaming, and the tools of Choutes Project.", features)
 
 
-NOTICE_EN = (f"All downloads are postponed because we are making a big update. Everyone on version {VERSION} should get ready to move to the newest version, "
+NOTICE_EN = (f"All downloads are postponed. Everyone on version {VERSION} should get ready to move to the newest version, "
              "because this version will not receive new updates any more: Choutes Project is moving to an atomic system and is no longer a rolling release.")
-NOTICE_MS = (f"Semua muat turun ditunda kerana kami sedang membuat kemas kini besar. Semua pengguna pada versi {VERSION} perlu bersedia untuk berpindah ke versi terbaru, "
+NOTICE_MS = (f"Semua muat turun ditunda. Semua pengguna pada versi {VERSION} perlu bersedia untuk berpindah ke versi terbaru, "
              "kerana versi ini tidak akan menerima kemas kini baharu lagi: Choutes Project akan berpindah kepada sistem atomic dan bukan lagi rolling.")
 NOTICE_BOX = (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("Downloads are postponed", "Muat turun ditunda")}</strong>'
               f'<p>{t(NOTICE_EN, NOTICE_MS)}</p></div></div>')
@@ -461,7 +461,7 @@ download = f"""<section class="page-head">
             <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download", "Muat turun")}</span>
             <a class="btn btn-glass btn-big" href="whats-new.html">{t("What's new", "Apa yang baharu")}</a>
           </div>
-          {b("p", 'Downloads will return after the big update.', 'Muat turun akan kembali selepas kemas kini besar.', 'class="hero-note"')}
+          {b("p", 'Downloads are postponed for now.', 'Muat turun ditunda buat masa ini.', 'class="hero-note"')}
         </div>
       </div>
       <aside class="glass dl-side">
@@ -527,7 +527,7 @@ download = f"""<section class="page-head">
 
 """
 page(OUT, "download.html", "Download", "Muat turun",
-     "Downloads of Choutes Project are postponed during a big update.", download)
+     "Downloads of Choutes Project are postponed.", download)
 
 
 # ================================================================================================
@@ -538,14 +538,14 @@ whats_new = f"""<section class="page-head">
   <div class="wrap">
     {b("span", "What's new", "Apa yang baharu", 'class="eyebrow"')}
     {b("h1", "Downloads are postponed", "Muat turun ditunda")}
-    {b("p", "We are making a big update. Here is what it means for you.", "Kami sedang membuat kemas kini besar. Inilah maksudnya untuk anda.", 'class="lead"')}
+    {b("p", "Here is what it means for you.", "Inilah maksudnya untuk anda.", 'class="lead"')}
   </div>
 </section>
 <section class="section white">
   <div class="wrap news-list">
     {NOTICE_BOX}
     {b("h2", "What is happening", "Apa yang sedang berlaku")}
-    {b("p", "All downloads of Choutes Project are postponed while we prepare a big update. The Download buttons and the download links on our websites cannot be used until it is ready.", "Semua muat turun Choutes Project ditunda sementara kami menyediakan kemas kini besar. Butang Muat turun dan pautan muat turun di laman web kami tidak boleh digunakan sehingga ia siap.")}
+    {b("p", "All downloads of Choutes Project are postponed. The Download buttons and the download links on our websites cannot be used for now.", "Semua muat turun Choutes Project ditunda. Butang Muat turun dan pautan muat turun di laman web kami tidak boleh digunakan buat masa ini.")}
     {b("h2", "If you use version " + VERSION, "Jika anda menggunakan versi " + VERSION)}
     {b("p", f"Please get ready to move to the newest version when it is released. Version {VERSION} will not receive new updates any more.", f"Sila bersedia untuk berpindah ke versi terbaru apabila ia dikeluarkan. Versi {VERSION} tidak akan menerima kemas kini baharu lagi.")}
     {b("h2", "Why", "Mengapa")}
@@ -555,7 +555,7 @@ whats_new = f"""<section class="page-head">
   </div>
 </section>"""
 page(OUT, "whats-new.html", "What's new", "Apa yang baharu",
-     "Downloads of Choutes Project are postponed during a big update. Users of 2026.11.14 should get ready to move to the newest version.", whats_new)
+     "Downloads of Choutes Project are postponed. Users of 2026.11.14 should get ready to move to the newest version.", whats_new)
 
 # ================================================================================================
 # The page that starts the download (opened in a new tab after the check)
