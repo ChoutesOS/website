@@ -28,7 +28,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.16-8"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.16-7"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -297,25 +297,23 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 """
 
 
-NOTICE_EN = (f"All ISO downloads are paused while we prepare the next major release. Choutes Project is moving from a rolling release to an atomic system, "
-             f"and to our own kernel instead of XanMod. Version {VERSION} still receives updates through Software. "
-             "The new version will be a fresh installation for most users; supported systems may be offered an optional migration through Software.")
-NOTICE_MS = (f"Semua muat turun ISO dijeda sementara kami menyediakan keluaran utama seterusnya. Choutes Project akan berpindah daripada sistem rolling kepada sistem atomic, "
-             f"dan kepada kernel kami sendiri sebagai ganti XanMod. Versi {VERSION} masih menerima kemas kini melalui Software. "
-             "Versi baharu akan memerlukan pemasangan baharu bagi kebanyakan pengguna; sistem yang disokong mungkin ditawarkan migrasi pilihan melalui Software.")
+NOTICE_EN = (f"All downloads are postponed for now. Choutes Project is moving from a rolling release to an atomic system, with its own kernel instead of XanMod. "
+             f"Version {VERSION} cannot be updated to the new version: when it is released, download the new ISO and install it fresh. Please back up your files first.")
+NOTICE_MS = (f"Semua muat turun ditunda buat masa ini. Choutes Project akan berpindah daripada sistem rolling kepada sistem atomic, dengan kernel sendiri sebagai ganti XanMod. "
+             f"Versi {VERSION} tidak boleh dikemas kini kepada versi baharu: apabila ia dikeluarkan, muat turun ISO baharu dan pasang semula. Sila sandarkan fail anda terlebih dahulu.")
+
+
 def _notice(more):
     link = (f' <a href="whats-new.html">{t("Read the details", "Baca butirannya")}</a>' if more else "")
-    return (f'<div class="notice" role="status">{svg(I["info"])}<div>'
-            f'<strong>{t("Downloads Temporarily Paused — Transitioning to an Atomic System", "Muat Turun Dijeda Sementara — Beralih kepada Sistem Atomic")}</strong>'
-            f'<p>{t(f"ISO downloads are paused while we move Choutes Project to an atomic system with our own kernel, replacing XanMod. Version {VERSION} still receives updates through Software. The new version will need a fresh installation for most users, so please back up your important data.", f"Muat turun ISO dijeda sementara kami memindahkan Choutes Project kepada sistem atomic dengan kernel sendiri, menggantikan XanMod. Versi {VERSION} masih menerima kemas kini melalui Software. Versi baharu memerlukan pemasangan baharu bagi kebanyakan pengguna, jadi sila sandarkan data penting anda.")}{link}</p>'
-            f'</div></div>')
+    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("Downloads are postponed", "Muat turun ditunda")}</strong>'
+            f'<p>{t(NOTICE_EN, NOTICE_MS)}{link}</p></div></div>')
 
 
 NOTICE_BOX = _notice(True)
 NOTICE_BOX_PLAIN = _notice(False)
 
 NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini?")}</strong>'
-               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. Downloads are paused for now. Join our Discord to find out when the new version is released.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turun dijeda buat masa ini. Sertai Discord kami untuk tahu bila versi baharu dikeluarkan.")}</p></div>'
+               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. Downloads are postponed for now. Join our Discord to find out when the new version is released.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turun ditunda buat masa ini. Sertai Discord kami untuk tahu bila versi baharu dikeluarkan.")}</p></div>'
                f'<a class="btn btn-light" href="{DISCORD}" target="_blank" rel="noopener">{t("Join the Discord", "Sertai Discord")}</a></div>')
 
 # ---- the page frame ----------------------------------------------------------------------------

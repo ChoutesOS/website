@@ -57,7 +57,7 @@ DL_BTN = f'<span class="btn btn-light btn-big is-disabled" role="link" aria-disa
 home = f"""<section class="hero">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="pill" href="whats-new.html">{t("Notice: downloads temporarily paused", "Notis: muat turun dijeda sementara")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
+    <a class="pill" href="whats-new.html">{t("Notice: all downloads are postponed", "Notis: semua muat turun ditunda")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
     <div class="logo3d" aria-hidden="true">
       <div class="glow"></div>
       <div class="l3">
@@ -75,7 +75,7 @@ home = f"""<section class="hero">
       {DL_BTN}
       <a class="btn btn-glass btn-big" href="features.html">{t("Explore the features", "Terokai ciri-cirinya")}{svg(I["arrow"])}</a>
     </div>
-    {b("p", f"Version {VERSION} &middot; Downloads paused &middot; 64-bit PCs", f"Versi {VERSION} &middot; Muat turun dijeda &middot; PC 64-bit", 'class="hero-note"')}
+    {b("p", f"Version {VERSION} &middot; Downloads are postponed &middot; 64-bit PCs", f"Versi {VERSION} &middot; Muat turun ditunda &middot; PC 64-bit", 'class="hero-note"')}
     <div class="hero-shot">
       <button class="win-dock" type="button" data-win-dock tabindex="-1"><img src="assets/img/icon.svg" width="28" height="28" alt=""><span><strong>Choutes Project</strong>{t("Click to restore", "Klik untuk pulihkan")}</span></button>
       <div class="window" data-win><div class="window-bar" ><span class="wt">Choutes Project</span><span class="wc"><button type="button" data-win-min aria-label="Minimise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button><button type="button" data-win-max aria-label="Maximise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10.5L8 6l4.5 4.5"/></svg></button><button type="button" class="close" data-win-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></span></div>
@@ -283,7 +283,7 @@ home = f"""<section class="hero">
       <details class="faq-item reveal"><summary>{t("Will my games run?", "Adakah permainan saya boleh dimainkan?")}{svg(I["chev"])}</summary>
         {b("p", "Most Steam games run through Proton, and Faugus Launcher opens other Windows games. Online games with kernel anti-cheat may not run on Linux at all." + " <a href=\"" + HELP + "gaming.html\">" + t("Read more", "Baca lagi") + "</a>", "Kebanyakan permainan Steam berjalan melalui Proton, dan Faugus Launcher membuka permainan Windows lain. Permainan dalam talian dengan anti-tipu kernel mungkin langsung tidak berjalan di Linux." + " <a href=\"" + HELP + "gaming.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
       <details class="faq-item reveal"><summary>{t("How do updates work?", "Bagaimana kemas kini berfungsi?")}{svg(I["chev"])}</summary>
-        {b("p", "Software checks for updates in the background. System updates are installed while the computer restarts, and the move to the new atomic version is offered through Software as an optional migration for supported systems; other systems need a fresh installation." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>", "Software menyemak kemas kini di latar belakang. Kemas kini sistem dipasang semasa komputer dimulakan semula, dan perpindahan ke versi atomic yang baharu ditawarkan melalui Software sebagai migrasi pilihan untuk sistem yang disokong; sistem lain memerlukan pemasangan semula." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
+        {b("p", "Software checks for updates in the background. System updates are installed while the computer restarts. The new atomic version cannot be reached by an update: it needs a fresh installation from the new ISO." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>", "Software menyemak kemas kini di latar belakang. Kemas kini sistem dipasang semasa komputer dimulakan semula, Versi atomic yang baharu tidak boleh dicapai melalui kemas kini: ia memerlukan pemasangan baharu daripada ISO baharu." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
       <details class="faq-item reveal"><summary>{t("What does my computer need?", "Apa yang komputer saya perlukan?")}{svg(I["chev"])}</summary>
         {b("p", "At least a 64-bit PC with 2 cores, 4 GB of memory, and 40 GB of storage. For games, 8 GB of memory or more, a graphics card with Vulkan 1.3, and an SSD of 250 GB or more are recommended." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>", "Sekurang-kurangnya PC 64-bit dengan 2 teras, memori 4 GB dan storan 40 GB. Untuk permainan, memori 8 GB atau lebih, kad grafik dengan Vulkan 1.3 dan SSD 250 GB atau lebih disyorkan." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
     </div>
@@ -382,8 +382,8 @@ features = page_head(("Features", "Ciri"), ("Everything in Choutes Project", "Se
     <div class="section-head reveal">
       {b("span", "Under the hood", "Di sebalik tabir", 'class="eyebrow"')}
       {b("h2", "Built on Arch Linux", "Dibina di atas Arch Linux")}
-      {b("p", "Choutes Project uses the packages of Arch Linux and adds its own from a signed repository. It is a rolling system today: new versions arrive as normal updates. The move to the new atomic version is offered through Software as an optional migration for supported systems; other systems need a fresh installation.",
-             "Choutes Project menggunakan pakej Arch Linux dan menambah pakejnya sendiri dari repositori bertandatangan. Ia sistem bergulir buat masa ini: versi baharu tiba sebagai kemas kini biasa. Perpindahan ke versi atomic yang baharu ditawarkan melalui Software sebagai migrasi pilihan untuk sistem yang disokong; sistem lain memerlukan pemasangan semula.")}
+      {b("p", "Choutes Project uses the packages of Arch Linux and adds its own from a signed repository. It is a rolling system today: new versions arrive as normal updates. The new atomic version is a separate system that needs a fresh installation.",
+             "Choutes Project menggunakan pakej Arch Linux dan menambah pakejnya sendiri dari repositori bertandatangan. Ia sistem bergulir buat masa ini: versi baharu tiba sebagai kemas kini biasa. Versi atomic yang baharu ialah sistem berasingan yang memerlukan pemasangan baharu.")}
     </div>
     <div class="cards">
       {card("undo", "Snapshots", "Snapshot", "Before and after every system update on Btrfs, ready in the boot menu.", "Sebelum dan selepas setiap kemas kini sistem pada Btrfs, sedia dalam menu but.")}
@@ -455,7 +455,7 @@ download = f"""<section class="page-head">
             <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download", "Muat turun")}</span>
             <a class="btn btn-glass btn-big" href="whats-new.html">{t("What's new", "Apa yang baharu")}</a>
           </div>
-          {b("p", 'Downloads are temporarily paused.', 'Muat turun dijeda sementara.', 'class="hero-note"')}
+          {b("p", 'Downloads are postponed for now.', 'Muat turun ditunda buat masa ini.', 'class="hero-note"')}
         </div>
       </div>
       <aside class="glass dl-side">
@@ -521,7 +521,7 @@ download = f"""<section class="page-head">
 
 """
 page(OUT, "download.html", "Download", "Muat turun",
-     "Downloads of Choutes Project are temporarily paused.", download)
+     "Downloads of Choutes Project are postponed.", download)
 
 
 # ================================================================================================
@@ -531,7 +531,7 @@ whats_new = f"""<section class="page-head">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     {b("span", "What's new", "Apa yang baharu", 'class="eyebrow"')}
-    {b("h1", "Downloads temporarily paused", "Muat turun dijeda sementara")}
+    {b("h1", "Downloads are postponed", "Muat turun ditunda")}
     {b("p", "Here is what it means for you.", "Inilah maksudnya untuk anda.", 'class="lead"')}
   </div>
 </section>
@@ -540,9 +540,9 @@ whats_new = f"""<section class="page-head">
     {NOTICE_BOX_PLAIN}
     {NEWHERE_BOX}
     {b("h2", "What is happening", "Apa yang sedang berlaku")}
-    {b("p", "All ISO downloads of Choutes Project are paused. The Download buttons and the download links on our websites cannot be used for now.", "Semua muat turun ISO Choutes Project dijeda. Butang Muat turun dan pautan muat turun di laman web kami tidak boleh digunakan buat masa ini.")}
+    {b("p", "All downloads of Choutes Project are postponed. The Download buttons and the download links on our websites cannot be used for now.", "Semua muat turun Choutes Project ditunda. Butang Muat turun dan pautan muat turun di laman web kami tidak boleh digunakan buat masa ini.")}
     {b("h2", "If you use version " + VERSION, "Jika anda menggunakan versi " + VERSION)}
-    {b("p", f"Version {VERSION} still receives updates through Software. Please get ready to move to the newest version when it is released. The move is offered through Software as an optional migration for supported systems; other systems need a fresh installation.", f"Versi {VERSION} masih menerima kemas kini melalui Software. Sila bersedia untuk berpindah ke versi terbaru apabila ia dikeluarkan. Perpindahan ditawarkan melalui Software sebagai migrasi pilihan untuk sistem yang disokong; sistem lain memerlukan pemasangan semula.")}
+    {b("p", f"Version {VERSION} cannot be updated to the new version, because a rolling system cannot become an atomic one. When the new version is released, download the new ISO and install it fresh. The update service of {VERSION} in Software will be closed, and users will be asked to download the new version.", f"Versi {VERSION} tidak boleh dikemas kini kepada versi baharu, kerana sistem rolling tidak boleh menjadi sistem atomic. Apabila versi baharu dikeluarkan, muat turun ISO baharu dan pasang semula. Kemas kini versi {VERSION} dalam Software akan ditutup, dan pengguna akan diminta memuat turun versi baharu.")}
     {b("h2", "What is changing", "Apa yang berubah")}
     {b("p", "Until now, Choutes Project has been a rolling release. Your system is built up package by package, and every update changes the running system in place. An atomic system works the other way round: the whole system comes as one complete image that is replaced as a whole at the next restart, and the previous one is kept, so you can go back if something goes wrong.", "Sehingga kini, Choutes Project ialah sistem rolling. Sistem anda dibina pakej demi pakej, dan setiap kemas kini mengubah sistem yang sedang berjalan di tempatnya. Sistem atomic berfungsi sebaliknya: seluruh sistem datang sebagai satu imej lengkap yang diganti sepenuhnya pada mula semula berikutnya, dan yang lama disimpan, jadi anda boleh kembali jika ada masalah.")}
     {b("h2", "Our own kernel", "Kernel kami sendiri")}
@@ -551,42 +551,19 @@ whats_new = f"""<section class="page-head">
     {b("p", "There is much more coming in the new version: new features, bug fixes, and other improvements. We have been testing it on several devices, and we want to fix what we find before the release. We will announce it when it is ready.", "Banyak lagi yang akan datang dalam versi baharu: ciri baharu, pembaikan pepijat dan penambahbaikan lain. Kami telah mengujinya pada beberapa peranti, dan kami mahu membaiki apa yang kami temui sebelum dikeluarkan. Kami akan mengumumkannya apabila ia siap.")}
     {b("p", "One serious problem we found is on an ASUS H61-E: Reset System keeps saying the storage is full, even on a computer that has just been freshly installed. We are fixing this for the new version.", "Satu masalah serius yang kami temui ialah pada ASUS H61-E: Reset System sentiasa mengatakan storan sudah penuh, walaupun pada komputer yang baru sahaja dipasang semula. Kami sedang membaikinya untuk versi baharu.")}
     {b("h2", "Why this is not a normal update", "Mengapa ini bukan kemas kini biasa")}
-    {b("p", "The two kinds of system have a different foundation: how the system is laid out on the disk, how it starts, how updates arrive, and which kernel it runs. A new atomic system is made as a whole, so it cannot be built out of an old rolling one by installing a few new packages. Moving an existing system needs a special migration, and that is only safe where we can check it first.", "Kedua-dua jenis sistem mempunyai asas yang berbeza: bagaimana sistem disusun pada cakera, bagaimana ia dimulakan, bagaimana kemas kini sampai, dan kernel yang digunakan. Sistem atomic yang baharu dibuat secara keseluruhan, jadi ia tidak boleh dibina daripada sistem rolling yang lama dengan memasang beberapa pakej baharu. Memindahkan sistem sedia ada memerlukan migrasi khas, dan ia hanya selamat jika kami dapat memeriksanya dahulu.")}
-    {b("h2", "Who can migrate, and who needs a fresh installation", "Siapa yang boleh berhijrah, dan siapa yang perlu memasang semula")}
-    <ul>
-      <li>{t("A normal update changes packages one by one. Moving to atomic changes the foundation of the computer, so it is offered as a separate, optional migration in Software.", "Kemas kini biasa mengubah pakej satu demi satu. Berpindah kepada atomic mengubah asas komputer, jadi ia ditawarkan sebagai migrasi pilihan yang berasingan dalam Software.")}</li>
-      <li>{t("If a change of this size stops halfway, for example because of a power cut or a full disk, the computer may not start again. That is why Software checks your system first and asks you to back up your files before it starts.", "Jika perubahan sebesar ini terhenti separuh jalan, contohnya kerana bekalan elektrik terputus atau cakera penuh, komputer mungkin tidak dapat dihidupkan semula. Sebab itu Software menyemak sistem anda dahulu dan meminta anda menyandarkan fail sebelum bermula.")}</li>
-      <li>{t("Every rolling system is different: its own packages, drivers, settings, and years of changes. We cannot promise a safe result on every computer, so only supported systems are offered the migration.", "Setiap sistem rolling berbeza: pakej, pemacu, tetapan dan perubahan bertahun-tahun yang tersendiri. Kami tidak dapat menjamin hasil yang selamat pada setiap komputer, jadi hanya sistem yang disokong ditawarkan migrasi.")}</li>
-      <li>{t("A fresh installation is the way that is safe and the same for everyone. It is needed for systems that are not supported, and it starts you on a clean system that can be rolled back from then on.", "Pemasangan baharu ialah cara yang selamat dan sama untuk semua orang. Ia diperlukan untuk sistem yang tidak disokong, dan ia memulakan anda dengan sistem yang bersih yang boleh dikembalikan selepas itu.")}</li>
-    </ul>
-    {b("h2", "Is my system eligible?", "Adakah sistem saya layak?")}
-    {b("p", "Before anything is changed, Software checks your computer. The migration is offered only if all of these are true:", "Sebelum apa-apa diubah, Software menyemak komputer anda. Migrasi hanya ditawarkan jika semua ini benar:")}
-    <ul>
-      <li>{t("Your system uses Btrfs with snapshots, which is the default of every installation.", "Sistem anda menggunakan Btrfs dengan snapshot, iaitu lalai bagi setiap pemasangan.")}</li>
-      <li>{t("Your bootloader is one that we have tested for the migration.", "Bootloader anda ialah yang telah kami uji untuk migrasi.")}</li>
-      <li>{t("Your disk has enough free space.", "Cakera anda mempunyai ruang kosong yang mencukupi.")}</li>
-      <li>{t("If your disk is encrypted with LUKS, it is a setup that we have tested for the migration.", "Jika cakera anda disulitkan dengan LUKS, ia ialah persediaan yang telah kami uji untuk migrasi.")}</li>
-    </ul>
-    {b("p", "If any check fails, Software stops and changes nothing on your computer. It tells you the reason, and you need a fresh installation instead.", "Jika mana-mana semakan gagal, Software berhenti dan tidak mengubah apa-apa pada komputer anda. Ia memberitahu sebabnya, dan anda perlu memasang semula.")}
-    {b("h2", "What happens during the migration", "Apa yang berlaku semasa migrasi")}
-    <ul>
-      <li>{t("You confirm it yourself. Nothing starts on its own.", "Anda sahkan sendiri. Tiada apa bermula dengan sendirinya.")}</li>
-      <li>{t("Software asks you to back up your files first.", "Software meminta anda menyandarkan fail dahulu.")}</li>
-      <li>{t("A snapshot is taken before it starts. A snapshot helps, but it cannot restore the boot partition or the bootloader, so a tested boot recovery is part of the migration.", "Snapshot diambil sebelum bermula. Snapshot membantu, tetapi ia tidak dapat memulihkan partition boot atau bootloader, jadi pemulihan boot yang telah diuji ialah sebahagian daripada migrasi.")}</li>
-    </ul>
-    {b("p", "The exact list of supported systems will be confirmed when the new version is released.", "Senarai tepat sistem yang disokong akan disahkan apabila versi baharu dikeluarkan.")}
+    {b("p", "The two kinds of system have a different foundation: how the system is laid out on the disk, how it starts, how updates arrive, and which kernel it runs. A new atomic system is made as a whole, so it cannot be built out of an old rolling one by updating packages. That is why there is no update from version " + VERSION + " to the new version, and a fresh installation is needed.", "Kedua-dua jenis sistem mempunyai asas yang berbeza: bagaimana sistem disusun pada cakera, bagaimana ia dimulakan, bagaimana kemas kini sampai, dan kernel yang digunakan. Sistem atomic yang baharu dibuat secara keseluruhan, jadi ia tidak boleh dibina daripada sistem rolling yang lama dengan mengemas kini pakej. Sebab itu tiada kemas kini daripada versi " + VERSION + " kepada versi baharu, dan pemasangan baharu diperlukan.")}
     {b("h2", "What to do", "Apa yang perlu dibuat")}
     <ul>
       <li>{t("Keep using your computer as usual for now.", "Teruskan guna komputer anda seperti biasa buat masa ini.")}</li>
-      <li>{t("Copy your important files, game saves, and settings to another drive. A migration can go wrong, and a fresh installation can erase what is on the disk.", "Salin fail penting, simpanan permainan dan tetapan anda ke pemacu lain. Migrasi boleh gagal, dan pemasangan baharu boleh memadam apa yang ada pada cakera.")}</li>
-      <li>{t("Wait for the announcement of the new version. If your system is supported, Software will offer the migration; otherwise install it from the Download page.", "Tunggu pengumuman versi baharu. Jika sistem anda disokong, Software akan menawarkan migrasi; jika tidak, pasang dari halaman Muat turun.")}</li>
+      <li>{t("Copy your important files, game saves, and settings to another drive. A fresh installation erases what is on the disk.", "Salin fail penting, simpanan permainan dan tetapan anda ke pemacu lain. Pemasangan baharu memadam apa yang ada pada cakera.")}</li>
+      <li>{t("Wait for the announcement of the new version, then download the new ISO from the Download page and install it fresh.", "Tunggu pengumuman versi baharu, kemudian muat turun ISO baharu dari halaman Muat turun dan pasang semula.")}</li>
     </ul>
     {b("h2", "Questions?", "Soalan?")}
     <p>{t(f'Ask us on <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.', f'Tanya kami di <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> atau tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>.')}</p>
   </div>
 </section>"""
 page(OUT, "whats-new.html", "What's new", "Apa yang baharu",
-     "Downloads of Choutes Project are temporarily paused. Users of 2026.11.14 should get ready to move to the newest version.", whats_new)
+     "Downloads of Choutes Project are postponed. Users of 2026.11.14 will need to download the new ISO and install it fresh.", whats_new)
 
 # ================================================================================================
 # The page that starts the download (opened in a new tab after the check)
@@ -597,10 +574,10 @@ start = f"""<section class="start-page">
     <div class="ok-view">
       <div class="start-head">
         <img src="assets/img/icon.svg" width="44" height="44" alt="">
-        <div class="start-id"><strong>Choutes Project</strong><span>{t("Downloads temporarily paused", "Muat turun dijeda sementara")}</span></div>
+        <div class="start-id"><strong>Choutes Project</strong><span>{t("Downloads are postponed", "Muat turun ditunda")}</span></div>
       </div>
       <div class="start-main">
-        <h1>{t("Downloads temporarily paused", "Muat turun dijeda sementara")}</h1>
+        <h1>{t("Downloads are postponed", "Muat turun ditunda")}</h1>
         {b("p", NOTICE_EN, NOTICE_MS)}
         <p><a class="btn btn-glass" href="whats-new.html">{t("Read the notice", "Baca notis")}</a></p>
       </div>
@@ -608,7 +585,7 @@ start = f"""<section class="start-page">
   </div>
 </section>"""
 page(OUT, "download-start.html", "Starting your download", "Memulakan muat turun",
-     "Downloads of Choutes Project are temporarily paused.", start, noindex=True, bare=True)
+     "Downloads of Choutes Project are postponed.", start, noindex=True, bare=True)
 
 # ================================================================================================
 # Community
@@ -970,7 +947,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/link") {
-      // Downloads are paused: no link is checked or approved.
+      // Downloads are postponed: no link is checked or approved.
       return json({ ok: false, status: 503 }, 0);
       // eslint-disable-next-line no-unreachable
       const index = parseInt(url.searchParams.get("s") || "-1", 10) + 1;
