@@ -942,3 +942,7 @@ a.bento-tile:hover { transform: translateY(-3px); }
 .newhere > div { flex: 1 1 320px; }
 .newhere strong { display: block; margin-bottom: 4px; }
 .newhere p { margin: 0; color: var(--muted); line-height: 1.55; font-size: .95rem; }
+
+.notice ul { margin: 6px 0 10px; padding-left: 1.2em; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+.notice .notice-sub { margin: 12px 0 2px; font-size: .95rem; }
+.notice p + p, .notice ul + p { margin-top: 8px; }

@@ -28,7 +28,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.16-7"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.16-8"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -176,13 +176,13 @@ def header(current):
       {links}
       <div class="nav-foot">
         <div class="row">{t("Language", "Bahasa")}{LANG_SWITCH}</div>
-        <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</span>
+        <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Coming Soon (Atomic Release)", "Akan Datang (Keluaran Atomic)")}</span>
       </div>
     </nav>
     <div class="bar-end">
       {LANG_SWITCH}
       {theme_picker()}
-      <span class="btn btn-small btn-light bar-download is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download", "Muat turun")}</span>
+      <span class="btn btn-small btn-light bar-download is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Coming Soon", "Akan Datang")}</span>
       <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">{ICON_MENU}{ICON_CLOSE}</button>
     </div>
   </div>
@@ -297,15 +297,24 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 """
 
 
-NOTICE_EN = (f"All downloads are postponed. Everyone on version {VERSION} should get ready to move to the newest version, "
-             "because Choutes Project is moving to an atomic system and is no longer a rolling release. The move is offered through Software as an optional migration for supported systems; other systems need a fresh installation. We are also switching to our own kernel, so Choutes Project will no longer depend on XanMod. The new version also brings many more new things and bug fixes.")
-NOTICE_MS = (f"Semua muat turun ditunda. Semua pengguna pada versi {VERSION} perlu bersedia untuk berpindah ke versi terbaru, "
-             "kerana Choutes Project akan berpindah kepada sistem atomic dan bukan lagi rolling. Perpindahan ini ditawarkan melalui Software sebagai migrasi pilihan untuk sistem yang disokong; sistem lain memerlukan pemasangan semula. Kami juga akan menukar kepada kernel kami sendiri, jadi Choutes Project tidak lagi bergantung pada XanMod. Versi baharu juga membawa lebih banyak lagi perkara baharu dan pembaikan pepijat.")
-NOTICE_BOX = (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("Downloads are postponed", "Muat turun ditunda")}</strong>'
-              f'<p>{t(NOTICE_EN, NOTICE_MS)}</p></div></div>')
+NOTICE_EN = (f"All ISO downloads are paused while we prepare the next major release. Choutes Project is moving from a rolling release to an atomic system, "
+             f"and to our own kernel instead of XanMod. Version {VERSION} still receives updates through Software. "
+             "The new version will be a fresh installation for most users; supported systems may be offered an optional migration through Software.")
+NOTICE_MS = (f"Semua muat turun ISO dijeda sementara kami menyediakan keluaran utama seterusnya. Choutes Project akan berpindah daripada sistem rolling kepada sistem atomic, "
+             f"dan kepada kernel kami sendiri sebagai ganti XanMod. Versi {VERSION} masih menerima kemas kini melalui Software. "
+             "Versi baharu akan memerlukan pemasangan baharu bagi kebanyakan pengguna; sistem yang disokong mungkin ditawarkan migrasi pilihan melalui Software.")
+NOTICE_BOX = (f'<div class="notice" role="status">{svg(I["info"])}<div>'
+  f'<strong>{t("Downloads Temporarily Paused — Transitioning to an Atomic System", "Muat Turun Dijeda Sementara — Beralih kepada Sistem Atomic")}</strong>'
+  f'<p>{t("All ISO downloads are paused while we prepare the biggest milestone in the history of Choutes Project. We are moving from a traditional rolling release to an atomic system, where the whole system is replaced as one image and the previous one is kept so you can go back. We are also switching to our own custom-built kernel, replacing XanMod.", "Semua muat turun ISO dijeda sementara kami menyediakan pencapaian terbesar dalam sejarah Choutes Project. Kami beralih daripada sistem rolling tradisional kepada sistem atomic, di mana seluruh sistem diganti sebagai satu imej dan yang lama disimpan supaya anda boleh kembali. Kami juga bertukar kepada kernel buatan kami sendiri, menggantikan XanMod.")}</p>'
+  f'<strong class="notice-sub">{t(f"What this means for current users (version {VERSION})", f"Maksudnya untuk pengguna semasa (versi {VERSION})")}</strong>'
+  f'<ul><li>{t(f"Version {VERSION} still receives updates through Software.", f"Versi {VERSION} masih menerima kemas kini melalui Software.")}</li>'
+  f'<li>{t("The new version changes the core of the system, so it cannot come as a normal update. Most users will need a fresh installation; systems that pass a check in Software may be offered an optional migration.", "Versi baharu mengubah teras sistem, jadi ia tidak boleh datang sebagai kemas kini biasa. Kebanyakan pengguna perlu memasang baharu; sistem yang lulus semakan dalam Software mungkin ditawarkan migrasi pilihan.")}</li>'
+  f'<li>{t("Please back up your important files and settings beforehand.", "Sila sandarkan fail dan tetapan penting anda terlebih dahulu.")}</li></ul>'
+  f'<p>{t("Stay tuned for the upcoming ISO, which also brings new features, better stability, and bug fixes.", "Nantikan ISO akan datang, yang turut membawa ciri baharu, kestabilan yang lebih baik dan pembaikan pepijat.")}</p>'
+  f'</div></div>')
 
 NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini?")}</strong>'
-               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. Downloads are postponed for now. Join our Discord to find out when the new version is released.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turun ditunda buat masa ini. Sertai Discord kami untuk tahu bila versi baharu dikeluarkan.")}</p></div>'
+               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. Downloads are paused for now. Join our Discord to find out when the new version is released.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turun dijeda buat masa ini. Sertai Discord kami untuk tahu bila versi baharu dikeluarkan.")}</p></div>'
                f'<a class="btn btn-light" href="{DISCORD}" target="_blank" rel="noopener">{t("Join the Discord", "Sertai Discord")}</a></div>')
 
 # ---- the page frame ----------------------------------------------------------------------------

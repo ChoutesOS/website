@@ -49,7 +49,7 @@ def page_head(eyebrow, h1, lead, extra="", center=False):
 </section>"""
 
 
-DL_BTN = f'<span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</span>'
+DL_BTN = f'<span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Coming Soon (Atomic Release)", "Akan Datang (Keluaran Atomic)")}</span>'
 
 # ================================================================================================
 # Home
@@ -57,7 +57,7 @@ DL_BTN = f'<span class="btn btn-light btn-big is-disabled" role="link" aria-disa
 home = f"""<section class="hero">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="pill" href="whats-new.html">{t("Notice: all downloads are postponed", "Notis: semua muat turun ditunda")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
+    <a class="pill" href="whats-new.html">{t("Notice: downloads temporarily paused", "Notis: muat turun dijeda sementara")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
     <div class="logo3d" aria-hidden="true">
       <div class="glow"></div>
       <div class="l3">
@@ -75,7 +75,7 @@ home = f"""<section class="hero">
       {DL_BTN}
       <a class="btn btn-glass btn-big" href="features.html">{t("Explore the features", "Terokai ciri-cirinya")}{svg(I["arrow"])}</a>
     </div>
-    {b("p", f"Version {VERSION} &middot; Downloads are postponed &middot; 64-bit PCs", f"Versi {VERSION} &middot; Muat turun ditunda &middot; PC 64-bit", 'class="hero-note"')}
+    {b("p", f"Version {VERSION} &middot; Downloads paused &middot; 64-bit PCs", f"Versi {VERSION} &middot; Muat turun dijeda &middot; PC 64-bit", 'class="hero-note"')}
     <div class="hero-shot">
       <button class="win-dock" type="button" data-win-dock tabindex="-1"><img src="assets/img/icon.svg" width="28" height="28" alt=""><span><strong>Choutes Project</strong>{t("Click to restore", "Klik untuk pulihkan")}</span></button>
       <div class="window" data-win><div class="window-bar" ><span class="wt">Choutes Project</span><span class="wc"><button type="button" data-win-min aria-label="Minimise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button><button type="button" data-win-max aria-label="Maximise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10.5L8 6l4.5 4.5"/></svg></button><button type="button" class="close" data-win-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></span></div>
@@ -452,10 +452,10 @@ download = f"""<section class="page-head">
             <span>{svg(I["notes"])}{t("Released 14 November 2026", "Dikeluarkan 14 November 2026")}</span>
           </div>
           <div class="btn-row">
-            <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download", "Muat turun")}</span>
+            <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Coming Soon (Atomic Release)", "Akan Datang (Keluaran Atomic)")}</span>
             <a class="btn btn-glass btn-big" href="whats-new.html">{t("What's new", "Apa yang baharu")}</a>
           </div>
-          {b("p", 'Downloads are postponed for now.', 'Muat turun ditunda buat masa ini.', 'class="hero-note"')}
+          {b("p", 'Downloads are temporarily paused.', 'Muat turun dijeda sementara.', 'class="hero-note"')}
         </div>
       </div>
       <aside class="glass dl-side">
@@ -521,7 +521,7 @@ download = f"""<section class="page-head">
 
 """
 page(OUT, "download.html", "Download", "Muat turun",
-     "Downloads of Choutes Project are postponed.", download)
+     "Downloads of Choutes Project are temporarily paused.", download)
 
 
 # ================================================================================================
@@ -531,7 +531,7 @@ whats_new = f"""<section class="page-head">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     {b("span", "What's new", "Apa yang baharu", 'class="eyebrow"')}
-    {b("h1", "Downloads are postponed", "Muat turun ditunda")}
+    {b("h1", "Downloads temporarily paused", "Muat turun dijeda sementara")}
     {b("p", "Here is what it means for you.", "Inilah maksudnya untuk anda.", 'class="lead"')}
   </div>
 </section>
@@ -540,7 +540,7 @@ whats_new = f"""<section class="page-head">
     {NOTICE_BOX}
     {NEWHERE_BOX}
     {b("h2", "What is happening", "Apa yang sedang berlaku")}
-    {b("p", "All downloads of Choutes Project are postponed. The Download buttons and the download links on our websites cannot be used for now.", "Semua muat turun Choutes Project ditunda. Butang Muat turun dan pautan muat turun di laman web kami tidak boleh digunakan buat masa ini.")}
+    {b("p", "All ISO downloads of Choutes Project are paused. The Download buttons and the download links on our websites cannot be used for now, and they show \"Coming Soon (Atomic Release)\".", "Semua muat turun ISO Choutes Project dijeda. Butang Muat turun dan pautan muat turun di laman web kami tidak boleh digunakan buat masa ini, dan ia memaparkan \"Akan Datang (Keluaran Atomic)\".")}
     {b("h2", "If you use version " + VERSION, "Jika anda menggunakan versi " + VERSION)}
     {b("p", f"Version {VERSION} still receives updates through Software. Please get ready to move to the newest version when it is released. The move is offered through Software as an optional migration for supported systems; other systems need a fresh installation.", f"Versi {VERSION} masih menerima kemas kini melalui Software. Sila bersedia untuk berpindah ke versi terbaru apabila ia dikeluarkan. Perpindahan ditawarkan melalui Software sebagai migrasi pilihan untuk sistem yang disokong; sistem lain memerlukan pemasangan semula.")}
     {b("h2", "What is changing", "Apa yang berubah")}
@@ -586,7 +586,7 @@ whats_new = f"""<section class="page-head">
   </div>
 </section>"""
 page(OUT, "whats-new.html", "What's new", "Apa yang baharu",
-     "Downloads of Choutes Project are postponed. Users of 2026.11.14 should get ready to move to the newest version.", whats_new)
+     "Downloads of Choutes Project are temporarily paused. Users of 2026.11.14 should get ready to move to the newest version.", whats_new)
 
 # ================================================================================================
 # The page that starts the download (opened in a new tab after the check)
@@ -597,10 +597,10 @@ start = f"""<section class="start-page">
     <div class="ok-view">
       <div class="start-head">
         <img src="assets/img/icon.svg" width="44" height="44" alt="">
-        <div class="start-id"><strong>Choutes Project</strong><span>{t("Downloads are postponed", "Muat turun ditunda")}</span></div>
+        <div class="start-id"><strong>Choutes Project</strong><span>{t("Downloads temporarily paused", "Muat turun dijeda sementara")}</span></div>
       </div>
       <div class="start-main">
-        <h1>{t("Downloads are postponed", "Muat turun ditunda")}</h1>
+        <h1>{t("Downloads temporarily paused", "Muat turun dijeda sementara")}</h1>
         {b("p", NOTICE_EN, NOTICE_MS)}
         <p><a class="btn btn-glass" href="whats-new.html">{t("Read the notice", "Baca notis")}</a></p>
       </div>
@@ -608,7 +608,7 @@ start = f"""<section class="start-page">
   </div>
 </section>"""
 page(OUT, "download-start.html", "Starting your download", "Memulakan muat turun",
-     "Downloads of Choutes Project are postponed.", start, noindex=True, bare=True)
+     "Downloads of Choutes Project are temporarily paused.", start, noindex=True, bare=True)
 
 # ================================================================================================
 # Community
@@ -970,7 +970,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/link") {
-      // Downloads are postponed: no link is checked or approved.
+      // Downloads are paused: no link is checked or approved.
       return json({ ok: false, status: 503 }, 0);
       // eslint-disable-next-line no-unreachable
       const index = parseInt(url.searchParams.get("s") || "-1", 10) + 1;
