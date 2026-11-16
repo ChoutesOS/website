@@ -46,6 +46,9 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/link") {
+      // Downloads are postponed: no link is checked or approved.
+      return json({ ok: false, status: 503 }, 0);
+      // eslint-disable-next-line no-unreachable
       const index = parseInt(url.searchParams.get("s") || "-1", 10) + 1;
       if (!(index >= 0 && index < LINKS.length)) return json({ ok: false, status: 400 }, 0);
       return check(index, ctx);

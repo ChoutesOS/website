@@ -49,7 +49,7 @@ def page_head(eyebrow, h1, lead, extra="", center=False):
 </section>"""
 
 
-DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</a>'
+DL_BTN = f'<span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</span>'
 
 # ================================================================================================
 # Home
@@ -57,7 +57,7 @@ DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["downloa
 home = f"""<section class="hero">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="pill" href="{RELEASE_NOTES}">{t(f"New: version {VERSION}", f"Baharu: versi {VERSION}")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
+    <a class="pill" href="whats-new.html">{t("Notice: all downloads are postponed", "Notis: semua muat turun ditunda")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
     <div class="logo3d" aria-hidden="true">
       <div class="glow"></div>
       <div class="l3">
@@ -75,7 +75,7 @@ home = f"""<section class="hero">
       {DL_BTN}
       <a class="btn btn-glass btn-big" href="features.html">{t("Explore the features", "Terokai ciri-cirinya")}{svg(I["arrow"])}</a>
     </div>
-    {b("p", f"Version {VERSION} &middot; Free to download and use &middot; 64-bit PCs", f"Versi {VERSION} &middot; Percuma untuk dimuat turun dan digunakan &middot; PC 64-bit", 'class="hero-note"')}
+    {b("p", f"Version {VERSION} &middot; Downloads are postponed &middot; 64-bit PCs", f"Versi {VERSION} &middot; Muat turun ditunda &middot; PC 64-bit", 'class="hero-note"')}
     <div class="hero-shot">
       <button class="win-dock" type="button" data-win-dock tabindex="-1"><img src="assets/img/icon.svg" width="28" height="28" alt=""><span><strong>Choutes Project</strong>{t("Click to restore", "Klik untuk pulihkan")}</span></button>
       <div class="window" data-win><div class="window-bar" ><span class="wt">Choutes Project</span><span class="wc"><button type="button" data-win-min aria-label="Minimise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button><button type="button" data-win-max aria-label="Maximise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10.5L8 6l4.5 4.5"/></svg></button><button type="button" class="close" data-win-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></span></div>
@@ -410,6 +410,14 @@ features = page_head(("Features", "Ciri"), ("Everything in Choutes Project", "Se
 page(OUT, "features.html", "Features", "Ciri",
      "The installer, Software, Drivers, the desktop, gaming, and the tools of Choutes Project.", features)
 
+
+NOTICE_EN = (f"All downloads are postponed because we are making a big update. Everyone on version {VERSION} should get ready to move to the newest version, "
+             "because this version will not receive new updates any more: Choutes Project is moving to an atomic system and is no longer a rolling release.")
+NOTICE_MS = (f"Semua muat turun ditunda kerana kami sedang membuat kemas kini besar. Semua pengguna pada versi {VERSION} perlu bersedia untuk berpindah ke versi terbaru, "
+             "kerana versi ini tidak akan menerima kemas kini baharu lagi: Choutes Project akan berpindah kepada sistem atomic dan bukan lagi rolling.")
+NOTICE_BOX = (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("Downloads are postponed", "Muat turun ditunda")}</strong>'
+              f'<p>{t(NOTICE_EN, NOTICE_MS)}</p></div></div>')
+
 # ================================================================================================
 # Download
 # ================================================================================================
@@ -433,7 +441,7 @@ FAIL_VIEW = f"""<div class="fail-view" role="alert">
       <p class="fail-more"><a href="download.html#servers" data-other>{t("Choose another server", "Pilih pelayan lain")}</a></p>
     </div>"""
 
-download = f"""<section class="page-head" data-download>
+download = f"""<section class="page-head">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="dl">
@@ -441,6 +449,7 @@ download = f"""<section class="page-head" data-download>
         <div class="dl-start">
           {b("span", "Download", "Muat turun", 'class="eyebrow"')}
           <h1><small>{t("Stable version", "Versi stabil")} &middot; {VERSION}</small>Choutes Project</h1>
+          {NOTICE_BOX}
           {b("p", "One installation image for desktop and laptop computers. Free to download and use.",
                  "Satu imej pemasangan untuk komputer meja dan riba. Percuma untuk dimuat turun dan digunakan.", 'class="lead"')}
           <div class="dl-meta">
@@ -449,22 +458,10 @@ download = f"""<section class="page-head" data-download>
             <span>{svg(I["notes"])}{t("Released 14 November 2026", "Dikeluarkan 14 November 2026")}</span>
           </div>
           <div class="btn-row">
-            <a class="btn btn-light btn-big" href="{REL['download']}" data-start-download>{svg(I["download"])}{t("Download", "Muat turun")}</a>
-            <a class="btn btn-glass btn-big" href="{RELEASE_NOTES}">{t("Release notes", "Nota keluaran")}</a>
+            <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download", "Muat turun")}</span>
+            <a class="btn btn-glass btn-big" href="whats-new.html">{t("What's new", "Apa yang baharu")}</a>
           </div>
-          {b("p", 'By downloading, you accept the <a href="terms.html">Terms of Use</a>.', 'Dengan memuat turun, anda menerima <a href="terms.html">Terma Penggunaan</a>.', 'class="hero-note"')}
-        </div>
-        <div class="dl-thanks">
-          <h1 id="dl-thanks-title" tabindex="-1"><span class="light">{t("Thanks for downloading", "Terima kasih kerana memuat turun")}</span>Choutes Project {VERSION}!</h1>
-          {b("p", "Your download opens in a new tab from SourceForge, which picks a server near you. Keep this tab open for the next steps.",
-                 "Muat turun anda dibuka dalam tab baharu dari SourceForge, yang memilih pelayan berhampiran anda. Biarkan tab ini terbuka untuk langkah seterusnya.", 'class="lead"')}
-          <p class="dl-fallback" id="dl-fallback" hidden>{t(f'Nothing happened? <a href="{REL["download"]}" target="_blank" rel="noopener">Start the download again</a>.', f'Tiada apa berlaku? <a href="{REL["download"]}" target="_blank" rel="noopener">Mulakan muat turun semula</a>.')}
-          {t(f'Problems while downloading? <a href="{HELP}download.html">Read the help</a>.', f'Masalah semasa memuat turun? <a href="{HELP}download.html">Baca bantuan</a>.')}</p>
-          <button class="btn btn-glass" type="button" id="other-servers" aria-expanded="false" aria-controls="servers">{svg(I["server"])}{t("Download from a different server…", "Muat turun dari pelayan lain…")}</button>
-          <div class="glass servers" id="servers">
-            {b("h2", "Choose another server", "Pilih pelayan lain")}
-            <ul>{servers}</ul>
-          </div>
+          {b("p", 'Downloads will return after the big update.', 'Muat turun akan kembali selepas kemas kini besar.', 'class="hero-note"')}
         </div>
       </div>
       <aside class="glass dl-side">
@@ -528,75 +525,59 @@ download = f"""<section class="page-head" data-download>
   </div>
 </section>
 
-<div class="check" id="check" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="check-title">
-  <div class="check-box">
-    <button class="icon-btn check-x" type="button" data-close aria-label="Close">{ICON_CLOSE}</button>
-    <div class="ask-view">
-      <div class="check-badge">{svg(I["shield"])}</div>
-      {b("h2", "Quick check", "Semakan ringkas", 'id="check-title"')}
-      {b("p", "Pick the right answer to start your download. This keeps automated downloads off our servers.",
-             "Pilih jawapan yang betul untuk memulakan muat turun. Ini menghalang muat turun automatik daripada pelayan kami.")}
-      <div class="check-q" id="check-q" aria-live="polite"></div>
-      <div class="check-opts" id="check-opts" role="group" aria-label="Answers"></div>
-      <p class="check-msg" id="check-msg" role="alert"></p>
-      <div class="check-foot"><button class="btn btn-ghost btn-small" type="button" id="check-new">{svg(I["refresh"])}{t("Another question", "Soalan lain")}</button></div>
-    </div>
-    <div class="moved-view" aria-live="polite">
-      <span class="ok-mark">{svg(I["check"])}{t("Verified", "Disahkan")}</span>
-      <div class="moved-icon" aria-hidden="true">{svg(I["external"])}</div>
-      {b("h2", "Continue in the new tab", "Teruskan dalam tab baharu")}
-      {b("p", "Your download is waiting for you there.", "Muat turun anda sedang menunggu di sana.", 'class="count-note"')}
-      <div class="btn-row" style="justify-content:center">
-        <button class="btn btn-ghost" type="button" data-close>{t("Close", "Tutup")}</button>
-      </div>
-    </div>
-    {FAIL_VIEW}
-  </div>
-</div>
-<script>window.CHOUTES_RELEASE = {release_js};</script>"""
+"""
 page(OUT, "download.html", "Download", "Muat turun",
-     f"Download Choutes Project {VERSION}: one free installation image for 64-bit desktop and laptop computers.", download)
+     "Downloads of Choutes Project are postponed during a big update.", download)
+
+
+# ================================================================================================
+# What's new: the notice
+# ================================================================================================
+whats_new = f"""<section class="page-head">
+  {mesh()}<div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    {b("span", "What's new", "Apa yang baharu", 'class="eyebrow"')}
+    {b("h1", "Downloads are postponed", "Muat turun ditunda")}
+    {b("p", "We are making a big update. Here is what it means for you.", "Kami sedang membuat kemas kini besar. Inilah maksudnya untuk anda.", 'class="lead"')}
+  </div>
+</section>
+<section class="section white">
+  <div class="wrap news-list">
+    {NOTICE_BOX}
+    {b("h2", "What is happening", "Apa yang sedang berlaku")}
+    {b("p", "All downloads of Choutes Project are postponed while we prepare a big update. The Download buttons and the download links on our websites cannot be used until it is ready.", "Semua muat turun Choutes Project ditunda sementara kami menyediakan kemas kini besar. Butang Muat turun dan pautan muat turun di laman web kami tidak boleh digunakan sehingga ia siap.")}
+    {b("h2", "If you use version " + VERSION, "Jika anda menggunakan versi " + VERSION)}
+    {b("p", f"Please get ready to move to the newest version when it is released. Version {VERSION} will not receive new updates any more.", f"Sila bersedia untuk berpindah ke versi terbaru apabila ia dikeluarkan. Versi {VERSION} tidak akan menerima kemas kini baharu lagi.")}
+    {b("h2", "Why", "Mengapa")}
+    {b("p", "Choutes Project is moving to an atomic system. It is no longer a rolling release, so the current version cannot keep receiving updates.", "Choutes Project akan berpindah kepada sistem atomic. Ia bukan lagi rolling, jadi versi semasa tidak dapat terus menerima kemas kini.")}
+    {b("h2", "Questions?", "Soalan?")}
+    <p>{t(f'Ask us on <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.', f'Tanya kami di <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> atau tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>.')}</p>
+  </div>
+</section>"""
+page(OUT, "whats-new.html", "What's new", "Apa yang baharu",
+     "Downloads of Choutes Project are postponed during a big update. Users of 2026.11.14 should get ready to move to the newest version.", whats_new)
 
 # ================================================================================================
 # The page that starts the download (opened in a new tab after the check)
 # ================================================================================================
 start = f"""<section class="start-page">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
-  <div class="start-card" data-start data-url="{REL['download']}" data-servers='{json.dumps([s["url"] for s in REL["servers"]])}'>
+  <div class="start-card">
     <div class="ok-view">
       <div class="start-head">
         <img src="assets/img/icon.svg" width="44" height="44" alt="">
-        <div class="start-id"><strong>Choutes Project {VERSION}</strong><span>{SIZE} &middot; {t("64-bit installation image", "Imej pemasangan 64-bit")}</span></div>
+        <div class="start-id"><strong>Choutes Project</strong><span>{t("Downloads are postponed", "Muat turun ditunda")}</span></div>
       </div>
-      <div class="start-main" aria-live="polite">
-        <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg><div class="num"><div class="digits" data-digits></div></div></div>
-        <div class="start-party" aria-hidden="true">{svg(I["sparkle"])}</div>
-        <div class="start-done" aria-hidden="true">{svg(I["download"])}</div>
-        <h1 class="wait-only">{t("Preparing your download", "Menyediakan muat turun anda")}</h1>
-        <h1 class="ready-only">{t("Thank you for choosing Choutes Project!", "Terima kasih kerana memilih Choutes Project!")}</h1>
-        <h1 class="done-only">{t("Your download has started", "Muat turun anda telah bermula")}</h1>
-        {b("p", "Please wait. The download starts by itself in this tab.", "Sila tunggu. Muat turun bermula sendiri dalam tab ini.", 'class="wait-only"')}
-        {b("p", "Your download is about to begin.", "Muat turun anda akan bermula sebentar lagi.", 'class="ready-only"')}
-        <p class="done-only">{t("Nothing happened?", "Tiada apa-apa berlaku?")} <a href="{REL['download']}" data-start-again>{t("Start the download again", "Mulakan muat turun semula")}</a></p>
-      </div>
-      <ol class="start-steps">
-        <li class="done">{svg(I["check"])}{t("Verified", "Disahkan")}</li>
-        <li data-step="link">{svg(I["check"])}{t("Link checked", "Pautan disemak")}</li>
-        <li data-step="go">{svg(I["check"])}{t("Started", "Dimulakan")}</li>
-      </ol>
-      <div class="start-next">
-        {b("h2", "Next steps", "Langkah seterusnya")}
-        <a href="{HELP}download.html#check"><span class="ico">{svg(I["shield"])}</span><span>{b("strong", "Check the download", "Semak muat turun")}{b("small", "Compare the SHA-256 checksum", "Bandingkan checksum SHA-256")}</span>{svg(I["arrow"])}</a>
-        <a href="{HELP}usb.html"><span class="ico">{svg(I["usb"])}</span><span>{b("strong", "Create a USB drive", "Cipta pemacu USB")}{b("small", "With balenaEtcher, Rufus, or Ventoy", "Dengan balenaEtcher, Rufus atau Ventoy")}</span>{svg(I["arrow"])}</a>
-        <a href="{HELP}installation.html"><span class="ico">{svg(I["guide"])}</span><span>{b("strong", "Install Choutes Project", "Pasang Choutes Project")}{b("small", "Step by step through the installer", "Langkah demi langkah melalui pemasang")}</span>{svg(I["arrow"])}</a>
+      <div class="start-main">
+        <h1>{t("Downloads are postponed", "Muat turun ditunda")}</h1>
+        {b("p", NOTICE_EN, NOTICE_MS)}
+        <p><a class="btn btn-glass" href="whats-new.html">{t("Read the notice", "Baca notis")}</a></p>
       </div>
     </div>
-    {FAIL_VIEW}
   </div>
-  <p class="start-foot"><a href="download.html#servers">{t("Other servers", "Pelayan lain")}</a></p>
 </section>"""
 page(OUT, "download-start.html", "Starting your download", "Memulakan muat turun",
-     f"Your download of Choutes Project {VERSION} is starting.", start, noindex=True, bare=True)
+     "Downloads of Choutes Project are postponed.", start, noindex=True, bare=True)
 
 # ================================================================================================
 # Community
@@ -904,7 +885,7 @@ nf = f"""<section class="page-head center" style="min-height: 80svh; display:fle
 page(OUT, "404.html", "Page not found", "Halaman tidak ditemui", "This page does not exist.", nf, noindex=True)
 
 # ---- files for search engines and Cloudflare ----
-pages = ["", "features.html", "download.html", "community.html", "about.html", "donate.html", "press.html", "terms.html", "privacy.html", "cookies.html"]
+pages = ["", "features.html", "download.html", "whats-new.html", "community.html", "about.html", "donate.html", "press.html", "terms.html", "privacy.html", "cookies.html"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                  + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>2026-11-14</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
@@ -958,6 +939,9 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/link") {
+      // Downloads are postponed: no link is checked or approved.
+      return json({ ok: false, status: 503 }, 0);
+      // eslint-disable-next-line no-unreachable
       const index = parseInt(url.searchParams.get("s") || "-1", 10) + 1;
       if (!(index >= 0 && index < LINKS.length)) return json({ ok: false, status: 400 }, 0);
       return check(index, ctx);

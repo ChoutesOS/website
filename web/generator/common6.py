@@ -28,7 +28,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.15-1"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.16-1"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -176,13 +176,13 @@ def header(current):
       {links}
       <div class="nav-foot">
         <div class="row">{t("Language", "Bahasa")}{LANG_SWITCH}</div>
-        <a class="btn btn-light btn-big" href="{link("main", "download.html")}">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</a>
+        <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</span>
       </div>
     </nav>
     <div class="bar-end">
       {LANG_SWITCH}
       {theme_picker()}
-      <a class="btn btn-small btn-light bar-download" href="{link("main", "download.html")}">{svg(I["download"])}{t("Download", "Muat turun")}</a>
+      <span class="btn btn-small btn-light bar-download is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download", "Muat turun")}</span>
       <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">{ICON_MENU}{ICON_CLOSE}</button>
     </div>
   </div>
