@@ -411,13 +411,6 @@ page(OUT, "features.html", "Features", "Ciri",
      "The installer, Software, Drivers, the desktop, gaming, and the tools of Choutes Project.", features)
 
 
-NOTICE_EN = (f"All downloads are postponed. Everyone on version {VERSION} should get ready to move to the newest version, "
-             "because this version will not receive new updates any more: Choutes Project is moving to an atomic system and is no longer a rolling release.")
-NOTICE_MS = (f"Semua muat turun ditunda. Semua pengguna pada versi {VERSION} perlu bersedia untuk berpindah ke versi terbaru, "
-             "kerana versi ini tidak akan menerima kemas kini baharu lagi: Choutes Project akan berpindah kepada sistem atomic dan bukan lagi rolling.")
-NOTICE_BOX = (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("Downloads are postponed", "Muat turun ditunda")}</strong>'
-              f'<p>{t(NOTICE_EN, NOTICE_MS)}</p></div></div>')
-
 # ================================================================================================
 # Download
 # ================================================================================================

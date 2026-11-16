@@ -28,7 +28,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.16-1"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.16-3"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -297,6 +297,43 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 """
 
 
+NOTICE_EN = (f"All downloads are postponed. Everyone on version {VERSION} should get ready to move to the newest version, "
+             "because this version will not receive new updates any more: Choutes Project is moving to an atomic system and is no longer a rolling release.")
+NOTICE_MS = (f"Semua muat turun ditunda. Semua pengguna pada versi {VERSION} perlu bersedia untuk berpindah ke versi terbaru, "
+             "kerana versi ini tidak akan menerima kemas kini baharu lagi: Choutes Project akan berpindah kepada sistem atomic dan bukan lagi rolling.")
+NOTICE_BOX = (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("Downloads are postponed", "Muat turun ditunda")}</strong>'
+              f'<p>{t(NOTICE_EN, NOTICE_MS)}</p></div></div>')
+
+NOTICE_MODAL = f"""<div class="notice-modal" id="notice-modal" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+  <div class="notice-card">
+    <button class="icon-btn notice-x" type="button" data-notice-close aria-label="Close">{ICON_CLOSE}</button>
+    <div class="notice-ico">{svg(I["info"])}</div>
+    <h2 id="notice-title">{t("Downloads are postponed", "Muat turun ditunda")}</h2>
+    <p>{t(NOTICE_EN, NOTICE_MS)}</p>
+    <div class="btn-row">
+      <a class="btn btn-light btn-big" href="{link("main", "whats-new.html")}">{t("Read more", "Baca lanjut")}</a>
+      <button class="btn btn-glass btn-big" type="button" data-notice-close>{t("Continue to the website", "Teruskan ke laman web")}</button>
+    </div>
+  </div>
+</div>
+"""
+NOTICE_MODAL += '''<script>
+  (function () {
+    var m = document.getElementById("notice-modal"); if (!m) return;
+    var seen = false; try { seen = sessionStorage.getItem("choutes-notice") === "1"; } catch (e) {}
+    if (seen) { m.hidden = true; return; }
+    document.documentElement.classList.add("notice-open");
+    function close() {
+      m.hidden = true; document.documentElement.classList.remove("notice-open");
+      try { sessionStorage.setItem("choutes-notice", "1"); } catch (e) {}
+    }
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.closest("[data-notice-close]")) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) close(); });
+    var f = m.querySelector(".btn-glass"); if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 50);
+  })();
+</script>
+'''
+
 # ---- the page frame ----------------------------------------------------------------------------
 def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None, extra_head="",
          scripts=("site.js",), body_class="", noindex=False, bare=False):
@@ -337,6 +374,7 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 {extra_head}{HEAD_SCRIPT}{"" if bare else SPLASH_HEAD}</head>
 <body{bc}>
 {"" if bare else SPLASH_BODY + header(current or name)}
+{"" if (bare or name == "whats-new.html") else NOTICE_MODAL}
 <main id="main">
 {body}
 </main>

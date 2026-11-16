@@ -933,3 +933,27 @@ a.bento-tile:hover { transform: translateY(-3px); }
 .news-list h2 { margin-top: 32px; }
 .news-list p, .news-list li { color: var(--muted); line-height: 1.7; }
 .news-list ul { padding-left: 1.2em; }
+
+/* ---- the notice that opens over every page ---- */
+.notice-modal {
+  position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 20px; overflow-y: auto;
+  background: rgba(6, 5, 12, .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  animation: notice-in .3s ease both;
+}
+.notice-modal[hidden] { display: none; }
+html.notice-open { overflow: hidden; }
+.notice-card {
+  position: relative; width: min(680px, 100%); text-align: center; padding: clamp(28px, 6vw, 56px) clamp(22px, 5vw, 52px);
+  border-radius: 24px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text);
+  box-shadow: 0 30px 90px -20px var(--glow-a), 0 0 0 1px var(--line);
+}
+.notice-ico { width: 72px; height: 72px; margin: 0 auto 20px; display: grid; place-items: center; border-radius: 20px; background: var(--tint-strong); color: var(--accent-text); }
+.notice-ico svg { width: 36px; height: 36px; }
+.notice-card h2 { font-size: clamp(1.7rem, 4.6vw, 2.5rem); line-height: 1.15; margin: 0 0 14px; }
+.notice-card p { color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.15rem); line-height: 1.65; margin: 0 0 28px; }
+.notice-card .btn-row { justify-content: center; }
+.notice-x { position: absolute !important; right: 14px; top: 14px; width: 36px; height: 36px; }
+@media (max-width: 520px) { .notice-card .btn-row { flex-direction: column; } .notice-card .btn { width: 100%; } }
+@keyframes notice-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .notice-modal { animation: none; } }
+.notice-card { isolation: isolate; }

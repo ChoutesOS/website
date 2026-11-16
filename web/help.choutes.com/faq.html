@@ -11,15 +11,15 @@
 <meta property="og:title" content="Frequently asked questions — Choutes Project Help Center">
 <meta property="og:description" content="Short answers to common questions.">
 <meta property="og:url" content="https://help.choutes.com/faq.html">
-<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.16-1">
+<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.16-3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=2026.11.16-1">
-<link rel="stylesheet" href="assets/css/wiki.css?v=2026.11.16-1">
+<link rel="stylesheet" href="assets/css/site.css?v=2026.11.16-3">
+<link rel="stylesheet" href="assets/css/wiki.css?v=2026.11.16-3">
 <meta name="theme-color" content="#08080C" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <script>
@@ -81,6 +81,34 @@
     </div>
   </div>
 </header>
+<div class="notice-modal" id="notice-modal" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+  <div class="notice-card">
+    <button class="icon-btn notice-x" type="button" data-notice-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="notice-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 7.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 id="notice-title"><span lang="en">Downloads are postponed</span><span lang="ms">Muat turun ditunda</span></h2>
+    <p><span lang="en">All downloads are postponed. Everyone on version 2026.11.14 should get ready to move to the newest version, because this version will not receive new updates any more: Choutes Project is moving to an atomic system and is no longer a rolling release.</span><span lang="ms">Semua muat turun ditunda. Semua pengguna pada versi 2026.11.14 perlu bersedia untuk berpindah ke versi terbaru, kerana versi ini tidak akan menerima kemas kini baharu lagi: Choutes Project akan berpindah kepada sistem atomic dan bukan lagi rolling.</span></p>
+    <div class="btn-row">
+      <a class="btn btn-light btn-big" href="whats-new.html"><span lang="en">Read more</span><span lang="ms">Baca lanjut</span></a>
+      <button class="btn btn-glass btn-big" type="button" data-notice-close><span lang="en">Continue to the website</span><span lang="ms">Teruskan ke laman web</span></button>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var m = document.getElementById("notice-modal"); if (!m) return;
+    var seen = false; try { seen = sessionStorage.getItem("choutes-notice") === "1"; } catch (e) {}
+    if (seen) { m.hidden = true; return; }
+    document.documentElement.classList.add("notice-open");
+    function close() {
+      m.hidden = true; document.documentElement.classList.remove("notice-open");
+      try { sessionStorage.setItem("choutes-notice", "1"); } catch (e) {}
+    }
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.closest("[data-notice-close]")) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) close(); });
+    var f = m.querySelector(".btn-glass"); if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 50);
+  })();
+</script>
+
 <main id="main">
 <section class="page-head wiki-head">
   <div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="grid-bg" aria-hidden="true"></div>
@@ -130,9 +158,9 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/splash.js?v=2026.11.16-1" defer></script>
-<script src="assets/js/wiki-index.js?v=2026.11.16-1"></script>
-<script src="assets/js/site.js?v=2026.11.16-1" defer></script>
-<script src="assets/js/wiki.js?v=2026.11.16-1" defer></script>
+<script src="assets/js/splash.js?v=2026.11.16-3" defer></script>
+<script src="assets/js/wiki-index.js?v=2026.11.16-3"></script>
+<script src="assets/js/site.js?v=2026.11.16-3" defer></script>
+<script src="assets/js/wiki.js?v=2026.11.16-3" defer></script>
 </body>
 </html>
