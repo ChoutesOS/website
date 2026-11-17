@@ -597,7 +597,6 @@
     a.addEventListener("click", function (e) {
       e.preventDefault();
       closeCheck();
-      page.classList.add("dl-done");
       showServers(true);
       if (list) list.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     });
@@ -613,6 +612,6 @@
   }
   if (other && list) {
     other.addEventListener("click", function () { showServers(!list.classList.contains("show")); });
-    if (location.hash === "#servers") { page.classList.add("dl-done"); showServers(true); }
+    if (location.hash === "#servers") showServers(true);
   }
 })();

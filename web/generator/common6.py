@@ -28,7 +28,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.16-7"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.16-8"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -176,13 +176,13 @@ def header(current):
       {links}
       <div class="nav-foot">
         <div class="row">{t("Language", "Bahasa")}{LANG_SWITCH}</div>
-        <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</span>
+        <a class="btn btn-light btn-big" href="{link("main", "download.html")}">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</a>
       </div>
     </nav>
     <div class="bar-end">
       {LANG_SWITCH}
       {theme_picker()}
-      <span class="btn btn-small btn-light bar-download is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download", "Muat turun")}</span>
+      <a class="btn btn-small btn-light bar-download" href="{link("main", "download.html")}">{svg(I["download"])}{t("Download", "Muat turun")}</a>
       <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">{ICON_MENU}{ICON_CLOSE}</button>
     </div>
   </div>
@@ -297,15 +297,15 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 """
 
 
-NOTICE_EN = (f"All downloads are postponed for now. Choutes Project is moving from a rolling release to an atomic system, with its own kernel instead of XanMod. "
-             f"Version {VERSION} cannot be updated to the new version: when it is released, download the new ISO and install it fresh. Please back up your files first.")
-NOTICE_MS = (f"Semua muat turun ditunda buat masa ini. Choutes Project akan berpindah daripada sistem rolling kepada sistem atomic, dengan kernel sendiri sebagai ganti XanMod. "
-             f"Versi {VERSION} tidak boleh dikemas kini kepada versi baharu: apabila ia dikeluarkan, muat turun ISO baharu dan pasang semula. Sila sandarkan fail anda terlebih dahulu.")
+NOTICE_EN = (f"The planned move to an atomic system is cancelled. Version {VERSION} keeps receiving updates as usual, with no reinstall and no new ISO needed. "
+             "The ISO can be downloaded from SourceForge only; the other download servers are closed for now.")
+NOTICE_MS = (f"Perpindahan ke sistem atomic yang dirancang telah dibatalkan. Versi {VERSION} terus menerima kemas kini seperti biasa, tanpa pemasangan semula dan tanpa ISO baharu. "
+             "ISO hanya boleh dimuat turun dari SourceForge; pelayan muat turun lain ditutup buat sementara waktu.")
 
 
 def _notice(more):
     link = (f' <a href="whats-new.html">{t("Read the details", "Baca butirannya")}</a>' if more else "")
-    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("Downloads are postponed", "Muat turun ditunda")}</strong>'
+    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("Choutes Project stays a rolling release", "Choutes Project kekal sebagai rolling release")}</strong>'
             f'<p>{t(NOTICE_EN, NOTICE_MS)}{link}</p></div></div>')
 
 
@@ -313,7 +313,7 @@ NOTICE_BOX = _notice(True)
 NOTICE_BOX_PLAIN = _notice(False)
 
 NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini?")}</strong>'
-               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. Downloads are postponed for now. Join our Discord to find out when the new version is released.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turun ditunda buat masa ini. Sertai Discord kami untuk tahu bila versi baharu dikeluarkan.")}</p></div>'
+               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. You can download it from SourceForge now. Join our Discord to hear about new versions and what is happening.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Anda boleh memuat turunnya dari SourceForge sekarang. Sertai Discord kami untuk tahu tentang versi baharu dan perkembangan terkini.")}</p></div>'
                f'<a class="btn btn-light" href="{DISCORD}" target="_blank" rel="noopener">{t("Join the Discord", "Sertai Discord")}</a></div>')
 
 # ---- the page frame ----------------------------------------------------------------------------

@@ -3,6 +3,8 @@
 // download host and tells the page whether the link works. Only the links of the download page
 // are checked (LINKS); nothing about the visitor is sent to the host.
 const LINKS = ["https://sourceforge.net/projects/choutes-project/files/2026.11.14/choutes-project-2026.11.14-stable-x86_64.iso/download", "https://sourceforge.net/projects/choutes-project/files/", "https://www.mediafire.com/folder/v1b82ib8yhqmj/Choutes_Project_2026.11.14", "https://drive.google.com/drive/folders/1-DrCS4KStjpgJVQLzhucDle6EHaFpFBq?usp=sharing", "https://gofile.io/d/EgYTfsT3"];
+// Which of the LINKS may be used now: SourceForge only. A closed server is refused here, whatever the page asks.
+const OPEN = [true, true, false, false, false];
 const SECURITY = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
@@ -46,11 +48,10 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/link") {
-      // Downloads are postponed: no link is checked or approved.
-      return json({ ok: false, status: 503 }, 0);
-      // eslint-disable-next-line no-unreachable
       const index = parseInt(url.searchParams.get("s") || "-1", 10) + 1;
       if (!(index >= 0 && index < LINKS.length)) return json({ ok: false, status: 400 }, 0);
+      // A server that is closed for now: its link is not approved (the page says it is unavailable).
+      if (!OPEN[index]) return json({ ok: false, status: 503 }, 0);
       return check(index, ctx);
     }
     const res = await env.ASSETS.fetch(request);

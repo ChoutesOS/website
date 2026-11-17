@@ -917,7 +917,7 @@ a.bento-tile:hover { transform: translateY(-3px); }
 .shot-credit.center { text-align: center; max-width: 52em; margin: 22px auto 0; }
 @media (max-width: 480px) { .app strong { white-space: normal; overflow: visible; line-height: 1.25; } }
 
-/* ---- downloads postponed: buttons that cannot be clicked ---- */
+/* ---- buttons that cannot be clicked, and the notice ---- */
 .btn.is-disabled, .btn.is-disabled:hover, .btn.is-disabled:active {
   opacity: .45; cursor: not-allowed; pointer-events: none; box-shadow: none; transform: none; filter: grayscale(.4);
 }
@@ -928,7 +928,13 @@ a.bento-tile:hover { transform: translateY(-3px); }
 .notice svg { width: 22px; height: 22px; flex: none; color: var(--accent-text); margin-top: 2px; }
 .notice strong { display: block; margin-bottom: 4px; }
 .notice p { margin: 0; color: var(--muted); line-height: 1.55; font-size: .95rem; }
-.servers li > .is-disabled-row { display: flex; align-items: center; gap: 12px; opacity: .45; cursor: not-allowed; padding: 12px 14px; }
+.servers li > .is-disabled-row { display: flex; align-items: center; gap: 14px; opacity: .5; cursor: not-allowed; padding: 12px; }
+.is-disabled-row > span:nth-child(2) { flex: 1; min-width: 0; }
+.is-disabled-row strong { display: block; }
+.is-disabled-row small { display: block; color: var(--muted); font-size: .85rem; }
+.other-line { margin: 14px 0 0; }
+.linklike { background: none; border: 0; padding: 0; font: 600 .92rem/1.4 var(--font-text); color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; cursor: var(--cur-pointer); }
+.linklike:hover { color: var(--text); }
 .news-list { max-width: 760px; margin: 0 auto; text-align: left; }
 .news-list h2 { margin-top: 32px; }
 .news-list p, .news-list li { color: var(--muted); line-height: 1.7; }

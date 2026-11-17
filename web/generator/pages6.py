@@ -49,7 +49,7 @@ def page_head(eyebrow, h1, lead, extra="", center=False):
 </section>"""
 
 
-DL_BTN = f'<span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</span>'
+DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</a>'
 
 # ================================================================================================
 # Home
@@ -57,7 +57,7 @@ DL_BTN = f'<span class="btn btn-light btn-big is-disabled" role="link" aria-disa
 home = f"""<section class="hero">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="pill" href="whats-new.html">{t("Notice: all downloads are postponed", "Notis: semua muat turun ditunda")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
+    <a class="pill" href="whats-new.html">{t("Notice: Choutes Project stays a rolling release", "Notis: Choutes Project kekal sebagai rolling release")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
     <div class="logo3d" aria-hidden="true">
       <div class="glow"></div>
       <div class="l3">
@@ -75,7 +75,7 @@ home = f"""<section class="hero">
       {DL_BTN}
       <a class="btn btn-glass btn-big" href="features.html">{t("Explore the features", "Terokai ciri-cirinya")}{svg(I["arrow"])}</a>
     </div>
-    {b("p", f"Version {VERSION} &middot; Downloads are postponed &middot; 64-bit PCs", f"Versi {VERSION} &middot; Muat turun ditunda &middot; PC 64-bit", 'class="hero-note"')}
+    {b("p", f"Version {VERSION} &middot; Download from SourceForge &middot; 64-bit PCs", f"Versi {VERSION} &middot; Muat turun dari SourceForge &middot; PC 64-bit", 'class="hero-note"')}
     <div class="hero-shot">
       <button class="win-dock" type="button" data-win-dock tabindex="-1"><img src="assets/img/icon.svg" width="28" height="28" alt=""><span><strong>Choutes Project</strong>{t("Click to restore", "Klik untuk pulihkan")}</span></button>
       <div class="window" data-win><div class="window-bar" ><span class="wt">Choutes Project</span><span class="wc"><button type="button" data-win-min aria-label="Minimise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button><button type="button" data-win-max aria-label="Maximise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10.5L8 6l4.5 4.5"/></svg></button><button type="button" class="close" data-win-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></span></div>
@@ -283,7 +283,7 @@ home = f"""<section class="hero">
       <details class="faq-item reveal"><summary>{t("Will my games run?", "Adakah permainan saya boleh dimainkan?")}{svg(I["chev"])}</summary>
         {b("p", "Most Steam games run through Proton, and Faugus Launcher opens other Windows games. Online games with kernel anti-cheat may not run on Linux at all." + " <a href=\"" + HELP + "gaming.html\">" + t("Read more", "Baca lagi") + "</a>", "Kebanyakan permainan Steam berjalan melalui Proton, dan Faugus Launcher membuka permainan Windows lain. Permainan dalam talian dengan anti-tipu kernel mungkin langsung tidak berjalan di Linux." + " <a href=\"" + HELP + "gaming.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
       <details class="faq-item reveal"><summary>{t("How do updates work?", "Bagaimana kemas kini berfungsi?")}{svg(I["chev"])}</summary>
-        {b("p", "Software checks for updates in the background. System updates are installed while the computer restarts. The new atomic version cannot be reached by an update: it needs a fresh installation from the new ISO." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>", "Software menyemak kemas kini di latar belakang. Kemas kini sistem dipasang semasa komputer dimulakan semula, Versi atomic yang baharu tidak boleh dicapai melalui kemas kini: ia memerlukan pemasangan baharu daripada ISO baharu." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
+        {b("p", "Software checks for updates in the background. System updates are installed while the computer restarts." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>", "Software menyemak kemas kini di latar belakang. Kemas kini sistem dipasang semasa komputer dimulakan semula," + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
       <details class="faq-item reveal"><summary>{t("What does my computer need?", "Apa yang komputer saya perlukan?")}{svg(I["chev"])}</summary>
         {b("p", "At least a 64-bit PC with 2 cores, 4 GB of memory, and 40 GB of storage. For games, 8 GB of memory or more, a graphics card with Vulkan 1.3, and an SSD of 250 GB or more are recommended." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>", "Sekurang-kurangnya PC 64-bit dengan 2 teras, memori 4 GB dan storan 40 GB. Untuk permainan, memori 8 GB atau lebih, kad grafik dengan Vulkan 1.3 dan SSD 250 GB atau lebih disyorkan." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
     </div>
@@ -382,8 +382,8 @@ features = page_head(("Features", "Ciri"), ("Everything in Choutes Project", "Se
     <div class="section-head reveal">
       {b("span", "Under the hood", "Di sebalik tabir", 'class="eyebrow"')}
       {b("h2", "Built on Arch Linux", "Dibina di atas Arch Linux")}
-      {b("p", "Choutes Project uses the packages of Arch Linux and adds its own from a signed repository. It is a rolling system today: new versions arrive as normal updates. The new atomic version is a separate system that needs a fresh installation.",
-             "Choutes Project menggunakan pakej Arch Linux dan menambah pakejnya sendiri dari repositori bertandatangan. Ia sistem bergulir buat masa ini: versi baharu tiba sebagai kemas kini biasa. Versi atomic yang baharu ialah sistem berasingan yang memerlukan pemasangan baharu.")}
+      {b("p", "Choutes Project uses the packages of Arch Linux and adds its own from a signed repository. It is a rolling system: new versions arrive as normal updates.",
+             "Choutes Project menggunakan pakej Arch Linux dan menambah pakejnya sendiri dari repositori bertandatangan. Ia sistem bergulir: versi baharu tiba sebagai kemas kini biasa.")}
     </div>
     <div class="cards">
       {card("undo", "Snapshots", "Snapshot", "Before and after every system update on Btrfs, ready in the boot menu.", "Sebelum dan selepas setiap kemas kini sistem pada Btrfs, sedia dalam menu but.")}
@@ -418,26 +418,55 @@ USB = """<svg class="usb" viewBox="0 0 120 120" aria-hidden="true"><defs><linear
 <rect x="38" y="8" width="44" height="30" rx="5" fill="#D8D2EE"/><rect x="48" y="16" width="8" height="8" rx="1.5" fill="#9A92BE"/><rect x="64" y="16" width="8" height="8" rx="1.5" fill="#9A92BE"/>
 <rect x="28" y="34" width="64" height="80" rx="14" fill="url(#ug)"/><path d="M60 58v26m0 0l-10-10m10 10l10-10" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>"""
 
-servers = "".join(f"""<li><a href="{s['url']}" target="_blank" rel="noopener" data-start-download data-server="{i}"><span class="srv-icon">{svg(I["server"])}</span>
-  <span><strong>{s['name']}</strong><small>{t(s['note_en'], s['note_ms'])}</small></span>{svg(I["external"])}</a></li>""" for i, s in enumerate(REL["servers"]))
+def _server(i, s):
+    if s.get("open", True):
+        return f"""<li><a href="{s['url']}" target="_blank" rel="noopener" data-start-download data-server="{i}"><span class="srv-icon">{svg(I["server"])}</span>
+  <span><strong>{s['name']}</strong><small>{t(s['note_en'], s['note_ms'])}</small></span>{svg(I["external"])}</a></li>"""
+    return f"""<li><div class="is-disabled-row" aria-disabled="true"><span class="srv-icon">{svg(I["server"])}</span>
+  <span><strong>{s['name']}</strong><small>{t("Closed for now. It will open again later.", "Ditutup buat sementara waktu. Ia akan dibuka semula kemudian.")}</small></span></div></li>"""
+
+
+servers = "".join(_server(i, s) for i, s in enumerate(REL["servers"]))
 release_js = json.dumps({"version": VERSION, "download": REL["download"], "servers": [s["url"] for s in REL["servers"]],
                          "names": [s["name"] for s in REL["servers"]]})
 
 FAIL_VIEW = f"""<div class="fail-view" role="alert">
       <div class="check-badge bad">{svg(I["info"])}</div>
       {b("h2", "This download link is temporarily unavailable", "Pautan muat turun ini tidak tersedia buat sementara waktu")}
-      {b("p", 'Please report it so we can fix it, and try another server in the meantime. <span class="fail-code"></span>', 'Sila laporkan supaya kami dapat membaikinya, dan cuba pelayan lain buat masa ini. <span class="fail-code"></span>')}
+      {b("p", 'Please report it so we can fix it, and try again in a little while. The other servers are closed for now. <span class="fail-code"></span>', 'Sila laporkan supaya kami dapat membaikinya, dan cuba lagi sebentar nanti. Pelayan lain ditutup buat sementara waktu. <span class="fail-code"></span>')}
       <div class="btn-row" style="justify-content:center">
         <a class="btn btn-light" data-report href="mailto:{EMAIL}">{svg(I["mail"])}{t("Report the problem", "Laporkan masalah")}</a>
         <a class="btn btn-glass" href="{DISCORD}" target="_blank" rel="noopener">{svg(I["chat"])}Discord</a>
       </div>
-      <p class="fail-more"><a href="download.html#servers" data-other>{t("Choose another server", "Pilih pelayan lain")}</a></p>
+      <p class="fail-more"><a href="download.html#servers" data-other>{t("See all download servers", "Lihat semua pelayan muat turun")}</a></p>
     </div>"""
+
+CHECK = f"""<div class="check" id="check" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="check-title">
+  <div class="check-box">
+    <button class="icon-btn check-x" type="button" data-close aria-label="Close">{ICON_CLOSE}</button>
+    <div class="ask-view">
+      <div class="check-badge">{svg(I["download"])}</div>
+      {b("h2", "One quick question", "Satu soalan pantas", 'id="check-title"')}
+      {b("p", "Answer this to start the download from SourceForge. It keeps automated downloads away.", "Jawab soalan ini untuk memulakan muat turun dari SourceForge. Ia menghalang muat turun automatik.")}
+      <div class="check-q" id="check-q" aria-live="polite"></div>
+      <div class="check-opts" id="check-opts"></div>
+      <p class="check-msg" id="check-msg" role="status"></p>
+      <div class="check-foot"><button class="btn btn-small btn-glass" type="button" id="check-new">{t("Another question", "Soalan lain")}</button></div>
+    </div>
+    <div class="moved-view">
+      <div class="moved-icon">{svg(I["check"])}</div>
+      {b("h2", "Your download is starting", "Muat turun anda bermula")}
+      {b("p", "It opened in a new tab and starts after a short countdown. You can close this window.", "Ia dibuka dalam tab baharu dan bermula selepas kiraan detik yang singkat. Anda boleh menutup tetingkap ini.")}
+      <button class="btn btn-light" type="button" data-close>{t("Close", "Tutup")}</button>
+    </div>
+    {FAIL_VIEW}
+  </div>
+</div>"""
 
 download = f"""<section class="page-head">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="dl">
+    <div class="dl" data-download>
       <div class="dl-main">
         <div class="dl-start">
           {b("span", "Download", "Muat turun", 'class="eyebrow"')}
@@ -452,10 +481,15 @@ download = f"""<section class="page-head">
             <span>{svg(I["notes"])}{t("Released 14 November 2026", "Dikeluarkan 14 November 2026")}</span>
           </div>
           <div class="btn-row">
-            <span class="btn btn-light btn-big is-disabled" role="link" aria-disabled="true">{svg(I["download"])}{t("Download", "Muat turun")}</span>
+            <a class="btn btn-light btn-big" href="{REL['download']}" target="_blank" rel="noopener" data-start-download>{svg(I["download"])}{t("Download", "Muat turun")}</a>
             <a class="btn btn-glass btn-big" href="whats-new.html">{t("What's new", "Apa yang baharu")}</a>
           </div>
-          {b("p", 'Downloads are postponed for now.', 'Muat turun ditunda buat masa ini.', 'class="hero-note"')}
+          {b("p", 'The download comes from SourceForge. The other servers are closed for now.', 'Muat turun datang dari SourceForge. Pelayan lain ditutup buat sementara waktu.', 'class="hero-note"')}
+          <p class="other-line"><button class="linklike" type="button" id="other-servers" aria-expanded="false" aria-controls="servers">{t("All download servers", "Semua pelayan muat turun")}</button></p>
+          <div class="servers glass" id="servers">
+            {b("h2", "Download servers", "Pelayan muat turun")}
+            <ul>{servers}</ul>
+          </div>
         </div>
       </div>
       <aside class="glass dl-side">
@@ -521,7 +555,8 @@ download = f"""<section class="page-head">
 
 """
 page(OUT, "download.html", "Download", "Muat turun",
-     "Downloads of Choutes Project are postponed.", download)
+     "Download Choutes Project. Everyone can download the ISO from SourceForge; the other servers are closed for now.", download + CHECK,
+     extra_head=f"<script>window.CHOUTES_RELEASE = {release_js};</script>\n")
 
 
 # ================================================================================================
@@ -531,8 +566,8 @@ whats_new = f"""<section class="page-head">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     {b("span", "What's new", "Apa yang baharu", 'class="eyebrow"')}
-    {b("h1", "Downloads are postponed", "Muat turun ditunda")}
-    {b("p", "Here is what it means for you.", "Inilah maksudnya untuk anda.", 'class="lead"')}
+    {b("h1", "Choutes Project stays a rolling release", "Choutes Project kekal sebagai rolling release")}
+    {b("p", "The planned move to an atomic system is cancelled.", "Perpindahan ke sistem atomic yang dirancang telah dibatalkan.", 'class="lead"')}
   </div>
 </section>
 <section class="section white">
@@ -540,52 +575,61 @@ whats_new = f"""<section class="page-head">
     {NOTICE_BOX_PLAIN}
     {NEWHERE_BOX}
     {b("h2", "What is happening", "Apa yang sedang berlaku")}
-    {b("p", "All downloads of Choutes Project are postponed. The Download buttons and the download links on our websites cannot be used for now.", "Semua muat turun Choutes Project ditunda. Butang Muat turun dan pautan muat turun di laman web kami tidak boleh digunakan buat masa ini.")}
+    {b("p", "After further consideration, the planned transition from a rolling release to an atomic system is cancelled. Choutes Project stays on the rolling release model for the time being.", "Selepas pertimbangan lanjut, peralihan daripada rolling release kepada sistem atomic yang dirancang telah dibatalkan. Choutes Project kekal pada model rolling release buat masa ini.")}
+    {b("h2", "Why", "Mengapa")}
+    {b("p", 'We looked at <a href="https://github.com/arkanelinux/arkdep" target="_blank" rel="noopener">Arkdep</a> as a possible foundation for the atomic model. Arkdep is still under active development and its code has not been thoroughly tested, so breaking changes and unresolved issues may still occur. For now, we prefer to focus on stability and on improving the existing system.', 'Kami meneliti <a href="https://github.com/arkanelinux/arkdep" target="_blank" rel="noopener">Arkdep</a> sebagai asas yang mungkin untuk model atomic. Arkdep masih dalam pembangunan aktif dan kodnya belum diuji dengan teliti, jadi perubahan yang memecahkan dan masalah yang belum selesai mungkin masih berlaku. Buat masa ini, kami memilih untuk fokus pada kestabilan dan memperbaiki sistem sedia ada.')}
     {b("h2", "If you use version " + VERSION, "Jika anda menggunakan versi " + VERSION)}
-    {b("p", f"Version {VERSION} cannot be updated to the new version, because a rolling system cannot become an atomic one. When the new version is released, download the new ISO and install it fresh. The update service of {VERSION} in Software will be closed, and users will be asked to download the new version.", f"Versi {VERSION} tidak boleh dikemas kini kepada versi baharu, kerana sistem rolling tidak boleh menjadi sistem atomic. Apabila versi baharu dikeluarkan, muat turun ISO baharu dan pasang semula. Kemas kini versi {VERSION} dalam Software akan ditutup, dan pengguna akan diminta memuat turun versi baharu.")}
-    {b("h2", "What is changing", "Apa yang berubah")}
-    {b("p", "Until now, Choutes Project has been a rolling release. Your system is built up package by package, and every update changes the running system in place. An atomic system works the other way round: the whole system comes as one complete image that is replaced as a whole at the next restart, and the previous one is kept, so you can go back if something goes wrong.", "Sehingga kini, Choutes Project ialah sistem rolling. Sistem anda dibina pakej demi pakej, dan setiap kemas kini mengubah sistem yang sedang berjalan di tempatnya. Sistem atomic berfungsi sebaliknya: seluruh sistem datang sebagai satu imej lengkap yang diganti sepenuhnya pada mula semula berikutnya, dan yang lama disimpan, jadi anda boleh kembali jika ada masalah.")}
-    {b("h2", "Our own kernel", "Kernel kami sendiri")}
-    {b("p", "We are also switching to our own kernel. Choutes Project will no longer depend on XanMod. This is another change to the foundation of the system, and it comes with the new installation.", "Kami juga akan menukar kepada kernel kami sendiri. Choutes Project tidak lagi bergantung pada XanMod. Ini satu lagi perubahan pada asas sistem, dan ia datang bersama pemasangan baharu.")}
-    {b("h2", "More in the new version", "Lebih banyak dalam versi baharu")}
-    {b("p", "There is much more coming in the new version: new features, bug fixes, and other improvements. We have been testing it on several devices, and we want to fix what we find before the release. We will announce it when it is ready.", "Banyak lagi yang akan datang dalam versi baharu: ciri baharu, pembaikan pepijat dan penambahbaikan lain. Kami telah mengujinya pada beberapa peranti, dan kami mahu membaiki apa yang kami temui sebelum dikeluarkan. Kami akan mengumumkannya apabila ia siap.")}
-    {b("p", "One serious problem we found is on an ASUS H61-E: Reset System keeps saying the storage is full, even on a computer that has just been freshly installed. We are fixing this for the new version.", "Satu masalah serius yang kami temui ialah pada ASUS H61-E: Reset System sentiasa mengatakan storan sudah penuh, walaupun pada komputer yang baru sahaja dipasang semula. Kami sedang membaikinya untuk versi baharu.")}
-    {b("h2", "Why this is not a normal update", "Mengapa ini bukan kemas kini biasa")}
-    {b("p", "The two kinds of system have a different foundation: how the system is laid out on the disk, how it starts, how updates arrive, and which kernel it runs. A new atomic system is made as a whole, so it cannot be built out of an old rolling one by updating packages. That is why there is no update from version " + VERSION + " to the new version, and a fresh installation is needed.", "Kedua-dua jenis sistem mempunyai asas yang berbeza: bagaimana sistem disusun pada cakera, bagaimana ia dimulakan, bagaimana kemas kini sampai, dan kernel yang digunakan. Sistem atomic yang baharu dibuat secara keseluruhan, jadi ia tidak boleh dibina daripada sistem rolling yang lama dengan mengemas kini pakej. Sebab itu tiada kemas kini daripada versi " + VERSION + " kepada versi baharu, dan pemasangan baharu diperlukan.")}
-    {b("h2", "What to do", "Apa yang perlu dibuat")}
-    <ul>
-      <li>{t("Keep using your computer as usual for now.", "Teruskan guna komputer anda seperti biasa buat masa ini.")}</li>
-      <li>{t("Copy your important files, game saves, and settings to another drive. A fresh installation erases what is on the disk.", "Salin fail penting, simpanan permainan dan tetapan anda ke pemacu lain. Pemasangan baharu memadam apa yang ada pada cakera.")}</li>
-      <li>{t("Wait for the announcement of the new version, then download the new ISO from the Download page and install it fresh.", "Tunggu pengumuman versi baharu, kemudian muat turun ISO baharu dari halaman Muat turun dan pasang semula.")}</li>
-    </ul>
+    {b("p", f"You will keep receiving updates as usual through Software. There is no need to reinstall the operating system or to download a new ISO.", f"Anda akan terus menerima kemas kini seperti biasa melalui Software. Anda tidak perlu memasang semula sistem pengendalian atau memuat turun ISO baharu.")}
+    {b("h2", "Downloads", "Muat turun")}
+    {b("p", "Everyone can download the ISO, but only from SourceForge. The Download button of our websites starts the SourceForge download.", "Semua orang boleh memuat turun ISO, tetapi hanya dari SourceForge. Butang Muat turun di laman web kami memulakan muat turun dari SourceForge.")}
+    {b("p", "The other download servers (MediaFire, Google Drive, and Gofile) are closed for now. Their links cannot be used until we open them again, and we will announce it when they are back. If you find an old link to one of them, use the Download button on this website instead.", "Pelayan muat turun lain (MediaFire, Google Drive dan Gofile) ditutup buat masa ini. Pautannya tidak boleh digunakan sehingga kami membukanya semula, dan kami akan mengumumkannya apabila ia kembali. Jika anda menjumpai pautan lama ke salah satu daripadanya, gunakan butang Muat turun di laman web ini.")}
+    {b("p", f"Check the file after the download: the SHA-256 checksum on the Download page must match the checksum of the file you got ({SHA[:12]}&hellip;).", f"Semak fail selepas muat turun: checksum SHA-256 di halaman Muat turun mesti sama dengan checksum fail yang anda dapat ({SHA[:12]}&hellip;).")}
     {b("h2", "Questions?", "Soalan?")}
     <p>{t(f'Ask us on <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.', f'Tanya kami di <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> atau tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>.')}</p>
   </div>
 </section>"""
 page(OUT, "whats-new.html", "What's new", "Apa yang baharu",
-     "Downloads of Choutes Project are postponed. Users of 2026.11.14 will need to download the new ISO and install it fresh.", whats_new)
+     "Choutes Project stays a rolling release. Version 2026.11.14 keeps receiving updates, and the ISO is downloaded from SourceForge only.", whats_new)
 
 # ================================================================================================
 # The page that starts the download (opened in a new tab after the check)
 # ================================================================================================
 start = f"""<section class="start-page">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
-  <div class="start-card">
+  <div class="start-card" data-start data-url="{REL['download']}" data-servers='{json.dumps([x['url'] for x in REL['servers']])}'>
     <div class="ok-view">
       <div class="start-head">
         <img src="assets/img/icon.svg" width="44" height="44" alt="">
-        <div class="start-id"><strong>Choutes Project</strong><span>{t("Downloads are postponed", "Muat turun ditunda")}</span></div>
+        <div class="start-id"><strong>Choutes Project {VERSION}</strong><span>{t("Download from SourceForge", "Muat turun dari SourceForge")}</span></div>
       </div>
       <div class="start-main">
-        <h1>{t("Downloads are postponed", "Muat turun ditunda")}</h1>
-        {b("p", NOTICE_EN, NOTICE_MS)}
-        <p><a class="btn btn-glass" href="whats-new.html">{t("Read the notice", "Baca notis")}</a></p>
+        <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg><div class="num"><div class="digits" data-digits></div></div></div>
+        <div class="start-party" aria-hidden="true">{svg(I["sparkle"])}</div>
+        <div class="start-done" aria-hidden="true">{svg(I["check"])}</div>
+        {b("h1", "Getting your download ready", "Menyediakan muat turun anda", 'class="wait-only"')}
+        {b("p", 'Your download starts in <strong class="sec">10</strong> seconds.', 'Muat turun anda bermula dalam <strong class="sec">10</strong> saat.', 'class="wait-only"')}
+        {b("h1", "Here it comes!", "Ia datang!", 'class="ready-only"')}
+        {b("p", "The download from SourceForge is about to start.", "Muat turun dari SourceForge akan bermula sebentar lagi.", 'class="ready-only"')}
+        {b("h1", "Your download has started", "Muat turun anda telah bermula", 'class="done-only"')}
+        <p class="done-only">{t('If nothing happens, <a data-start-again href="' + REL['download'] + '">start it again</a>.', 'Jika tiada apa berlaku, <a data-start-again href="' + REL['download'] + '">mulakan semula</a>.')}</p>
       </div>
+      <ul class="start-steps">
+        <li data-step="link">{svg(I["check"])}<span>{t("Checking the link", "Menyemak pautan")}</span></li>
+        <li data-step="go">{svg(I["check"])}<span>{t("Starting the download", "Memulakan muat turun")}</span></li>
+      </ul>
+      <div class="done-only"><div class="start-next">
+        {b("h2", "While it downloads", "Semasa ia dimuat turun")}
+        <a href="{HELP}system-requirements.html"><span class="ico">{svg(I["chip"])}</span><span><strong>{t("System requirements", "Keperluan sistem")}</strong><small>{t("Check that your computer is ready", "Semak komputer anda sudah sedia")}</small></span>{svg(I["arrow"])}</a>
+        <a href="{HELP}usb.html"><span class="ico">{svg(I["usb"])}</span><span><strong>{t("Write it to a USB drive", "Tulis ke pemacu USB")}</strong><small>{t("The next step after the download", "Langkah seterusnya selepas muat turun")}</small></span>{svg(I["arrow"])}</a>
+        <a href="{HELP}installation.html"><span class="ico">{svg(I["guide"])}</span><span><strong>{t("Install Choutes Project", "Pasang Choutes Project")}</strong><small>{t("The full installation guide", "Panduan pemasangan penuh")}</small></span>{svg(I["arrow"])}</a>
+      </div></div>
     </div>
+    {FAIL_VIEW}
   </div>
+  <p class="start-foot"><a href="download.html">{t("Back to the Download page", "Kembali ke halaman Muat turun")}</a></p>
 </section>"""
 page(OUT, "download-start.html", "Starting your download", "Memulakan muat turun",
-     "Downloads of Choutes Project are postponed.", start, noindex=True, bare=True)
+     "Your download of Choutes Project from SourceForge starts here.", start, noindex=True, bare=True)
 
 # ================================================================================================
 # Community
@@ -899,11 +943,14 @@ pages = ["", "features.html", "download.html", "whats-new.html", "community.html
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 # ---- _worker.js: the link check (/api/link) and the pages ----
 LINKS = [REL["download"]] + [x["url"] for x in REL["servers"]]
+OPEN = [True] + [bool(x.get("open", True)) for x in REL["servers"]]
 (OUT / "_worker.js").write_text("""// choutes.com (Cloudflare Pages): the pages, and /api/link, which checks a download link before the
 // download starts. The browser cannot read the answer of another website, so this worker asks the
 // download host and tells the page whether the link works. Only the links of the download page
 // are checked (LINKS); nothing about the visitor is sent to the host.
 const LINKS = """ + json.dumps(LINKS) + """;
+// Which of the LINKS may be used now: SourceForge only. A closed server is refused here, whatever the page asks.
+const OPEN = """ + json.dumps(OPEN) + """;
 const SECURITY = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
@@ -947,11 +994,10 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/link") {
-      // Downloads are postponed: no link is checked or approved.
-      return json({ ok: false, status: 503 }, 0);
-      // eslint-disable-next-line no-unreachable
       const index = parseInt(url.searchParams.get("s") || "-1", 10) + 1;
       if (!(index >= 0 && index < LINKS.length)) return json({ ok: false, status: 400 }, 0);
+      // A server that is closed for now: its link is not approved (the page says it is unavailable).
+      if (!OPEN[index]) return json({ ok: false, status: 503 }, 0);
       return check(index, ctx);
     }
     const res = await env.ASSETS.fetch(request);

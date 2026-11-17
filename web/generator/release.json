@@ -6,9 +6,33 @@
   "sha256": "38d0f2b8cee0be8d2f74c3f9932dac780ace2a2da76d2a715fa102e3c4dcc465",
   "download": "https://sourceforge.net/projects/choutes-project/files/2026.11.14/choutes-project-2026.11.14-stable-x86_64.iso/download",
   "servers": [
-    {"name": "SourceForge", "note_en": "All files of every version", "note_ms": "Semua fail setiap versi", "url": "https://sourceforge.net/projects/choutes-project/files/"},
-    {"name": "MediaFire", "note_en": "Folder of 2026.11.14", "note_ms": "Folder 2026.11.14", "url": "https://www.mediafire.com/folder/v1b82ib8yhqmj/Choutes_Project_2026.11.14"},
-    {"name": "Google Drive", "note_en": "Folder of 2026.11.14", "note_ms": "Folder 2026.11.14", "url": "https://drive.google.com/drive/folders/1-DrCS4KStjpgJVQLzhucDle6EHaFpFBq?usp=sharing"},
-    {"name": "Gofile", "note_en": "Folder of 2026.11.14", "note_ms": "Folder 2026.11.14", "url": "https://gofile.io/d/EgYTfsT3"}
+    {
+      "name": "SourceForge",
+      "note_en": "All files of every version",
+      "note_ms": "Semua fail setiap versi",
+      "url": "https://sourceforge.net/projects/choutes-project/files/",
+      "open": true
+    },
+    {
+      "name": "MediaFire",
+      "note_en": "Folder of 2026.11.14",
+      "note_ms": "Folder 2026.11.14",
+      "url": "https://www.mediafire.com/folder/v1b82ib8yhqmj/Choutes_Project_2026.11.14",
+      "open": false
+    },
+    {
+      "name": "Google Drive",
+      "note_en": "Folder of 2026.11.14",
+      "note_ms": "Folder 2026.11.14",
+      "url": "https://drive.google.com/drive/folders/1-DrCS4KStjpgJVQLzhucDle6EHaFpFBq?usp=sharing",
+      "open": false
+    },
+    {
+      "name": "Gofile",
+      "note_en": "Folder of 2026.11.14",
+      "note_ms": "Folder 2026.11.14",
+      "url": "https://gofile.io/d/EgYTfsT3",
+      "open": false
+    }
   ]
 }
