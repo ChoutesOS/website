@@ -298,9 +298,9 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 
 
 NOTICE_EN = (f"The planned move to an atomic system is cancelled. Version {VERSION} keeps receiving updates as usual. "
-             "The newest version will be released in just a few days. We will announce it on Discord and show it here with the download links. Until then, the ISO is available on SourceForge.")
+             "For now, all downloads are on SourceForge. The newest version will be released in just a few days, and other download options will be shown then.")
 NOTICE_MS = (f"Perpindahan ke sistem atomic yang dirancang telah dibatalkan. Versi {VERSION} terus menerima kemas kini seperti biasa. "
-             "Versi terbaharu akan dikeluarkan dalam beberapa hari sahaja lagi. Kami akan mengumumkannya di Discord dan memaparkannya di sini bersama pautan muat turun. Sehingga itu, ISO boleh didapati di SourceForge.")
+             "Buat masa ini, semua muat turun berada di SourceForge. Versi terbaharu akan dikeluarkan dalam beberapa hari sahaja lagi, dan pilihan muat turun lain akan dipaparkan ketika itu.")
 
 
 def _notice(more):

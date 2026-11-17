@@ -484,7 +484,7 @@ download = f"""<section class="page-head">
             <a class="btn btn-light btn-big" href="{REL['download']}" target="_blank" rel="noopener">{svg(I["download"])}{t("Download", "Muat turun")}</a>
             <a class="btn btn-glass btn-big" href="whats-new.html">{t("What's new", "Apa yang baharu")}</a>
           </div>
-          {b("p", 'The download comes from SourceForge.', 'Muat turun datang dari SourceForge.', 'class="hero-note"')}
+          {b("p", 'For now, all downloads are on SourceForge.', 'Buat masa ini, semua muat turun berada di SourceForge.', 'class="hero-note"')}
           <p class="other-line"><a class="linklike" href="{REL['servers'][0]['url']}" target="_blank" rel="noopener">{t("All files on SourceForge", "Semua fail di SourceForge")}</a></p>
         </div>
       </div>
@@ -578,14 +578,14 @@ whats_new = f"""<section class="page-head">
     {b("h2", "New version", "Versi baharu")}
     {b("p", "We will release the newest version in just a few days. When it is out, it will be shown on this website with the full download links.", "Kami akan mengeluarkan versi terbaharu dalam beberapa hari sahaja lagi. Apabila ia keluar, ia akan dipaparkan di laman web ini bersama pautan muat turun yang lengkap.")}
     {b("h2", "Downloads", "Muat turun")}
-    {b("p", "The ISO is available on SourceForge. The Download button of our websites opens the SourceForge download.", "ISO boleh didapati di SourceForge. Butang Muat turun di laman web kami membuka muat turun dari SourceForge.")}
+    {b("p", "For now, all downloads are on SourceForge. The Download button of our websites opens the SourceForge download. When the newest version is released, other download options will be shown again.", "Buat masa ini, semua muat turun berada di SourceForge. Butang Muat turun di laman web kami membuka muat turun dari SourceForge. Apabila versi terbaharu dikeluarkan, pilihan muat turun lain akan dipaparkan semula.")}
     {b("p", f"Check the file after the download: the SHA-256 checksum on the Download page must match the checksum of the file you got ({SHA[:12]}&hellip;).", f"Semak fail selepas muat turun: checksum SHA-256 di halaman Muat turun mesti sama dengan checksum fail yang anda dapat ({SHA[:12]}&hellip;).")}
     {b("h2", "Questions?", "Soalan?")}
     <p>{t(f'Ask us on <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.', f'Tanya kami di <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> atau tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>.')}</p>
   </div>
 </section>"""
 page(OUT, "whats-new.html", "What's new", "Apa yang baharu",
-     "Choutes Project stays a rolling release. Version 2026.11.14 keeps receiving updates, and the newest version comes in a few days.", whats_new)
+     "Choutes Project stays a rolling release. For now, all downloads are on SourceForge, and the newest version comes in a few days.", whats_new)
 
 # ================================================================================================
 # The page that starts the download (opened in a new tab after the check)
