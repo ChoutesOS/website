@@ -466,7 +466,7 @@ CHECK = f"""<div class="check" id="check" role="dialog" aria-modal="true" aria-h
 download = f"""<section class="page-head">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="dl" data-download>
+    <div class="dl">
       <div class="dl-main">
         <div class="dl-start">
           {b("span", "Download", "Muat turun", 'class="eyebrow"')}
@@ -481,15 +481,11 @@ download = f"""<section class="page-head">
             <span>{svg(I["notes"])}{t("Released 14 November 2026", "Dikeluarkan 14 November 2026")}</span>
           </div>
           <div class="btn-row">
-            <a class="btn btn-light btn-big" href="{REL['download']}" target="_blank" rel="noopener" data-start-download>{svg(I["download"])}{t("Download", "Muat turun")}</a>
+            <a class="btn btn-light btn-big" href="{REL['download']}" target="_blank" rel="noopener">{svg(I["download"])}{t("Download", "Muat turun")}</a>
             <a class="btn btn-glass btn-big" href="whats-new.html">{t("What's new", "Apa yang baharu")}</a>
           </div>
-          {b("p", 'The download comes from SourceForge. The other servers are closed for now.', 'Muat turun datang dari SourceForge. Pelayan lain ditutup buat sementara waktu.', 'class="hero-note"')}
-          <p class="other-line"><button class="linklike" type="button" id="other-servers" aria-expanded="false" aria-controls="servers">{t("All download servers", "Semua pelayan muat turun")}</button></p>
-          <div class="servers glass" id="servers">
-            {b("h2", "Download servers", "Pelayan muat turun")}
-            <ul>{servers}</ul>
-          </div>
+          {b("p", 'The download comes from SourceForge.', 'Muat turun datang dari SourceForge.', 'class="hero-note"')}
+          <p class="other-line"><a class="linklike" href="{REL['servers'][0]['url']}" target="_blank" rel="noopener">{t("All files on SourceForge", "Semua fail di SourceForge")}</a></p>
         </div>
       </div>
       <aside class="glass dl-side">
@@ -555,8 +551,7 @@ download = f"""<section class="page-head">
 
 """
 page(OUT, "download.html", "Download", "Muat turun",
-     "Download Choutes Project. Everyone can download the ISO from SourceForge; the other servers are closed for now.", download + CHECK,
-     extra_head=f"<script>window.CHOUTES_RELEASE = {release_js};</script>\n")
+     "Download Choutes Project from SourceForge.", download)
 
 
 # ================================================================================================
@@ -583,15 +578,14 @@ whats_new = f"""<section class="page-head">
     {b("h2", "New version", "Versi baharu")}
     {b("p", "We will release the newest version in just a few days. When it is out, it will be shown on this website with the full download links.", "Kami akan mengeluarkan versi terbaharu dalam beberapa hari sahaja lagi. Apabila ia keluar, ia akan dipaparkan di laman web ini bersama pautan muat turun yang lengkap.")}
     {b("h2", "Downloads", "Muat turun")}
-    {b("p", "Everyone can download the ISO, but only from SourceForge. The Download button of our websites starts the SourceForge download.", "Semua orang boleh memuat turun ISO, tetapi hanya dari SourceForge. Butang Muat turun di laman web kami memulakan muat turun dari SourceForge.")}
-    {b("p", "The other download servers (MediaFire, Google Drive, and Gofile) are closed for now. Their links cannot be used until we open them again, and we will announce it when they are back. If you find an old link to one of them, use the Download button on this website instead.", "Pelayan muat turun lain (MediaFire, Google Drive dan Gofile) ditutup buat masa ini. Pautannya tidak boleh digunakan sehingga kami membukanya semula, dan kami akan mengumumkannya apabila ia kembali. Jika anda menjumpai pautan lama ke salah satu daripadanya, gunakan butang Muat turun di laman web ini.")}
+    {b("p", "The ISO is available on SourceForge. The Download button of our websites opens the SourceForge download.", "ISO boleh didapati di SourceForge. Butang Muat turun di laman web kami membuka muat turun dari SourceForge.")}
     {b("p", f"Check the file after the download: the SHA-256 checksum on the Download page must match the checksum of the file you got ({SHA[:12]}&hellip;).", f"Semak fail selepas muat turun: checksum SHA-256 di halaman Muat turun mesti sama dengan checksum fail yang anda dapat ({SHA[:12]}&hellip;).")}
     {b("h2", "Questions?", "Soalan?")}
     <p>{t(f'Ask us on <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.', f'Tanya kami di <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> atau tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>.')}</p>
   </div>
 </section>"""
 page(OUT, "whats-new.html", "What's new", "Apa yang baharu",
-     "Choutes Project stays a rolling release. Version 2026.11.14 keeps receiving updates, and the ISO is downloaded from SourceForge only.", whats_new)
+     "Choutes Project stays a rolling release. Version 2026.11.14 keeps receiving updates, and the newest version comes in a few days.", whats_new)
 
 # ================================================================================================
 # The page that starts the download (opened in a new tab after the check)
