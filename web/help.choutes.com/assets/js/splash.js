@@ -26,7 +26,7 @@ var A = {"seqY":[198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,
   });
 
   // The boot splash at its largest size (pixels of that size; scaled to the window below).
-  var ICON = 448, TEXT_W = 470, TEXT_H = 211, DOT = 16, TIT = 34, TIT_CX = 201.456, TIT_CY = 112.601;
+  var ICON = 448, TEXT_W = 470, TEXT_H = 211, DOT = 16, TIT = 34, TIT_CX = 231.612, TIT_CY = 112.601;
   var PXU = 0.77024, POSE_AX = 23, POSE_AY = 16.405, POSE_W = 46, POSE_H = 80, STAR = 66, HALO = 58;
   var STAR_OX = [0, 32, -30, 24], STAR_OY = [0, -20, 18, 26];
   var DOTS = 27, CYCLE = 2 * (DOTS * 2 + 10), AF = 231, SP = 58, START = 10, SPEED = 1.35;
@@ -80,10 +80,10 @@ var A = {"seqY":[198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,
     if (k < 0 || k >= TOTAL) {
       put(img.tittle, tx + TIT_CX - TIT / 2, ty + TIT_CY - TIT / 2, TIT, TIT);
     } else if (k < AF) {
-      put(img["pose-" + A.seqPose[k]], tx + 261.55 * PXU - POSE_AX, ty + (A.seqY[k] - 52) * PXU - POSE_AY, POSE_W, POSE_H);
+      put(img["pose-" + A.seqPose[k]], tx + 300.702 * PXU - POSE_AX, ty + (A.seqY[k] - 52) * PXU - POSE_AY, POSE_W, POSE_H);
     } else {
       put(img.tittle, tx + TIT_CX - TIT / 2, ty + TIT_CY - TIT / 2, TIT, TIT);
-      var f = k - AF, dcx = tx + 261.55 * PXU, dcy = ty + (198.19 - 52) * PXU;
+      var f = k - AF, dcx = tx + 300.702 * PXU, dcy = ty + (198.19 - 52) * PXU;
       if (A.haloLv[f] >= 0) put(img["halo-" + A.haloLv[f]], dcx - HALO / 2, dcy - HALO / 2, HALO, HALO, A.haloOp[f]);
       for (var s2 = 0; s2 < 4; s2++) {
         var lv = A.starLv[s2 * SP + f];
