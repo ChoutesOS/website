@@ -481,10 +481,11 @@ download = f"""<section class="page-head">
             <span>{svg(I["notes"])}{t("Released 14 November 2026", "Dikeluarkan 14 November 2026")}</span>
           </div>
           <div class="btn-row">
-            <a class="btn btn-light btn-big" href="{REL['download']}" target="_blank" rel="noopener">{svg(I["download"])}{t("Download", "Muat turun")}</a>
+            <a class="btn btn-light btn-big" href="{REL['download']}" target="_blank" rel="noopener" data-dl-warn>{svg(I["download"])}{t("Download", "Muat turun")}</a>
             <a class="btn btn-glass btn-big" href="whats-new.html">{t("What's new", "Apa yang baharu")}</a>
           </div>
           {b("p", 'For now, all downloads are on SourceForge.', 'Buat masa ini, semua muat turun berada di SourceForge.', 'class="hero-note"')}
+          {b("p", 'This version still has known bugs, but it is usable. The fixes will reach everyone through updates.', 'Versi ini masih mempunyai pepijat yang diketahui, tetapi ia boleh digunakan. Pembaikan akan sampai kepada semua melalui kemas kini.', 'class="hero-note dl-warn-note"')}
           <p class="other-line"><a class="linklike" href="{REL['servers'][0]['url']}" target="_blank" rel="noopener">{t("All files on SourceForge", "Semua fail di SourceForge")}</a></p>
         </div>
       </div>
@@ -549,6 +550,19 @@ download = f"""<section class="page-head">
   </div>
 </section>
 
+<div class="check" id="dl-warn" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dl-warn-title">
+  <div class="check-box">
+    <button class="icon-btn check-x" type="button" data-warn-close aria-label="Close">{ICON_CLOSE}</button>
+    <div class="check-badge warn">{svg(I["info"])}</div>
+    {b("h2", "Before you download", "Sebelum anda memuat turun", 'id="dl-warn-title"')}
+    {b("p", "<strong>This version still has some bugs.</strong> Choutes Project " + VERSION + " is usable, but known bugs are still being fixed. The fixes will reach everyone through updates in Software, so you do not need to wait before you start. A few fixes, such as Wi-Fi during installation, will arrive with the new ISO, which is planned in a few days.", "<strong>Versi ini masih mempunyai beberapa pepijat.</strong> Choutes Project " + VERSION + " boleh digunakan, tetapi pepijat yang diketahui masih dibaiki. Pembaikan akan sampai kepada semua melalui kemas kini dalam Software, jadi anda tidak perlu menunggu sebelum bermula. Beberapa pembaikan, seperti Wi-Fi semasa pemasangan, akan datang bersama ISO baharu yang dirancang dalam beberapa hari lagi.")}
+    <p class="warn-more"><a href="whats-new.html">{t("See the known issues", "Lihat isu yang diketahui")}</a></p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-light" href="{REL['download']}" target="_blank" rel="noopener" data-warn-go>{svg(I["download"])}{t("Continue to download", "Teruskan muat turun")}</a>
+      <button class="btn btn-glass" type="button" data-warn-close>{t("Cancel", "Batal")}</button>
+    </div>
+  </div>
+</div>
 """
 page(OUT, "download.html", "Download", "Muat turun",
      "Download Choutes Project from SourceForge.", download)

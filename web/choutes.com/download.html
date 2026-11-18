@@ -12,17 +12,17 @@
 <meta property="og:title" content="Download — Choutes Project">
 <meta property="og:description" content="Download Choutes Project from SourceForge.">
 <meta property="og:url" content="https://choutes.com/download.html">
-<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.17-9">
+<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.18-1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.17-9">
+<meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.18-1">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=2026.11.17-9">
+<link rel="stylesheet" href="assets/css/site.css?v=2026.11.18-1">
 <meta name="theme-color" content="#08080C" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <script>
@@ -102,10 +102,11 @@
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Released 14 November 2026</span><span lang="ms">Dikeluarkan 14 November 2026</span></span>
           </div>
           <div class="btn-row">
-            <a class="btn btn-light btn-big" href="https://sourceforge.net/projects/choutes-project/files/2026.11.14/choutes-project-2026.11.14-stable-x86_64.iso/download" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download</span><span lang="ms">Muat turun</span></a>
+            <a class="btn btn-light btn-big" href="https://sourceforge.net/projects/choutes-project/files/2026.11.14/choutes-project-2026.11.14-stable-x86_64.iso/download" target="_blank" rel="noopener" data-dl-warn><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download</span><span lang="ms">Muat turun</span></a>
             <a class="btn btn-glass btn-big" href="whats-new.html"><span lang="en">What's new</span><span lang="ms">Apa yang baharu</span></a>
           </div>
           <p lang="en" class="hero-note">For now, all downloads are on SourceForge.</p><p lang="ms" class="hero-note">Buat masa ini, semua muat turun berada di SourceForge.</p>
+          <p lang="en" class="hero-note dl-warn-note">This version still has known bugs, but it is usable. The fixes will reach everyone through updates.</p><p lang="ms" class="hero-note dl-warn-note">Versi ini masih mempunyai pepijat yang diketahui, tetapi ia boleh digunakan. Pembaikan akan sampai kepada semua melalui kemas kini.</p>
           <p class="other-line"><a class="linklike" href="https://sourceforge.net/projects/choutes-project/files/" target="_blank" rel="noopener"><span lang="en">All files on SourceForge</span><span lang="ms">Semua fail di SourceForge</span></a></p>
         </div>
       </div>
@@ -165,6 +166,19 @@
   </div>
 </section>
 
+<div class="check" id="dl-warn" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dl-warn-title">
+  <div class="check-box">
+    <button class="icon-btn check-x" type="button" data-warn-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="check-badge warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 7.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 lang="en" id="dl-warn-title">Before you download</h2><h2 lang="ms" id="dl-warn-title">Sebelum anda memuat turun</h2>
+    <p lang="en"><strong>This version still has some bugs.</strong> Choutes Project 2026.11.14 is usable, but known bugs are still being fixed. The fixes will reach everyone through updates in Software, so you do not need to wait before you start. A few fixes, such as Wi-Fi during installation, will arrive with the new ISO, which is planned in a few days.</p><p lang="ms"><strong>Versi ini masih mempunyai beberapa pepijat.</strong> Choutes Project 2026.11.14 boleh digunakan, tetapi pepijat yang diketahui masih dibaiki. Pembaikan akan sampai kepada semua melalui kemas kini dalam Software, jadi anda tidak perlu menunggu sebelum bermula. Beberapa pembaikan, seperti Wi-Fi semasa pemasangan, akan datang bersama ISO baharu yang dirancang dalam beberapa hari lagi.</p>
+    <p class="warn-more"><a href="whats-new.html"><span lang="en">See the known issues</span><span lang="ms">Lihat isu yang diketahui</span></a></p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-light" href="https://sourceforge.net/projects/choutes-project/files/2026.11.14/choutes-project-2026.11.14-stable-x86_64.iso/download" target="_blank" rel="noopener" data-warn-go><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Continue to download</span><span lang="ms">Teruskan muat turun</span></a>
+      <button class="btn btn-glass" type="button" data-warn-close><span lang="en">Cancel</span><span lang="ms">Batal</span></button>
+    </div>
+  </div>
+</div>
 
 </main>
 <footer class="site-footer">
@@ -188,7 +202,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/splash.js?v=2026.11.17-9" defer></script>
-<script src="assets/js/site.js?v=2026.11.17-9" defer></script>
+<script src="assets/js/splash.js?v=2026.11.18-1" defer></script>
+<script src="assets/js/site.js?v=2026.11.18-1" defer></script>
 </body>
 </html>
