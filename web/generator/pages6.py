@@ -436,7 +436,7 @@ FAIL_VIEW = f"""<div class="fail-view" role="alert">
       {b("p", 'Please report it so we can fix it, and try again in a little while. The other servers are closed for now. <span class="fail-code"></span>', 'Sila laporkan supaya kami dapat membaikinya, dan cuba lagi sebentar nanti. Pelayan lain ditutup buat sementara waktu. <span class="fail-code"></span>')}
       <div class="btn-row" style="justify-content:center">
         <a class="btn btn-light" data-report href="mailto:{EMAIL}">{svg(I["mail"])}{t("Report the problem", "Laporkan masalah")}</a>
-        <a class="btn btn-glass" href="{DISCORD}" target="_blank" rel="noopener">{svg(I["chat"])}Discord</a>
+        <a class="btn btn-glass" href="{DISCORD}" target="_blank" rel="noopener">{svg(DISCORD_MARK, fill=True)}Discord</a>
       </div>
       <p class="fail-more"><a href="download.html#servers" data-other>{t("See all download servers", "Lihat semua pelayan muat turun")}</a></p>
     </div>"""
@@ -688,7 +688,7 @@ community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih
 <section class="section">
   <div class="wrap">
     <div class="cards two">
-      {card("chat", "Discord", "Discord", "Chat with other users, get help, and hear about new updates first.", "Berbual dengan pengguna lain, dapatkan bantuan dan dengar tentang kemas kini baharu terlebih dahulu.", DISCORD, ("Join the server", "Sertai pelayan"))}
+      {card(svg(DISCORD_MARK, fill=True), "Discord", "Discord", "Chat with other users, get help, and hear about new updates first.", "Berbual dengan pengguna lain, dapatkan bantuan dan dengar tentang kemas kini baharu terlebih dahulu.", DISCORD, ("Join the server", "Sertai pelayan"))}
       {card(svg(TIKTOK_MARK, fill=True), "TikTok", "TikTok", "Choutes Project on TikTok.", "Choutes Project di TikTok.", TIKTOK, ("Follow on TikTok", "Ikuti di TikTok"))}
     </div>
     <div class="cards" style="margin-top:16px">
