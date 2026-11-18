@@ -149,8 +149,8 @@ LANG_SWITCH = """<div class="lang" role="group" aria-label="Language / Bahasa">
 
 def logo_imgs(lazy=False):
     lz = ' loading="lazy"' if lazy else ""
-    return (f'<img class="logo-dark" src="assets/img/logo-white.png" width="148" height="44" alt="Choutes Project"{lz}>'
-            f'<img class="logo-light" src="assets/img/logo-dark.png" width="148" height="44" alt="Choutes Project"{lz}>')
+    return (f'<img class="logo-dark" src="assets/img/logo-white.png?v=2026.11.18-2" width="148" height="44" alt="Choutes Project"{lz}>'
+            f'<img class="logo-light" src="assets/img/logo-dark.png?v=2026.11.18-2" width="148" height="44" alt="Choutes Project"{lz}>')
 
 
 def header(current):
@@ -350,9 +350,9 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v={ASSET_V}">
-<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="icon" href="assets/img/icon.svg?v=2026.11.18-2" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png?v=2026.11.18-2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2026.11.18-2">
 <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={ASSET_V}">

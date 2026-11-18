@@ -21,7 +21,7 @@ var A = {"seqY":[198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,
   names.forEach(function (n) {
     var im = new Image();
     im.onload = im.onerror = function () { waiting--; };
-    im.src = base + n + ".webp";
+    im.src = base + n + ".webp?v=2026.11.18-2";
     img[n] = im;
   });
 

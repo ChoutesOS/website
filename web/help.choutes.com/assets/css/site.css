@@ -264,7 +264,7 @@ pre code { background: none; padding: 0; }
 .logo3d .l3 .depth { filter: brightness(.55) saturate(1.2); }
 .logo3d .l3 .shine {
   mix-blend-mode: soft-light; pointer-events: none;
-  -webkit-mask: url("../img/logo-icon.webp") center / contain no-repeat; mask: url("../img/logo-icon.webp") center / contain no-repeat;
+  -webkit-mask: url("../img/logo-icon.webp?v=2026.11.18-2") center / contain no-repeat; mask: url("../img/logo-icon.webp?v=2026.11.18-2") center / contain no-repeat;
   background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .7), transparent 55%);
 }
 .logo3d .glow { position: absolute; inset: 8%; border-radius: 30%; background: #7C3AED; filter: blur(34px); opacity: .5; transform: translateY(14%); }

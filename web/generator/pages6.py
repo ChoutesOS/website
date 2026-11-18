@@ -61,10 +61,10 @@ home = f"""<section class="hero">
     <div class="logo3d" aria-hidden="true">
       <div class="glow"></div>
       <div class="l3">
-        <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-12px)">
-        <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-8px)">
-        <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-4px)">
-        <img class="face" src="assets/img/logo-icon.webp" alt="">
+        <img class="depth" src="assets/img/logo-depth.webp?v=2026.11.18-2" alt="" style="transform: translateZ(-12px)">
+        <img class="depth" src="assets/img/logo-depth.webp?v=2026.11.18-2" alt="" style="transform: translateZ(-8px)">
+        <img class="depth" src="assets/img/logo-depth.webp?v=2026.11.18-2" alt="" style="transform: translateZ(-4px)">
+        <img class="face" src="assets/img/logo-icon.webp?v=2026.11.18-2" alt="">
         <div class="shine"></div>
       </div>
     </div>
@@ -77,7 +77,7 @@ home = f"""<section class="hero">
     </div>
     {b("p", f"Version {VERSION} &middot; Download from SourceForge &middot; 64-bit PCs", f"Versi {VERSION} &middot; Muat turun dari SourceForge &middot; PC 64-bit", 'class="hero-note"')}
     <div class="hero-shot">
-      <button class="win-dock" type="button" data-win-dock tabindex="-1"><img src="assets/img/icon.svg" width="28" height="28" alt=""><span><strong>Choutes Project</strong>{t("Click to restore", "Klik untuk pulihkan")}</span></button>
+      <button class="win-dock" type="button" data-win-dock tabindex="-1"><img src="assets/img/icon.svg?v=2026.11.18-2" width="28" height="28" alt=""><span><strong>Choutes Project</strong>{t("Click to restore", "Klik untuk pulihkan")}</span></button>
       <div class="window" data-win><div class="window-bar" ><span class="wt">Choutes Project</span><span class="wc"><button type="button" data-win-min aria-label="Minimise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button><button type="button" data-win-max aria-label="Maximise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10.5L8 6l4.5 4.5"/></svg></button><button type="button" class="close" data-win-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></span></div>
         <img src="assets/img/desktop.webp" srcset="assets/img/desktop-800.webp 800w, assets/img/desktop.webp 1600w" sizes="(max-width: 1140px) 100vw, 1100px" width="1600" height="818" alt="The Choutes Project desktop">
       </div>
@@ -647,7 +647,7 @@ start = f"""<section class="start-page">
   <div class="start-card" data-start data-url="{REL['download']}" data-servers='{json.dumps([x['url'] for x in REL['servers']])}'>
     <div class="ok-view">
       <div class="start-head">
-        <img src="assets/img/icon.svg" width="44" height="44" alt="">
+        <img src="assets/img/icon.svg?v=2026.11.18-2" width="44" height="44" alt="">
         <div class="start-id"><strong>Choutes Project {VERSION}</strong><span>{t("Download from SourceForge", "Muat turun dari SourceForge")}</span></div>
       </div>
       <div class="start-main">
