@@ -28,7 +28,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.18-2"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.18-3"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -149,8 +149,8 @@ LANG_SWITCH = """<div class="lang" role="group" aria-label="Language / Bahasa">
 
 def logo_imgs(lazy=False):
     lz = ' loading="lazy"' if lazy else ""
-    return (f'<img class="logo-dark" src="assets/img/logo-white.png?v=2026.11.18-2" width="148" height="44" alt="Choutes Project"{lz}>'
-            f'<img class="logo-light" src="assets/img/logo-dark.png?v=2026.11.18-2" width="148" height="44" alt="Choutes Project"{lz}>')
+    return (f'<img class="logo-dark" src="assets/img/logo-white.png?v=2026.11.18-3" width="148" height="44" alt="Choutes Project"{lz}>'
+            f'<img class="logo-light" src="assets/img/logo-dark.png?v=2026.11.18-3" width="148" height="44" alt="Choutes Project"{lz}>')
 
 
 def header(current):
@@ -350,9 +350,9 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v={ASSET_V}">
-<link rel="icon" href="assets/img/icon.svg?v=2026.11.18-2" type="image/svg+xml">
-<link rel="icon" href="assets/img/favicon-32.png?v=2026.11.18-2" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2026.11.18-2">
+<link rel="icon" href="assets/img/icon.svg?v=2026.11.18-3" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png?v=2026.11.18-3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2026.11.18-3">
 <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={ASSET_V}">
@@ -363,7 +363,7 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 {body}
 </main>
 {"" if bare else footer()}
-{"" if bare else f'<script src="assets/js/splash.js?v={ASSET_V}" defer></script>'}
+{"" if bare else f'<script src="assets/js/splash-v8.js?v={ASSET_V}" defer></script>'}
 {js}</body>
 </html>
 """
@@ -377,13 +377,13 @@ def copy_assets(out, img_names=None):
     import shutil
     src = HERE6.parent / "site6" / "assets"
     out = _pl.Path(out) / "assets"
-    for d in ("fonts", "img/splash"):
+    for d in ("fonts", "img/splash-v8"):
         shutil.copytree(src / d, out / d, dirs_exist_ok=True)
     (out / "css").mkdir(parents=True, exist_ok=True)
     shutil.copy(HERE6 / "site7.css", out / "css" / "site.css")
     (out / "js").mkdir(parents=True, exist_ok=True)
     shutil.copy(HERE6 / "site7.js", out / "js" / "site.js")
-    shutil.copy(src / "js" / "splash.js", out / "js" / "splash.js")
+    shutil.copy(src / "js" / "splash-v8.js", out / "js" / "splash-v8.js")
     (out / "img").mkdir(parents=True, exist_ok=True)
     for n in ["logo-white.png", "logo-dark.png", "icon.svg", "favicon-32.png", "apple-touch-icon.png",
               "mascot-stand.svg", "mascot-wave.svg", "mascot-celebrate.svg"] + list(img_names or []):
