@@ -299,10 +299,10 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 
 NOTICE_EN = (f"The planned move to an atomic system is cancelled. Version {VERSION} keeps receiving updates as usual. "
              "There are still some bugs and other issues that are being fixed. For now, all downloads are on SourceForge. "
-             "In just a few days, users will get a new update and a new ISO from this website, and other download options will be shown then.")
+             "Probably in a few days, users will get a new update and a new ISO from this website (the exact date is not fixed yet), and other download options will be shown then.")
 NOTICE_MS = (f"Perpindahan ke sistem atomic yang dirancang telah dibatalkan. Versi {VERSION} terus menerima kemas kini seperti biasa. "
              "Masih ada beberapa pepijat (bug) dan isu lain yang sedang dibaiki. Buat masa ini, semua muat turun berada di SourceForge. "
-             "Dalam beberapa hari sahaja lagi, pengguna akan mendapat kemas kini baharu dan ISO baharu daripada laman web ini, dan pilihan muat turun lain akan dipaparkan ketika itu.")
+             "Mungkin dalam beberapa hari lagi (tarikh tepat belum ditetapkan), pengguna akan mendapat kemas kini baharu dan ISO baharu daripada laman web ini, dan pilihan muat turun lain akan dipaparkan ketika itu.")
 
 
 def _notice(more):
