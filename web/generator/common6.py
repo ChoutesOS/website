@@ -299,17 +299,17 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 """
 
 
-NOTICE_EN = (f"A total of 58 bugs have been identified in version {VERSION}, and they are being fixed. The update is aimed for as early as Friday, 20 November 2026, or Saturday, 21 November 2026, or later. "
+NOTICE_EN = (f"A total of 59 bugs have been identified in version {VERSION}, and they are being fixed. The update is aimed for as early as Friday, 20 November 2026, or Saturday, 21 November 2026, or later. "
              "The exact date is not confirmed and may change depending on testing. Existing users receive it directly through Software, and a fresh installation is not required. "
              "For now, all downloads are on SourceForge. The planned move to an atomic system is cancelled.")
-NOTICE_MS = (f"Sebanyak 58 pepijat telah dikenal pasti dalam versi {VERSION}, dan ia sedang dibaiki. Kemas kini disasarkan seawal Jumaat, 20 November 2026, atau Sabtu, 21 November 2026, atau lebih lewat. "
+NOTICE_MS = (f"Sebanyak 59 pepijat telah dikenal pasti dalam versi {VERSION}, dan ia sedang dibaiki. Kemas kini disasarkan seawal Jumaat, 20 November 2026, atau Sabtu, 21 November 2026, atau lebih lewat. "
              "Tarikh tepat belum disahkan dan mungkin berubah bergantung pada ujian. Pengguna sedia ada menerimanya terus melalui Software, dan pemasangan baharu tidak diperlukan. "
              "Buat masa ini, semua muat turun berada di SourceForge. Perpindahan ke sistem atomic yang dirancang telah dibatalkan.")
 
 
 def _notice(more):
     link = (f' <a href="whats-new.html">{t("Read the details", "Baca butirannya")}</a>' if more else "")
-    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("58 bugs identified, and the next update", "58 pepijat dikenal pasti, dan kemas kini seterusnya")}</strong>'
+    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("59 bugs identified, and the next update", "59 pepijat dikenal pasti, dan kemas kini seterusnya")}</strong>'
             f'<p>{t(NOTICE_EN, NOTICE_MS)}{link}</p></div></div>')
 
 

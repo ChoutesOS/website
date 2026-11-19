@@ -57,7 +57,7 @@ DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["downloa
 home = f"""<section class="hero">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="pill" href="whats-new.html">{t("Notice: 58 bugs identified, update coming", "Notis: 58 pepijat dikenal pasti, kemas kini akan datang")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
+    <a class="pill" href="whats-new.html">{t("Notice: 59 bugs identified, update coming", "Notis: 59 pepijat dikenal pasti, kemas kini akan datang")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
     <div class="logo3d" aria-hidden="true">
       <div class="glow"></div>
       <div class="l3">
@@ -569,10 +569,10 @@ page(OUT, "download.html", "Download", "Muat turun",
 
 
 # ================================================================================================
-# What's new: the notice, the 58 known bugs, and the next update
+# What's new: the notice, the 59 known bugs, and the next update
 # ================================================================================================
 # Each group: (heading EN, heading MS, intro EN, intro MS, how the fix arrives EN, MS, [items])
-# Each item: (title EN, text EN, title MS, text MS). Numbers run 1 to 58 across the whole page.
+# Each item: (title EN, text EN, title MS, text MS). Numbers run 1 to 59 across the whole page.
 BUG_GROUPS = [
  ("Installation and start-up", "Pemasangan dan permulaan sistem",
   "These affect the first minutes with the system. The installer items change only with a new ISO; the start-up items on an installed system arrive through Software.",
@@ -646,6 +646,8 @@ BUG_GROUPS = [
     "Kategori yang tidak logik", "Mengklik kategori seperti Wi-Fi hanya menunjukkan driver yang namanya mengandungi perkataan itu, cip mencampurkan peranti dengan fungsi, dan sesetengah jenis tiada. Kategori akan mengikut jenis peranti (contohnya Graphics, Wi-Fi, Bluetooth, Audio, Ethernet, Printers and Scanners, Input and Controllers, Webcams dan Firmware), dan satu klik menunjukkan semua peranti jenis itu."),
    ("Hardware status and driver updates", "There is no hardware status and no place that is dedicated to driver updates (firmware, USB Wi-Fi drivers and graphics status). The app is redesigned to show them, without asking for a password.",
     "Status perkakasan dan kemas kini driver", "Tiada status perkakasan dan tiada tempat khusus untuk kemas kini driver (firmware, driver Wi-Fi USB dan status grafik). App direka semula untuk menunjukkannya, tanpa meminta kata laluan."),
+ ("Printer: missing components", "Printer is incomplete, so users cannot print their work. Only part of the printing software is in place. The print server, filters, printer drivers, automatic discovery of network printers, the services that must be running, user permissions, and printing from Flatpak and Windows apps (Wine) are being checked and completed. The goal is that a USB or network printer is found and set up from Driver Manager, a test page prints, and &ldquo;Print to PDF&rdquo; is always available, without the terminal or a root password. Printers that are already set up are kept. We will say exactly which printers were tested and which were not.",
+    "Pencetak: komponen tidak lengkap", "Pencetak tidak lengkap, jadi pengguna tidak boleh mencetak kerja mereka. Hanya sebahagian perisian pencetakan yang ada. Pelayan cetak, penapis, driver pencetak, penemuan automatik pencetak rangkaian, perkhidmatan yang mesti berjalan, kebenaran pengguna, dan pencetakan daripada app Flatpak dan Windows (Wine) sedang disemak dan dilengkapkan. Matlamatnya ialah pencetak USB atau rangkaian ditemui dan disediakan daripada Driver Manager, halaman ujian dicetak, dan &ldquo;Print to PDF&rdquo; sentiasa ada, tanpa terminal dan tanpa kata laluan root. Pencetak yang sudah disediakan dikekalkan. Kami akan menyatakan dengan tepat pencetak mana yang diuji dan mana yang tidak."),
   ]),
  ("Gaming and performance", "Permainan dan prestasi",
   "These affect games, Windows apps and how fast the system feels.",
@@ -727,7 +729,7 @@ BUG_GROUPS = [
   ]),
 ]
 BUG_TOTAL = sum(len(g[4]) for g in BUG_GROUPS)
-assert BUG_TOTAL == 58, BUG_TOTAL
+assert BUG_TOTAL == 59, BUG_TOTAL
 
 bug_html = []
 _n = 1
