@@ -57,14 +57,14 @@ DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["downloa
 home = f"""<section class="hero">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="pill" href="whats-new.html">{t("Notice: Choutes Project stays a rolling release", "Notis: Choutes Project kekal sebagai rolling release")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
+    <a class="pill" href="whats-new.html">{t("Notice: 58 bugs identified, update coming", "Notis: 58 pepijat dikenal pasti, kemas kini akan datang")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
     <div class="logo3d" aria-hidden="true">
       <div class="glow"></div>
       <div class="l3">
-        <img class="depth" src="assets/img/logo-depth.webp?v=2026.11.18-3" alt="" style="transform: translateZ(-12px)">
-        <img class="depth" src="assets/img/logo-depth.webp?v=2026.11.18-3" alt="" style="transform: translateZ(-8px)">
-        <img class="depth" src="assets/img/logo-depth.webp?v=2026.11.18-3" alt="" style="transform: translateZ(-4px)">
-        <img class="face" src="assets/img/logo-icon.webp?v=2026.11.18-3" alt="">
+        <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-12px)">
+        <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-8px)">
+        <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-4px)">
+        <img class="face" src="assets/img/logo-icon.webp" alt="">
         <div class="shine"></div>
       </div>
     </div>
@@ -77,7 +77,7 @@ home = f"""<section class="hero">
     </div>
     {b("p", f"Version {VERSION} &middot; Download from SourceForge &middot; 64-bit PCs", f"Versi {VERSION} &middot; Muat turun dari SourceForge &middot; PC 64-bit", 'class="hero-note"')}
     <div class="hero-shot">
-      <button class="win-dock" type="button" data-win-dock tabindex="-1"><img src="assets/img/icon.svg?v=2026.11.18-3" width="28" height="28" alt=""><span><strong>Choutes Project</strong>{t("Click to restore", "Klik untuk pulihkan")}</span></button>
+      <button class="win-dock" type="button" data-win-dock tabindex="-1"><img src="assets/img/icon.svg" width="28" height="28" alt=""><span><strong>Choutes Project</strong>{t("Click to restore", "Klik untuk pulihkan")}</span></button>
       <div class="window" data-win><div class="window-bar" ><span class="wt">Choutes Project</span><span class="wc"><button type="button" data-win-min aria-label="Minimise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button><button type="button" data-win-max aria-label="Maximise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10.5L8 6l4.5 4.5"/></svg></button><button type="button" class="close" data-win-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></span></div>
         <img src="assets/img/desktop.webp" srcset="assets/img/desktop-800.webp 800w, assets/img/desktop.webp 1600w" sizes="(max-width: 1140px) 100vw, 1100px" width="1600" height="818" alt="The Choutes Project desktop">
       </div>
@@ -555,7 +555,7 @@ download = f"""<section class="page-head">
     <button class="icon-btn check-x" type="button" data-warn-close aria-label="Close">{ICON_CLOSE}</button>
     <div class="check-badge warn">{svg(I["info"])}</div>
     {b("h2", "Before you download", "Sebelum anda memuat turun", 'id="dl-warn-title"')}
-    {b("p", "<strong>This version still has some bugs.</strong> Choutes Project " + VERSION + " is usable, but known bugs are still being fixed. The fixes will reach everyone through updates in Software, so you do not need to wait before you start. A few fixes, such as Wi-Fi during installation, will arrive with the new ISO, which is planned in a few days.", "<strong>Versi ini masih mempunyai beberapa pepijat.</strong> Choutes Project " + VERSION + " boleh digunakan, tetapi pepijat yang diketahui masih dibaiki. Pembaikan akan sampai kepada semua melalui kemas kini dalam Software, jadi anda tidak perlu menunggu sebelum bermula. Beberapa pembaikan, seperti Wi-Fi semasa pemasangan, akan datang bersama ISO baharu yang dirancang dalam beberapa hari lagi.")}
+    {b("p", "<strong>This version still has some bugs.</strong> Choutes Project " + VERSION + " is usable, but known bugs are still being fixed. The fixes will reach everyone through updates in Software, so you do not need to wait before you start. The update is aimed for as early as 20 or 21 November 2026 (the date is not confirmed). A few fixes, such as Wi-Fi during installation, will arrive with the new ISO, which will be announced when it is ready.", "<strong>Versi ini masih mempunyai beberapa pepijat.</strong> Choutes Project " + VERSION + " boleh digunakan, tetapi pepijat yang diketahui masih dibaiki. Pembaikan akan sampai kepada semua melalui kemas kini dalam Software, jadi anda tidak perlu menunggu sebelum bermula. Kemas kini disasarkan seawal 20 atau 21 November 2026 (tarikh belum disahkan). Beberapa pembaikan, seperti Wi-Fi semasa pemasangan, akan datang bersama ISO baharu yang akan diumumkan apabila ia sedia.")}
     <p class="warn-more"><a href="whats-new.html">{t("See the known issues", "Lihat isu yang diketahui")}</a></p>
     <div class="btn-row" style="justify-content:center">
       <a class="btn btn-light" href="{REL['download']}" target="_blank" rel="noopener" data-warn-go>{svg(I["download"])}{t("Continue to download", "Teruskan muat turun")}</a>
@@ -569,66 +569,212 @@ page(OUT, "download.html", "Download", "Muat turun",
 
 
 # ================================================================================================
-# What's new: the notice
+# What's new: the notice, the 58 known bugs, and the next update
 # ================================================================================================
+# Each group: (heading EN, heading MS, intro EN, intro MS, how the fix arrives EN, MS, [items])
+# Each item: (title EN, text EN, title MS, text MS). Numbers run 1 to 58 across the whole page.
+BUG_GROUPS = [
+ ("Installation and start-up", "Pemasangan dan permulaan sistem",
+  "These affect the first minutes with the system. The installer items change only with a new ISO; the start-up items on an installed system arrive through Software.",
+  "Isu ini menjejaskan beberapa minit pertama menggunakan sistem. Item pemasang hanya berubah dengan ISO baharu; item permulaan pada sistem yang sudah dipasang sampai melalui Software.",
+  [
+   ("Wi-Fi during installation", "On some PCs the installer reports a wrong password although the password is correct (a phone hotspot is affected too). The same network connects normally once the system is installed. We are investigating the password, the security mode and the way the installer connects, and we will test it on a router and on a hotspot.",
+    "Wi-Fi semasa pemasangan", "Pada sesetengah PC, pemasang melaporkan kata laluan salah walaupun kata laluan itu betul (hotspot telefon turut terkesan). Rangkaian yang sama boleh disambungkan seperti biasa selepas sistem dipasang. Kami sedang menyiasat kata laluan, mod keselamatan dan cara pemasang menyambung, dan akan mengujinya pada router dan hotspot."),
+   ("USB Wi-Fi adapters", "Some adapters (for example AC600-class models) have no internet without manual setup. The goal is that supported adapters work automatically, with the needed drivers included and no setup in the terminal.",
+    "Penyesuai Wi-Fi USB", "Sesetengah penyesuai (contohnya model kelas AC600) tiada internet tanpa tetapan manual. Matlamatnya ialah penyesuai yang disokong berfungsi secara automatik, dengan driver yang diperlukan disertakan dan tanpa tetapan dalam terminal."),
+   ("White lines on the login screen", "Thin white lines appear at the top and bottom edge of the login screen, with a black strip outside them. They disappear after login and after the lock screen. One possibility is that the background does not fill the screen, but we are confirming the real cause. The fix will be tested on 16:9, 16:10 and 4:3 screens and on 100% to 200% scaling.",
+    "Garisan putih pada skrin log masuk", "Garisan putih nipis muncul di tepi atas dan bawah skrin log masuk, dengan jalur hitam di luarnya. Ia hilang selepas log masuk dan selepas skrin kunci. Satu kemungkinan ialah latar belakang tidak memenuhi skrin, tetapi kami sedang mengesahkan punca sebenar. Pembaikan akan diuji pada skrin 16:9, 16:10 dan 4:3 serta skala 100% hingga 200%."),
+   ("Old version on the login screen", "The login screen can still show an old version. Every place that shows the version (login screen, boot menu, About, system information and the website) will read it from one source, so they always agree.",
+    "Versi lama pada skrin log masuk", "Skrin log masuk masih boleh menunjukkan versi lama. Setiap tempat yang memaparkan versi (skrin log masuk, menu boot, About, maklumat sistem dan laman web) akan membacanya daripada satu sumber, supaya semuanya sentiasa sama."),
+   ("Firmware logo on the boot screen", "After the last update, the logo of the PC firmware (BIOS) appears in the lower right corner of the boot screen, and on some screens it looks like an odd white box. This is a feature that was requested, so it is not being removed. We are checking that it looks right on real PCs and on virtual machines, and we will suggest an improvement if it looks wrong.",
+    "Logo firmware pada skrin boot", "Selepas kemas kini lepas, logo firmware PC (BIOS) muncul di penjuru kanan bawah skrin boot, dan pada sesetengah skrin ia kelihatan seperti kotak putih yang janggal. Ini ciri yang pernah diminta, jadi ia tidak dibuang. Kami menyemak supaya ia kelihatan betul pada PC sebenar dan mesin maya, dan akan mencadangkan penambahbaikan jika rupanya tidak betul."),
+   ("Stuck on the start-up splash", "A few users were stuck on the start-up splash screen and could not continue. We are tracing the cause (logs, services that hold the start-up, graphics drivers and the boot theme). We are also making sure the boot menu can always be reached by holding a key, so a stuck start-up can be worked around. The key will be written in the Help Center and on the website.",
+    "Tersangkut pada skrin permulaan (splash)", "Beberapa pengguna tersangkut pada skrin permulaan dan tidak dapat meneruskan. Kami sedang menjejak puncanya (log, perkhidmatan yang menahan permulaan, driver grafik dan tema boot). Kami juga memastikan menu boot sentiasa boleh dibuka dengan menahan kekunci, supaya permulaan yang tersangkut boleh dielakkan. Kekunci itu akan ditulis di Pusat Bantuan dan di laman web."),
+   ("Num Lock after a restart", "Num Lock can be off after a restart even when it was on before. It will be kept on, or remembered, on the login screen and on the desktop after every restart.",
+    "Num Lock selepas restart", "Num Lock boleh mati selepas restart walaupun sebelum itu hidup. Ia akan sentiasa hidup, atau diingat, pada skrin log masuk dan di desktop selepas setiap restart."),
+   ("Boot menu", "The boot menu is plain, has an unneeded &ldquo;with speech&rdquo; entry and has no power options. It will get the Choutes Project look, lose the &ldquo;with speech&rdquo; entry and gain Shutdown, Restart and Memory test. It stays hidden on a normal system and is shown when another operating system is installed next to Choutes Project (dual boot).",
+    "Menu boot", "Menu boot kelihatan kosong, mempunyai entri &ldquo;with speech&rdquo; yang tidak perlu dan tiada pilihan kuasa. Ia akan mendapat rupa Choutes Project, entri &ldquo;with speech&rdquo; dibuang, dan Shutdown, Restart serta Memory test ditambah. Ia kekal tersembunyi pada sistem biasa dan dipaparkan apabila sistem pengendalian lain dipasang bersama Choutes Project (dual boot)."),
+   ("Boot recovery", "If the boot loader or a new kernel fails, it must be possible to recover. We are testing boot loader recovery, keeping the long-term support kernel available as a fallback at start-up, and adding a rescue entry and a tested guide.",
+    "Pemulihan boot", "Jika pemuat boot atau kernel baharu gagal, pemulihan mesti boleh dilakukan. Kami menguji pemulihan pemuat boot, mengekalkan kernel sokongan jangka panjang sebagai sandaran semasa permulaan, dan menambah entri rescue serta panduan yang telah diuji."),
+   ("Installer boot menu", "The boot menu of the installer ISO is being cleaned up so it is clear and offers only the right options.",
+    "Menu boot pemasang", "Menu boot pada ISO pemasang sedang dikemas supaya jelas dan hanya menawarkan pilihan yang betul."),
+   ("Installer kernel", "The installer with the XanMod kernel has several problems. XanMod is removed completely, and the installer will use the long-term support (LTS) kernel by default.",
+    "Kernel pemasang", "Pemasang dengan kernel XanMod mempunyai beberapa masalah. XanMod dibuang sepenuhnya, dan pemasang akan menggunakan kernel sokongan jangka panjang (LTS) secara lalai."),
+   ("Terminal inside the installer", "The terminal in the installer is not limited. It will only be for network commands such as ping. Commands that could break the installer and any installation of software will be blocked, and other apps cannot be opened from it.",
+    "Terminal dalam pemasang", "Terminal dalam pemasang tidak dihadkan. Ia hanya akan untuk perintah rangkaian seperti ping. Perintah yang boleh merosakkan pemasang dan sebarang pemasangan perisian akan disekat, dan app lain tidak boleh dibuka daripadanya."),
+   ("Filesystem and manual installation", "The installer uses Btrfs only (the technical exceptions are the small boot partitions). Manual installation, for example with a second partition for your data, is supported and will be explained in the Help Center.",
+    "Sistem fail dan pemasangan manual", "Pemasang hanya menggunakan Btrfs (pengecualian teknikal ialah partition boot yang kecil). Pemasangan manual, contohnya dengan partition kedua untuk data anda, disokong dan akan diterangkan di Pusat Bantuan."),
+   ("Pictures in the installer", "The preview pictures shown while installing look like advertisements. They are removed and replaced by simple, light activities while you wait.",
+    "Gambar dalam pemasang", "Gambar pratonton yang dipaparkan semasa memasang kelihatan seperti iklan. Ia dibuang dan diganti dengan aktiviti ringan yang mudah sementara anda menunggu."),
+   ("Graphics detection", "The installer will detect the graphics card (AMD and Intel) and install the right settings without you choosing. NVIDIA graphics are detected, but they are not supported, and a clear notice tells you so. Driver Manager shows the status. The limits for older cards are stated honestly.",
+    "Pengesanan grafik", "Pemasang akan mengesan kad grafik (AMD dan Intel) dan memasang tetapan yang betul tanpa anda memilih. Grafik NVIDIA dikesan, tetapi tidak disokong, dan notis yang jelas memberitahu anda. Driver Manager menunjukkan statusnya. Had untuk kad yang lebih lama dinyatakan dengan jujur."),
+  ]),
+ ("Software and applications", "Software dan aplikasi",
+  "These are the apps used to install, remove and update things. They are fixed through an update in Software.",
+  "Ini ialah app yang digunakan untuk memasang, membuang dan mengemas kini. Ia dibaiki melalui kemas kini dalam Software.",
+  [
+   ("Steam and Discord cannot be uninstalled", "They are normal packages and should be removable, but Software blocks them. We are correcting the protection rule that is too strict, so you can remove Steam and Discord. Only the essential apps (such as Haruna and Gwenview) stay protected.",
+    "Steam dan Discord tidak boleh dinyahpasang", "Ia pakej biasa dan sepatutnya boleh dibuang, tetapi Software menyekatnya. Kami membetulkan peraturan perlindungan yang terlalu ketat, supaya anda boleh membuang Steam dan Discord. Hanya app yang penting (seperti Haruna dan Gwenview) kekal dilindungi."),
+   ("Search on an app page", "On an app&rsquo;s details page, searching for another app and pressing Enter does nothing, and the page stays on the first app. Search will work from every page.",
+    "Carian pada halaman app", "Pada halaman butiran app, mencari app lain dan menekan Enter tidak berbuat apa-apa dan halaman kekal pada app pertama. Carian akan berfungsi daripada setiap halaman."),
+   ("The Installed tab", "The Installed tab has no search of its own, cannot remove several apps at once, and removing one app takes too many steps. It will get a search for installed apps only, selection of several apps to remove together, and removal straight from the list.",
+    "Tab Installed", "Tab Installed tiada carian sendiri, tidak boleh membuang beberapa app serentak, dan membuang satu app memerlukan terlalu banyak langkah. Ia akan mendapat carian untuk app terpasang sahaja, pemilihan beberapa app untuk dibuang bersama, dan pembuangan terus dari senarai."),
+   ("Hiding the left menu", "The menu on the left cannot be hidden. You will be able to hide it and show it again, and the choice is remembered.",
+    "Menyembunyikan menu kiri", "Menu di sebelah kiri tidak boleh disembunyikan. Anda akan boleh menyembunyikan dan memaparkannya semula, dan pilihan itu diingat."),
+   ("Outdated Updates page", "The Updates page still shows wording from an older update mechanism (a banner about an update being tested and a count of updates that are waiting). That text is removed and the page is rewritten to describe the updates as they work now.",
+    "Halaman Updates lapuk", "Halaman Updates masih menunjukkan teks daripada mekanisme kemas kini yang lama (sepanduk tentang kemas kini yang sedang diuji dan kiraan kemas kini yang menunggu). Teks itu dibuang dan halaman ditulis semula untuk menerangkan kemas kini seperti cara ia berfungsi sekarang."),
+   ("Inexact update descriptions", "The description of an update in Software will state only what was updated. The longer, more detailed description is in What&rsquo;s New.",
+    "Keterangan kemas kini tidak tepat", "Keterangan sesuatu kemas kini dalam Software akan menyatakan hanya apa yang dikemas kini. Keterangan yang lebih panjang dan terperinci ada di What&rsquo;s New."),
+   ("Password prompts", "App Cleaner, Software and Driver Manager ask for your password. This will be removed in a safe way, limited to the fixed actions of our own helper. Anything outside those actions still needs your permission, and the change gets a security check.",
+    "Permintaan kata laluan", "App Cleaner, Software dan Driver Manager meminta kata laluan anda. Ini akan dibuang dengan cara yang selamat, terhad kepada tindakan tetap helper kami sendiri. Apa-apa di luar tindakan itu masih memerlukan kebenaran anda, dan perubahan ini melalui semakan keselamatan."),
+   ("Missing app icons", "Many apps have no icon. Every app that is shown will get a correct icon, with an official icon where it exists and a fallback that does not look odd.",
+    "Ikon app yang hilang", "Banyak app tiada ikon. Setiap app yang dipaparkan akan mendapat ikon yang betul, dengan ikon rasmi jika ada dan ikon ganti yang tidak kelihatan janggal."),
+   ("Apps from the AUR that fail to install", "Some apps fail to install because the packages they need are not installed first, and users had to open the terminal. Before installing, Software will read what the app needs, handle those requirements one by one, install the build tools and all requirements, and then build. It shows the list in plain language. If it still fails, you get a simple message and the system is not left half installed.",
+    "App dari AUR yang gagal dipasang", "Sesetengah app gagal dipasang kerana pakej yang diperlukan tidak dipasang dahulu, dan pengguna terpaksa membuka terminal. Sebelum memasang, Software akan membaca apa yang diperlukan oleh app, menyelesaikan keperluan itu satu demi satu, memasang alat binaan dan semua keperluan, kemudian membina. Ia menunjukkan senarai dalam bahasa yang mudah. Jika masih gagal, anda mendapat mesej yang ringkas dan sistem tidak ditinggalkan separuh terpasang."),
+   ("Warning for untrusted apps", "The warning for apps that are not trusted will be shown at most three times, and it asks you to read the information about the app and its publisher on the official website.",
+    "Amaran app tidak dipercayai", "Amaran untuk app yang tidak dipercayai akan ditunjukkan paling banyak tiga kali, dan ia meminta anda membaca maklumat tentang app dan penerbitnya di laman web rasmi."),
+   ("Restart now or later", "After an update that needs a restart, you will be able to choose Restart now or Restart later.",
+    "Restart sekarang atau kemudian", "Selepas kemas kini yang memerlukan restart, anda akan boleh memilih Restart now atau Restart later."),
+  ]),
+ ("Driver Manager", "Driver Manager",
+  "This app finds your hardware and its drivers. It is fixed through an update in Software.",
+  "App ini mengesan perkakasan anda dan driver-nya. Ia dibaiki melalui kemas kini dalam Software.",
+  [
+   ("Scan that never finishes", "On some PCs it shows &ldquo;Getting to know your hardware...&rdquo; right after opening and never finishes (reported on a Dell i5-6200U). We are finding which scan step does not return, fixing it, adding a time limit to every step and showing a clear status or error instead of an endless loading screen. The app stays usable even if one step fails.",
+    "Imbasan yang tidak pernah selesai", "Pada sesetengah PC ia memaparkan &ldquo;Getting to know your hardware...&rdquo; sebaik sahaja dibuka dan tidak pernah selesai (dilaporkan pada Dell i5-6200U). Kami mencari langkah imbasan yang tidak kembali, membaikinya, menambah had masa pada setiap langkah dan memaparkan status atau ralat yang jelas ganti skrin pemuatan yang tidak berkesudahan. App kekal boleh digunakan walaupun satu langkah gagal."),
+   ("Categories that do not make sense", "Clicking a category such as Wi-Fi only shows drivers whose name contains that word, the chips mix devices with functions, and some types are missing. Categories will follow the type of device (for example Graphics, Wi-Fi, Bluetooth, Audio, Ethernet, Printers and Scanners, Input and Controllers, Webcams and Firmware), and a click shows every device of that type.",
+    "Kategori yang tidak logik", "Mengklik kategori seperti Wi-Fi hanya menunjukkan driver yang namanya mengandungi perkataan itu, cip mencampurkan peranti dengan fungsi, dan sesetengah jenis tiada. Kategori akan mengikut jenis peranti (contohnya Graphics, Wi-Fi, Bluetooth, Audio, Ethernet, Printers and Scanners, Input and Controllers, Webcams dan Firmware), dan satu klik menunjukkan semua peranti jenis itu."),
+   ("Hardware status and driver updates", "There is no hardware status and no place that is dedicated to driver updates (firmware, USB Wi-Fi drivers and graphics status). The app is redesigned to show them, without asking for a password.",
+    "Status perkakasan dan kemas kini driver", "Tiada status perkakasan dan tiada tempat khusus untuk kemas kini driver (firmware, driver Wi-Fi USB dan status grafik). App direka semula untuk menunjukkannya, tanpa meminta kata laluan."),
+  ]),
+ ("Gaming and performance", "Permainan dan prestasi",
+  "These affect games, Windows apps and how fast the system feels.",
+  "Isu ini menjejaskan permainan, app Windows dan betapa lancarnya sistem.",
+  [
+   ("Gaming Mode notification", "The &ldquo;Gaming Mode on&rdquo; notification appeared so often that it filled the notification list. Both the on and the off notification are removed completely. Gaming Mode itself keeps working in the background.",
+    "Notifikasi Gaming Mode", "Notifikasi &ldquo;Gaming Mode on&rdquo; muncul terlalu kerap sehingga memenuhi senarai notifikasi. Kedua-dua notifikasi hidup dan mati dibuang sepenuhnya. Gaming Mode terus berfungsi di latar belakang."),
+   ("Windows App Support", "Double-clicking an .exe file shows a Launch / Cancel dialog. The file will run directly, as users expect. We are also testing several installers and Windows apps, and we will state the real limits of Windows app support honestly.",
+    "Windows App Support", "Mengklik dua kali fail .exe memaparkan dialog Launch / Cancel. Fail itu akan berjalan terus, seperti yang dijangka pengguna. Kami juga menguji beberapa pemasang dan app Windows, dan akan menyatakan had sebenar sokongan app Windows dengan jujur."),
+   ("Faugus Launcher shortcuts", "On some PCs (seen on an ASUS H61-E desktop, but not on a laptop) a game added to Faugus starts from the launcher but not from its shortcut in the application menu. We compare how the two start the game (environment, paths, working folder, Wayland or X11, graphics on older hardware), reproduce it on a virtual machine and fix the difference.",
+    "Pintasan Faugus Launcher", "Pada sesetengah PC (dilihat pada desktop ASUS H61-E, tetapi tidak pada komputer riba) permainan yang ditambah ke Faugus bermula daripada launcher tetapi tidak daripada pintasannya dalam menu aplikasi. Kami membandingkan cara kedua-duanya memulakan permainan (persekitaran, laluan, folder kerja, Wayland atau X11, grafik pada perkakasan lama), menghasilkannya semula pada mesin maya dan membetulkan perbezaannya."),
+   ("Lag on low-end PCs", "Some users with Intel laptops and 8 GB of RAM report slow app opening and lag. We are finding the real cause, including what runs in the background after login. We plan about five useful changes (memory handling, disk scheduling, background work that waits, power and graphics effects, and gaming settings), and we measure before and after, so we only claim an improvement that was actually measured.",
+    "Lag pada PC berspesifikasi rendah", "Sesetengah pengguna dengan komputer riba Intel dan RAM 8 GB melaporkan app lambat dibuka dan lag. Kami mencari punca sebenar, termasuk apa yang berjalan di latar belakang selepas log masuk. Kami merancang kira-kira lima perubahan yang berguna (pengurusan memori, penjadualan cakera, kerja latar belakang yang ditangguhkan, kesan kuasa dan grafik, serta tetapan permainan), dan kami mengukur sebelum dan selepas, supaya kami hanya mendakwa peningkatan yang benar-benar diukur."),
+  ]),
+ ("Reset System and updates", "Reset System dan kemas kini",
+  "These are about returning the system to a fresh state, and about how updates and error messages are handled.",
+  "Ini tentang mengembalikan sistem kepada keadaan segar, dan tentang cara kemas kini dan mesej ralat dikendalikan.",
+  [
+   ("Reset System: invalid database", "On some PCs Reset System stops with the error &ldquo;invalid database &lsquo;choutes&rsquo;&rdquo;. One possibility is that the Choutes package repository is missing, damaged or not synchronised in that environment, but we are confirming the real cause. The error will not be hidden.",
+    "Reset System: pangkalan data tidak sah", "Pada sesetengah PC, Reset System berhenti dengan ralat &ldquo;invalid database &lsquo;choutes&rsquo;&rdquo;. Satu kemungkinan ialah repositori pakej Choutes tiada, rosak atau belum disegerakkan dalam persekitaran itu, tetapi kami sedang mengesahkan punca sebenar. Ralat itu tidak akan disembunyikan."),
+   ("Reset System: not enough free disk space", "On the same PCs it then stops with &ldquo;not enough free disk space&rdquo; even when the disk has plenty of room. We are checking temporary mount points, caches and how free space is reported, and we do not assume a hardware fault without proof. Free space will be checked before the reset starts, and if there really is not enough room, the message says so clearly.",
+    "Reset System: ruang cakera tidak mencukupi", "Pada PC yang sama ia kemudian berhenti dengan &ldquo;not enough free disk space&rdquo; walaupun cakera mempunyai banyak ruang. Kami menyemak titik lekap sementara, cache dan cara ruang kosong dilaporkan, dan kami tidak menganggap kerosakan perkakasan tanpa bukti. Ruang kosong akan disemak sebelum reset bermula, dan jika ruang benar-benar tidak cukup, mesej akan menyatakannya dengan jelas."),
+   ("Reset System: screens and steps", "The page stays the same with small technical text while it works, and the warning asks you to type &ldquo;reset&rdquo;. The warning will be shown three times at most and no typing is needed. After you press Reset This Computer, a full page with the mascot says to please wait, and the computer restarts by itself when it is done.",
+    "Reset System: skrin dan langkah", "Halaman kekal sama dengan teks teknikal yang kecil semasa ia bekerja, dan amaran meminta anda menaip &ldquo;reset&rdquo;. Amaran akan ditunjukkan paling banyak tiga kali dan tiada penaipan diperlukan. Selepas anda menekan Reset This Computer, halaman penuh dengan maskot meminta anda menunggu, dan komputer dimulakan semula sendiri apabila siap."),
+   ("Report-a-bug message in What&rsquo;s New", "What&rsquo;s New has no permanent message about reporting bugs. It will always include a message that bug reports are welcome, with links to GitHub and Discord (with the real Discord icon).",
+    "Mesej lapor bug dalam What&rsquo;s New", "What&rsquo;s New tiada mesej tetap tentang melaporkan bug. Ia akan sentiasa mengandungi mesej bahawa laporan bug dialu-alukan, dengan pautan ke GitHub dan Discord (dengan ikon Discord yang sebenar)."),
+   ("Raw technical errors", "Plain package manager text such as &ldquo;failed to commit transaction&rdquo; is shown to normal users. Every What&rsquo;s New window and error window will use plain language, with a button to open or copy the technical details and a Try again option.",
+    "Ralat teknikal mentah", "Teks pengurus pakej yang mentah seperti &ldquo;failed to commit transaction&rdquo; ditunjukkan kepada pengguna biasa. Setiap tetingkap What&rsquo;s New dan tetingkap ralat akan menggunakan bahasa yang mudah, dengan butang untuk membuka atau menyalin butiran teknikal dan pilihan Try again."),
+   ("When What&rsquo;s New opens", "What&rsquo;s New can be found and opened at any time. It will not be searchable anywhere (app menu, search, Software, shortcuts or desktop icons). The updater opens it once per update for each user account, only after the update has finished.",
+    "Bila What&rsquo;s New dibuka", "What&rsquo;s New boleh dicari dan dibuka pada bila-bila masa. Ia tidak akan boleh dicari di mana-mana (menu app, carian, Software, pintasan atau ikon desktop). Pengemas kini membukanya sekali bagi setiap kemas kini untuk setiap akaun pengguna, hanya selepas kemas kini selesai."),
+   ("Updates that do not always finish", "An update is not guaranteed to finish on every PC. The updater will confirm that the update succeeded (the new version is recorded), try again if it is interrupted, show What&rsquo;s New only when it succeeded, and never leave the system half updated. We will test it from the real state of 2026.11.14, with an interrupted update, with users who skipped several updates and with a second user account.",
+    "Kemas kini yang tidak sentiasa selesai", "Kemas kini tidak dijamin selesai pada setiap PC. Pengemas kini akan mengesahkan bahawa kemas kini berjaya (versi baharu direkodkan), mencuba semula jika terputus, memaparkan What&rsquo;s New hanya jika berjaya, dan tidak meninggalkan sistem separuh dikemas kini. Kami akan mengujinya daripada keadaan sebenar 2026.11.14, dengan kemas kini yang terganggu, dengan pengguna yang melangkau beberapa kemas kini dan dengan akaun pengguna kedua."),
+  ]),
+ ("Website and Help Center", "Laman web dan Pusat Bantuan",
+  "These are corrected on the websites after they are checked. No update is needed on your computer.",
+  "Ini dibetulkan di laman web selepas disemak. Tiada kemas kini diperlukan pada komputer anda.",
+  [
+   ("Step numbers overlap icons on mobile", "On narrow screens the number badges in &ldquo;From download to desktop&rdquo; overlap the corner of the icon circles. They will be fixed on every mobile width.",
+    "Nombor langkah bertindih dengan ikon pada mobile", "Pada skrin sempit, lencana nombor dalam &ldquo;From download to desktop&rdquo; bertindih dengan sudut bulatan ikon. Ia akan dibaiki pada setiap lebar mobile."),
+   ("Large empty gap on mobile", "There is a large empty strip above the INSTALL section on mobile. The spacing will be fixed and tested on several mobile widths.",
+    "Jalur kosong yang besar pada mobile", "Terdapat jalur kosong yang besar di atas bahagian INSTALL pada mobile. Jarak akan dibaiki dan diuji pada beberapa lebar mobile."),
+   ("Inexact statements on the website", "Some statements, for example &ldquo;one image for every PC&rdquo; and &ldquo;online or offline&rdquo;, are not exactly true for every PC. The real ISO size is used, and each claim is rewritten so that it is true, including exceptions such as unsupported NVIDIA graphics.",
+    "Pernyataan tidak tepat di laman web", "Sesetengah pernyataan, contohnya &ldquo;one image for every PC&rdquo; dan &ldquo;online or offline&rdquo;, tidak benar sepenuhnya untuk setiap PC. Saiz ISO sebenar digunakan, dan setiap dakwaan ditulis semula supaya benar, termasuk pengecualian seperti grafik NVIDIA yang tidak disokong."),
+   ("Discord icon", "The Discord link uses a message icon. It will use the real Discord icon on the website, in the Help Center and in the apps.",
+    "Ikon Discord", "Pautan Discord menggunakan ikon mesej. Ia akan menggunakan ikon Discord yang sebenar di laman web, Pusat Bantuan dan app."),
+   ("Outdated links", "Some links are wrong or outdated, for example the home page link on package pages that points to /os. Every link on all pages is checked and corrected.",
+    "Pautan lapuk", "Sesetengah pautan salah atau lapuk, contohnya pautan laman utama pada halaman pakej yang menuju ke /os. Setiap pautan pada semua halaman disemak dan dibetulkan."),
+   ("Cookie and preferences notice", "The notice in the lower left corner is cut off at the left edge of the screen and covers content. It will be fully visible and will not cover content, on desktop and on mobile.",
+    "Notis kuki dan keutamaan", "Notis di penjuru kiri bawah terpotong di tepi kiri skrin dan menutup kandungan. Ia akan kelihatan sepenuhnya dan tidak menutup kandungan, pada desktop dan mobile."),
+   ("Text on package pages", "The text &ldquo;On Choutes Project&rdquo; and the instruction using pacman -Qi on package pages were written for the cancelled atomic plan. They are checked against the real system and rewritten where needed.",
+    "Teks pada halaman pakej", "Teks &ldquo;On Choutes Project&rdquo; dan arahan yang menggunakan pacman -Qi pada halaman pakej ditulis untuk rancangan atomic yang dibatalkan. Ia disemak dengan sistem sebenar dan ditulis semula jika perlu."),
+   ("Inaccurate information across the website", "The whole website is checked, and every inaccurate statement is corrected (supported hardware, the notice about UEFI and BIOS, that NVIDIA is not supported, the sponsors and the download links, with SourceForge as the main place).",
+    "Maklumat tidak tepat di seluruh laman web", "Seluruh laman web disemak, dan setiap pernyataan yang tidak tepat dibetulkan (perkakasan yang disokong, notis tentang UEFI dan BIOS, bahawa NVIDIA tidak disokong, penaja dan pautan muat turun, dengan SourceForge sebagai tempat utama)."),
+   ("Privacy wording", "The statement that there is no tracking and no ads must match what really happens. Anything that is counted or stored, such as view counts that do not track individuals and a username stored in your browser, will be described honestly on the privacy page.",
+    "Perkataan privasi", "Pernyataan bahawa tiada penjejakan dan tiada iklan mesti sepadan dengan apa yang benar-benar berlaku. Apa-apa yang dikira atau disimpan, seperti kiraan paparan yang tidak menjejak individu dan nama pengguna yang disimpan dalam pelayar anda, akan diterangkan dengan jujur pada halaman privasi."),
+   ("Help Center: stretched pictures", "On some pages the pictures are stretched or squeezed. Every page is audited and fixed, on desktop and on mobile.",
+    "Pusat Bantuan: gambar diregangkan", "Pada sesetengah halaman, gambar diregangkan atau dimampatkan. Setiap halaman diaudit dan dibaiki, pada desktop dan mobile."),
+   ("Help Center: wrong minimum RAM", "The Help Center says the minimum RAM is 3 GB. The correct minimum is 4 GB. The other requirements (processor and disk space) are checked with real tests, not guessed.",
+    "Pusat Bantuan: RAM minimum salah", "Pusat Bantuan menyatakan RAM minimum ialah 3 GB. Yang betul ialah 4 GB. Keperluan lain (pemproses dan ruang cakera) disemak dengan ujian sebenar, bukan diagak."),
+   ("Help Center: the 60-second restart", "The text &ldquo;the system will restart automatically in 60 seconds&rdquo; is unclear. It will be rewritten correctly: you choose Restart now or Restart later.",
+    "Pusat Bantuan: restart 60 saat", "Teks &ldquo;sistem akan restart secara automatik dalam 60 saat&rdquo; tidak jelas. Ia akan ditulis semula dengan betul: anda memilih Restart now atau Restart later."),
+   ("Help Center: every page is reread", "Every Help Center page is read again, old information is removed, and what is missing is added: gaming guides, automatic mounting of a second disk, manual installation, backing up files before a new installation, Ventoy, Windows apps and their honest limits, Reset System, the boot menu key, boot recovery, Secure Boot, unsupported NVIDIA graphics and the exact system requirements.",
+    "Pusat Bantuan: setiap halaman dibaca semula", "Setiap halaman Pusat Bantuan dibaca semula, maklumat lama dibuang, dan yang tiada ditambah: panduan permainan, pelekapan automatik cakera kedua, pemasangan manual, sandaran fail sebelum pemasangan baharu, Ventoy, app Windows dan had jujurnya, Reset System, kekunci menu boot, pemulihan boot, Secure Boot, grafik NVIDIA yang tidak disokong dan keperluan sistem yang tepat."),
+  ]),
+ ("Security and system reliability", "Keselamatan dan kebolehpercayaan sistem",
+  "Additional fixes and improvements that keep the system consistent and honest.",
+  "Pembaikan dan penambahbaikan tambahan yang memastikan sistem konsisten dan jujur.",
+  [
+   ("Wallpaper file names in Malay", "103 wallpaper files use Malay words in their names (for example cerah, gelap, cahaya, gelombang, kontur and bintang). All system file names will be in English, and every reference (theme, default settings, packages and websites) is updated so that the default wallpaper that follows light and dark still works and nothing breaks.",
+    "Nama fail wallpaper dalam Bahasa Melayu", "103 fail wallpaper menggunakan perkataan Melayu pada namanya (contohnya cerah, gelap, cahaya, gelombang, kontur dan bintang). Semua nama fail sistem akan dalam Bahasa Inggeris, dan setiap rujukan (tema, tetapan lalai, pakej dan laman web) dikemas kini supaya wallpaper lalai yang mengikut cerah dan gelap masih berfungsi dan tiada yang rosak."),
+   ("Old name in package details", "The old name ChoutesOS still appears in the package details of the wallpapers (&ldquo;Conflicts with&rdquo; and &ldquo;Replaces&rdquo;). It is removed from the new packages and from the website. The old name is explained only once, as &ldquo;Formerly ChoutesOS&rdquo;.",
+    "Nama lama dalam butiran pakej", "Nama lama ChoutesOS masih muncul dalam butiran pakej wallpaper (&ldquo;Conflicts with&rdquo; dan &ldquo;Replaces&rdquo;). Ia dibuang daripada pakej baharu dan daripada laman web. Nama lama diterangkan sekali sahaja, sebagai &ldquo;Formerly ChoutesOS&rdquo;."),
+   ("Final security check", "Before release we scan the repository, the packages, the scripts and the ISO to confirm that no secret keys or private links are included. The aim is that this release has no telemetry.",
+    "Semakan keselamatan akhir", "Sebelum pelepasan, kami mengimbas repositori, pakej, skrip dan ISO untuk memastikan tiada kunci rahsia atau pautan peribadi disertakan. Matlamatnya ialah pelepasan ini tiada telemetri."),
+   ("Appearance quality", "Some icons and screens look unfinished. Every screen and icon is checked against a quality checklist, in light and dark mode.",
+    "Kualiti rupa", "Sesetengah ikon dan skrin kelihatan belum siap. Setiap skrin dan ikon disemak dengan senarai semak kualiti, dalam mod cerah dan gelap."),
+   ("Claims without proof", "We will not say that something works, is faster or is more stable without a real test. We will say what was tested, where, and what was not.",
+    "Dakwaan tanpa bukti", "Kami tidak akan menyatakan sesuatu berfungsi, lebih laju atau lebih stabil tanpa ujian sebenar. Kami akan menyatakan apa yang diuji, di mana, dan apa yang belum."),
+  ]),
+]
+BUG_TOTAL = sum(len(g[4]) for g in BUG_GROUPS)
+assert BUG_TOTAL == 58, BUG_TOTAL
+
+bug_html = []
+_n = 1
+for h_en, h_ms, i_en, i_ms, items in BUG_GROUPS:
+    bug_html.append(b("h3", f"{h_en} ({len(items)})", f"{h_ms} ({len(items)})"))
+    bug_html.append(b("p", i_en, i_ms))
+    bug_html.append(f'<ol start="{_n}" style="padding-left:1.8em">')
+    for te, de, tm, dm in items:
+        bug_html.append(b("li", f"<strong>{te}.</strong> {de}", f"<strong>{tm}.</strong> {dm}"))
+    bug_html.append("</ol>")
+    _n += len(items)
+BUGS_HTML = "\n    ".join(bug_html)
+AREA_EN = "; ".join(f"{g[0].lower()} ({len(g[4])})" for g in BUG_GROUPS)
+AREA_MS = "; ".join(f"{g[1].lower()} ({len(g[4])})" for g in BUG_GROUPS)
+
 whats_new = f"""<section class="page-head">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     {b("span", "What's new", "Apa yang baharu", 'class="eyebrow"')}
-    {b("h1", "Choutes Project stays a rolling release", "Choutes Project kekal sebagai rolling release")}
-    {b("p", "The planned move to an atomic system is cancelled.", "Perpindahan ke sistem atomic yang dirancang telah dibatalkan.", 'class="lead"')}
+    {b("h1", f"{BUG_TOTAL} bugs identified, and the next update", f"{BUG_TOTAL} pepijat dikenal pasti, dan kemas kini seterusnya")}
+    {b("p", "Version " + VERSION + " still has bugs. They are being fixed, and an update is coming.", "Versi " + VERSION + " masih mempunyai pepijat. Ia sedang dibaiki, dan kemas kini akan datang.", 'class="lead"')}
   </div>
 </section>
 <section class="section white">
   <div class="wrap news-list">
     {NOTICE_BOX_PLAIN}
     {NEWHERE_BOX}
-    {b("h2", "What is happening", "Apa yang sedang berlaku")}
-    {b("p", "After further consideration, the planned transition from a rolling release to an atomic system is cancelled. Choutes Project stays on the rolling release model for the time being.", "Selepas pertimbangan lanjut, peralihan daripada rolling release kepada sistem atomic yang dirancang telah dibatalkan. Choutes Project kekal pada model rolling release buat masa ini.")}
-    {b("h2", "Why", "Mengapa")}
-    {b("p", 'We looked at <a href="https://github.com/arkanelinux/arkdep" target="_blank" rel="noopener">Arkdep</a> as a possible foundation for the atomic model. Arkdep is still under active development and its code has not been thoroughly tested, so breaking changes and unresolved issues may still occur. For now, we prefer to focus on stability and on improving the existing system.', 'Kami meneliti <a href="https://github.com/arkanelinux/arkdep" target="_blank" rel="noopener">Arkdep</a> sebagai asas yang mungkin untuk model atomic. Arkdep masih dalam pembangunan aktif dan kodnya belum diuji dengan teliti, jadi perubahan yang memecahkan dan masalah yang belum selesai mungkin masih berlaku. Buat masa ini, kami memilih untuk fokus pada kestabilan dan memperbaiki sistem sedia ada.')}
-    {b("h2", "If you use version " + VERSION, "Jika anda menggunakan versi " + VERSION)}
-    {b("p", f"You will keep receiving updates as usual through Software. There is no need to reinstall the operating system or to download a new ISO.", f"Anda akan terus menerima kemas kini seperti biasa melalui Software. Anda tidak perlu memasang semula sistem pengendalian atau memuat turun ISO baharu.")}
-    {b("h2", "New version", "Versi baharu")}
-    {b("p", "We will release a new update and a new ISO from this website. The exact date is not fixed yet, but it will probably be in a few days. When it is out, it will be shown on this website with the full download links.", "Kami akan mengeluarkan kemas kini baharu dan ISO baharu daripada laman web ini. Tarikh tepatnya belum ditetapkan, tetapi mungkin dalam beberapa hari lagi. Apabila ia keluar, ia akan dipaparkan di laman web ini bersama pautan muat turun yang lengkap.")}
-    {b("h2", "Known issues we are fixing", "Isu diketahui yang sedang kami baiki")}
-    {b("p", f"There are still bugs in version {VERSION}. This is the list of what we know about and are working on. We have not confirmed the cause of every item yet, and we will only call something fixed after it has been tested.", f"Masih ada pepijat dalam versi {VERSION}. Ini ialah senarai perkara yang kami tahu dan sedang diusahakan. Kami belum mengesahkan punca setiap item, dan kami hanya akan menyatakan sesuatu sudah dibaiki selepas ia diuji.")}
-    {b("h3", 'Installation and start-up', 'Pemasangan dan permulaan sistem')}
-    {b("p", 'These affect the first minutes with the system.', 'Isu ini menjejaskan beberapa minit pertama menggunakan sistem.')}
-    <ul>
-      {b("li", 'Wi-Fi during installation: on some PCs the installer reports a wrong password although the password is correct. The same network connects normally once the system is installed. We are investigating the cause and fixing it.', 'Wi-Fi semasa pemasangan: pada sesetengah PC, pemasang melaporkan kata laluan salah walaupun kata laluan itu betul. Rangkaian yang sama boleh disambungkan seperti biasa selepas sistem dipasang. Kami sedang menyiasat puncanya dan membaikinya.')}
-      {b("li", 'USB Wi-Fi adapters: some adapters (for example AC600-class models) have no internet without manual setup. The goal is that supported adapters work automatically, with the drivers included.', 'Penyesuai Wi-Fi USB: sesetengah penyesuai (contohnya model kelas AC600) tiada internet tanpa tetapan manual. Matlamatnya ialah penyesuai yang disokong berfungsi secara automatik, dengan driver disertakan.')}
-      {b("li", 'Login screen: thin white lines appear at the top and bottom edge of the login screen and disappear after login. We are finding the exact cause and testing the fix on several resolutions and aspect ratios.', 'Skrin log masuk: garisan putih nipis muncul di tepi atas dan bawah skrin log masuk dan hilang selepas log masuk. Kami sedang mencari punca sebenar dan menguji pembaikan pada beberapa resolusi dan nisbah aspek.')}
-      {b("li", 'Boot screen: a few users reported being stuck on the start-up splash screen. We are tracing the cause, and we are also making sure the boot menu can always be reached by holding a key, so a stuck start-up can be worked around.', 'Skrin boot: beberapa pengguna melaporkan tersangkut pada skrin permulaan (splash). Kami sedang menjejak puncanya, dan kami juga memastikan menu boot sentiasa boleh dibuka dengan menahan kekunci, supaya permulaan yang tersangkut boleh dielakkan.')}
-      {b("li", 'Num Lock: it can be off after a restart even when it was on before. It will be kept on, or remembered, after every restart.', 'Num Lock: ia boleh mati selepas restart walaupun sebelum itu hidup. Ia akan sentiasa hidup, atau diingat, selepas setiap restart.')}
-    </ul>
-    {b("h3", 'Software and Driver Manager', 'Software dan Driver Manager')}
-    {b("p", 'These are the apps used to install, remove and update things.', 'Ini ialah app yang digunakan untuk memasang, membuang dan mengemas kini.')}
-    <ul>
-      {b("li", 'Software, uninstall: Steam and Discord cannot be uninstalled from Software, although they are normal packages and should be removable. We are correcting the protection rule that blocks them. Only the essential apps stay protected.', 'Software, nyahpasang: Steam dan Discord tidak boleh dinyahpasang daripada Software, walaupun ia pakej biasa dan sepatutnya boleh dibuang. Kami sedang membetulkan peraturan perlindungan yang menyekatnya. Hanya app yang penting kekal dilindungi.')}
-      {b("li", "Software, search: on an app's details page, searching for another app and pressing Enter does nothing and the page stays on the first app. Search will work from every page.", 'Software, carian: pada halaman butiran app, mencari app lain dan menekan Enter tidak berbuat apa-apa dan halaman kekal pada app pertama. Carian akan berfungsi daripada setiap halaman.')}
-      {b("li", 'Driver Manager, stuck scan: on some PCs it shows "Getting to know your hardware..." and never finishes. We are finding which scan step does not return, adding a time limit to every step, and showing a clear message instead of an endless loading screen.', 'Driver Manager, imbasan tersangkut: pada sesetengah PC ia memaparkan "Getting to know your hardware..." dan tidak pernah selesai. Kami sedang mencari langkah imbasan yang tidak kembali, menambah had masa pada setiap langkah, dan memaparkan mesej yang jelas ganti skrin pemuatan yang tidak berkesudahan.')}
-      {b("li", 'Driver Manager, categories: clicking a category such as Wi-Fi only shows drivers whose name contains that word. Categories will follow the type of device, so every device of that type is listed.', 'Driver Manager, kategori: mengklik kategori seperti Wi-Fi hanya menunjukkan driver yang namanya mengandungi perkataan itu. Kategori akan mengikut jenis peranti, supaya semua peranti jenis itu disenaraikan.')}
-      {b("li", 'Reset System: on some PCs it stops with a database error or "not enough free disk space" even when the disk has plenty of room. We are investigating the real cause, not hiding the error, and the messages will be written in plain language with the details one click away.', 'Reset System: pada sesetengah PC ia berhenti dengan ralat pangkalan data atau "not enough free disk space" walaupun cakera mempunyai banyak ruang. Kami sedang menyiasat punca sebenar, bukan menyembunyikan ralat, dan mesej akan ditulis dalam bahasa yang mudah dengan butiran hanya satu klik jauhnya.')}
-    </ul>
-    {b("h3", 'Games, apps and performance', 'Permainan, app dan prestasi')}
-    {b("p", '', '')}
-    <ul>
-      {b("li", 'Faugus Launcher: on some PCs a game added to Faugus starts from the launcher but not from its shortcut in the application menu. We compare how the two start the game and fix the difference.', 'Faugus Launcher: pada sesetengah PC, permainan yang ditambah ke Faugus bermula daripada launcher tetapi tidak daripada pintasannya dalam menu aplikasi. Kami membandingkan cara kedua-duanya memulakan permainan dan membetulkan perbezaannya.')}
-      {b("li", 'Windows App Support: double-clicking an .exe file shows a Launch / Cancel dialog. It will run directly, as users expect.', 'Windows App Support: mengklik dua kali fail .exe memaparkan dialog Launch / Cancel. Ia akan berjalan terus, seperti yang dijangka pengguna.')}
-      {b("li", 'Gaming Mode notification: it appeared so often that it filled the notification list. The notification is removed completely. Gaming Mode keeps working in the background.', 'Notifikasi Gaming Mode: ia muncul terlalu kerap sehingga memenuhi senarai notifikasi. Notifikasi itu dibuang sepenuhnya. Gaming Mode terus berfungsi di latar belakang.')}
-      {b("li", 'Performance: some users with Intel laptops and 8 GB of RAM report slow app opening and lag. We are measuring before and after on low-end hardware, so we only claim an improvement that was actually measured.', 'Prestasi: sesetengah pengguna dengan komputer riba Intel dan RAM 8 GB melaporkan app lambat dibuka dan lag. Kami mengukur sebelum dan selepas pada perkakasan berspesifikasi rendah, supaya kami hanya mendakwa peningkatan yang benar-benar diukur.')}
-    </ul>
-    {b("h3", 'This website and the Help Center', 'Laman web ini dan Pusat Bantuan')}
-    {b("p", '', '')}
-    <ul>
-      {b("li", 'Mobile layout: the number badges in "From download to desktop" overlap the icons on narrow screens, and some notices are cut off at the edge.', 'Susun atur mobile: lencana nombor dalam "From download to desktop" bertindih dengan ikon pada skrin sempit, dan sesetengah notis terpotong di tepi.')}
-      {b("li", 'Links and icons: outdated links are being corrected, and the Discord link will use the real Discord icon.', 'Pautan dan ikon: pautan lapuk sedang dibetulkan, dan pautan Discord akan menggunakan ikon Discord yang sebenar.')}
-      {b("li", 'Help Center: pictures that are stretched on some pages are being fixed, and every page is being reread so that outdated information is corrected, for example the minimum RAM, which is 4 GB.', 'Pusat Bantuan: gambar yang diregangkan pada sesetengah halaman sedang dibaiki, dan setiap halaman dibaca semula supaya maklumat lapuk dibetulkan, contohnya RAM minimum, iaitu 4 GB.')}
-    </ul>
+    {b("h2", "The next update", "Kemas kini seterusnya")}
+    {b("p", f"A total of {BUG_TOTAL} bugs have been identified in Choutes Project {VERSION}. We are fixing all of them to improve the stability, reliability, compatibility and overall experience of the system. They cover these areas: {AREA_EN}. The full list is below.", f"Sebanyak {BUG_TOTAL} pepijat telah dikenal pasti dalam Choutes Project {VERSION}. Kami sedang membaiki kesemuanya untuk meningkatkan kestabilan, kebolehpercayaan, keserasian dan pengalaman keseluruhan sistem. Ia meliputi beberapa bahagian: {AREA_MS}. Senarai penuh ada di bawah.")}
+    {b("h3", "When is the update coming?", "Bila kemas kini akan keluar?")}
+    {b("p", "We are aiming to complete the fixes and release the update as early as <strong>Friday, 20 November 2026</strong>, or <strong>Saturday, 21 November 2026</strong>, or later. <strong>The exact release date is not confirmed</strong> and may change depending on testing. We would rather release a day later than release something that was not tested.", "Kami menyasarkan untuk menyiapkan pembaikan dan mengeluarkan kemas kini seawal <strong>Jumaat, 20 November 2026</strong>, atau <strong>Sabtu, 21 November 2026</strong>, atau lebih lewat. <strong>Tarikh pelepasan yang tepat belum disahkan</strong> dan mungkin berubah bergantung pada ujian. Kami lebih rela mengeluarkannya sehari lewat daripada mengeluarkan sesuatu yang tidak diuji.")}
+    {b("h3", "How will you receive the update?", "Bagaimana anda menerima kemas kini?")}
+    {b("p", f"If you use Choutes Project {VERSION}, you receive the update directly through <strong>Software</strong>. A fresh installation is not required, and there is no need to download a new ISO. The fixes for the installer itself (such as Wi-Fi during installation) change only with a new ISO for fresh installations, which will be announced when it is ready. The corrections to this website and the Help Center appear here after they are checked.", f"Jika anda menggunakan Choutes Project {VERSION}, anda menerima kemas kini terus melalui <strong>Software</strong>. Pemasangan baharu tidak diperlukan, dan anda tidak perlu memuat turun ISO baharu. Pembaikan untuk pemasang itu sendiri (seperti Wi-Fi semasa pemasangan) hanya berubah dengan ISO baharu untuk pemasangan baharu, yang akan diumumkan apabila ia sedia. Pembetulan pada laman web ini dan Pusat Bantuan dipaparkan di sini selepas disemak.")}
+    {b("h3", "What is confirmed and what is not", "Apa yang disahkan dan apa yang belum")}
+    {b("p", "We have not confirmed the cause of every item yet, and we will only call something fixed after it has been tested. Where we write a possible cause, it is something we are checking, not a result. If a bug cannot be fully fixed, we will say so openly and explain why.", "Kami belum mengesahkan punca setiap item, dan kami hanya akan menyatakan sesuatu sudah dibaiki selepas ia diuji. Jika kami menulis kemungkinan punca, ia ialah sesuatu yang sedang kami semak, bukan keputusan. Jika sesuatu pepijat tidak dapat dibaiki sepenuhnya, kami akan menyatakannya secara terbuka dan menerangkan sebabnya.")}
+    {b("h2", f"The {BUG_TOTAL} bugs we are fixing", f"{BUG_TOTAL} pepijat yang sedang kami baiki")}
+    {b("p", "The numbers run from 1 to " + str(BUG_TOTAL) + " across the groups.", "Nombor berjalan dari 1 hingga " + str(BUG_TOTAL) + " merentasi kumpulan.")}
+    {BUGS_HTML}
     {b("p", "If your problem is not on this list, please report it. Every report helps us fix the right thing first.", "Jika masalah anda tiada dalam senarai ini, sila laporkannya. Setiap laporan membantu kami membaiki perkara yang betul dahulu.")}
+    {b("h2", "If you use version " + VERSION, "Jika anda menggunakan versi " + VERSION)}
+    {b("p", "You will keep receiving updates as usual through Software. There is no need to reinstall the operating system or to download a new ISO.", "Anda akan terus menerima kemas kini seperti biasa melalui Software. Anda tidak perlu memasang semula sistem pengendalian atau memuat turun ISO baharu.")}
+    {b("h2", "What is happening with the rolling release", "Apa yang berlaku dengan rolling release")}
+    {b("p", "After further consideration, the planned transition from a rolling release to an atomic system is cancelled. Choutes Project stays on the rolling release model for the time being.", "Selepas pertimbangan lanjut, peralihan daripada rolling release kepada sistem atomic yang dirancang telah dibatalkan. Choutes Project kekal pada model rolling release buat masa ini.")}
+    {b("h3", "Why", "Mengapa")}
+    {b("p", 'We looked at <a href="https://github.com/arkanelinux/arkdep" target="_blank" rel="noopener">Arkdep</a> as a possible foundation for the atomic model. Arkdep is still under active development and its code has not been thoroughly tested, so breaking changes and unresolved issues may still occur. For now, we prefer to focus on stability and on improving the existing system.', 'Kami meneliti <a href="https://github.com/arkanelinux/arkdep" target="_blank" rel="noopener">Arkdep</a> sebagai asas yang mungkin untuk model atomic. Arkdep masih dalam pembangunan aktif dan kodnya belum diuji dengan teliti, jadi perubahan yang memecahkan dan masalah yang belum selesai mungkin masih berlaku. Buat masa ini, kami memilih untuk fokus pada kestabilan dan memperbaiki sistem sedia ada.')}
     {b("h2", "Follow the news and report a problem", "Ikuti berita dan laporkan masalah")}
-    <p>{t(f'We will announce the new update and ISO on this website and on <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a>. If you find a bug, tell us on Discord or at <a href="mailto:{EMAIL}">{EMAIL}</a>, so we can fix it.', f'Kami akan mengumumkan kemas kini dan ISO baharu di laman web ini dan di <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a>. Jika anda jumpa pepijat, beritahu kami di Discord atau di <a href="mailto:{EMAIL}">{EMAIL}</a>, supaya kami boleh membaikinya.')}</p>
+    <p>{t(f'We will announce the new update on this website and on <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a>. If you find a bug that is not listed, tell us in the #bug-reports channel on Discord or at <a href="mailto:{EMAIL}">{EMAIL}</a>, so we can fix it. Thank you for your patience and for helping to improve Choutes Project.', f'Kami akan mengumumkan kemas kini baharu di laman web ini dan di <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a>. Jika anda jumpa pepijat yang tidak disenaraikan, beritahu kami di saluran #bug-reports di Discord atau di <a href="mailto:{EMAIL}">{EMAIL}</a>, supaya kami boleh membaikinya. Terima kasih atas kesabaran anda dan kerana membantu memperbaiki Choutes Project.')}</p>
     {b("h2", "Downloads", "Muat turun")}
     {b("p", "For now, all downloads are on SourceForge. The Download button of our websites opens the SourceForge download. When the newest version is released, other download options will be shown again.", "Buat masa ini, semua muat turun berada di SourceForge. Butang Muat turun di laman web kami membuka muat turun dari SourceForge. Apabila versi terbaharu dikeluarkan, pilihan muat turun lain akan dipaparkan semula.")}
     {b("p", f"Check the file after the download: the SHA-256 checksum on the Download page must match the checksum of the file you got ({SHA[:12]}&hellip;).", f"Semak fail selepas muat turun: checksum SHA-256 di halaman Muat turun mesti sama dengan checksum fail yang anda dapat ({SHA[:12]}&hellip;).")}
@@ -637,7 +783,7 @@ whats_new = f"""<section class="page-head">
   </div>
 </section>"""
 page(OUT, "whats-new.html", "What's new", "Apa yang baharu",
-     "Choutes Project stays a rolling release. For now, all downloads are on SourceForge, and the newest version comes in a few days.", whats_new)
+     f"{BUG_TOTAL} bugs identified in Choutes Project {VERSION} and being fixed. The update is aimed for 20 or 21 November 2026 or later, through Software.", whats_new)
 
 # ================================================================================================
 # The page that starts the download (opened in a new tab after the check)
@@ -647,7 +793,7 @@ start = f"""<section class="start-page">
   <div class="start-card" data-start data-url="{REL['download']}" data-servers='{json.dumps([x['url'] for x in REL['servers']])}'>
     <div class="ok-view">
       <div class="start-head">
-        <img src="assets/img/icon.svg?v=2026.11.18-3" width="44" height="44" alt="">
+        <img src="assets/img/icon.svg" width="44" height="44" alt="">
         <div class="start-id"><strong>Choutes Project {VERSION}</strong><span>{t("Download from SourceForge", "Muat turun dari SourceForge")}</span></div>
       </div>
       <div class="start-main">
@@ -987,7 +1133,7 @@ page(OUT, "404.html", "Page not found", "Halaman tidak ditemui", "This page does
 # ---- files for search engines and Cloudflare ----
 pages = ["", "features.html", "download.html", "whats-new.html", "community.html", "about.html", "donate.html", "press.html", "terms.html", "privacy.html", "cookies.html"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                 + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>2026-11-14</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
+                                 + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{'2026-11-19' if p in ('', 'download.html', 'whats-new.html') else '2026-11-14'}</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 # ---- _worker.js: the link check (/api/link) and the pages ----
 LINKS = [REL["download"]] + [x["url"] for x in REL["servers"]]

@@ -152,9 +152,9 @@ def write(filename, title_en, title_ms, description, eyebrow, h1_en, h1_ms, lead
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v={ASSET_V}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/icon.svg?v=2026.11.18-3" type="image/svg+xml">
-<link rel="icon" href="assets/img/favicon-32.png?v=2026.11.18-3" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2026.11.18-3">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={WIKI_V}">
@@ -186,7 +186,7 @@ def write(filename, title_en, title_ms, description, eyebrow, h1_en, h1_ms, lead
 </div>
 </main>
 {FOOTER}
-<script src="assets/js/splash-v8.js?v={WIKI_V}" defer></script>
+<script src="assets/js/splash.js?v={WIKI_V}" defer></script>
 <script src="assets/js/wiki-index.js?v={WIKI_V}"></script>
 <script src="assets/js/site.js?v={WIKI_V}" defer></script>
 <script src="assets/js/wiki.js?v={WIKI_V}" defer></script>

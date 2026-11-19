@@ -28,7 +28,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.18-3"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.18-1"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -149,8 +149,8 @@ LANG_SWITCH = """<div class="lang" role="group" aria-label="Language / Bahasa">
 
 def logo_imgs(lazy=False):
     lz = ' loading="lazy"' if lazy else ""
-    return (f'<img class="logo-dark" src="assets/img/logo-white.png?v=2026.11.18-3" width="148" height="44" alt="Choutes Project"{lz}>'
-            f'<img class="logo-light" src="assets/img/logo-dark.png?v=2026.11.18-3" width="148" height="44" alt="Choutes Project"{lz}>')
+    return (f'<img class="logo-dark" src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project"{lz}>'
+            f'<img class="logo-light" src="assets/img/logo-dark.png" width="149" height="44" alt="Choutes Project"{lz}>')
 
 
 def header(current):
@@ -298,17 +298,17 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 """
 
 
-NOTICE_EN = (f"The planned move to an atomic system is cancelled. Version {VERSION} keeps receiving updates as usual. "
-             "There are still some bugs and other issues that are being fixed. For now, all downloads are on SourceForge. "
-             "Probably in a few days, users will get a new update and a new ISO from this website (the exact date is not fixed yet), and other download options will be shown then.")
-NOTICE_MS = (f"Perpindahan ke sistem atomic yang dirancang telah dibatalkan. Versi {VERSION} terus menerima kemas kini seperti biasa. "
-             "Masih ada beberapa pepijat (bug) dan isu lain yang sedang dibaiki. Buat masa ini, semua muat turun berada di SourceForge. "
-             "Mungkin dalam beberapa hari lagi (tarikh tepat belum ditetapkan), pengguna akan mendapat kemas kini baharu dan ISO baharu daripada laman web ini, dan pilihan muat turun lain akan dipaparkan ketika itu.")
+NOTICE_EN = (f"A total of 58 bugs have been identified in version {VERSION}, and they are being fixed. The update is aimed for as early as Friday, 20 November 2026, or Saturday, 21 November 2026, or later. "
+             "The exact date is not confirmed and may change depending on testing. Existing users receive it directly through Software, and a fresh installation is not required. "
+             "For now, all downloads are on SourceForge. The planned move to an atomic system is cancelled.")
+NOTICE_MS = (f"Sebanyak 58 pepijat telah dikenal pasti dalam versi {VERSION}, dan ia sedang dibaiki. Kemas kini disasarkan seawal Jumaat, 20 November 2026, atau Sabtu, 21 November 2026, atau lebih lewat. "
+             "Tarikh tepat belum disahkan dan mungkin berubah bergantung pada ujian. Pengguna sedia ada menerimanya terus melalui Software, dan pemasangan baharu tidak diperlukan. "
+             "Buat masa ini, semua muat turun berada di SourceForge. Perpindahan ke sistem atomic yang dirancang telah dibatalkan.")
 
 
 def _notice(more):
     link = (f' <a href="whats-new.html">{t("Read the details", "Baca butirannya")}</a>' if more else "")
-    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("Choutes Project stays a rolling release", "Choutes Project kekal sebagai rolling release")}</strong>'
+    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("58 bugs identified, and the next update", "58 pepijat dikenal pasti, dan kemas kini seterusnya")}</strong>'
             f'<p>{t(NOTICE_EN, NOTICE_MS)}{link}</p></div></div>')
 
 
@@ -350,9 +350,9 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v={ASSET_V}">
-<link rel="icon" href="assets/img/icon.svg?v=2026.11.18-3" type="image/svg+xml">
-<link rel="icon" href="assets/img/favicon-32.png?v=2026.11.18-3" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2026.11.18-3">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={ASSET_V}">
@@ -363,7 +363,7 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 {body}
 </main>
 {"" if bare else footer()}
-{"" if bare else f'<script src="assets/js/splash-v8.js?v={ASSET_V}" defer></script>'}
+{"" if bare else f'<script src="assets/js/splash.js?v={ASSET_V}" defer></script>'}
 {js}</body>
 </html>
 """
@@ -377,13 +377,13 @@ def copy_assets(out, img_names=None):
     import shutil
     src = HERE6.parent / "site6" / "assets"
     out = _pl.Path(out) / "assets"
-    for d in ("fonts", "img/splash-v8"):
+    for d in ("fonts", "img/splash"):
         shutil.copytree(src / d, out / d, dirs_exist_ok=True)
     (out / "css").mkdir(parents=True, exist_ok=True)
     shutil.copy(HERE6 / "site7.css", out / "css" / "site.css")
     (out / "js").mkdir(parents=True, exist_ok=True)
     shutil.copy(HERE6 / "site7.js", out / "js" / "site.js")
-    shutil.copy(src / "js" / "splash-v8.js", out / "js" / "splash-v8.js")
+    shutil.copy(src / "js" / "splash.js", out / "js" / "splash.js")
     (out / "img").mkdir(parents=True, exist_ok=True)
     for n in ["logo-white.png", "logo-dark.png", "icon.svg", "favicon-32.png", "apple-touch-icon.png",
               "mascot-stand.svg", "mascot-wave.svg", "mascot-celebrate.svg"] + list(img_names or []):
