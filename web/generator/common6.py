@@ -7,6 +7,7 @@ and the page frame. Every page is written in English and Malay; the visitor swit
     page(out_dir, "index.html", ...)
 """
 import json as _json
+import re as _re
 import pathlib as _pl
 
 HERE6 = _pl.Path(__file__).resolve().parent if "__file__" in globals() else _pl.Path(".")
@@ -28,7 +29,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.18-1"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.19-1"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -367,6 +368,8 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 {js}</body>
 </html>
 """
+    # Pictures get ?v= too, so a browser that kept an old logo for up to 7 days loads the new one.
+    html = _re.sub(r'(assets/img/[A-Za-z0-9_./-]+\.(?:webp|png|svg|jpg))(?![A-Za-z0-9_?])', r'\1?v=' + ASSET_V, html)
     p = _pl.Path(out) / name
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(html, encoding="utf-8")
