@@ -30,7 +30,7 @@
 | **An installer that works offline** | Every application and the multimedia codecs are on the installation medium. Go online first to get the newest packages, or install without a connection. |
 | **Software** | Thousands of applications and games from Flathub and the AUR, and the updates of the whole system in one place. |
 | **Drivers** | Finds the drivers for graphics, network, sound, printers, and game controllers, including the NVIDIA driver, and installs them in one click. |
-| **Made for games** | Steam and Proton run Windows games out of the box. Gaming mode turns on by itself when a game starts, and the XanMod kernel keeps the system responsive, with the LTS kernel as a fallback. |
+| **Made for games** | Steam and Proton run Windows games out of the box. Gaming mode turns on by itself when a game starts, and the Choutes Project kernel keeps the system responsive, with the LTS kernel as a fallback. |
 | **Updates you can trust** | Every package of Choutes Project is signed. On Btrfs, a snapshot is saved before and after every system update, and every new KDE Plasma version is tested before it reaches your computer. |
 | **Reset System** | Puts the computer back to a fresh, up-to-date Choutes Project, as it was right after the installation. |
 | **Welcome and Cleaner** | Welcome walks you through drivers, updates, and apps after the first login; Cleaner removes old packages, caches, and logs once a week by itself. |

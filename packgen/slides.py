@@ -96,7 +96,7 @@ SCENES = {
 
 "performance": """
 <div class=win style="width:820px;padding:30px">
- <div class=row style="justify-content:space-between"><div style="font-size:22px;font-weight:700">System</div><span class=chip>XanMod kernel</span></div>
+ <div class=row style="justify-content:space-between"><div style="font-size:22px;font-weight:700">System</div><span class=chip>Choutes Project kernel</span></div>
  <svg viewBox="0 0 760 260" style="width:100%;margin-top:22px">
   <defs><linearGradient id=g x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#9660F8" stop-opacity=".55"/><stop offset=1 stop-color="#9660F8" stop-opacity="0"/></linearGradient></defs>
   <g stroke="#2A2440">""" + "".join(f'<line x1=0 x2=760 y1={y} y2={y}/>' for y in (40, 100, 160, 220)) + """</g>

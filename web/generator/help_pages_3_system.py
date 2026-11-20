@@ -95,12 +95,12 @@ page("performance", "system", "Performance and tuning", "Prestasi dan penalaan",
      "performance tuning zram swap swappiness sysctl vm.max_map_count dirty bytes nmi watchdog split lock io scheduler nvme bfq mq-deadline btrfs compression zstd noatime trim ntsync gamemode baloo boot quiet splash")
 
 page("kernels-and-boot", "system", "Kernels and the boot menu", "Kernel dan menu but",
-     "The XanMod and LTS kernels, the boot menu, and how to start the computer when something is wrong.",
-     "Kernel XanMod dan LTS, menu but, dan cara memulakan komputer apabila ada masalah.",
+     "The Choutes Project kernels, the boot menu, and how to start the computer when something is wrong.",
+     "Kernel Choutes Project, menu but, dan cara memulakan komputer apabila ada masalah.",
      H2("kernels", "Two kernels", "Dua kernel")
      + TABLE([("Kernel", "Kernel"), ("Use", "Kegunaan")], [
-         [("XanMod (<code>linux-xanmod-linux-bin-x64v2</code>)", "XanMod (<code>linux-xanmod-linux-bin-x64v2</code>)"), ("The default. A current kernel tuned for desktop and games, built for x86-64-v2 processors.", "Lalai. Kernel semasa yang ditala untuk desktop dan permainan, dibina untuk pemproses x86-64-v2.")],
-         [("Linux LTS (<code>linux-lts</code>)", "Linux LTS (<code>linux-lts</code>)"), ("The long-term support kernel of Arch Linux: the fallback when the XanMod kernel does not start, and the default on processors without x86-64-v2.", "Kernel sokongan jangka panjang Arch Linux: sandaran apabila kernel XanMod tidak bermula, dan lalai pada pemproses tanpa x86-64-v2.")],
+         [("Choutes Project (<code>linux-choutesproject</code>)", "Choutes Project (<code>linux-choutesproject</code>)"), ("On processors with x86-64-v3 (Intel Core 4th generation, AMD Ryzen, and newer): a current kernel tuned for the desktop and games.", "Pada pemproses dengan x86-64-v3 (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu): kernel semasa yang ditala untuk desktop dan permainan.")],
+         [("Choutes Project LTS (<code>linux-choutesproject-lts</code>)", "Choutes Project LTS (<code>linux-choutesproject-lts</code>)"), ("The long-term support kernel: on all other processors, and a safe choice in Kernel Manager. Each computer has the one that suits its processor; Kernel Manager switches between them.", "Kernel sokongan jangka panjang: pada semua pemproses lain, dan pilihan selamat dalam Kernel Manager. Setiap komputer mendapat kernel yang sesuai dengan pemprosesnya; Kernel Manager menukar antara keduanya.")],
      ])
      + P("Both are updated in Software. See which one is running with <code>uname -r</code>.",
          "Kedua-duanya dikemas kini oleh Software. Lihat yang sedang berjalan dengan <code>uname -r</code>.")

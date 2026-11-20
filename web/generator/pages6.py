@@ -86,7 +86,7 @@ home = f"""<section class="hero">
 </section>
 <div class="trust"><div class="wrap trust-row">
   <span>{svg(I["box"])}{t("Built on Arch Linux", "Dibina di atas Arch Linux")}</span>
-  <span>{svg(I["chip"])}{t("XanMod kernel", "Kernel XanMod")}</span>
+  <span>{svg(I["chip"])}{t("Choutes Project kernel", "Kernel Choutes Project")}</span>
   <span>{svg(I["window"])}KDE Plasma</span>
   <span>{svg(I["lock"])}{t("Signed packages", "Pakej bertandatangan")}</span>
   <span>{svg(I["heart"])}{t("No ads, no tracking", "Tiada iklan, tiada penjejakan")}</span>
@@ -120,8 +120,8 @@ home = f"""<section class="hero">
           <small>{t("Before", "Sebelum")}</small><small>{t("Update", "Kemas kini")}</small><small>{t("After", "Selepas")}</small></div>
       </div>
       <div class="bento-tile stat reveal">
-        <strong>XanMod</strong>
-        {b("p", "A kernel tuned for desktops and games, with the LTS kernel as a fallback.", "Kernel yang ditala untuk desktop dan permainan, dengan kernel LTS sebagai sandaran.")}
+        <strong>Own</strong>
+        {b("p", "Its own kernel, tuned for desktops and games, with an LTS kernel for older processors.", "Kernelnya sendiri, ditala untuk desktop dan permainan, dengan kernel LTS untuk pemproses yang lebih lama.")}
       </div>
     </div>
   </div>
@@ -134,8 +134,8 @@ home = f"""<section class="hero">
       <div class="split-text reveal">
         {b("span", "Gaming", "Permainan", 'class="eyebrow"')}
         {b("h2", "Your library, ready to launch", "Koleksi anda, sedia dimainkan")}
-        {b("p", "Steam and Proton run thousands of Windows games out of the box. When a game starts, GameMode gives it the speed of the whole computer, and the XanMod kernel keeps the system quick to respond.",
-               "Steam dan Proton menjalankan ribuan permainan Windows terus. Apabila permainan bermula, GameMode memberikan kelajuan penuh komputer kepadanya, dan kernel XanMod memastikan sistem cepat bertindak balas.")}
+        {b("p", "Steam and Proton run thousands of Windows games out of the box. When a game starts, GameMode gives it the speed of the whole computer, and the Choutes Project kernel keeps the system quick to respond.",
+               "Steam dan Proton menjalankan ribuan permainan Windows terus. Apabila permainan bermula, GameMode memberikan kelajuan penuh komputer kepadanya, dan kernel Choutes Project memastikan sistem cepat bertindak balas.")}
         {tick_list([
             ("Steam, Proton, and Wine, with ProtonPlus for newer Proton versions", "Steam, Proton dan Wine, dengan ProtonPlus untuk versi Proton yang lebih baharu"),
             ("GameMode, MangoHud, and Gamescope", "GameMode, MangoHud dan Gamescope"),
@@ -151,8 +151,8 @@ home = f"""<section class="hero">
              "Tangkapan skrin: Zenless Zone Zero &copy; COGNOSPHERE (HoYoverse); Roblox &copy; Roblox Corporation. Choutes Project tidak bergabung dengan, disokong oleh atau ditaja oleh pemilik permainan ini.", 'class="shot-credit"')}
     </div>
     <div class="facts reveal">
-      <div class="fact"><strong>XanMod</strong>{t("kernel by default", "kernel lalai")}</div>
-      <div class="fact"><strong>LTS</strong>{t("kernel as a fallback", "kernel sandaran")}</div>
+      <div class="fact"><strong>Own</strong>{t("kernel, built for it", "kernel, dibina khas")}</div>
+      <div class="fact"><strong>LTS</strong>{t("kernel for older processors", "kernel untuk pemproses lama")}</div>
       <div class="fact"><strong>Btrfs</strong>{t("with snapshots", "dengan snapshot")}</div>
       <div class="fact"><strong>{t("Free", "Percuma")}</strong>{t("to download and use", "untuk dimuat turun dan digunakan")}</div>
     </div>
@@ -372,7 +372,7 @@ features = page_head(("Features", "Ciri"), ("Everything in Choutes Project", "Se
       {card("eye", "MangoHud and Gamescope", "MangoHud dan Gamescope", "Frame rate and temperatures on screen, and a compositor made for games.", "Kadar bingkai dan suhu di skrin, serta compositor khas untuk permainan.")}
       {card("window", "Windows programs", "Program Windows", "Open .exe files with a double-click through Wine.", "Buka fail .exe dengan dua klik melalui Wine.")}
       {card("box", "Launchers", "Pelancar", "Faugus Launcher, Prism Launcher for Minecraft, and Sober for Roblox.", "Faugus Launcher, Prism Launcher untuk Minecraft dan Sober untuk Roblox.")}
-      {card("chip", "XanMod kernel", "Kernel XanMod", "Tuned for a quick desktop and games, with the Linux LTS kernel as a fallback.", "Ditala untuk desktop dan permainan yang pantas, dengan kernel Linux LTS sebagai sandaran.")}
+      {card("chip", "Choutes Project kernel", "Kernel Choutes Project", "Its own kernel for a quick desktop and games, with an LTS kernel for older processors.", "Kernelnya sendiri untuk desktop dan permainan yang pantas, dengan kernel LTS untuk pemproses yang lebih lama.")}
     </div>
   </div>
 </section>
@@ -524,8 +524,8 @@ download = f"""<section class="page-head">
         </tbody>
       </table>
     </div>
-    {b("p", "Processors without x86-64-v2 (before about 2009) start with the Linux LTS kernel instead of XanMod. NVIDIA graphics start with the open-source Nouveau driver; after the installation, Drivers installs the NVIDIA driver for GeForce 900 series and newer, with an internet connection.",
-           "Pemproses tanpa x86-64-v2 (sebelum kira-kira 2009) bermula dengan kernel Linux LTS dan bukan XanMod. Grafik NVIDIA bermula dengan pemacu sumber terbuka Nouveau; selepas pemasangan, Drivers memasang pemacu NVIDIA untuk GeForce siri 900 dan lebih baharu, dengan sambungan internet.", 'class="muted" style="margin-top:16px"')}
+    {b("p", "Processors with x86-64-v3 (Intel Core 4th generation, AMD Ryzen, and newer) run the Choutes Project kernel; older processors run the Choutes Project LTS kernel. NVIDIA graphics start with the open-source Nouveau driver; after the installation, Drivers installs the NVIDIA driver for GeForce 900 series and newer, with an internet connection.",
+           "Pemproses dengan x86-64-v3 (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu) menjalankan kernel Choutes Project; pemproses yang lebih lama menjalankan kernel Choutes Project LTS. Grafik NVIDIA bermula dengan pemacu sumber terbuka Nouveau; selepas pemasangan, Drivers memasang pemacu NVIDIA untuk GeForce siri 900 dan lebih baharu, dengan sambungan internet.", 'class="muted" style="margin-top:16px"')}
   </div>
 </section>
 
@@ -598,8 +598,8 @@ BUG_GROUPS = [
     "Pemulihan boot", "Jika pemuat boot atau kernel baharu gagal, pemulihan mesti boleh dilakukan. Kami menguji pemulihan pemuat boot, mengekalkan kernel sokongan jangka panjang sebagai sandaran semasa permulaan, dan menambah entri rescue serta panduan yang telah diuji."),
    ("Installer boot menu", "The boot menu of the installer ISO is being cleaned up so it is clear and offers only the right options.",
     "Menu boot pemasang", "Menu boot pada ISO pemasang sedang dikemas supaya jelas dan hanya menawarkan pilihan yang betul."),
-   ("Installer kernel", "The installer with the XanMod kernel has several problems. XanMod is removed completely, and the installer will use the long-term support (LTS) kernel by default.",
-    "Kernel pemasang", "Pemasang dengan kernel XanMod mempunyai beberapa masalah. XanMod dibuang sepenuhnya, dan pemasang akan menggunakan kernel sokongan jangka panjang (LTS) secara lalai."),
+   ("Installer kernel", "The installer with the Choutes Project kernel has several problems. XanMod is removed completely, and the installer will use the long-term support (LTS) kernel by default.",
+    "Kernel pemasang", "Pemasang dengan kernel Choutes Project mempunyai beberapa masalah. XanMod dibuang sepenuhnya, dan pemasang akan menggunakan kernel sokongan jangka panjang (LTS) secara lalai."),
    ("Terminal inside the installer", "The terminal in the installer is not limited. It will only be for network commands such as ping. Commands that could break the installer and any installation of software will be blocked, and other apps cannot be opened from it.",
     "Terminal dalam pemasang", "Terminal dalam pemasang tidak dihadkan. Ia hanya akan untuk perintah rangkaian seperti ping. Perintah yang boleh merosakkan pemasang dan sebarang pemasangan perisian akan disekat, dan app lain tidak boleh dibuka daripadanya."),
    ("Filesystem and manual installation", "The installer uses Btrfs only (the technical exceptions are the small boot partitions). Manual installation, for example with a second partition for your data, is supported and will be explained in the Help Center.",
@@ -914,7 +914,7 @@ about = page_head(("About", "Perihal"), ("Why Choutes Project exists", "Mengapa 
       {card("terminal", "The Linux kernel", "Kernel Linux", "Created by Linus Torvalds in 1991 and developed by thousands of contributors.", "Dicipta oleh Linus Torvalds pada 1991 dan dibangunkan oleh ribuan penyumbang.")}
       {card("box", "Arch Linux", "Arch Linux", "The base of Choutes Project: its packages, pacman, and the AUR community.", "Asas Choutes Project: pakejnya, pacman dan komuniti AUR.")}
       {card("window", "KDE", "KDE", "The KDE Plasma desktop and the KDE applications.", "Desktop KDE Plasma dan aplikasi KDE.")}
-      {card("chip", "XanMod", "XanMod", "The kernel that Choutes Project uses by default.", "Kernel yang digunakan Choutes Project secara lalai.")}
+      {card("chip", "Own kernel", "Kernel sendiri", "linux-choutesproject on x86-64-v3 processors, linux-choutesproject-lts on older ones.", "linux-choutesproject pada pemproses x86-64-v3, linux-choutesproject-lts pada yang lebih lama.")}
       {card("gamepad", "Valve, Wine, and Proton", "Valve, Wine dan Proton", "The work that lets Windows games run on Linux.", "Kerja yang membolehkan permainan Windows berjalan di Linux.")}
       {card("bag", "Flathub and Calamares", "Flathub dan Calamares", "The app store behind Software, and the installer framework.", "Kedai aplikasi di sebalik Software, dan rangka kerja pemasang.")}
     </div>

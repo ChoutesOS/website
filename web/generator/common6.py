@@ -150,8 +150,8 @@ LANG_SWITCH = """<div class="lang" role="group" aria-label="Language / Bahasa">
 
 def logo_imgs(lazy=False):
     lz = ' loading="lazy"' if lazy else ""
-    return (f'<img class="logo-dark" src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project"{lz}>'
-            f'<img class="logo-light" src="assets/img/logo-dark.png" width="149" height="44" alt="Choutes Project"{lz}>')
+    return (f'<img class="logo-dark" src="assets/img/logo-white.png?v=2026.11.21-2" width="149" height="44" alt="Choutes Project"{lz}>'
+            f'<img class="logo-light" src="assets/img/logo-dark.png?v=2026.11.21-2" width="149" height="44" alt="Choutes Project"{lz}>')
 
 
 def header(current):
@@ -346,17 +346,17 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 <meta property="og:title" content="{full_en}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v={ASSET_V}">
+<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.21-2?v={ASSET_V}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v={ASSET_V}">
+<meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.21-2?v={ASSET_V}">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v={ASSET_V}">
+<link rel="stylesheet" href="assets/css/site.css?v=2026.11.21-1">
 {extra_head}{HEAD_SCRIPT}{"" if bare else SPLASH_HEAD}</head>
 <body{bc}>
 {"" if bare else SPLASH_BODY + header(current or name)}
@@ -388,6 +388,6 @@ def copy_assets(out, img_names=None):
     shutil.copy(HERE6 / "site7.js", out / "js" / "site.js")
     shutil.copy(src / "js" / "splash.js", out / "js" / "splash.js")
     (out / "img").mkdir(parents=True, exist_ok=True)
-    for n in ["logo-white.png", "logo-dark.png", "icon.svg", "favicon-32.png", "apple-touch-icon.png",
+    for n in ["logo-white.png?v=2026.11.21-2", "logo-dark.png?v=2026.11.21-2", "icon.svg", "favicon-32.png", "apple-touch-icon.png",
               "mascot-stand.svg", "mascot-wave.svg", "mascot-celebrate.svg"] + list(img_names or []):
         shutil.copy(src / "img" / n, out / "img" / n)
