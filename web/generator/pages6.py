@@ -57,7 +57,7 @@ DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["downloa
 home = f"""<section class="hero">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="pill" href="whats-new.html">{t("Notice: 59 bugs identified, update coming", "Notis: 59 pepijat dikenal pasti, kemas kini akan datang")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
+    <a class="pill" href="whats-new.html">{t("Notice: 61 bugs identified, update coming", "Notis: 61 pepijat dikenal pasti, kemas kini akan datang")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
     <div class="logo3d" aria-hidden="true">
       <div class="glow"></div>
       <div class="l3">
@@ -569,10 +569,10 @@ page(OUT, "download.html", "Download", "Muat turun",
 
 
 # ================================================================================================
-# What's new: the notice, the 59 known bugs, and the next update
+# What's new: the notice, the 61 known bugs, and the next update
 # ================================================================================================
 # Each group: (heading EN, heading MS, intro EN, intro MS, how the fix arrives EN, MS, [items])
-# Each item: (title EN, text EN, title MS, text MS). Numbers run 1 to 59 across the whole page.
+# Each item: (title EN, text EN, title MS, text MS). Numbers run 1 to 61 across the whole page.
 BUG_GROUPS = [
  ("Installation and start-up", "Pemasangan dan permulaan sistem",
   "These affect the first minutes with the system. The installer items change only with a new ISO; the start-up items on an installed system arrive through Software.",
@@ -635,6 +635,15 @@ BUG_GROUPS = [
     "Amaran app tidak dipercayai", "Amaran untuk app yang tidak dipercayai akan ditunjukkan paling banyak tiga kali, dan ia meminta anda membaca maklumat tentang app dan penerbitnya di laman web rasmi."),
    ("Restart now or later", "After an update that needs a restart, you will be able to choose Restart now or Restart later.",
     "Restart sekarang atau kemudian", "Selepas kemas kini yang memerlukan restart, anda akan boleh memilih Restart now atau Restart later."),
+   ("Helium: start page", "The start page of Helium (a big clock, a search box that says Search with Google, a grid of shortcuts and a purple background) does not look good, and it follows Google even when you chose another search engine. It will be removed. The page you get from a new tab or the Home button will be the home page of the search engine you chose: with Google it is simply google.com. If you change the search engine, the page follows by itself. You can still change the page in the Helium settings, and Choutes Project adds no tracking for this.",
+    "Helium: halaman permulaan", "Halaman permulaan Helium (jam besar, kotak carian yang tertulis Search with Google, grid pintasan dan latar ungu) tidak kelihatan cantik, dan ia mengikut Google walaupun anda memilih enjin carian lain. Ia akan dibuang. Halaman yang anda dapat daripada tab baharu atau butang Home ialah laman utama enjin carian yang anda pilih: dengan Google ia hanyalah google.com. Jika anda menukar enjin carian, halaman itu mengikutnya dengan sendirinya. Anda masih boleh menukar halaman itu dalam tetapan Helium, dan Choutes Project tidak menambah sebarang penjejakan untuk ini."),
+  ]),
+ ("Desktop and keyboard shortcuts", "Desktop dan shortcut papan kekunci",
+  "These are the keyboard shortcuts of the desktop. They are fixed through an update in Software.",
+  "Ini ialah shortcut papan kekunci desktop. Ia dibaiki melalui kemas kini dalam Software.",
+  [
+   ("Keyboard shortcuts people from Windows expect", "Ctrl+Shift+Esc does not open a task manager, and many other well-known shortcuts (Ctrl+Esc for the Start menu, Win+E, Win+R, Win+Tab, Win+Shift+S and more) do not do what people used to Windows expect. Ctrl+Shift+Esc will open the Task Manager, and the familiar shortcuts will work the same way wherever the desktop has a matching action. If a shortcut did something else before, that action moves to another shortcut and is not lost. Shortcuts you changed yourself are kept, and a page of shortcuts will let you go back to the original ones with one click.",
+    "Shortcut papan kekunci yang dijangka pengguna Windows", "Ctrl+Shift+Esc tidak membuka pengurus tugas, dan banyak shortcut terkenal yang lain (Ctrl+Esc untuk menu Start, Win+E, Win+R, Win+Tab, Win+Shift+S dan lain-lain) tidak melakukan apa yang dijangka oleh pengguna yang biasa dengan Windows. Ctrl+Shift+Esc akan membuka Task Manager, dan shortcut yang biasa akan berfungsi dengan cara yang sama di mana-mana desktop mempunyai tindakan yang sepadan. Jika sesuatu shortcut melakukan perkara lain sebelum ini, tindakan itu dipindahkan ke shortcut lain dan tidak hilang. Shortcut yang anda ubah sendiri dikekalkan, dan satu halaman shortcut akan membolehkan anda kembali kepada yang asal dengan satu klik."),
   ]),
  ("Driver Manager", "Driver Manager",
   "This app finds your hardware and its drivers. It is fixed through an update in Software.",
@@ -729,7 +738,7 @@ BUG_GROUPS = [
   ]),
 ]
 BUG_TOTAL = sum(len(g[4]) for g in BUG_GROUPS)
-assert BUG_TOTAL == 59, BUG_TOTAL
+assert BUG_TOTAL == 61, BUG_TOTAL
 
 bug_html = []
 _n = 1
@@ -1135,7 +1144,7 @@ page(OUT, "404.html", "Page not found", "Halaman tidak ditemui", "This page does
 # ---- files for search engines and Cloudflare ----
 pages = ["", "features.html", "download.html", "whats-new.html", "community.html", "about.html", "donate.html", "press.html", "terms.html", "privacy.html", "cookies.html"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                 + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{'2026-11-19' if p in ('', 'download.html', 'whats-new.html') else '2026-11-14'}</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
+                                 + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{'2026-11-20' if p in ('', 'download.html', 'whats-new.html') else '2026-11-14'}</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 # ---- _worker.js: the link check (/api/link) and the pages ----
 LINKS = [REL["download"]] + [x["url"] for x in REL["servers"]]
