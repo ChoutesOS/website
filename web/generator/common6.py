@@ -364,7 +364,7 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 {body}
 </main>
 {"" if bare else footer()}
-{"" if bare else f'<script src="assets/js/splash.js?v={ASSET_V}" defer></script>'}
+{"" if bare else f'<script src="assets/js/splash.js?v=2026.11.20-2" defer></script>'}
 {js}</body>
 </html>
 """
