@@ -95,15 +95,16 @@ page("performance", "system", "Performance and tuning", "Prestasi dan penalaan",
      "performance tuning zram swap swappiness sysctl vm.max_map_count dirty bytes nmi watchdog split lock io scheduler nvme bfq mq-deadline btrfs compression zstd noatime trim ntsync gamemode baloo boot quiet splash")
 
 page("kernels-and-boot", "system", "Kernels and the boot menu", "Kernel dan menu but",
-     "The XanMod and LTS kernels, the boot menu, and how to start the computer when something is wrong.",
-     "Kernel XanMod dan LTS, menu but, dan cara memulakan komputer apabila ada masalah.",
-     H2("kernels", "Two kernels", "Dua kernel")
+     "The Choutes Project kernels and the LTS kernel, the boot menu, and how to start the computer when something is wrong.",
+     "Kernel Choutes Project dan kernel LTS, menu but, dan cara memulakan komputer apabila ada masalah.",
+     H2("kernels", "The kernels", "Kernel")
      + TABLE([("Kernel", "Kernel"), ("Use", "Kegunaan")], [
-         [("XanMod (<code>linux-xanmod-linux-bin-x64v2</code>)", "XanMod (<code>linux-xanmod-linux-bin-x64v2</code>)"), ("The default. A current kernel tuned for desktop and games, built for x86-64-v2 processors.", "Lalai. Kernel semasa yang ditala untuk desktop dan permainan, dibina untuk pemproses x86-64-v2.")],
-         [("Linux LTS (<code>linux-lts</code>)", "Linux LTS (<code>linux-lts</code>)"), ("The long-term support kernel of Arch Linux: the fallback when the XanMod kernel does not start, and the default on processors without x86-64-v2.", "Kernel sokongan jangka panjang Arch Linux: sandaran apabila kernel XanMod tidak bermula, dan lalai pada pemproses tanpa x86-64-v2.")],
+         [("<code>linux-choutesproject</code>", "<code>linux-choutesproject</code>"), ("The newest stable series (currently 7.3), built from linux-tkg for x86-64-v3: Intel Haswell and newer, AMD Ryzen and newer.", "Siri stabil terbaharu (kini 7.3), dibina daripada linux-tkg untuk x86-64-v3: Intel Haswell dan lebih baharu, AMD Ryzen dan lebih baharu.")],
+         [("<code>linux-choutesproject-lts</code>", "<code>linux-choutesproject-lts</code>"), ("The long-term series (currently 6.18), built from linux-tkg for every 64-bit x86 processor, including older ones without AVX2.", "Siri jangka panjang (kini 6.18), dibina daripada linux-tkg untuk setiap pemproses x86 64-bit, termasuk yang lebih lama tanpa AVX2.")],
+         [("Linux LTS (<code>linux-lts</code>)", "Linux LTS (<code>linux-lts</code>)"), ("The long-term support kernel of Arch Linux. It stays installed as a fallback in the boot menu.", "Kernel sokongan jangka panjang Arch Linux. Ia kekal dipasang sebagai sandaran dalam menu but.")],
      ])
-     + P("Both are updated in Software. See which one is running with <code>uname -r</code>.",
-         "Kedua-duanya dikemas kini oleh Software. Lihat yang sedang berjalan dengan <code>uname -r</code>.")
+     + P("Choutes Project picks the kernel that matches the processor. The kernels are updated in Software. See which one is running with <code>uname -r</code>. Every setting is public in the <a href=\"https://github.com/Choutes-Project/linux-choutesproject\" target=\"_blank\" rel=\"noopener\">linux-choutesproject</a> repository.",
+         "Choutes Project memilih kernel yang sepadan dengan pemproses. Kernel dikemas kini oleh Software. Lihat yang sedang berjalan dengan <code>uname -r</code>. Setiap tetapan terbuka di repositori <a href=\"https://github.com/Choutes-Project/linux-choutesproject\" target=\"_blank\" rel=\"noopener\">linux-choutesproject</a>.")
      + H2("menu", "Open the boot menu", "Buka menu but")
      + P("On a computer with only Choutes Project, the GRUB boot menu is hidden and waits one second. To show it, hold " + KBD("Shift") + " or press " + KBD("Esc") + " repeatedly right after the firmware logo disappears. With another system such as Windows, the menu is always shown for 5 seconds.",
          "Pada komputer dengan Choutes Project sahaja, menu but GRUB disembunyikan dan menunggu satu saat. Untuk menunjukkannya, tahan " + KBD("Shift") + " atau tekan " + KBD("Esc") + " berulang kali sejurus selepas logo perisian tegar hilang. Dengan sistem lain seperti Windows, menu sentiasa ditunjukkan selama 5 saat.")
@@ -123,7 +124,7 @@ page("kernels-and-boot", "system", "Kernels and the boot menu", "Kernel dan menu
      + H2("encrypted", "Encrypted disk", "Cakera tersulit")
      + P("With Encrypt system chosen in the installer, the passphrase is asked at every start, before Choutes Project starts. Type it and press Enter; unlocking takes a few seconds. If it is not accepted although it is right, the prompt may use the US English keyboard layout: type it as on a US keyboard.",
          "Jika Encrypt system dipilih dalam pemasang, frasa laluan diminta pada setiap permulaan, sebelum Choutes Project dimulakan. Taip dan tekan Enter; membuka kunci mengambil masa beberapa saat. Jika ia tidak diterima walaupun betul, ruang itu mungkin menggunakan susun atur papan kekunci Inggeris AS: taip seperti pada papan kekunci AS."),
-     "kernel xanmod lts linux-lts x86-64-v2 uname grub boot menu shift esc timeout recovery nomodeset quiet splash parameters cmdline grub-mkconfig encryption luks passphrase")
+     "kernel linux-choutesproject linux-tkg lts linux-lts x86-64-v3 uname grub boot menu shift esc timeout recovery nomodeset quiet splash parameters cmdline grub-mkconfig encryption luks passphrase")
 
 page("reset-system", "system", "Reset System", "Reset System",
      "Start over with a fresh, up-to-date Choutes Project, as if it was just installed.",

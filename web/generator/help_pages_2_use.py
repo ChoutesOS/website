@@ -135,7 +135,7 @@ page("updates", "use", "Updates", "Kemas kini",
      + H2("failed", "When an update fails", "Apabila kemas kini gagal")
      + P(f'Choose <strong>Copy Log</strong>, then <strong>Discord</strong>, and paste the log in the help channel of the {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")}. An update that fails before it starts changes nothing; for other cases, see {A("troubleshooting.html#update-failed", "Troubleshooting", "Penyelesaian masalah")}.',
          f'Pilih <strong>Copy Log</strong>, kemudian <strong>Discord</strong>, dan tampal log di saluran bantuan {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")}. Kemas kini yang gagal sebelum bermula tidak mengubah apa-apa; untuk kes lain, lihat {A("troubleshooting.html#update-failed", "Troubleshooting", "Penyelesaian masalah")}.'),
-     "update upgrade pacman syu syyu sy paru yay restart reboot version rolling release partial snapshot repository mirror github signature keyring flathub aur log history copy log failed kde plasma tested being tested wait hold priority kernel xanmod restart offline start screen shut down power button old kernel")
+     "update upgrade pacman syu syyu sy paru yay restart reboot version rolling release partial snapshot repository mirror github signature keyring flathub aur log history copy log failed kde plasma tested being tested wait hold priority kernel linux-choutesproject restart offline start screen shut down power button old kernel")
 
 page("terminal", "use", "Software in the terminal", "Perisian dalam terminal",
      "What you can do with pacman, paru, and flatpak in Konsole, and what is reserved for Software.",
@@ -258,7 +258,7 @@ page("gaming", "use", "Gaming", "Permainan",
          [("<code>gamescope -W 1920 -H 1080 -f -- %command%</code>", "<code>gamescope -W 1920 -H 1080 -f -- %command%</code>"), ("The game in its own compositor that fills the screen at 1920×1080; helps games with a wrong resolution or display mode", "Permainan dalam pengkompositnya sendiri yang memenuhi skrin pada 1920×1080; membantu permainan dengan resolusi atau mod paparan yang salah")],
      ])
      + H2("tuned", "Tuned for games", "Ditala untuk permainan")
-     + UL(("<strong>XanMod kernel</strong> built for x86-64-v2, tuned for a responsive desktop and games.", "<strong>Kernel XanMod</strong> yang dibina untuk x86-64-v2, ditala untuk desktop yang responsif dan permainan."),
+     + UL(("<strong>Choutes Project kernel</strong>, built from linux-tkg: the EEVDF scheduler, a 1000 Hz timer, full preemption, and Fsync for Wine and Proton.", "<strong>Kernel Choutes Project</strong>, dibina daripada linux-tkg: penjadual EEVDF, pemasa 1000 Hz, preemption penuh, dan Fsync untuk Wine dan Proton."),
           ("<strong>ntsync</strong>: Windows synchronisation in the kernel, which Wine and Proton use to make many Windows games run faster and smoother.", "<strong>ntsync</strong>: penyegerakan Windows dalam kernel, yang digunakan oleh Wine dan Proton untuk menjadikan banyak permainan Windows berjalan lebih laju dan lancar."),
           ("<strong>vm.max_map_count</strong> raised, so games that need many memory areas (for example many Proton games) do not crash.", "<strong>vm.max_map_count</strong> dinaikkan, supaya permainan yang memerlukan banyak kawasan memori (contohnya banyak permainan Proton) tidak ranap."),
           ("<strong>Split lock mitigation off</strong>: some Windows games are no longer slowed down on processors that detect split locks.", "<strong>Mitigasi split lock dimatikan</strong>: sesetengah permainan Windows tidak lagi diperlahankan pada pemproses yang mengesan split lock."),
@@ -270,7 +270,7 @@ page("gaming", "use", "Gaming", "Permainan",
           ("Controllers (Xbox, PlayStation, Switch) work in Steam through Steam Input.", "Pengawal (Xbox, PlayStation, Switch) berfungsi dalam Steam melalui Steam Input."))
      + NOTE("warn", "Some online games with kernel anti-cheat (for example Valorant, Fortnite, and several Call of Duty games) do not run on Linux at all, because their makers do not allow it. Check a game on areweanticheatyet.com before buying it.",
             "Sesetengah permainan dalam talian dengan anti-tipu kernel (contohnya Valorant, Fortnite dan beberapa permainan Call of Duty) langsung tidak berjalan di Linux, kerana pembuatnya tidak membenarkannya. Semak permainan di areweanticheatyet.com sebelum membelinya."),
-     "gaming games steam proton protondb wine winetricks faugus umu protonplus ge-proton prism minecraft sober roblox gamemode mangohud gamescope launch options fps ntsync xanmod anti-cheat controller nvidia laptop performance")
+     "gaming games steam proton protondb wine winetricks faugus umu protonplus ge-proton prism minecraft sober roblox gamemode mangohud gamescope launch options fps ntsync linux-choutesproject anti-cheat controller nvidia laptop performance")
 
 page("appearance", "use", "Appearance", "Rupa",
      "Choutes Dark and Light, your accent colour, and how the login, lock, and boot screens follow them.",
