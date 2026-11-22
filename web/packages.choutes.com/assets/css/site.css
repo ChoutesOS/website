@@ -264,7 +264,7 @@ pre code { background: none; padding: 0; }
 .logo3d .l3 .depth { filter: brightness(.55) saturate(1.2); }
 .logo3d .l3 .shine {
   mix-blend-mode: soft-light; pointer-events: none;
-  -webkit-mask: url("../img/logo-icon.webp") center / contain no-repeat; mask: url("../img/logo-icon.webp") center / contain no-repeat;
+  -webkit-mask: url("../img/logo-icon.webp?v=2026.11.19-1") center / contain no-repeat; mask: url("../img/logo-icon.webp?v=2026.11.19-1") center / contain no-repeat;
   background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .7), transparent 55%);
 }
 .logo3d .glow { position: absolute; inset: 8%; border-radius: 30%; background: #7C3AED; filter: blur(34px); opacity: .5; transform: translateY(14%); }
@@ -949,5 +949,9 @@ a.bento-tile:hover { transform: translateY(-3px); }
 .newhere strong { display: block; margin-bottom: 4px; }
 .newhere p { margin: 0; color: var(--muted); line-height: 1.55; font-size: .95rem; }
 
-/* The stick figure stands still on the pages; only the loading screen moves (2026.11.21). */
-.mascot, .wave-in, .help-mascot, .pk-mascot, .mascot-pair img { animation: none !important; }
+/* ---- the warning before the download ---- */
+.check-badge.warn { background: rgba(245, 158, 11, .15); color: #F59E0B; border-color: rgba(245, 158, 11, .45); }
+.check-box .warn-more { margin: -8px auto 20px; font-size: .9rem; }
+.check-box .warn-more a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.check-box p strong { color: var(--text); }
+.hero-note.dl-warn-note { color: var(--muted); }

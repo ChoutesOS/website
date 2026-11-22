@@ -615,3 +615,29 @@
     if (location.hash === "#servers") showServers(true);
   }
 })();
+
+/* ---- the warning shown when "Download" is pressed (progressive: without JavaScript the link goes straight on) ---- */
+(function () {
+  var dlg = document.getElementById("dl-warn");
+  var btn = document.querySelector("[data-dl-warn]");
+  if (!dlg || !btn) return;
+  var opener = null;
+  function open() {
+    opener = document.activeElement;
+    dlg.classList.add("show"); dlg.setAttribute("aria-hidden", "false");
+    setTimeout(function () { var g = dlg.querySelector("[data-warn-go]"); if (g) g.focus(); }, 80);
+  }
+  function close() {
+    dlg.classList.remove("show"); dlg.setAttribute("aria-hidden", "true");
+    if (opener && opener.focus) opener.focus();
+  }
+  btn.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); open();
+  });
+  Array.prototype.forEach.call(dlg.querySelectorAll("[data-warn-close]"), function (b) { b.addEventListener("click", close); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+  var go = dlg.querySelector("[data-warn-go]");
+  if (go) go.addEventListener("click", function () { setTimeout(close, 50); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && dlg.classList.contains("show")) close(); });
+})();

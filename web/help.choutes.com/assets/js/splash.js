@@ -1,7 +1,7 @@
 /* The loading screen of the Choutes Project websites: the boot splash of Choutes Project, drawn the
    same way as at a real start (same pictures, same tables, 50 frames a second), on frosted glass:
-   the original logo, and the dot of the "j" drops, becomes the stick figure, climbs the "j", becomes
-   the dot again, and sparkles. The screen leaves when the page
+   the dots of the "C" light up one after another and back, and the dot of the "j" drops, becomes the
+   stick figure, climbs the "j", becomes the dot again, and sparkles. The screen leaves when the page
    has loaded and the stick figure is done (sooner on a click, a tap, or a key).
    Shown when a visitor arrives from outside the site or loads a page again (see common6.py). */
 (function () {
@@ -13,7 +13,7 @@ var A = {"seqY":[198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canvas = box.querySelector("canvas"), ctx = canvas.getContext("2d");
   var base = "assets/img/splash/", img = {};
-  var names = ["icon", "text", "tittle"];
+  var names = ["icon", "text", "tittle", "dot-dim", "dot-lit", "dot-head"];
   for (var p = 0; p < 10; p++) names.push("pose-" + p);
   for (var h = 0; h < 4; h++) names.push("halo-" + h);
   for (var s = 0; s < 6; s++) names.push("star-" + s);
@@ -21,16 +21,24 @@ var A = {"seqY":[198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,
   names.forEach(function (n) {
     var im = new Image();
     im.onload = im.onerror = function () { waiting--; };
-    im.src = base + n + ".webp?v=2026.11.20-3";
+    im.src = base + n + ".webp?v=2026.11.19-1";
     img[n] = im;
   });
 
   // The boot splash at its largest size (pixels of that size; scaled to the window below).
-  var ICON = 448, TEXT_W = 470, TEXT_H = 211, TIT = 34, TIT_CX = 231.612, TIT_CY = 112.601, DOT_X = 300.702;
+  var ICON = 448, TEXT_W = 470, TEXT_H = 211, DOT = 16, TIT = 34, TIT_CX = 231.612, TIT_CY = 112.601;
   var PXU = 0.77024, POSE_AX = 23, POSE_AY = 16.405, POSE_W = 46, POSE_H = 80, STAR = 66, HALO = 58;
   var STAR_OX = [0, 32, -30, 24], STAR_OY = [0, -20, 18, 26];
-  var AF = 231, SP = 58, START = 10, SPEED = 1.35;
+  var DOTS = 27, CYCLE = 2 * (DOTS * 2 + 10), AF = 231, SP = 58, START = 10, SPEED = 1.35;
   var TOTAL = AF + SP;
+
+  function anim_pos(t) {
+    var c = t % CYCLE, up = DOTS * 2;
+    if (c < up) return Math.floor(c / 2) + 1;
+    if (c < up + 10) return DOTS;
+    if (c < up + 10 + DOTS * 2) return DOTS - Math.floor((c - up - 10) / 2);
+    return 1;
+  }
 
   var W = 0, H = 0, dpr = 1, scale = 1;
   function size() {
@@ -60,6 +68,11 @@ var A = {"seqY":[198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,
     ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * W / 2, dpr * (H / 2 - tall * scale / 2 + ICON * scale / 2));
     // the composition, with (0, 0) at the middle of the logo
     put(img.icon, -ICON / 2, -ICON / 2, ICON, ICON);
+    var pos = reduce ? DOTS : anim_pos(frame);
+    for (var j = 0; j < DOTS; j++) {
+      var d = j < pos - 1 ? img["dot-lit"] : (j === pos - 1 ? img["dot-head"] : img["dot-dim"]);
+      put(d, A.fx[j] * ICON - DOT / 2, A.fy[j] * ICON - DOT / 2, DOT, DOT);
+    }
     var tx = -TEXT_W / 2, ty = ICON / 2 + ICON * 0.14;
     put(img.text, tx, ty, TEXT_W, TEXT_H);
 
@@ -67,10 +80,10 @@ var A = {"seqY":[198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,
     if (k < 0 || k >= TOTAL) {
       put(img.tittle, tx + TIT_CX - TIT / 2, ty + TIT_CY - TIT / 2, TIT, TIT);
     } else if (k < AF) {
-      put(img["pose-" + A.seqPose[k]], tx + DOT_X * PXU - POSE_AX, ty + (A.seqY[k] - 52) * PXU - POSE_AY, POSE_W, POSE_H);
+      put(img["pose-" + A.seqPose[k]], tx + 300.702 * PXU - POSE_AX, ty + (A.seqY[k] - 52) * PXU - POSE_AY, POSE_W, POSE_H);
     } else {
       put(img.tittle, tx + TIT_CX - TIT / 2, ty + TIT_CY - TIT / 2, TIT, TIT);
-      var f = k - AF, dcx = tx + DOT_X * PXU, dcy = ty + (198.19 - 52) * PXU;
+      var f = k - AF, dcx = tx + 300.702 * PXU, dcy = ty + (198.19 - 52) * PXU;
       if (A.haloLv[f] >= 0) put(img["halo-" + A.haloLv[f]], dcx - HALO / 2, dcy - HALO / 2, HALO, HALO, A.haloOp[f]);
       for (var s2 = 0; s2 < 4; s2++) {
         var lv = A.starLv[s2 * SP + f];

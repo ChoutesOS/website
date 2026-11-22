@@ -150,8 +150,8 @@ LANG_SWITCH = """<div class="lang" role="group" aria-label="Language / Bahasa">
 
 def logo_imgs(lazy=False):
     lz = ' loading="lazy"' if lazy else ""
-    return (f'<img class="logo-dark" src="assets/img/logo-white.png?v=2026.11.21-2" width="149" height="44" alt="Choutes Project"{lz}>'
-            f'<img class="logo-light" src="assets/img/logo-dark.png?v=2026.11.21-2" width="149" height="44" alt="Choutes Project"{lz}>')
+    return (f'<img class="logo-dark" src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project"{lz}>'
+            f'<img class="logo-light" src="assets/img/logo-dark.png" width="149" height="44" alt="Choutes Project"{lz}>')
 
 
 def header(current):
@@ -299,17 +299,19 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 """
 
 
-NOTICE_EN = (f"A total of 61 bugs have been identified in version {VERSION}, and they are being fixed. The update is aimed for as early as Friday, 20 November 2026, or Saturday, 21 November 2026, or later. "
-             "The exact date is not confirmed and may change depending on testing. Existing users receive it directly through Software, and a fresh installation is not required. "
-             "For now, all downloads are on SourceForge. The planned move to an atomic system is cancelled.")
-NOTICE_MS = (f"Sebanyak 61 pepijat telah dikenal pasti dalam versi {VERSION}, dan ia sedang dibaiki. Kemas kini disasarkan seawal Jumaat, 20 November 2026, atau Sabtu, 21 November 2026, atau lebih lewat. "
-             "Tarikh tepat belum disahkan dan mungkin berubah bergantung pada ujian. Pengguna sedia ada menerimanya terus melalui Software, dan pemasangan baharu tidak diperlukan. "
-             "Buat masa ini, semua muat turun berada di SourceForge. Perpindahan ke sistem atomic yang dirancang telah dibatalkan.")
+UPDATE_VERSION = "2026.11.21"
+
+NOTICE_EN = (f"Version {UPDATE_VERSION} is available. If you use {VERSION}, open Software and update; a fresh installation is not required. All 61 identified bugs are fixed. "
+             f"The ISO of the new version is not available yet. For now you can still use the {VERSION} ISO, and we recommend the online installer. "
+             "If you use the offline installer, update afterwards in Software. The planned move to an atomic system is cancelled.")
+NOTICE_MS = (f"Versi {UPDATE_VERSION} sudah tersedia. Jika anda menggunakan {VERSION}, buka Software dan kemas kini; pemasangan baharu tidak diperlukan. Kesemua 61 pepijat yang dikenal pasti telah dibaiki. "
+             f"ISO versi baharu belum tersedia buat masa ini. Buat masa ini anda masih boleh menggunakan ISO {VERSION}, dan kami mengesyorkan pemasang dalam talian (online installer). "
+             "Jika anda menggunakan pemasang luar talian (offline installer), kemas kini selepas itu dalam Software. Perpindahan ke sistem atomic yang dirancang telah dibatalkan.")
 
 
 def _notice(more):
     link = (f' <a href="whats-new.html">{t("Read the details", "Baca butirannya")}</a>' if more else "")
-    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t("61 bugs identified, and the next update", "61 pepijat dikenal pasti, dan kemas kini seterusnya")}</strong>'
+    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t(f"Version {UPDATE_VERSION} is available", f"Versi {UPDATE_VERSION} sudah tersedia")}</strong>'
             f'<p>{t(NOTICE_EN, NOTICE_MS)}{link}</p></div></div>')
 
 
@@ -346,17 +348,17 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 <meta property="og:title" content="{full_en}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.21-2?v={ASSET_V}">
+<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v={ASSET_V}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v=2026.11.21-2?v={ASSET_V}">
+<meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v={ASSET_V}">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=2026.11.21-1">
+<link rel="stylesheet" href="assets/css/site.css?v={ASSET_V}">
 {extra_head}{HEAD_SCRIPT}{"" if bare else SPLASH_HEAD}</head>
 <body{bc}>
 {"" if bare else SPLASH_BODY + header(current or name)}
@@ -364,7 +366,7 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 {body}
 </main>
 {"" if bare else footer()}
-{"" if bare else f'<script src="assets/js/splash.js?v=2026.11.20-3" defer></script>'}
+{"" if bare else f'<script src="assets/js/splash.js?v={ASSET_V}" defer></script>'}
 {js}</body>
 </html>
 """
@@ -388,6 +390,6 @@ def copy_assets(out, img_names=None):
     shutil.copy(HERE6 / "site7.js", out / "js" / "site.js")
     shutil.copy(src / "js" / "splash.js", out / "js" / "splash.js")
     (out / "img").mkdir(parents=True, exist_ok=True)
-    for n in ["logo-white.png?v=2026.11.21-2", "logo-dark.png?v=2026.11.21-2", "icon.svg", "favicon-32.png", "apple-touch-icon.png",
+    for n in ["logo-white.png", "logo-dark.png", "icon.svg", "favicon-32.png", "apple-touch-icon.png",
               "mascot-stand.svg", "mascot-wave.svg", "mascot-celebrate.svg"] + list(img_names or []):
         shutil.copy(src / "img" / n, out / "img" / n)

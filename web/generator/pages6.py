@@ -57,7 +57,7 @@ DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["downloa
 home = f"""<section class="hero">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="pill" href="whats-new.html">{t("Notice: 61 bugs identified, update coming", "Notis: 61 pepijat dikenal pasti, kemas kini akan datang")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
+    <a class="pill" href="whats-new.html">{t(f"Update {UPDATE_VERSION} is available", f"Kemas kini {UPDATE_VERSION} sudah tersedia")}<b>{t("What's new", "Apa yang baharu")}{svg(I["chev"])}</b></a>
     <div class="logo3d" aria-hidden="true">
       <div class="glow"></div>
       <div class="l3">
@@ -75,7 +75,7 @@ home = f"""<section class="hero">
       {DL_BTN}
       <a class="btn btn-glass btn-big" href="features.html">{t("Explore the features", "Terokai ciri-cirinya")}{svg(I["arrow"])}</a>
     </div>
-    {b("p", f"Version {VERSION} &middot; Download from SourceForge &middot; 64-bit PCs", f"Versi {VERSION} &middot; Muat turun dari SourceForge &middot; PC 64-bit", 'class="hero-note"')}
+    {b("p", f"ISO {VERSION} &middot; Update to {UPDATE_VERSION} in Software &middot; 64-bit PCs", f"ISO {VERSION} &middot; Kemas kini ke {UPDATE_VERSION} dalam Software &middot; PC 64-bit", 'class="hero-note"')}
     <div class="hero-shot">
       <button class="win-dock" type="button" data-win-dock tabindex="-1"><img src="assets/img/icon.svg" width="28" height="28" alt=""><span><strong>Choutes Project</strong>{t("Click to restore", "Klik untuk pulihkan")}</span></button>
       <div class="window" data-win><div class="window-bar" ><span class="wt">Choutes Project</span><span class="wc"><button type="button" data-win-min aria-label="Minimise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button><button type="button" data-win-max aria-label="Maximise"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10.5L8 6l4.5 4.5"/></svg></button><button type="button" class="close" data-win-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></span></div>
@@ -86,7 +86,7 @@ home = f"""<section class="hero">
 </section>
 <div class="trust"><div class="wrap trust-row">
   <span>{svg(I["box"])}{t("Built on Arch Linux", "Dibina di atas Arch Linux")}</span>
-  <span>{svg(I["chip"])}{t("Choutes Project kernel", "Kernel Choutes Project")}</span>
+  <span>{svg(I["chip"])}{t("XanMod kernel", "Kernel XanMod")}</span>
   <span>{svg(I["window"])}KDE Plasma</span>
   <span>{svg(I["lock"])}{t("Signed packages", "Pakej bertandatangan")}</span>
   <span>{svg(I["heart"])}{t("No ads, no tracking", "Tiada iklan, tiada penjejakan")}</span>
@@ -120,8 +120,8 @@ home = f"""<section class="hero">
           <small>{t("Before", "Sebelum")}</small><small>{t("Update", "Kemas kini")}</small><small>{t("After", "Selepas")}</small></div>
       </div>
       <div class="bento-tile stat reveal">
-        <strong>Own</strong>
-        {b("p", "Its own kernel, tuned for desktops and games, with an LTS kernel for older processors.", "Kernelnya sendiri, ditala untuk desktop dan permainan, dengan kernel LTS untuk pemproses yang lebih lama.")}
+        <strong>XanMod</strong>
+        {b("p", "A kernel tuned for desktops and games, with the LTS kernel as a fallback.", "Kernel yang ditala untuk desktop dan permainan, dengan kernel LTS sebagai sandaran.")}
       </div>
     </div>
   </div>
@@ -134,8 +134,8 @@ home = f"""<section class="hero">
       <div class="split-text reveal">
         {b("span", "Gaming", "Permainan", 'class="eyebrow"')}
         {b("h2", "Your library, ready to launch", "Koleksi anda, sedia dimainkan")}
-        {b("p", "Steam and Proton run thousands of Windows games out of the box. When a game starts, GameMode gives it the speed of the whole computer, and the Choutes Project kernel keeps the system quick to respond.",
-               "Steam dan Proton menjalankan ribuan permainan Windows terus. Apabila permainan bermula, GameMode memberikan kelajuan penuh komputer kepadanya, dan kernel Choutes Project memastikan sistem cepat bertindak balas.")}
+        {b("p", "Steam and Proton run thousands of Windows games out of the box. When a game starts, GameMode gives it the speed of the whole computer, and the XanMod kernel keeps the system quick to respond.",
+               "Steam dan Proton menjalankan ribuan permainan Windows terus. Apabila permainan bermula, GameMode memberikan kelajuan penuh komputer kepadanya, dan kernel XanMod memastikan sistem cepat bertindak balas.")}
         {tick_list([
             ("Steam, Proton, and Wine, with ProtonPlus for newer Proton versions", "Steam, Proton dan Wine, dengan ProtonPlus untuk versi Proton yang lebih baharu"),
             ("GameMode, MangoHud, and Gamescope", "GameMode, MangoHud dan Gamescope"),
@@ -151,8 +151,8 @@ home = f"""<section class="hero">
              "Tangkapan skrin: Zenless Zone Zero &copy; COGNOSPHERE (HoYoverse); Roblox &copy; Roblox Corporation. Choutes Project tidak bergabung dengan, disokong oleh atau ditaja oleh pemilik permainan ini.", 'class="shot-credit"')}
     </div>
     <div class="facts reveal">
-      <div class="fact"><strong>Own</strong>{t("kernel, built for it", "kernel, dibina khas")}</div>
-      <div class="fact"><strong>LTS</strong>{t("kernel for older processors", "kernel untuk pemproses lama")}</div>
+      <div class="fact"><strong>XanMod</strong>{t("kernel by default", "kernel lalai")}</div>
+      <div class="fact"><strong>LTS</strong>{t("kernel as a fallback", "kernel sandaran")}</div>
       <div class="fact"><strong>Btrfs</strong>{t("with snapshots", "dengan snapshot")}</div>
       <div class="fact"><strong>{t("Free", "Percuma")}</strong>{t("to download and use", "untuk dimuat turun dan digunakan")}</div>
     </div>
@@ -372,7 +372,7 @@ features = page_head(("Features", "Ciri"), ("Everything in Choutes Project", "Se
       {card("eye", "MangoHud and Gamescope", "MangoHud dan Gamescope", "Frame rate and temperatures on screen, and a compositor made for games.", "Kadar bingkai dan suhu di skrin, serta compositor khas untuk permainan.")}
       {card("window", "Windows programs", "Program Windows", "Open .exe files with a double-click through Wine.", "Buka fail .exe dengan dua klik melalui Wine.")}
       {card("box", "Launchers", "Pelancar", "Faugus Launcher, Prism Launcher for Minecraft, and Sober for Roblox.", "Faugus Launcher, Prism Launcher untuk Minecraft dan Sober untuk Roblox.")}
-      {card("chip", "Choutes Project kernel", "Kernel Choutes Project", "Its own kernel for a quick desktop and games, with an LTS kernel for older processors.", "Kernelnya sendiri untuk desktop dan permainan yang pantas, dengan kernel LTS untuk pemproses yang lebih lama.")}
+      {card("chip", "XanMod kernel", "Kernel XanMod", "Tuned for a quick desktop and games, with the Linux LTS kernel as a fallback.", "Ditala untuk desktop dan permainan yang pantas, dengan kernel Linux LTS sebagai sandaran.")}
     </div>
   </div>
 </section>
@@ -485,7 +485,7 @@ download = f"""<section class="page-head">
             <a class="btn btn-glass btn-big" href="whats-new.html">{t("What's new", "Apa yang baharu")}</a>
           </div>
           {b("p", 'For now, all downloads are on SourceForge.', 'Buat masa ini, semua muat turun berada di SourceForge.', 'class="hero-note"')}
-          {b("p", 'This version still has known bugs, but it is usable. The fixes will reach everyone through updates.', 'Versi ini masih mempunyai pepijat yang diketahui, tetapi ia boleh digunakan. Pembaikan akan sampai kepada semua melalui kemas kini.', 'class="hero-note dl-warn-note"')}
+          {b("p", f'This is the {VERSION} ISO. After installing, update to {UPDATE_VERSION} in Software. We recommend the online installer.', f'Ini ISO {VERSION}. Selepas memasang, kemas kini ke {UPDATE_VERSION} dalam Software. Kami mengesyorkan pemasang dalam talian (online installer).', 'class="hero-note dl-warn-note"')}
           <p class="other-line"><a class="linklike" href="{REL['servers'][0]['url']}" target="_blank" rel="noopener">{t("All files on SourceForge", "Semua fail di SourceForge")}</a></p>
         </div>
       </div>
@@ -524,8 +524,8 @@ download = f"""<section class="page-head">
         </tbody>
       </table>
     </div>
-    {b("p", "Processors with x86-64-v3 (Intel Core 4th generation, AMD Ryzen, and newer) run the Choutes Project kernel; older processors run the Choutes Project LTS kernel. NVIDIA graphics start with the open-source Nouveau driver; after the installation, Drivers installs the NVIDIA driver for GeForce 900 series and newer, with an internet connection.",
-           "Pemproses dengan x86-64-v3 (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu) menjalankan kernel Choutes Project; pemproses yang lebih lama menjalankan kernel Choutes Project LTS. Grafik NVIDIA bermula dengan pemacu sumber terbuka Nouveau; selepas pemasangan, Drivers memasang pemacu NVIDIA untuk GeForce siri 900 dan lebih baharu, dengan sambungan internet.", 'class="muted" style="margin-top:16px"')}
+    {b("p", "Processors without x86-64-v2 (before about 2009) start with the Linux LTS kernel instead of XanMod. NVIDIA graphics start with the open-source Nouveau driver; after the installation, Drivers installs the NVIDIA driver for GeForce 900 series and newer, with an internet connection.",
+           "Pemproses tanpa x86-64-v2 (sebelum kira-kira 2009) bermula dengan kernel Linux LTS dan bukan XanMod. Grafik NVIDIA bermula dengan pemacu sumber terbuka Nouveau; selepas pemasangan, Drivers memasang pemacu NVIDIA untuk GeForce siri 900 dan lebih baharu, dengan sambungan internet.", 'class="muted" style="margin-top:16px"')}
   </div>
 </section>
 
@@ -555,8 +555,8 @@ download = f"""<section class="page-head">
     <button class="icon-btn check-x" type="button" data-warn-close aria-label="Close">{ICON_CLOSE}</button>
     <div class="check-badge warn">{svg(I["info"])}</div>
     {b("h2", "Before you download", "Sebelum anda memuat turun", 'id="dl-warn-title"')}
-    {b("p", "<strong>This version still has some bugs.</strong> Choutes Project " + VERSION + " is usable, but known bugs are still being fixed. The fixes will reach everyone through updates in Software, so you do not need to wait before you start. The update is aimed for as early as 20 or 21 November 2026 (the date is not confirmed). A few fixes, such as Wi-Fi during installation, will arrive with the new ISO, which will be announced when it is ready.", "<strong>Versi ini masih mempunyai beberapa pepijat.</strong> Choutes Project " + VERSION + " boleh digunakan, tetapi pepijat yang diketahui masih dibaiki. Pembaikan akan sampai kepada semua melalui kemas kini dalam Software, jadi anda tidak perlu menunggu sebelum bermula. Kemas kini disasarkan seawal 20 atau 21 November 2026 (tarikh belum disahkan). Beberapa pembaikan, seperti Wi-Fi semasa pemasangan, akan datang bersama ISO baharu yang akan diumumkan apabila ia sedia.")}
-    <p class="warn-more"><a href="whats-new.html">{t("See the known issues", "Lihat isu yang diketahui")}</a></p>
+    {b("p", "<strong>This ISO is version " + VERSION + ".</strong> Version " + UPDATE_VERSION + " is already available as an update, and all 61 identified bugs are fixed in it. The ISO of the new version is not available yet, so you can still use this one. We recommend the online installer. If you use the offline installer, update afterwards in Software.", "<strong>ISO ini ialah versi " + VERSION + ".</strong> Versi " + UPDATE_VERSION + " sudah tersedia sebagai kemas kini, dan kesemua 61 pepijat yang dikenal pasti telah dibaiki di dalamnya. ISO versi baharu belum tersedia, jadi anda masih boleh menggunakan yang ini. Kami mengesyorkan pemasang dalam talian (online installer). Jika anda menggunakan pemasang luar talian (offline installer), kemas kini selepas itu dalam Software.")}
+    <p class="warn-more"><a href="whats-new.html">{t("See what is new", "Lihat apa yang baharu")}</a></p>
     <div class="btn-row" style="justify-content:center">
       <a class="btn btn-light" href="{REL['download']}" target="_blank" rel="noopener" data-warn-go>{svg(I["download"])}{t("Continue to download", "Teruskan muat turun")}</a>
       <button class="btn btn-glass" type="button" data-warn-close>{t("Cancel", "Batal")}</button>
@@ -598,8 +598,8 @@ BUG_GROUPS = [
     "Pemulihan boot", "Jika pemuat boot atau kernel baharu gagal, pemulihan mesti boleh dilakukan. Kami menguji pemulihan pemuat boot, mengekalkan kernel sokongan jangka panjang sebagai sandaran semasa permulaan, dan menambah entri rescue serta panduan yang telah diuji."),
    ("Installer boot menu", "The boot menu of the installer ISO is being cleaned up so it is clear and offers only the right options.",
     "Menu boot pemasang", "Menu boot pada ISO pemasang sedang dikemas supaya jelas dan hanya menawarkan pilihan yang betul."),
-   ("Installer kernel", "The installer with the Choutes Project kernel has several problems. XanMod is removed completely, and the installer will use the long-term support (LTS) kernel by default.",
-    "Kernel pemasang", "Pemasang dengan kernel Choutes Project mempunyai beberapa masalah. XanMod dibuang sepenuhnya, dan pemasang akan menggunakan kernel sokongan jangka panjang (LTS) secara lalai."),
+   ("Installer kernel", "The installer with the XanMod kernel has several problems. XanMod is removed completely, and the installer will use the long-term support (LTS) kernel by default.",
+    "Kernel pemasang", "Pemasang dengan kernel XanMod mempunyai beberapa masalah. XanMod dibuang sepenuhnya, dan pemasang akan menggunakan kernel sokongan jangka panjang (LTS) secara lalai."),
    ("Terminal inside the installer", "The terminal in the installer is not limited. It will only be for network commands such as ping. Commands that could break the installer and any installation of software will be blocked, and other apps cannot be opened from it.",
     "Terminal dalam pemasang", "Terminal dalam pemasang tidak dihadkan. Ia hanya akan untuk perintah rangkaian seperti ping. Perintah yang boleh merosakkan pemasang dan sebarang pemasangan perisian akan disekat, dan app lain tidak boleh dibuka daripadanya."),
    ("Filesystem and manual installation", "The installer uses Btrfs only (the technical exceptions are the small boot partitions). Manual installation, for example with a second partition for your data, is supported and will be explained in the Help Center.",
@@ -758,43 +758,41 @@ whats_new = f"""<section class="page-head">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     {b("span", "What's new", "Apa yang baharu", 'class="eyebrow"')}
-    {b("h1", f"{BUG_TOTAL} bugs identified, and the next update", f"{BUG_TOTAL} pepijat dikenal pasti, dan kemas kini seterusnya")}
-    {b("p", "Version " + VERSION + " still has bugs. They are being fixed, and an update is coming.", "Versi " + VERSION + " masih mempunyai pepijat. Ia sedang dibaiki, dan kemas kini akan datang.", 'class="lead"')}
+    {b("h1", f"Version {UPDATE_VERSION} is available", f"Versi {UPDATE_VERSION} sudah tersedia")}
+    {b("p", f"Update in Software. All {BUG_TOTAL} identified bugs are fixed.", f"Kemas kini dalam Software. Kesemua {BUG_TOTAL} pepijat yang dikenal pasti telah dibaiki.", 'class="lead"')}
   </div>
 </section>
 <section class="section white">
   <div class="wrap news-list">
     {NOTICE_BOX_PLAIN}
     {NEWHERE_BOX}
-    {b("h2", "The next update", "Kemas kini seterusnya")}
-    {b("p", f"A total of {BUG_TOTAL} bugs have been identified in Choutes Project {VERSION}. We are fixing all of them to improve the stability, reliability, compatibility and overall experience of the system. They cover these areas: {AREA_EN}. The full list is below.", f"Sebanyak {BUG_TOTAL} pepijat telah dikenal pasti dalam Choutes Project {VERSION}. Kami sedang membaiki kesemuanya untuk meningkatkan kestabilan, kebolehpercayaan, keserasian dan pengalaman keseluruhan sistem. Ia meliputi beberapa bahagian: {AREA_MS}. Senarai penuh ada di bawah.")}
-    {b("h3", "When is the update coming?", "Bila kemas kini akan keluar?")}
-    {b("p", "We are aiming to complete the fixes and release the update as early as <strong>Friday, 20 November 2026</strong>, or <strong>Saturday, 21 November 2026</strong>, or later. <strong>The exact release date is not confirmed</strong> and may change depending on testing. We would rather release a day later than release something that was not tested.", "Kami menyasarkan untuk menyiapkan pembaikan dan mengeluarkan kemas kini seawal <strong>Jumaat, 20 November 2026</strong>, atau <strong>Sabtu, 21 November 2026</strong>, atau lebih lewat. <strong>Tarikh pelepasan yang tepat belum disahkan</strong> dan mungkin berubah bergantung pada ujian. Kami lebih rela mengeluarkannya sehari lewat daripada mengeluarkan sesuatu yang tidak diuji.")}
-    {b("h3", "How will you receive the update?", "Bagaimana anda menerima kemas kini?")}
-    {b("p", f"If you use Choutes Project {VERSION}, you receive the update directly through <strong>Software</strong>. A fresh installation is not required, and there is no need to download a new ISO. The fixes for the installer itself (such as Wi-Fi during installation) change only with a new ISO for fresh installations, which will be announced when it is ready. The corrections to this website and the Help Center appear here after they are checked.", f"Jika anda menggunakan Choutes Project {VERSION}, anda menerima kemas kini terus melalui <strong>Software</strong>. Pemasangan baharu tidak diperlukan, dan anda tidak perlu memuat turun ISO baharu. Pembaikan untuk pemasang itu sendiri (seperti Wi-Fi semasa pemasangan) hanya berubah dengan ISO baharu untuk pemasangan baharu, yang akan diumumkan apabila ia sedia. Pembetulan pada laman web ini dan Pusat Bantuan dipaparkan di sini selepas disemak.")}
-    {b("h3", "What is confirmed and what is not", "Apa yang disahkan dan apa yang belum")}
-    {b("p", "We have not confirmed the cause of every item yet, and we will only call something fixed after it has been tested. Where we write a possible cause, it is something we are checking, not a result. If a bug cannot be fully fixed, we will say so openly and explain why.", "Kami belum mengesahkan punca setiap item, dan kami hanya akan menyatakan sesuatu sudah dibaiki selepas ia diuji. Jika kami menulis kemungkinan punca, ia ialah sesuatu yang sedang kami semak, bukan keputusan. Jika sesuatu pepijat tidak dapat dibaiki sepenuhnya, kami akan menyatakannya secara terbuka dan menerangkan sebabnya.")}
-    {b("h2", f"The {BUG_TOTAL} bugs we are fixing", f"{BUG_TOTAL} pepijat yang sedang kami baiki")}
-    {b("p", "The numbers run from 1 to " + str(BUG_TOTAL) + " across the groups.", "Nombor berjalan dari 1 hingga " + str(BUG_TOTAL) + " merentasi kumpulan.")}
+    {b("h2", "About the update", "Tentang kemas kini")}
+    {b("p", f"Version {UPDATE_VERSION} is available now. All {BUG_TOTAL} bugs that were identified in Choutes Project {VERSION} are fixed, to improve the stability, reliability, compatibility and overall experience of the system. They covered these areas: {AREA_EN}. The full list is below.", f"Versi {UPDATE_VERSION} sudah tersedia sekarang. Kesemua {BUG_TOTAL} pepijat yang dikenal pasti dalam Choutes Project {VERSION} telah dibaiki, untuk meningkatkan kestabilan, kebolehpercayaan, keserasian dan pengalaman keseluruhan sistem. Ia meliputi beberapa bahagian: {AREA_MS}. Senarai penuh ada di bawah.")}
+    {b("h3", "How to update", "Cara mengemas kini")}
+    {b("p", f"If you use Choutes Project {VERSION}, open <strong>Software</strong> and update. A fresh installation is not required, and there is no need to download a new ISO.", f"Jika anda menggunakan Choutes Project {VERSION}, buka <strong>Software</strong> dan kemas kini. Pemasangan baharu tidak diperlukan, dan anda tidak perlu memuat turun ISO baharu.")}
+    {b("h3", "Installing for the first time", "Memasang buat kali pertama")}
+    {b("p", f"The ISO of the new version is not available yet. For now you can still use the {VERSION} ISO. We recommend the <strong>online installer</strong>. If you use the offline installer, update afterwards in <strong>Software</strong>. The fixes for the installer itself (such as Wi-Fi during installation) arrive only with the new ISO, which will be announced when it is ready.", f"ISO versi baharu belum tersedia buat masa ini. Buat masa ini anda masih boleh menggunakan ISO {VERSION}. Kami mengesyorkan <strong>pemasang dalam talian (online installer)</strong>. Jika anda menggunakan pemasang luar talian (offline installer), kemas kini selepas itu dalam <strong>Software</strong>. Pembaikan untuk pemasang itu sendiri (seperti Wi-Fi semasa pemasangan) hanya sampai bersama ISO baharu, yang akan diumumkan apabila ia sedia.")}
+    {b("h2", f"The {BUG_TOTAL} bugs that were fixed", f"{BUG_TOTAL} pepijat yang telah dibaiki")}
+    {b("p", "The numbers run from 1 to " + str(BUG_TOTAL) + " across the groups. The descriptions below were written when the bugs were reported, so some of them describe the plan for the fix.", "Nombor berjalan dari 1 hingga " + str(BUG_TOTAL) + " merentasi kumpulan. Penerangan di bawah ditulis semasa pepijat dilaporkan, jadi sebahagiannya menerangkan rancangan pembaikan.")}
     {BUGS_HTML}
     {b("p", "If your problem is not on this list, please report it. Every report helps us fix the right thing first.", "Jika masalah anda tiada dalam senarai ini, sila laporkannya. Setiap laporan membantu kami membaiki perkara yang betul dahulu.")}
     {b("h2", "If you use version " + VERSION, "Jika anda menggunakan versi " + VERSION)}
-    {b("p", "You will keep receiving updates as usual through Software. There is no need to reinstall the operating system or to download a new ISO.", "Anda akan terus menerima kemas kini seperti biasa melalui Software. Anda tidak perlu memasang semula sistem pengendalian atau memuat turun ISO baharu.")}
+    {b("p", f"Open Software and update to {UPDATE_VERSION}. There is no need to reinstall the operating system or to download a new ISO.", f"Buka Software dan kemas kini ke {UPDATE_VERSION}. Anda tidak perlu memasang semula sistem pengendalian atau memuat turun ISO baharu.")}
     {b("h2", "What is happening with the rolling release", "Apa yang berlaku dengan rolling release")}
     {b("p", "After further consideration, the planned transition from a rolling release to an atomic system is cancelled. Choutes Project stays on the rolling release model for the time being.", "Selepas pertimbangan lanjut, peralihan daripada rolling release kepada sistem atomic yang dirancang telah dibatalkan. Choutes Project kekal pada model rolling release buat masa ini.")}
     {b("h3", "Why", "Mengapa")}
     {b("p", 'We looked at <a href="https://github.com/arkanelinux/arkdep" target="_blank" rel="noopener">Arkdep</a> as a possible foundation for the atomic model. Arkdep is still under active development and its code has not been thoroughly tested, so breaking changes and unresolved issues may still occur. For now, we prefer to focus on stability and on improving the existing system.', 'Kami meneliti <a href="https://github.com/arkanelinux/arkdep" target="_blank" rel="noopener">Arkdep</a> sebagai asas yang mungkin untuk model atomic. Arkdep masih dalam pembangunan aktif dan kodnya belum diuji dengan teliti, jadi perubahan yang memecahkan dan masalah yang belum selesai mungkin masih berlaku. Buat masa ini, kami memilih untuk fokus pada kestabilan dan memperbaiki sistem sedia ada.')}
     {b("h2", "Follow the news and report a problem", "Ikuti berita dan laporkan masalah")}
-    <p>{t(f'We will announce the new update on this website and on <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a>. If you find a bug that is not listed, tell us in the #bug-reports channel on Discord or at <a href="mailto:{EMAIL}">{EMAIL}</a>, so we can fix it. Thank you for your patience and for helping to improve Choutes Project.', f'Kami akan mengumumkan kemas kini baharu di laman web ini dan di <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a>. Jika anda jumpa pepijat yang tidak disenaraikan, beritahu kami di saluran #bug-reports di Discord atau di <a href="mailto:{EMAIL}">{EMAIL}</a>, supaya kami boleh membaikinya. Terima kasih atas kesabaran anda dan kerana membantu memperbaiki Choutes Project.')}</p>
+    <p>{t(f'We will announce the new ISO on this website and on <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a>. If you find a bug that is not listed, tell us in the #bug-reports channel on Discord or at <a href="mailto:{EMAIL}">{EMAIL}</a>, so we can fix it. Thank you for your patience and for helping to improve Choutes Project.', f'Kami akan mengumumkan ISO baharu di laman web ini dan di <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a>. Jika anda jumpa pepijat yang tidak disenaraikan, beritahu kami di saluran #bug-reports di Discord atau di <a href="mailto:{EMAIL}">{EMAIL}</a>, supaya kami boleh membaikinya. Terima kasih atas kesabaran anda dan kerana membantu memperbaiki Choutes Project.')}</p>
     {b("h2", "Downloads", "Muat turun")}
-    {b("p", "For now, all downloads are on SourceForge. The Download button of our websites opens the SourceForge download. When the newest version is released, other download options will be shown again.", "Buat masa ini, semua muat turun berada di SourceForge. Butang Muat turun di laman web kami membuka muat turun dari SourceForge. Apabila versi terbaharu dikeluarkan, pilihan muat turun lain akan dipaparkan semula.")}
+    {b("p", f"For now, all downloads are on SourceForge, and the ISO is version {VERSION}. The Download button of our websites opens the SourceForge download. When the ISO of the new version is released, other download options will be shown again.", f"Buat masa ini, semua muat turun berada di SourceForge, dan ISO ialah versi {VERSION}. Butang Muat turun di laman web kami membuka muat turun dari SourceForge. Apabila ISO versi baharu dikeluarkan, pilihan muat turun lain akan dipaparkan semula.")}
     {b("p", f"Check the file after the download: the SHA-256 checksum on the Download page must match the checksum of the file you got ({SHA[:12]}&hellip;).", f"Semak fail selepas muat turun: checksum SHA-256 di halaman Muat turun mesti sama dengan checksum fail yang anda dapat ({SHA[:12]}&hellip;).")}
     {b("h2", "Questions?", "Soalan?")}
     <p>{t(f'Ask us on <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.', f'Tanya kami di <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a> atau tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>.')}</p>
   </div>
 </section>"""
 page(OUT, "whats-new.html", "What's new", "Apa yang baharu",
-     f"{BUG_TOTAL} bugs identified in Choutes Project {VERSION} and being fixed. The update is aimed for 20 or 21 November 2026 or later, through Software.", whats_new)
+     f"Choutes Project {UPDATE_VERSION} is available through Software, and all {BUG_TOTAL} identified bugs are fixed. The ISO of the new version is not available yet.", whats_new)
 
 # ================================================================================================
 # The page that starts the download (opened in a new tab after the check)
@@ -914,7 +912,7 @@ about = page_head(("About", "Perihal"), ("Why Choutes Project exists", "Mengapa 
       {card("terminal", "The Linux kernel", "Kernel Linux", "Created by Linus Torvalds in 1991 and developed by thousands of contributors.", "Dicipta oleh Linus Torvalds pada 1991 dan dibangunkan oleh ribuan penyumbang.")}
       {card("box", "Arch Linux", "Arch Linux", "The base of Choutes Project: its packages, pacman, and the AUR community.", "Asas Choutes Project: pakejnya, pacman dan komuniti AUR.")}
       {card("window", "KDE", "KDE", "The KDE Plasma desktop and the KDE applications.", "Desktop KDE Plasma dan aplikasi KDE.")}
-      {card("chip", "Own kernel", "Kernel sendiri", "linux-choutesproject on x86-64-v3 processors, linux-choutesproject-lts on older ones.", "linux-choutesproject pada pemproses x86-64-v3, linux-choutesproject-lts pada yang lebih lama.")}
+      {card("chip", "XanMod", "XanMod", "The kernel that Choutes Project uses by default.", "Kernel yang digunakan Choutes Project secara lalai.")}
       {card("gamepad", "Valve, Wine, and Proton", "Valve, Wine dan Proton", "The work that lets Windows games run on Linux.", "Kerja yang membolehkan permainan Windows berjalan di Linux.")}
       {card("bag", "Flathub and Calamares", "Flathub dan Calamares", "The app store behind Software, and the installer framework.", "Kedai aplikasi di sebalik Software, dan rangka kerja pemasang.")}
     </div>
@@ -1225,5 +1223,7 @@ export default {
   Cache-Control: no-cache
 /assets/*
   Cache-Control: public, max-age=604800
+/favicon.ico
+  Cache-Control: no-cache
 """, encoding="utf-8")
 print(f"choutes.com written to {OUT}")

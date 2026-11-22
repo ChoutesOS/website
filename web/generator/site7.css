@@ -955,6 +955,3 @@ a.bento-tile:hover { transform: translateY(-3px); }
 .check-box .warn-more a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
 .check-box p strong { color: var(--text); }
 .hero-note.dl-warn-note { color: var(--muted); }
-
-/* The stick figure stands still on the pages; only the loading screen moves (2026.11.21). */
-.mascot, .wave-in, .help-mascot, .pk-mascot, .mascot-pair img { animation: none !important; }
