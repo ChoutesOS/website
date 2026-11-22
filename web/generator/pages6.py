@@ -766,6 +766,9 @@ whats_new = f"""<section class="page-head">
   <div class="wrap news-list">
     {NOTICE_BOX_PLAIN}
     {NEWHERE_BOX}
+    {b("h2", "See how it looks", "Lihat rupanya")}
+    {b("p", f"Pictures of the installer, the first start, and the applications of version {UPDATE_VERSION}.", f"Gambar pemasang, permulaan pertama dan aplikasi versi {UPDATE_VERSION}.")}
+    <p><a class="btn btn-outline" href="preview-2026.11.21.html">{t(f"Preview of {UPDATE_VERSION}", f"Pratonton {UPDATE_VERSION}")}{svg(I["arrow"])}</a></p>
     {b("h2", "About the update", "Tentang kemas kini")}
     {b("p", f"Version {UPDATE_VERSION} is available now. All {BUG_TOTAL} bugs that were identified in Choutes Project {VERSION} are fixed, to improve the stability, reliability, compatibility and overall experience of the system. They covered these areas: {AREA_EN}. The full list is below.", f"Versi {UPDATE_VERSION} sudah tersedia sekarang. Kesemua {BUG_TOTAL} pepijat yang dikenal pasti dalam Choutes Project {VERSION} telah dibaiki, untuk meningkatkan kestabilan, kebolehpercayaan, keserasian dan pengalaman keseluruhan sistem. Ia meliputi beberapa bahagian: {AREA_MS}. Senarai penuh ada di bawah.")}
     {b("h3", "How to update", "Cara mengemas kini")}
@@ -798,6 +801,77 @@ whats_new = f"""<section class="page-head">
 </section>"""
 page(OUT, "whats-new.html", "What's new", "Apa yang baharu",
      f"Choutes Project {UPDATE_VERSION} is available through Software, and all {BUG_TOTAL} identified bugs are fixed. The ISO of the new version is not available yet.", whats_new)
+
+PREVIEW_ROWS = [
+    ('installer', 813, ('Installer', 'Pemasang'), ('Install in eight steps', 'Pasang dalam lapan langkah'), ('The installer shows all steps on the left: Welcome, Network, Location, Keyboard, Partitions, Summary, Install, and Finish. On step 7 the system is copied to the disk, then the newest updates, the kernel for your processor, and your applications from Flathub are installed. You can open a web browser while you wait.', 'Pemasang menunjukkan semua langkah di sebelah kiri: Welcome, Network, Location, Keyboard, Partitions, Summary, Install dan Finish. Pada langkah 7, sistem disalin ke cakera, kemudian kemas kini terbaharu, kernel untuk pemproses anda dan aplikasi anda dari Flathub dipasang. Anda boleh membuka pelayar web sementara menunggu.'), 'The installer at step 7 of 8, copying Choutes Project'),
+    ('setup-welcome', 815, ('First start', 'Mula kali pertama'), ('A few steps and your computer is ready', 'Beberapa langkah dan komputer anda sedia'), ('After the installation, a short setup starts the first time you turn the computer on. Press Begin Setup.', 'Selepas pemasangan, setup ringkas bermula apabila anda menghidupkan komputer buat kali pertama. Tekan Begin Setup.'), 'Welcome to Choutes Project, with the Begin Setup button'),
+    ('setup-use', 821, ('First start', 'Mula kali pertama'), ('Gaming, Daily Use, or Both', 'Gaming, Daily Use atau Both'), ('Tell Choutes Project what the computer is for. Both (recommended) keeps everything installed. Gaming leaves out the office suite. Daily Use removes the gaming tools, and Windows App Support stays for your Windows programs. You can add or remove applications any time in Software.', 'Beritahu Choutes Project komputer ini untuk apa. Both (disyorkan) mengekalkan semuanya. Gaming membuang suite pejabat. Daily Use membuang alat permainan, dan Windows App Support kekal untuk program Windows anda. Anda boleh tambah atau buang aplikasi pada bila-bila masa dalam Software.'), 'Setup page: Gaming, Daily Use, or Both'),
+    ('setup-sign-in', 813, ('First start', 'Mula kali pertama'), ('Picture, clock, and sign-in', 'Gambar, jam dan log masuk'), ('Choose a picture for your account, the clock (like your region, 12-hour, or 24-hour), and whether the computer signs in by itself. Automatic sign-in is off until you turn it on, and you can change it any time in Welcome.', 'Pilih gambar untuk akaun anda, jam (ikut rantau anda, 12 jam atau 24 jam), dan sama ada komputer log masuk sendiri. Log masuk automatik tidak aktif sehingga anda menghidupkannya, dan boleh diubah bila-bila masa dalam Welcome.'), 'Setup page: picture, clock, and automatic sign-in'),
+    ('welcome', 817, ('Welcome', 'Welcome'), ('Everything for your computer, in one place', 'Segalanya untuk komputer anda, di satu tempat'), ('Welcome is the first window on the desktop. It shows the version (2026.11.21), the kernel, and KDE Plasma 6.8.2, with buttons to check for updates and to get apps and games. Below are cards for updates, graphics, storage, and memory, and the Performance switch: Automatic, Everyday, or Gaming.', 'Welcome ialah tetingkap pertama di desktop. Ia menunjukkan versi (2026.11.21), kernel dan KDE Plasma 6.8.2, dengan butang untuk menyemak kemas kini serta mendapatkan aplikasi dan permainan. Di bawahnya ada kad untuk kemas kini, grafik, storan dan memori, serta pilihan Performance: Automatic, Everyday atau Gaming.'), 'The Welcome window of Choutes Project 2026.11.21'),
+    ('menu-dark', 813, ('Desktop', 'Desktop'), ('The application menu', 'Menu aplikasi'), ('Favourites has Helium Browser, Dolphin, Software, Steam, Spotify, Kate, and System Settings. The categories are on the left, and Sleep, Restart, and Shut Down are at the bottom.', 'Favourites mempunyai Helium Browser, Dolphin, Software, Steam, Spotify, Kate dan System Settings. Kategori ada di sebelah kiri, dan Sleep, Restart serta Shut Down di bawah.'), 'The application menu on the dark desktop'),
+    ('files', 814, ('Desktop', 'Desktop'), ('Files', 'Fail'), ('Dolphin is the file manager. It opens in your home folder, and the USB drive of the installer shows under Removable Devices.', 'Dolphin ialah pengurus fail. Ia dibuka dalam folder home anda, dan pemacu USB pemasang kelihatan di bawah Removable Devices.'), 'Dolphin showing the home folder'),
+    ('software', 816, ('Software', 'Software'), ('Find it, install it', 'Cari, pasang'), ('Software finds applications and games on Flathub and the AUR. It has a search bar, the categories Discover, Games, Create, Work, Internet, Develop, Learn, and Utilities, and the buttons Installed and Updates.', 'Software mencari aplikasi dan permainan di Flathub dan AUR. Ia ada bar carian, kategori Discover, Games, Create, Work, Internet, Develop, Learn dan Utilities, serta butang Installed dan Updates.'), "Software, with the editor's pick and the popular applications"),
+    ('software-app', 816, ('Software', 'Software'), ('See the size before you install', 'Lihat saiz sebelum memasang'), ('The page of an application shows who made it, the size of the download and of the installation, its screenshots, and the Install button.', 'Halaman satu aplikasi menunjukkan siapa yang membuatnya, saiz muat turun dan pemasangan, tangkap layarnya, dan butang Install.'), 'The page of the application Bottles in Software'),
+    ('game-center', 817, ('Game Center', 'Game Center'), ('Your games in one place', 'Permainan anda di satu tempat'), ('Game Center shows your Steam games and the game launchers: Steam, Faugus Launcher, Heroic, Lutris, Prism Launcher, Sober, ProtonPlus, and Bottles, each with an Open or Get button. The MangoHud overlay shows the frame rate in the corner of a game, and Shift+F12 hides it while you play.', 'Game Center menunjukkan permainan Steam anda dan pelancar permainan: Steam, Faugus Launcher, Heroic, Lutris, Prism Launcher, Sober, ProtonPlus dan Bottles, masing-masing dengan butang Open atau Get. Overlay MangoHud menunjukkan kadar bingkai di sudut permainan, dan Shift+F12 menyembunyikannya semasa anda bermain.'), 'Game Center with the game launchers'),
+    ('drivers', 816, ('Drivers', 'Drivers'), ('Drivers that stay current', 'Pemacu yang sentiasa terkini'), ('Drivers checks the processor, the graphics, and the network against the latest drivers. Search for a printer, a controller, Wi-Fi, Bluetooth, a camera, and more.', 'Drivers menyemak pemproses, grafik dan rangkaian terhadap pemacu terkini. Cari pencetak, alat kawalan, Wi-Fi, Bluetooth, kamera dan banyak lagi.'), 'The Drivers window, with every device up to date'),
+    ('kernel-manager', 818, ('Kernel', 'Kernel'), ('Choose your kernel', 'Pilih kernel anda'), ('Kernel Manager shows the kernel that runs now and lets you switch. The Choutes Project kernel is built for newer processors (Intel 4th generation, AMD Ryzen, and newer). The Choutes Project LTS kernel changes less often and works on every 64-bit processor, so it is the safe choice for older computers.', 'Kernel Manager menunjukkan kernel yang sedang berjalan dan membolehkan anda bertukar. Kernel Choutes Project dibina untuk pemproses yang lebih baharu (Intel generasi ke-4, AMD Ryzen dan lebih baharu). Kernel Choutes Project LTS jarang berubah dan berfungsi pada setiap pemproses 64-bit, jadi ia pilihan selamat untuk komputer lama.'), 'Kernel Manager, with the LTS kernel in use'),
+    ('cleaner', 812, ('Cleaner', 'Cleaner'), ('Free up space safely', 'Kosongkan ruang dengan selamat'), ('Cleaner shows how full the disk is and clears old versions of packages, unused Flatpak runtimes, old system logs, and old thumbnails. Your own files are never touched.', 'Cleaner menunjukkan penggunaan cakera dan membersihkan versi lama pakej, runtime Flatpak yang tidak digunakan, log sistem lama dan thumbnail lama. Fail anda sendiri tidak pernah disentuh.'), 'Cleaner, with nothing to clear'),
+    ('system-health', 814, ('Health', 'Kesihatan'), ('System Health', 'System Health'), ('System Health runs 11 checks (the system disk, updates, background services, kernel, restore points, memory, clock, internet, and more) and gives a score out of 100. What needs attention is shown first, with what helps.', 'System Health menjalankan 11 semakan (cakera sistem, kemas kini, perkhidmatan latar belakang, kernel, titik pulih, memori, jam, internet dan lain-lain) dan memberi markah daripada 100. Apa yang perlu perhatian dipaparkan dahulu, bersama cara membantu.'), 'System Health with a score of 100'),
+    ('restore-points', 813, ('Safety', 'Keselamatan'), ('Go back to how it was', 'Kembali seperti dahulu'), ('Restore Points let you go back to how the system was before a change. One is made before an update or an installation, and you can make your own. Your files in your home folder never change.', 'Restore Points membolehkan anda kembali kepada keadaan sistem sebelum satu perubahan. Satu dibuat sebelum kemas kini atau pemasangan, dan anda boleh membuat sendiri. Fail anda dalam folder home tidak pernah berubah.'), 'Restore Points with a list of restore points'),
+    ('reset-system', 813, ('Safety', 'Keselamatan'), ('Start over when you want to', 'Mula semula bila anda mahu'), ('Reset System starts over with a fresh Choutes Project, as if it was just installed. Everything on the computer is erased, so copy what you want to keep first. Nothing is erased until you confirm twice.', 'Reset System bermula semula dengan Choutes Project yang baharu, seolah-olah baru dipasang. Segala-galanya pada komputer dipadam, jadi salin apa yang anda mahu simpan dahulu. Tiada apa dipadam sehingga anda mengesahkan dua kali.'), 'Reset System, with the warning that everything will be erased'),
+    ('windows-apps', 812, ('Windows programs', 'Program Windows'), ('Windows App Support', 'Windows App Support'), ('Programs from a .exe or .msi file run with Wine, and games run best through Faugus Launcher with Proton, DXVK, and VKD3D. The parts many programs need (Visual C++ runtimes, Microsoft fonts, .NET Framework 4.8) are one click away. Games with anti-cheat that blocks Linux do not run.', 'Program daripada fail .exe atau .msi berjalan dengan Wine, dan permainan berjalan terbaik melalui Faugus Launcher dengan Proton, DXVK dan VKD3D. Bahagian yang diperlukan banyak program (Visual C++ runtimes, fon Microsoft, .NET Framework 4.8) hanya satu klik. Permainan dengan anti-cheat yang menyekat Linux tidak berjalan.'), 'The Windows App Support window'),
+    ('onlyoffice', 813, ('Office', 'Pejabat'), ('ONLYOFFICE', 'ONLYOFFICE'), ('ONLYOFFICE creates and opens documents, spreadsheets, presentations, and PDFs.', 'ONLYOFFICE mencipta dan membuka dokumen, hamparan, pembentangan dan PDF.'), 'The start page of ONLYOFFICE'),
+    ('quick-settings', 818, ('Appearance', 'Rupa'), ('Light, dark, or automatic', 'Cerah, gelap atau automatik'), ('In Quick Settings you choose Choutes Project Light, Choutes Project Dark, or Automatic, set the speed of the animations, and decide whether a click selects or opens a file.', 'Dalam Quick Settings anda memilih Choutes Project Light, Choutes Project Dark atau Automatic, menetapkan kelajuan animasi, dan memutuskan sama ada satu klik memilih atau membuka fail.'), 'Quick Settings with the theme choices'),
+    ('wallpaper', 812, ('Appearance', 'Rupa'), ('Wallpapers', 'Kertas dinding'), ('Choutes Project (light and dark), Aurora, Contour, and Glow are some of the wallpapers.', 'Choutes Project (light and dark), Aurora, Contour dan Glow ialah sebahagian daripada kertas dinding.'), 'The wallpaper settings'),
+    ('menu-light', 811, ('Appearance', 'Rupa'), ('The light desktop', 'Desktop cerah'), ('The same menu and desktop in the light theme.', 'Menu dan desktop yang sama dalam tema cerah.'), 'The light desktop with the application menu open'),
+    ('update-command', 813, ('Terminal', 'Terminal'), ('Update from the terminal', 'Kemas kini dari terminal'), ('The command choutes-update updates the system and the kernel in two steps.', 'Arahan choutes-update mengemas kini sistem dan kernel dalam dua langkah.'), 'The terminal running choutes-update'),
+    ('fastfetch', 814, ('Terminal', 'Terminal'), ('Version 2026.11.21', 'Versi 2026.11.21'), ('fastfetch shows Choutes Project 2026.11.21 with kernel 6.18.64-1-tkg-linux-choutesproject-lts. These pictures were taken in a virtual machine (QEMU), so the hardware lines are those of the virtual computer.', 'fastfetch menunjukkan Choutes Project 2026.11.21 dengan kernel 6.18.64-1-tkg-linux-choutesproject-lts. Gambar-gambar ini diambil dalam mesin maya (QEMU), jadi maklumat perkakasan ialah milik komputer maya itu.'), 'fastfetch in the terminal, showing Choutes Project 2026.11.21'),
+    ('about-system', 818, ('Terminal', 'Terminal'), ('About this System', 'About this System'), ('System Settings shows the same version: Choutes Project 2026.11.21, KDE Plasma 6.8.2, KDE Frameworks 6.31.0, Qt 6.12.0, and Wayland.', 'System Settings menunjukkan versi yang sama: Choutes Project 2026.11.21, KDE Plasma 6.8.2, KDE Frameworks 6.31.0, Qt 6.12.0 dan Wayland.'), 'About this System in System Settings'),
+]
+
+
+def _preview_rows():
+    out = []
+    for i, (name, h, eb, ti, tx, alt) in enumerate(PREVIEW_ROWS):
+        rev = " reverse" if i % 2 else ""
+        bg = "section white" if i % 2 == 0 else "section"
+        img = (f'<figure class="shot"><img src="assets/img/preview/{name}.webp" srcset="assets/img/preview/{name}-800.webp 800w, assets/img/preview/{name}.webp 1600w" '
+               f'sizes="(max-width: 880px) 100vw, 640px" width="1600" height="{h}" alt="{alt}" loading="lazy"></figure>')
+        out.append(f"""<section class="{bg}">
+  <div class="wrap">
+    <div class="split{rev}">
+      <div class="split-text reveal">
+        {b("span", eb[0], eb[1], 'class="eyebrow"')}
+        {b("h2", ti[0], ti[1])}
+        {b("p", tx[0], tx[1])}
+      </div>
+      <div class="reveal">{img}</div>
+    </div>
+  </div>
+</section>""")
+    return "\n".join(out)
+
+
+preview = f"""{page_head(("Preview", "Pratonton"), (f"Choutes Project {UPDATE_VERSION}", f"Choutes Project {UPDATE_VERSION}"),
+    ("A look at the new version, from the installer to the apps. The ISO of this version is not available yet.", "Pandangan pertama versi baharu, dari pemasang hingga aplikasi. ISO versi ini belum tersedia."))}
+<section class="section white" style="padding-bottom:0">
+  <div class="wrap news-list">
+    {NOTICE_BOX_PLAIN}
+    <p><a class="btn btn-outline" href="whats-new.html">{t("What's new in this version", "Apa yang baharu dalam versi ini")}{svg(I["arrow"])}</a></p>
+  </div>
+</section>
+{_preview_rows()}
+<section class="section white">
+  <div class="wrap news-list">
+    {b("p", "All pictures were taken on 21 November 2026 in a virtual machine. Names and logos in the pictures belong to their owners; Choutes Project is not affiliated with, endorsed by, or sponsored by them.",
+          "Semua gambar diambil pada 21 November 2026 dalam mesin maya. Nama dan logo dalam gambar milik pemiliknya masing-masing; Choutes Project tidak bergabung dengan, disokong oleh atau ditaja oleh mereka.", 'class="shot-credit"')}
+  </div>
+</section>"""
+page(OUT, "preview-2026.11.21.html", f"Choutes Project {UPDATE_VERSION} preview", f"Pratonton Choutes Project {UPDATE_VERSION}",
+     f"A look at Choutes Project {UPDATE_VERSION}: the installer, the first start, and the applications. The ISO of this version is not available yet.", preview, current="whats-new.html")
+(OUT / "assets/img/preview").mkdir(parents=True, exist_ok=True)
+for _p in (HERE / "preview").glob("*.webp"):
+    _sh0.copy(_p, OUT / "assets/img/preview" / _p.name)
 
 # ================================================================================================
 # The page that starts the download (opened in a new tab after the check)
@@ -1145,9 +1219,9 @@ nf = f"""<section class="page-head center" style="min-height: 80svh; display:fle
 page(OUT, "404.html", "Page not found", "Halaman tidak ditemui", "This page does not exist.", nf, noindex=True)
 
 # ---- files for search engines and Cloudflare ----
-pages = ["", "features.html", "download.html", "whats-new.html", "community.html", "about.html", "donate.html", "press.html", "terms.html", "privacy.html", "cookies.html"]
+pages = ["", "features.html", "download.html", "whats-new.html", "preview-2026.11.21.html", "community.html", "about.html", "donate.html", "press.html", "terms.html", "privacy.html", "cookies.html"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                 + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{'2026-11-20' if p in ('', 'download.html', 'whats-new.html') else '2026-11-14'}</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
+                                 + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{'2026-11-20' if p in ('', 'download.html', 'whats-new.html', 'preview-2026.11.21.html') else '2026-11-14'}</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 # ---- _worker.js: the link check (/api/link) and the pages ----
 LINKS = [REL["download"]] + [x["url"] for x in REL["servers"]]
