@@ -2,9 +2,9 @@
 // download starts. The browser cannot read the answer of another website, so this worker asks the
 // download host and tells the page whether the link works. Only the links of the download page
 // are checked (LINKS); nothing about the visitor is sent to the host.
-const LINKS = ["https://sourceforge.net/projects/choutes-project/files/2026.11.14/choutes-project-2026.11.14-stable-x86_64.iso/download", "https://sourceforge.net/projects/choutes-project/files/", "https://www.mediafire.com/folder/v1b82ib8yhqmj/Choutes_Project_2026.11.14", "https://drive.google.com/drive/folders/1-DrCS4KStjpgJVQLzhucDle6EHaFpFBq?usp=sharing", "https://gofile.io/d/EgYTfsT3"];
+const LINKS = ["https://sourceforge.net/projects/choutes-project/files/2026.11.14/choutes-project-2026.11.14-stable-x86_64.iso/download", "https://sourceforge.net/projects/choutes-project/files/", "https://drive.google.com/drive/folders/1jYKf_57TsBhHye3RY3EV6PCUGSMPIjCO?usp=sharing"];
 // Which of the LINKS may be used now: SourceForge only. A closed server is refused here, whatever the page asks.
-const OPEN = [true, true, false, false, false];
+const OPEN = [true, true, true];
 const SECURITY = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",

@@ -14,25 +14,11 @@
       "open": true
     },
     {
-      "name": "MediaFire",
-      "note_en": "Folder of 2026.11.14",
-      "note_ms": "Folder 2026.11.14",
-      "url": "https://www.mediafire.com/folder/v1b82ib8yhqmj/Choutes_Project_2026.11.14",
-      "open": false
-    },
-    {
       "name": "Google Drive",
       "note_en": "Folder of 2026.11.14",
       "note_ms": "Folder 2026.11.14",
-      "url": "https://drive.google.com/drive/folders/1-DrCS4KStjpgJVQLzhucDle6EHaFpFBq?usp=sharing",
-      "open": false
-    },
-    {
-      "name": "Gofile",
-      "note_en": "Folder of 2026.11.14",
-      "note_ms": "Folder 2026.11.14",
-      "url": "https://gofile.io/d/EgYTfsT3",
-      "open": false
+      "url": "https://drive.google.com/drive/folders/1jYKf_57TsBhHye3RY3EV6PCUGSMPIjCO?usp=sharing",
+      "open": true
     }
   ]
 }
