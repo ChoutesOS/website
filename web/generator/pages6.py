@@ -86,7 +86,7 @@ home = f"""<section class="hero">
 </section>
 <div class="trust"><div class="wrap trust-row">
   <span>{svg(I["box"])}{t("Built on Arch Linux", "Dibina di atas Arch Linux")}</span>
-  <span>{svg(I["chip"])}{t("XanMod kernel", "Kernel XanMod")}</span>
+  <span>{svg(I["chip"])}{t("Own kernel", "Kernel sendiri")}</span>
   <span>{svg(I["window"])}KDE Plasma</span>
   <span>{svg(I["lock"])}{t("Signed packages", "Pakej bertandatangan")}</span>
   <span>{svg(I["heart"])}{t("No ads, no tracking", "Tiada iklan, tiada penjejakan")}</span>
@@ -120,8 +120,8 @@ home = f"""<section class="hero">
           <small>{t("Before", "Sebelum")}</small><small>{t("Update", "Kemas kini")}</small><small>{t("After", "Selepas")}</small></div>
       </div>
       <div class="bento-tile stat reveal">
-        <strong>XanMod</strong>
-        {b("p", "A kernel tuned for desktops and games, with the LTS kernel as a fallback.", "Kernel yang ditala untuk desktop dan permainan, dengan kernel LTS sebagai sandaran.")}
+        <strong>{t("Own kernel", "Kernel sendiri")}</strong>
+        {b("p", "The Choutes Project kernels, built from linux-tkg, with the Arch Linux LTS kernel as a fallback.", "Kernel Choutes Project, dibina daripada linux-tkg, dengan kernel LTS Arch Linux sebagai sandaran.")}
       </div>
     </div>
   </div>
@@ -134,8 +134,8 @@ home = f"""<section class="hero">
       <div class="split-text reveal">
         {b("span", "Gaming", "Permainan", 'class="eyebrow"')}
         {b("h2", "Your library, ready to launch", "Koleksi anda, sedia dimainkan")}
-        {b("p", "Steam and Proton run thousands of Windows games out of the box. When a game starts, GameMode gives it the speed of the whole computer, and the XanMod kernel keeps the system quick to respond.",
-               "Steam dan Proton menjalankan ribuan permainan Windows terus. Apabila permainan bermula, GameMode memberikan kelajuan penuh komputer kepadanya, dan kernel XanMod memastikan sistem cepat bertindak balas.")}
+        {b("p", "Steam and Proton run thousands of Windows games out of the box. When a game starts, GameMode gives it the speed of the whole computer, and the Choutes Project kernel comes with NTsync and Fsync for Wine and Proton.",
+               "Steam dan Proton menjalankan ribuan permainan Windows terus. Apabila permainan bermula, GameMode memberikan kelajuan penuh komputer kepadanya, dan kernel Choutes Project disertakan dengan NTsync dan Fsync untuk Wine dan Proton.")}
         {tick_list([
             ("Steam, Proton, and Wine, with ProtonPlus for newer Proton versions", "Steam, Proton dan Wine, dengan ProtonPlus untuk versi Proton yang lebih baharu"),
             ("GameMode, MangoHud, and Gamescope", "GameMode, MangoHud dan Gamescope"),
@@ -151,7 +151,7 @@ home = f"""<section class="hero">
              "Tangkapan skrin: Zenless Zone Zero &copy; COGNOSPHERE (HoYoverse); Roblox &copy; Roblox Corporation. Choutes Project tidak bergabung dengan, disokong oleh atau ditaja oleh pemilik permainan ini.", 'class="shot-credit"')}
     </div>
     <div class="facts reveal">
-      <div class="fact"><strong>XanMod</strong>{t("kernel by default", "kernel lalai")}</div>
+      <div class="fact"><strong>{t("Own", "Sendiri")}</strong>{t("kernel by default", "kernel lalai")}</div>
       <div class="fact"><strong>LTS</strong>{t("kernel as a fallback", "kernel sandaran")}</div>
       <div class="fact"><strong>Btrfs</strong>{t("with snapshots", "dengan snapshot")}</div>
       <div class="fact"><strong>{t("Free", "Percuma")}</strong>{t("to download and use", "untuk dimuat turun dan digunakan")}</div>
@@ -372,7 +372,7 @@ features = page_head(("Features", "Ciri"), ("Everything in Choutes Project", "Se
       {card("eye", "MangoHud and Gamescope", "MangoHud dan Gamescope", "Frame rate and temperatures on screen, and a compositor made for games.", "Kadar bingkai dan suhu di skrin, serta compositor khas untuk permainan.")}
       {card("window", "Windows programs", "Program Windows", "Open .exe files with a double-click through Wine.", "Buka fail .exe dengan dua klik melalui Wine.")}
       {card("box", "Launchers", "Pelancar", "Faugus Launcher, Prism Launcher for Minecraft, and Sober for Roblox.", "Faugus Launcher, Prism Launcher untuk Minecraft dan Sober untuk Roblox.")}
-      {card("chip", "XanMod kernel", "Kernel XanMod", "Tuned for a quick desktop and games, with the Linux LTS kernel as a fallback.", "Ditala untuk desktop dan permainan yang pantas, dengan kernel Linux LTS sebagai sandaran.")}
+      {card("chip", "Own kernel", "Kernel sendiri", "The Choutes Project kernels, built from linux-tkg for gaming, with the Arch Linux LTS kernel as a fallback.", "Kernel Choutes Project, dibina daripada linux-tkg untuk permainan, dengan kernel LTS Arch Linux sebagai sandaran.")}
     </div>
   </div>
 </section>
@@ -524,8 +524,8 @@ download = f"""<section class="page-head">
         </tbody>
       </table>
     </div>
-    {b("p", "Processors without x86-64-v2 (before about 2009) start with the Linux LTS kernel instead of XanMod. NVIDIA graphics start with the open-source Nouveau driver; after the installation, Drivers installs the NVIDIA driver for GeForce 900 series and newer, with an internet connection.",
-           "Pemproses tanpa x86-64-v2 (sebelum kira-kira 2009) bermula dengan kernel Linux LTS dan bukan XanMod. Grafik NVIDIA bermula dengan pemacu sumber terbuka Nouveau; selepas pemasangan, Drivers memasang pemacu NVIDIA untuk GeForce siri 900 dan lebih baharu, dengan sambungan internet.", 'class="muted" style="margin-top:16px"')}
+    {b("p", "Processors with AVX2 (Intel Haswell and newer, AMD Ryzen and newer) use the newest Choutes Project kernel; older 64-bit processors use its long-term kernel. NVIDIA graphics start with the open-source Nouveau driver; after the installation, Drivers installs the NVIDIA driver for GeForce 900 series and newer, with an internet connection.",
+           "Pemproses dengan AVX2 (Intel Haswell dan lebih baharu, AMD Ryzen dan lebih baharu) menggunakan kernel Choutes Project terkini; pemproses 64-bit yang lebih lama menggunakan kernel jangka panjangnya. Grafik NVIDIA bermula dengan pemacu sumber terbuka Nouveau; selepas pemasangan, Drivers memasang pemacu NVIDIA untuk GeForce siri 900 dan lebih baharu, dengan sambungan internet.", 'class="muted" style="margin-top:16px"')}
   </div>
 </section>
 
@@ -772,6 +772,11 @@ whats_new = f"""<section class="page-head">
     {b("p", f"If you use Choutes Project {VERSION}, open <strong>Software</strong> and update. A fresh installation is not required, and there is no need to download a new ISO.", f"Jika anda menggunakan Choutes Project {VERSION}, buka <strong>Software</strong> dan kemas kini. Pemasangan baharu tidak diperlukan, dan anda tidak perlu memuat turun ISO baharu.")}
     {b("h3", "Installing for the first time", "Memasang buat kali pertama")}
     {b("p", f"The ISO of the new version is not available yet. For now you can still use the {VERSION} ISO. We recommend the <strong>online installer</strong>. If you use the offline installer, update afterwards in <strong>Software</strong>. The fixes for the installer itself (such as Wi-Fi during installation) arrive only with the new ISO, which will be announced when it is ready.", f"ISO versi baharu belum tersedia buat masa ini. Buat masa ini anda masih boleh menggunakan ISO {VERSION}. Kami mengesyorkan <strong>pemasang dalam talian (online installer)</strong>. Jika anda menggunakan pemasang luar talian (offline installer), kemas kini selepas itu dalam <strong>Software</strong>. Pembaikan untuk pemasang itu sendiri (seperti Wi-Fi semasa pemasangan) hanya sampai bersama ISO baharu, yang akan diumumkan apabila ia sedia.")}
+    {b("h2", "Our own kernel", "Kernel kami sendiri")}
+    <p>{t('Choutes Project no longer uses XanMod. It has its own kernels, built from <a href="https://github.com/Frogging-Family/linux-tkg" target="_blank" rel="noopener">linux-tkg</a> by Frogging-Family: <code>linux-choutesproject</code> (the newest stable series, currently 7.3, built for x86-64-v3: Intel Haswell and newer, AMD Ryzen and newer) and <code>linux-choutesproject-lts</code> (the long-term series, currently 6.18, built for every 64-bit x86 processor, including older ones without AVX2). Choutes Project picks the kernel that matches the processor, and the Arch Linux <code>linux-lts</code> kernel stays installed as a fallback in the boot menu.', 'Choutes Project tidak lagi menggunakan XanMod. Ia mempunyai kernel sendiri, dibina daripada <a href="https://github.com/Frogging-Family/linux-tkg" target="_blank" rel="noopener">linux-tkg</a> oleh Frogging-Family: <code>linux-choutesproject</code> (siri stabil terbaharu, kini 7.3, dibina untuk x86-64-v3: Intel Haswell dan lebih baharu, AMD Ryzen dan lebih baharu) dan <code>linux-choutesproject-lts</code> (siri jangka panjang, kini 6.18, dibina untuk setiap pemproses x86 64-bit, termasuk yang lebih lama tanpa AVX2). Choutes Project memilih kernel yang sepadan dengan pemproses, dan kernel Arch Linux <code>linux-lts</code> kekal dipasang sebagai sandaran dalam menu boot.')}</p>
+    <p>{t('Every setting and the build files are public in the <a href="https://github.com/Choutes-Project/linux-choutesproject" target="_blank" rel="noopener">linux-choutesproject</a> repository on GitHub. These kernels are new, and we do not claim speed until it has been measured with benchmarks that can be repeated.', 'Setiap tetapan dan fail binaan terbuka di repositori <a href="https://github.com/Choutes-Project/linux-choutesproject" target="_blank" rel="noopener">linux-choutesproject</a> di GitHub. Kernel ini baharu, dan kami tidak mendakwa kelajuan sehingga ia diukur dengan penanda aras yang boleh diulang.')}</p>
+    {b("h2", "This website shows an older version", "Laman web ini menunjukkan versi lama")}
+    {b("p", "All screenshots and pictures of the desktop on this website, and the descriptions next to them, show an older version. The newest version is completely different. We will update this website, the Help Center and everything else on Saturday, 28 November 2026, or later.", "Semua tangkapan skrin dan gambar desktop di laman web ini, serta penerangan di sebelahnya, menunjukkan versi lama. Versi terbaharu berbeza sepenuhnya. Kami akan mengemas kini laman web ini, Pusat Bantuan dan segala-galanya pada hari Sabtu, 28 November 2026, atau lebih lewat.")}
     {b("h2", f"The {BUG_TOTAL} bugs that were fixed", f"{BUG_TOTAL} pepijat yang telah dibaiki")}
     {b("p", "The numbers run from 1 to " + str(BUG_TOTAL) + " across the groups. The descriptions below were written when the bugs were reported, so some of them describe the plan for the fix.", "Nombor berjalan dari 1 hingga " + str(BUG_TOTAL) + " merentasi kumpulan. Penerangan di bawah ditulis semasa pepijat dilaporkan, jadi sebahagiannya menerangkan rancangan pembaikan.")}
     {BUGS_HTML}
@@ -912,7 +917,7 @@ about = page_head(("About", "Perihal"), ("Why Choutes Project exists", "Mengapa 
       {card("terminal", "The Linux kernel", "Kernel Linux", "Created by Linus Torvalds in 1991 and developed by thousands of contributors.", "Dicipta oleh Linus Torvalds pada 1991 dan dibangunkan oleh ribuan penyumbang.")}
       {card("box", "Arch Linux", "Arch Linux", "The base of Choutes Project: its packages, pacman, and the AUR community.", "Asas Choutes Project: pakejnya, pacman dan komuniti AUR.")}
       {card("window", "KDE", "KDE", "The KDE Plasma desktop and the KDE applications.", "Desktop KDE Plasma dan aplikasi KDE.")}
-      {card("chip", "XanMod", "XanMod", "The kernel that Choutes Project uses by default.", "Kernel yang digunakan Choutes Project secara lalai.")}
+      {card("chip", "linux-tkg", "linux-tkg", "The patch sets and build files that the Choutes Project kernels are built from.", "Set patch dan fail binaan yang menjadi asas kernel Choutes Project.")}
       {card("gamepad", "Valve, Wine, and Proton", "Valve, Wine dan Proton", "The work that lets Windows games run on Linux.", "Kerja yang membolehkan permainan Windows berjalan di Linux.")}
       {card("bag", "Flathub and Calamares", "Flathub dan Calamares", "The app store behind Software, and the installer framework.", "Kedai aplikasi di sebalik Software, dan rangka kerja pemasang.")}
     </div>

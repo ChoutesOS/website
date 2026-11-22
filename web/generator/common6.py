@@ -29,7 +29,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.19-1"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.22-1"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -323,6 +323,11 @@ NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini
                f'<a class="btn btn-light" href="{DISCORD}" target="_blank" rel="noopener">{t("Join the Discord", "Sertai Discord")}</a></div>')
 
 # ---- the page frame ----------------------------------------------------------------------------
+OLD_BAR = (f'<div class="site-bar" role="note">{svg(I["info"])}<p>'
+           f'{t("The screenshots and descriptions on this website show an older version. The newest version looks completely different, and its kernel is no longer XanMod. We will update this website and the Help Center on Saturday, 28 November 2026, or later.", "Tangkapan skrin dan penerangan di laman web ini menunjukkan versi lama. Versi terbaharu kelihatan berbeza sepenuhnya, dan kernelnya bukan lagi XanMod. Kami akan mengemas kini laman web ini dan Pusat Bantuan pada hari Sabtu, 28 November 2026, atau lebih lewat.")} '
+           f'<a href="{link("main", "whats-new.html")}">{t("What\'s new", "Apa yang baharu")}</a></p></div>')
+
+
 def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None, extra_head="",
          scripts=("site.js",), body_class="", noindex=False, bare=False):
     """bare: no header, footer, or loading screen (the page that starts the download)."""
@@ -362,6 +367,7 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 {extra_head}{HEAD_SCRIPT}{"" if bare else SPLASH_HEAD}</head>
 <body{bc}>
 {"" if bare else SPLASH_BODY + header(current or name)}
+{"" if bare else OLD_BAR}
 <main id="main">
 {body}
 </main>

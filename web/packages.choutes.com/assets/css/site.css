@@ -955,3 +955,10 @@ a.bento-tile:hover { transform: translateY(-3px); }
 .check-box .warn-more a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
 .check-box p strong { color: var(--text); }
 .hero-note.dl-warn-note { color: var(--muted); }
+
+/* ---- slim bar: the website still shows an older version ---- */
+.site-bar { display: flex; gap: 10px; align-items: flex-start; justify-content: center; padding: 10px 16px; text-align: left; font-size: .9rem; line-height: 1.5;
+  background: var(--tint); color: var(--text); border-bottom: 1px solid var(--line-strong); position: relative; z-index: 5; }
+.site-bar svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--accent-text); }
+.site-bar p { margin: 0; max-width: 980px; color: var(--text); }
+.site-bar a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
