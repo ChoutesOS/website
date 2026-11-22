@@ -301,10 +301,10 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 
 UPDATE_VERSION = "2026.11.21"
 
-NOTICE_EN = (f"Version {UPDATE_VERSION} is available. If you use {VERSION}, open Software and update; a fresh installation is not required. All 61 identified bugs are fixed. "
+NOTICE_EN = (f"Version {UPDATE_VERSION} is available. If you use {VERSION}, open Software and update; a fresh installation is not required. 60 of the 61 identified bugs are fixed; the Wi-Fi problem in the installer (a wrong password is reported on some PCs although it is correct) is not fixed yet. "
              f"The ISO of the new version is not available yet. For now you can still use the {VERSION} ISO, and we recommend the online installer. "
              "If you use the offline installer, update afterwards in Software. The planned move to an atomic system is cancelled.")
-NOTICE_MS = (f"Versi {UPDATE_VERSION} sudah tersedia. Jika anda menggunakan {VERSION}, buka Software dan kemas kini; pemasangan baharu tidak diperlukan. Kesemua 61 pepijat yang dikenal pasti telah dibaiki. "
+NOTICE_MS = (f"Versi {UPDATE_VERSION} sudah tersedia. Jika anda menggunakan {VERSION}, buka Software dan kemas kini; pemasangan baharu tidak diperlukan. 60 daripada 61 pepijat yang dikenal pasti telah dibaiki; masalah Wi-Fi dalam pemasang (kata laluan dilaporkan salah pada sesetengah PC walaupun betul) belum dibaiki. "
              f"ISO versi baharu belum tersedia buat masa ini. Buat masa ini anda masih boleh menggunakan ISO {VERSION}, dan kami mengesyorkan pemasang dalam talian (online installer). "
              "Jika anda menggunakan pemasang luar talian (offline installer), kemas kini selepas itu dalam Software. Perpindahan ke sistem atomic yang dirancang telah dibatalkan.")
 
