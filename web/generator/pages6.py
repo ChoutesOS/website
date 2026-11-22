@@ -482,11 +482,12 @@ download = f"""<section class="page-head">
           </div>
           <div class="btn-row">
             <a class="btn btn-light btn-big" href="{REL['download']}" target="_blank" rel="noopener" data-dl-warn>{svg(I["download"])}{t("Download", "Muat turun")}</a>
+            <a class="btn btn-glass btn-big" href="{REL['servers'][1]['url']}" target="_blank" rel="noopener">{svg(I["download"])}Google Drive</a>
             <a class="btn btn-glass btn-big" href="whats-new.html">{t("What's new", "Apa yang baharu")}</a>
           </div>
-          {b("p", 'For now, all downloads are on SourceForge.', 'Buat masa ini, semua muat turun berada di SourceForge.', 'class="hero-note"')}
+          {b("p", 'Two download servers: SourceForge and Google Drive.', 'Dua pelayan muat turun: SourceForge dan Google Drive.', 'class="hero-note"')}
           {b("p", f'This is the {VERSION} ISO. After installing, update to {UPDATE_VERSION} in Software. We recommend the online installer.', f'Ini ISO {VERSION}. Selepas memasang, kemas kini ke {UPDATE_VERSION} dalam Software. Kami mengesyorkan pemasang dalam talian (online installer).', 'class="hero-note dl-warn-note"')}
-          <p class="other-line"><a class="linklike" href="{REL['servers'][0]['url']}" target="_blank" rel="noopener">{t("All files on SourceForge", "Semua fail di SourceForge")}</a></p>
+          <p class="other-line"><a class="linklike" href="{REL['servers'][0]['url']}" target="_blank" rel="noopener">{t("All files on SourceForge", "Semua fail di SourceForge")}</a> &middot; <a class="linklike" href="{REL['servers'][1]['url']}" target="_blank" rel="noopener">{t("Folder on Google Drive", "Folder di Google Drive")}</a></p>
         </div>
       </div>
       <aside class="glass dl-side">
