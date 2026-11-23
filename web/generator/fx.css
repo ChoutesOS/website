@@ -7,6 +7,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
 
 /* ---- text reveal: every word rises out of its own mask ---- */
 .fx-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
@@ -31,82 +32,34 @@ html.lenis, html.lenis body { height: auto; }
 }
 .story .story-copy p { color: var(--muted); font-size: 1.08rem; max-width: 30em; }
 .story .story-copy h2 { margin: 6px 0 14px; }
-.story .story-num {
-  display: block; font: 700 clamp(3.4rem, 8vw, 6.2rem)/1 var(--font-display, inherit); letter-spacing: -.04em;
-  color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent-text) 70%, transparent);
-  margin-bottom: 6px;
-}
-.story .story-num small { font-size: .32em; letter-spacing: 0; -webkit-text-stroke: 0; color: var(--faint); }
+.story .story-num { display: block; font-size: .95rem; font-weight: 600; letter-spacing: .08em; color: var(--faint); margin-bottom: 14px; }
+.story .story-num small { font-size: 1em; }
 .story .story-shot {
   margin: 0; border-radius: var(--radius-m); overflow: hidden; box-shadow: var(--shadow-l);
   border: 1px solid var(--line-strong); background: #0B0A14; position: relative;
 }
 .story .story-shot img { width: 100%; height: auto; display: block; }
-.story .story-bar, .story .story-progress { display: none; }
+.story .story-progress { display: none; }
 @media (max-width: 880px) { .story .story-step { grid-template-columns: 1fr; } }
 
-/* Pinned version: a full-screen film. Only on wide screens, set up by fx.js. Every step is a full-bleed shot
-   with its caption over it; the shots wipe in over each other while the camera pushes in slowly. */
-.story-intro, .story-grain { display: none; }
-.fx-pin .story { height: 100vh; height: 100svh; background: #000; color: #fff; border: 0; }
-.fx-pin .story .mesh { display: none; }
-.fx-pin .story .story-pin { position: absolute; inset: 0; padding: 0; }
-.fx-pin .story .wrap { max-width: none; width: 100%; height: 100%; padding: 0; }
-.fx-pin .story .story-steps { position: absolute; inset: 0; display: block; }
-.fx-pin .story .story-step { position: absolute; inset: 0; display: block; padding: 0; visibility: hidden; }
-.fx-pin .story .story-shot {
-  position: absolute; inset: 0; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: #000;
-  clip-path: inset(0 0 0 0); will-change: clip-path;
-}
-.fx-pin .story .story-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform-origin: 50% 40%; filter: contrast(1.08) saturate(1.1); will-change: transform; }
-.fx-pin .story .story-shot::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .55) 34%, rgba(0, 0, 0, .12) 62%, rgba(0, 0, 0, .35) 100%),
-              linear-gradient(to right, rgba(0, 0, 0, .55) 0%, transparent 60%);
-}
-.fx-pin .story .story-copy {
-  position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
-  padding: 0 clamp(24px, 6vw, 104px) calc(7vh + 8vh);
-}
-.fx-pin .story .story-copy h2 { color: #fff; font-size: clamp(2.6rem, 6.4vw, 6rem); line-height: 1.02; letter-spacing: -.035em; margin: 8px 0 18px; max-width: 12em; text-shadow: 0 4px 40px rgba(0, 0, 0, .5); }
-.fx-pin .story .story-copy p { color: rgba(255, 255, 255, .82); font-size: clamp(1rem, 1.5vw, 1.3rem); max-width: 34em; }
-.fx-pin .story .story-copy .eyebrow { color: #C4B5FD; }
-.fx-pin .story .story-num {
-  position: absolute; z-index: 5; right: clamp(24px, 6vw, 104px); top: calc(7vh + 4vh); margin: 0; width: auto; font-size: clamp(4rem, 11vw, 10rem);
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, .5); text-align: right;
-}
-.fx-pin .story .story-num small { color: rgba(255, 255, 255, .55); }
-.fx-pin .story .story-intro {
-  display: flex; position: absolute; inset: 0; z-index: 4; align-items: center; justify-content: center; text-align: center; padding: 0 8vw;
-}
-.fx-pin .story .story-intro p {
-  margin: 0; color: #fff; font: 700 clamp(2.4rem, 7vw, 6.4rem)/1.04 var(--font-display, inherit); letter-spacing: -.04em; max-width: 14em;
-}
-.fx-pin .story .story-grain {
-  display: block; position: absolute; inset: -60%; z-index: 6; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: fx-grain .6s steps(6) infinite;
-}
-@keyframes fx-grain {
-  0% { transform: translate(0, 0); } 17% { transform: translate(-4%, 3%); } 34% { transform: translate(3%, -5%); }
-  51% { transform: translate(-6%, -2%); } 68% { transform: translate(5%, 4%); } 85% { transform: translate(-2%, 6%); } 100% { transform: translate(0, 0); }
-}
-.fx-pin .story .story-bar {
-  display: block; position: absolute; left: 0; right: 0; height: 7vh; background: #000; z-index: 8;
-  transform: scaleY(0); pointer-events: none;
-}
-.fx-pin .story .story-bar-top { top: 0; transform-origin: 50% 0; }
-.fx-pin .story .story-bar-bottom { bottom: 0; transform-origin: 50% 100%; }
-.fx-pin .story::after {
-  content: ""; position: absolute; inset: 0; z-index: 7; pointer-events: none;
-  background: radial-gradient(130% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, .6) 100%);
-}
+/* Pinned version (wide screens, set up by fx.js). Restrained on purpose: one stage, two things change at a time
+   (the words and the picture), and the camera only pushes in a little. All steps share one grid cell. */
+.story.night { background: var(--bg-alt); }
+.fx-pin .story { height: 100vh; height: 100svh; }
+.fx-pin .story .story-pin { height: 100%; padding: 0; display: flex; align-items: center; }
+.fx-pin .story .wrap { position: relative; }
+.fx-pin .story .story-steps { display: grid; }
+.fx-pin .story .story-step { grid-area: 1 / 1; padding: 0; visibility: hidden; }
+.fx-pin .story .story-step:first-child { visibility: visible; }
+.fx-pin .story .story-copy { position: relative; }
+.fx-pin .story .story-copy h2 { font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.04; letter-spacing: -.03em; }
+.fx-pin .story .story-num { font-size: .95rem; font-weight: 600; letter-spacing: .08em; -webkit-text-stroke: 0; color: var(--faint); margin: 0 0 18px; font-family: inherit; }
+.fx-pin .story .story-num small { font-size: 1em; color: var(--faint); }
+.fx-pin .story .story-shot { clip-path: inset(0 0 0 0); will-change: clip-path; box-shadow: 0 40px 90px -30px rgba(70, 30, 160, .45), var(--shadow-l); }
+.fx-pin .story .story-shot img { transform-origin: 50% 50%; will-change: transform; }
 .fx-pin .story .story-progress {
-  display: block; position: absolute; left: clamp(24px, 6vw, 104px); right: clamp(24px, 6vw, 104px); bottom: calc(7vh + 3vh); height: 2px; z-index: 9;
-  background: rgba(255, 255, 255, .22); border-radius: 2px; overflow: hidden;
+  display: block; position: absolute; left: 0; right: 0; bottom: -8vh; height: 2px; background: var(--line-strong); border-radius: 2px; overflow: hidden;
 }
 .fx-pin .story .story-progress i {
-  display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: 0 50%;
-  background: linear-gradient(90deg, #B79CFF, #60A5FA);
+  display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, var(--accent-text), #60A5FA);
 }
-@media (prefers-reduced-motion: reduce) { .story-grain { animation: none !important; } }

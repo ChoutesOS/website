@@ -9,9 +9,9 @@
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var LIBS = [
-    ["assets/js/vendor/gsap.min.js", "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js", "gsap", true],
-    ["assets/js/vendor/ScrollTrigger.min.js", "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js", "ScrollTrigger", true],
-    ["assets/js/vendor/lenis.min.js", "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js", "Lenis", false]
+    ["assets/js/vendor/gsap.min.js", "https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js", "gsap", true],
+    ["assets/js/vendor/ScrollTrigger.min.js", "https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js", "ScrollTrigger", true],
+    ["assets/js/vendor/lenis.min.js", "https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js", "Lenis", false]
   ];
 
   function load(src, done) {
@@ -85,20 +85,10 @@
     // ---- Lenis smooth scroll, driven by the GSAP ticker so ScrollTrigger stays in step ----
     var lenis = null;
     if (window.Lenis) {
-      lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-      lenis.on("scroll", ScrollTrigger.update);
+      lenis = new Lenis({ lerp: 0.08, smoothWheel: true, wheelMultiplier: .9, anchors: { offset: -70 } });
+      lenis.on("scroll", ScrollTrigger.update);                       // official GSAP + Lenis hookup
       gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
       gsap.ticker.lagSmoothing(0);
-      doc.addEventListener("click", function (e) {
-        var a = e.target.closest && e.target.closest("a[href*='#']");
-        if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || a.target) return;
-        if (a.pathname.replace(/\/index\.html$/, "/") !== location.pathname.replace(/\/index\.html$/, "/") || !a.hash || a.hash.length < 2) return;
-        var target = doc.getElementById(decodeURIComponent(a.hash.slice(1)));
-        if (!target) return;
-        e.preventDefault();
-        lenis.scrollTo(target, { offset: -70, duration: 1.3 });
-        try { history.pushState(null, "", a.hash); } catch (er) {}
-      });
       // the language / theme buttons and the menu keep working; popups can opt out with data-lenis-prevent
     }
 
@@ -164,50 +154,48 @@
         q("h2", st).forEach(function (h) { w = w.concat(splitWords(h)); });
         storyWords[i] = w;
       });
-      var introWords = [];
-      q(".story-intro p", story).forEach(function (pp) { introWords = introWords.concat(splitWords(pp)); });
       mm.add("(min-width: 900px)", function () {
         root.classList.add("fx-pin");
         var steps = q(".story-step", story);
-        var bars = q(".story-bar", story), prog = story.querySelector(".story-progress i");
-        var n = steps.length, seg = 1.4, lead = 1.5;   // timeline units: one per step, and an opening title card
-        gsap.set(steps, { autoAlpha: 0 });
-        gsap.set(introWords, { yPercent: 115 });
+        var prog = story.querySelector(".story-progress i");
+        var n = steps.length, seg = 1;                // one timeline unit per step
         steps.forEach(function (st, i) {
-          gsap.set(storyWords[i], { yPercent: 115 });
-          gsap.set(q(".story-copy > *:not(h2)", st), { autoAlpha: 0, y: 26 });
+          if (i === 0) return;                         // the first step is already in place when the pin starts
+          gsap.set(st, { autoAlpha: 0 });
+          gsap.set(storyWords[i], { yPercent: 110 });
+          gsap.set(q(".story-copy > *:not(h2)", st), { autoAlpha: 0, y: 30, filter: "blur(6px)" });
           gsap.set(st.querySelector(".story-shot"), { clipPath: "inset(100% 0% 0% 0%)" });
-          gsap.set(st.querySelector(".story-shot img"), { scale: 1.4, xPercent: 0 });
+          gsap.set(st.querySelector(".story-shot img"), { scale: 1.12 });
         });
-        var total = lead + n * seg + .4;
+        // the pinned section is the trigger; only its children move
         var tl = gsap.timeline({
-          defaults: { ease: "power2.inOut" },
-          scrollTrigger: { trigger: story, start: "top top", end: "+=" + Math.round(total * 70) + "%", pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true }
+          defaults: { ease: "power3.out" },
+          scrollTrigger: { trigger: story, start: "top top", end: "+=" + (n * 85) + "%", pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true }
         });
-        // 1. black screen, the letterbox bars close in, the title card plays
-        tl.to(bars, { scaleY: 1, duration: .5, ease: "power2.out" }, 0);
-        tl.to(introWords, { yPercent: 0, duration: .7, stagger: .08, ease: "power3.out" }, .15);
-        tl.to(introWords, { yPercent: -115, duration: .45, stagger: .04, ease: "power2.in" }, lead - .5);
-        if (prog) tl.to(prog, { scaleX: 1, duration: total - lead * .6, ease: "none" }, lead * .6);
-        // 2. every step: the shot wipes up over the one before, the camera pushes in, the caption rises
+        if (prog) tl.to(prog, { scaleX: 1, duration: n * seg, ease: "none" }, 0);
         steps.forEach(function (st, i) {
-          var at = lead + i * seg;
+          var at = i * seg;
           var fig = st.querySelector(".story-shot"), img = fig.querySelector("img");
           var copy = q(".story-copy > *:not(h2)", st);
-          tl.set(st, { autoAlpha: 1 }, at - .02);
-          tl.to(fig, { clipPath: "inset(0% 0% 0% 0%)", duration: .75, ease: "power3.inOut" }, at);
-          tl.to(img, { scale: 1.12, duration: .95, ease: "power3.out" }, at);                       // lands
-          tl.to(img, { scale: 1.26, xPercent: i % 2 ? 2 : -2, duration: seg - .55, ease: "none" }, at + .85);   // slow push-in
-          tl.to(storyWords[i], { yPercent: 0, duration: .7, stagger: .06, ease: "power3.out" }, at + .4);
-          tl.to(copy, { autoAlpha: 1, y: 0, duration: .55, stagger: .09, ease: "power3.out" }, at + .55);
+          if (i > 0) {
+            tl.set(st, { autoAlpha: 1 }, at);
+            // picture: wipes up over the previous one and settles from a slightly closer shot
+            tl.to(fig, { clipPath: "inset(0% 0% 0% 0%)", duration: .55, ease: "power4.inOut" }, at);
+            tl.to(img, { scale: 1, duration: .7, ease: "power2.out" }, at);
+            // words rise out of their masks, then the small text blurs in
+            tl.to(storyWords[i], { yPercent: 0, duration: .5, stagger: .05 }, at + .12);
+            tl.to(copy, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: .5, stagger: .08 }, at + .3);
+          }
+          // the camera: a very slow push-in while the step is on screen
+          tl.to(img, { scale: 1.05, duration: seg - (i ? .6 : .2), ease: "none" }, at + (i ? .65 : 0));
           if (i < n - 1) {
-            var out = at + seg - .3;
-            tl.to(storyWords[i], { yPercent: -115, duration: .3, stagger: .02, ease: "power2.in" }, out);
-            tl.to(copy, { autoAlpha: 0, y: -24, duration: .25 }, out);
-            tl.set(st, { autoAlpha: 0 }, out + 1.05);   // after the next shot has covered it
+            var out = at + seg - .22;
+            tl.to(storyWords[i], { yPercent: -110, duration: .3, stagger: .02, ease: "power2.in" }, out);
+            tl.to(copy, { autoAlpha: 0, y: -18, duration: .25, ease: "power2.in" }, out);
+            tl.set(st, { autoAlpha: 0 }, out + .8);
           }
         });
-        tl.to({}, { duration: .4 });   // hold on the last shot
+        tl.to({}, { duration: .25 });                 // a short hold on the last step
         return function () { root.classList.remove("fx-pin"); };   // matchMedia puts every tween back
       });
       mm.add("(max-width: 899px)", function () {
