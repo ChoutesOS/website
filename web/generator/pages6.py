@@ -85,6 +85,8 @@ def _story():
       </div>"""
     return f"""<section class="story night" data-story aria-label="{t_plain}">
   {mesh()}
+  <div class="story-intro" aria-hidden="true">{b("p", "From first start to your first game.", "Daripada permulaan pertama ke permainan pertama anda.")}</div>
+  <div class="story-grain" aria-hidden="true"></div>
   <div class="story-bar story-bar-top" aria-hidden="true"></div><div class="story-bar story-bar-bottom" aria-hidden="true"></div>
   <div class="story-pin">
     <div class="wrap">
@@ -352,7 +354,7 @@ home = f"""<section class="hero">
 page(OUT, "index.html", "Choutes Project", "Choutes Project",
      "Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux with a KDE Plasma desktop of its own.",
      home, current="index.html", scripts=("site.js", "fx.js"),
-     extra_head=f'<link rel="stylesheet" href="assets/css/fx.css?v={ASSET_V}">\n')
+     extra_head=f'<link rel="stylesheet" href="assets/css/fx.css?v={FX_V}">\n')
 
 # ================================================================================================
 # Features

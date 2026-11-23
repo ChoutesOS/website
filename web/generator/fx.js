@@ -164,42 +164,50 @@
         q("h2", st).forEach(function (h) { w = w.concat(splitWords(h)); });
         storyWords[i] = w;
       });
+      var introWords = [];
+      q(".story-intro p", story).forEach(function (pp) { introWords = introWords.concat(splitWords(pp)); });
       mm.add("(min-width: 900px)", function () {
         root.classList.add("fx-pin");
         var steps = q(".story-step", story);
         var bars = q(".story-bar", story), prog = story.querySelector(".story-progress i");
-        var n = steps.length, seg = 1;   // one unit of timeline per step
+        var n = steps.length, seg = 1.4, lead = 1.5;   // timeline units: one per step, and an opening title card
         gsap.set(steps, { autoAlpha: 0 });
+        gsap.set(introWords, { yPercent: 115 });
         steps.forEach(function (st, i) {
           gsap.set(storyWords[i], { yPercent: 115 });
-          gsap.set(q(".story-copy > *:not(h2)", st), { autoAlpha: 0, y: 24 });
-          gsap.set(q(".story-shot", st), { scale: 1.12, autoAlpha: 0, rotateY: -6, transformPerspective: 1200 });
+          gsap.set(q(".story-copy > *:not(h2)", st), { autoAlpha: 0, y: 26 });
+          gsap.set(st.querySelector(".story-shot"), { clipPath: "inset(100% 0% 0% 0%)" });
+          gsap.set(st.querySelector(".story-shot img"), { scale: 1.4, xPercent: 0 });
         });
+        var total = lead + n * seg + .4;
         var tl = gsap.timeline({
           defaults: { ease: "power2.inOut" },
-          scrollTrigger: { trigger: story, start: "top top", end: "+=" + (n * 90) + "%", pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true }
+          scrollTrigger: { trigger: story, start: "top top", end: "+=" + Math.round(total * 70) + "%", pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true }
         });
-        // letterbox bars close in at the start
-        tl.to(bars, { scaleY: 1, duration: .35, ease: "power2.out" }, 0);
-        if (prog) tl.to(prog, { scaleX: 1, duration: n * seg, ease: "none" }, 0);
+        // 1. black screen, the letterbox bars close in, the title card plays
+        tl.to(bars, { scaleY: 1, duration: .5, ease: "power2.out" }, 0);
+        tl.to(introWords, { yPercent: 0, duration: .7, stagger: .08, ease: "power3.out" }, .15);
+        tl.to(introWords, { yPercent: -115, duration: .45, stagger: .04, ease: "power2.in" }, lead - .5);
+        if (prog) tl.to(prog, { scaleX: 1, duration: total - lead * .6, ease: "none" }, lead * .6);
+        // 2. every step: the shot wipes up over the one before, the camera pushes in, the caption rises
         steps.forEach(function (st, i) {
-          var at = i * seg + .15;
-          var copy = q(".story-copy > *:not(h2)", st), shotEl = st.querySelector(".story-shot");
-          tl.set(st, { autoAlpha: 1 }, at);
-          tl.to(storyWords[i], { yPercent: 0, duration: .5, stagger: .05, ease: "power3.out" }, at);
-          tl.to(copy, { autoAlpha: 1, y: 0, duration: .45, stagger: .08, ease: "power3.out" }, at + .1);
-          tl.to(shotEl, { scale: 1, autoAlpha: 1, rotateY: 0, duration: .6, ease: "power3.out" }, at);
-          // slow push-in while the step is on screen (the "camera")
-          tl.to(shotEl, { scale: 1.06, duration: seg * .55, ease: "none" }, at + .6);
+          var at = lead + i * seg;
+          var fig = st.querySelector(".story-shot"), img = fig.querySelector("img");
+          var copy = q(".story-copy > *:not(h2)", st);
+          tl.set(st, { autoAlpha: 1 }, at - .02);
+          tl.to(fig, { clipPath: "inset(0% 0% 0% 0%)", duration: .75, ease: "power3.inOut" }, at);
+          tl.to(img, { scale: 1.12, duration: .95, ease: "power3.out" }, at);                       // lands
+          tl.to(img, { scale: 1.26, xPercent: i % 2 ? 2 : -2, duration: seg - .55, ease: "none" }, at + .85);   // slow push-in
+          tl.to(storyWords[i], { yPercent: 0, duration: .7, stagger: .06, ease: "power3.out" }, at + .4);
+          tl.to(copy, { autoAlpha: 1, y: 0, duration: .55, stagger: .09, ease: "power3.out" }, at + .55);
           if (i < n - 1) {
-            var out = (i + 1) * seg - .02;
-            tl.to(storyWords[i], { yPercent: -115, duration: .3, stagger: .02, ease: "power2.in" }, out - .1);
-            tl.to(copy, { autoAlpha: 0, y: -20, duration: .25 }, out - .1);
-            tl.to(shotEl, { autoAlpha: 0, scale: 1.2, duration: .3, ease: "power2.in" }, out - .1);
-            tl.set(st, { autoAlpha: 0 }, out + .2);
+            var out = at + seg - .3;
+            tl.to(storyWords[i], { yPercent: -115, duration: .3, stagger: .02, ease: "power2.in" }, out);
+            tl.to(copy, { autoAlpha: 0, y: -24, duration: .25 }, out);
+            tl.set(st, { autoAlpha: 0 }, out + 1.05);   // after the next shot has covered it
           }
         });
-        tl.to({}, { duration: .25 });   // a short hold on the last step
+        tl.to({}, { duration: .4 });   // hold on the last shot
         return function () { root.classList.remove("fx-pin"); };   // matchMedia puts every tween back
       });
       mm.add("(max-width: 899px)", function () {
