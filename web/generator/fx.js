@@ -79,12 +79,14 @@
 
   function init() {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });   // the address bar of a phone must not re-measure everything
     root.classList.add("fx-on");
     var wide = window.matchMedia("(min-width: 900px)");
 
     // ---- Lenis smooth scroll, driven by the GSAP ticker so ScrollTrigger stays in step ----
     var lenis = null;
-    if (window.Lenis) {
+    var touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+    if (window.Lenis && !touch) {   // phones and tablets keep their own, native scrolling
       lenis = new Lenis({ lerp: 0.08, smoothWheel: true, wheelMultiplier: .9, anchors: { offset: -70 } });
       lenis.on("scroll", ScrollTrigger.update);                       // official GSAP + Lenis hookup
       gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
@@ -92,6 +94,18 @@
       // the language / theme buttons and the menu keep working; popups can opt out with data-lenis-prevent
     }
 
+    // The gradient of the hero headline is split into words; give every word its slice of one continuous gradient.
+    function fitGradient() {
+      q(".hero h1 .grad").forEach(function (g) {
+        var h = g.closest("h1"); if (!h || !h.offsetWidth) return;
+        var hr = h.getBoundingClientRect();
+        q(".fx-wi", g).forEach(function (w) {
+          var r = w.getBoundingClientRect();
+          w.style.backgroundSize = hr.width + "px 100%";
+          w.style.backgroundPosition = (hr.left - r.left) + "px 0";
+        });
+      });
+    }
     var q = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
     var hero = doc.querySelector(".hero");
 
@@ -100,6 +114,9 @@
       var h1Words = [];
       q("h1", hero).forEach(function (h) { h1Words = h1Words.concat(splitWords(h)); });
       gsap.set(h1Words, { yPercent: 115 });
+      fitGradient();
+      window.addEventListener("resize", fitGradient);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitGradient);
       var logo = hero.querySelector(".logo3d"), pill = hero.querySelector(".pill");
       var rest = q(".lead, .hero-note, .btn-row", hero);
       var shot = hero.querySelector(".hero-shot");
@@ -110,7 +127,7 @@
       tl.from(rest, { y: 24, autoAlpha: 0, duration: .8, stagger: .1, clearProps: "all" }, 0.65);
       if (shot) tl.from(shot, { y: 70, autoAlpha: 0, duration: 1.2, clearProps: "opacity,visibility,transform" }, 0.8);
       // parallax: the logo drifts up faster than the page, the glow slower
-      if (logo) gsap.to(logo, { yPercent: -45, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
+      if (logo && wide.matches) gsap.to(logo, { yPercent: -45, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
     }
 
     // ---- text reveal for the other headings (the story headings are handled by the timeline) ----
@@ -133,7 +150,7 @@
           scrollTrigger: { trigger: host, start: "top bottom", end: "bottom top", scrub: true } });
       });
     });
-    q("main .shot img").forEach(function (img) {
+    if (wide.matches) q("main .shot img").forEach(function (img) {   // pictures keep still on a phone: nothing gets cropped
       if (img.closest(".hero") || img.closest("[data-story]")) return;
       var fig = img.closest(".shot");
       gsap.fromTo(img, { scale: 1.16, yPercent: -5 }, { scale: 1.16, yPercent: 5, ease: "none",

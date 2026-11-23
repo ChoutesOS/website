@@ -29,8 +29,8 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-FX_V = "2026.11.23-2"   # raise after every change of fx.css or fx.js (the home page motion layer)
-ASSET_V = "2026.11.22-2"   # raise after every change of CSS, JavaScript, or pictures
+FX_V = "2026.11.23-3"   # raise after every change of fx.css or fx.js (the home page motion layer)
+ASSET_V = "2026.11.23-1"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
