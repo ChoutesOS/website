@@ -1,0 +1,74 @@
+/* choutes.com home: motion layer (Lenis, GSAP ScrollTrigger, parallax, scrollytelling, text reveal).
+   Everything here only changes the page when fx.js adds html.fx-on, so without JavaScript, without
+   the libraries, or with "reduce motion" the page looks like it did before. */
+
+/* ---- Lenis (smooth scroll) ---- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---- text reveal: every word rises out of its own mask ---- */
+.fx-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.fx-wi { display: inline-block; will-change: transform; }
+.fx-on .hero h1 .grad { background: none; }
+.fx-on .hero h1 .grad .fx-wi {
+  background: linear-gradient(100deg, var(--accent-text) 10%, #60A5FA 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em;
+}
+
+/* ---- parallax: the pictures sit a little larger than their frame and slide inside it ---- */
+.fx-on .shot img { transform-origin: 50% 50%; transition-property: opacity, filter !important; will-change: transform; }
+.fx-on .mesh i { will-change: transform; }
+
+/* ---- scrollytelling: a pinned, cinematic section ---- */
+.story { padding: 0; overflow: hidden; }
+.story .story-pin { padding: clamp(56px, 8vw, 96px) 0; }
+.story .story-steps { display: block; }
+.story .story-step {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(28px, 5vw, 72px);
+  align-items: center; padding: clamp(28px, 5vw, 56px) 0;
+}
+.story .story-copy p { color: var(--muted); font-size: 1.08rem; max-width: 30em; }
+.story .story-copy h2 { margin: 6px 0 14px; }
+.story .story-num {
+  display: block; font: 700 clamp(3.4rem, 8vw, 6.2rem)/1 var(--font-display, inherit); letter-spacing: -.04em;
+  color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent-text) 70%, transparent);
+  margin-bottom: 6px;
+}
+.story .story-num small { font-size: .32em; letter-spacing: 0; -webkit-text-stroke: 0; color: var(--faint); }
+.story .story-shot {
+  margin: 0; border-radius: var(--radius-m); overflow: hidden; box-shadow: var(--shadow-l);
+  border: 1px solid var(--line-strong); background: #0B0A14; position: relative;
+}
+.story .story-shot img { width: 100%; height: auto; display: block; }
+.story .story-bar, .story .story-progress { display: none; }
+@media (max-width: 880px) { .story .story-step { grid-template-columns: 1fr; } }
+
+/* Pinned version: only on wide screens, set up by fx.js. The steps lie on top of each other. */
+.fx-pin .story { height: 100vh; height: 100svh; }
+.fx-pin .story .story-pin { height: 100%; padding: 0; display: flex; align-items: center; }
+.fx-pin .story .wrap { width: 100%; }
+.fx-pin .story .story-steps { display: grid; }
+.fx-pin .story .story-step { grid-area: 1 / 1; padding: 0; visibility: hidden; }
+.fx-pin .story .story-step:first-child { visibility: visible; }
+.fx-pin .story .story-shot { transform-origin: 50% 60%; will-change: transform, opacity; }
+.fx-pin .story .story-bar {
+  display: block; position: absolute; left: 0; right: 0; height: 7vh; background: #000; z-index: 3;
+  transform: scaleY(0); pointer-events: none;
+}
+.fx-pin .story .story-bar-top { top: 0; transform-origin: 50% 0; }
+.fx-pin .story .story-bar-bottom { bottom: 0; transform-origin: 50% 100%; }
+.fx-pin .story::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .55) 100%);
+}
+.fx-pin .story .story-progress {
+  display: block; position: absolute; left: 0; right: 0; bottom: 9vh; height: 2px; z-index: 4;
+  background: var(--line-strong); border-radius: 2px; overflow: hidden;
+}
+.fx-pin .story .story-progress i {
+  display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent-text), #60A5FA);
+}
+:root[data-theme="light"] .fx-pin .story::after { background: radial-gradient(120% 90% at 50% 50%, transparent 60%, rgba(20, 10, 50, .18) 100%); }

@@ -54,6 +54,48 @@ DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["downloa
 # ================================================================================================
 # Home
 # ================================================================================================
+
+_STORY = [
+    ("welcome", "Welcome", "Welcome", "First start", "Permulaan pertama",
+     "A calm first five minutes", "Lima minit pertama yang tenang",
+     "Welcome opens by itself after the first login and walks you through drivers, updates, apps, and the look.",
+     "Welcome dibuka sendiri selepas log masuk pertama dan membawa anda melalui pemacu, kemas kini, aplikasi dan rupa."),
+    ("drivers", "Drivers", "Drivers", "Hardware", "Perkakasan",
+     "The right drivers, found for you", "Pemacu yang betul, dicarikan untuk anda",
+     "Graphics card, Wi-Fi, printer, game controller: Drivers checks them and installs what is missing, NVIDIA included.",
+     "Kad grafik, Wi-Fi, pencetak, pengawal permainan: Drivers memeriksanya dan memasang apa yang tiada, termasuk NVIDIA."),
+    ("software", "Software", "Software", "Apps", "Aplikasi",
+     "Every app in one window", "Semua aplikasi dalam satu tetingkap",
+     "Flathub, the AUR, and system updates live together. See the size before you install, and cancel at any time.",
+     "Flathub, AUR dan kemas kini sistem berada bersama. Lihat saiz sebelum memasang, dan batalkan bila-bila masa."),
+    ("game-1", "A game running on Choutes Project", "Permainan berjalan di Choutes Project", "Play", "Main",
+     "Then press play", "Kemudian tekan main",
+     "Steam and Proton run thousands of Windows games out of the box, and GameMode gives them the speed of the whole computer.",
+     "Steam dan Proton menjalankan ribuan permainan Windows terus, dan GameMode memberikan kelajuan penuh komputer kepadanya."),
+]
+def _story():
+    steps = ""
+    for i, (img, alt_en, alt_ms, ey_en, ey_ms, h_en, h_ms, p_en, p_ms) in enumerate(_STORY):
+        steps += f"""<div class="story-step" data-step>
+        <div class="story-copy"><span class="story-num" aria-hidden="true">0{i+1}<small> / 0{len(_STORY)}</small></span>
+          {b("span", ey_en, ey_ms, 'class="eyebrow"')}
+          {b("h2", h_en, h_ms, 'data-split')}
+          {b("p", p_en, p_ms)}</div>
+        <figure class="story-shot"><img src="assets/img/{img}.webp" srcset="assets/img/{img}-800.webp 800w, assets/img/{img}.webp 1600w" sizes="(max-width: 880px) 100vw, 720px" width="1600" height="818" alt="{alt_en}" loading="lazy"></figure>
+      </div>"""
+    return f"""<section class="story night" data-story aria-label="{t_plain}">
+  {mesh()}
+  <div class="story-bar story-bar-top" aria-hidden="true"></div><div class="story-bar story-bar-bottom" aria-hidden="true"></div>
+  <div class="story-pin">
+    <div class="wrap">
+      <div class="story-steps">{steps}</div>
+      <div class="story-progress" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+</section>"""
+t_plain = "From first start to your first game"
+STORY = _story()
+
 home = f"""<section class="hero">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
@@ -126,6 +168,8 @@ home = f"""<section class="hero">
     </div>
   </div>
 </section>
+
+{STORY}
 
 <section class="night section">
   {mesh()}
@@ -307,7 +351,8 @@ home = f"""<section class="hero">
 </section>"""
 page(OUT, "index.html", "Choutes Project", "Choutes Project",
      "Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux with a KDE Plasma desktop of its own.",
-     home, current="index.html")
+     home, current="index.html", scripts=("site.js", "fx.js"),
+     extra_head=f'<link rel="stylesheet" href="assets/css/fx.css?v={ASSET_V}">\n')
 
 # ================================================================================================
 # Features
