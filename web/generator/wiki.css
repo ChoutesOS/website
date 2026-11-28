@@ -67,7 +67,7 @@ ol.wiki-steps > li p { margin: 0 0 .6em; color: var(--muted); }
 [data-theme="dark"] .callout.info .callout-title { color: #8DB8FF; }
 
 .wiki-shot { margin: 8px 0 26px; }
-.wiki-shot img { border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(24,8,64,.14); width: 100%; }
+.wiki-shot img { border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(24,8,64,.14); width: 100%; height: auto; }
 
 details.faq { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; margin: 0 0 10px; }
 details.faq summary { cursor: var(--cur-pointer); padding: 14px 18px; font-weight: 600; list-style: none; position: relative; padding-right: 44px; }
