@@ -1,2 +1,2 @@
-Bibata Modern Classic, by Abdulkaiz Khatri: https://github.com/ful1e5/Bibata_Cursor
-Licensed under the GNU General Public License, version 3. Recoloured as the theme's own build does.
+The Choutes cursors (Choutes, the dark look) of Choutes Project, from the package choutes-cursors.
+Licensed under CC-BY-SA-4.0.
