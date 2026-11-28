@@ -62,15 +62,30 @@ async function latestNews(ctx) {
   ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(posts), { headers: { "content-type": "application/json", "cache-control": "public, max-age=" + (posts.length ? 300 : 60) } })));
   return posts;
 }
+// "Just now", "5 minutes ago", "2 hours ago", "3 days ago", "2 weeks ago"; after 30 days the date.
+function ago(sec) {
+  const s = Math.max(0, Math.floor(Date.now() / 1000) - sec);
+  const n = function (v, one, many, ms) { return '<span lang="en">' + v + " " + (v === 1 ? one : many) + ' ago</span><span lang="ms">' + v + " " + ms + " lalu</span>"; };
+  let text;
+  if (s < 60) text = '<span lang="en">Just now</span><span lang="ms">Baru sahaja</span>';
+  else if (s < 3600) text = n(Math.floor(s / 60), "minute", "minutes", "minit");
+  else if (s < 86400) text = n(Math.floor(s / 3600), "hour", "hours", "jam");
+  else if (s < 7 * 86400) text = n(Math.floor(s / 86400), "day", "days", "hari");
+  else if (s < 30 * 86400) text = n(Math.floor(s / (7 * 86400)), "week", "weeks", "minggu");
+  else {
+    const d = new Date(sec * 1000);
+    text = both(d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }),
+                d.toLocaleDateString("ms-MY", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }));
+  }
+  return '<time datetime="' + new Date(sec * 1000).toISOString().slice(0, 10) + '">' + text + "</time>";
+}
 async function withNews(page, ctx) {
   const a = page.indexOf("<!--HOME-NEWS-->"), z = page.indexOf("<!--/HOME-NEWS-->");
   if (a < 0 || z < a) return page;
   const posts = await latestNews(ctx);
   if (!posts.length) return page;
   const cards = posts.map(function (p) {
-    const d = new Date(p.created_at * 1000);
-    const day = both(d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }),
-                     d.toLocaleDateString("ms-MY", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }));
+    const day = ago(p.created_at);
     const cover = p.cover ? '<span class="hn-cover"><img src="' + esc(p.cover.indexOf("/assets/") === 0 ? p.cover : p.cover.indexOf("/") === 0 ? "https://blog.choutes.com" + p.cover : p.cover) + '" alt="" loading="lazy"></span>' : "";
     return '<a class="hn-card reveal" href="https://blog.choutes.com/p/' + encodeURIComponent(p.slug) + '">' + cover + '<span class="hn-body"><span class="news-date">' + day + "</span>" +
       "<strong>" + both(p.title_en, p.title_ms) + "</strong>" + (p.summary_en ? '<span class="hn-sum">' + both(p.summary_en, p.summary_ms) + "</span>" : "") +

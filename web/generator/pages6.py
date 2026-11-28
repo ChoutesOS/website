@@ -93,6 +93,18 @@ home = f"""<section class="hero">
   <span>{svg(I["heart"])}{t("No ads, no tracking", "Tiada iklan, tiada penjejakan")}</span>
 </div></div>
 
+<section class="section home-news-section" id="news">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("span", "News &amp; Updates", "Berita &amp; Kemas Kini", 'class="eyebrow"')}
+      {b("h2", "What is new", "Apa yang baharu")}
+      {b("p", "The latest posts. Read them in full, comment, and like or dislike them on blog.choutes.com.", "Hantaran terbaharu. Baca sepenuhnya, ulas, dan suka atau tidak suka di blog.choutes.com.")}
+    </div>
+    <div class="home-news"><!--HOME-NEWS-->{b("p", f'The news is on <a href="{BLOG}">blog.choutes.com</a>.', f'Berita ada di <a href="{BLOG}">blog.choutes.com</a>.', 'class="muted home-news-empty"')}<!--/HOME-NEWS--></div>
+    <div class="btn-row" style="justify-content:center;margin-top:24px"><a class="btn btn-outline" href="{BLOG}">{t("All news", "Semua berita")}{svg(I["arrow"])}</a></div>
+  </div>
+</section>
+
 <section class="section white" id="start">
   <div class="wrap">
     <div class="section-head reveal">
@@ -289,18 +301,6 @@ home = f"""<section class="hero">
       <details class="faq-item reveal"><summary>{t("What does my computer need?", "Apa yang komputer saya perlukan?")}{svg(I["chev"])}</summary>
         {b("p", "At least a 64-bit PC with 2 cores, 4 GB of memory, 40 GB of storage, AMD or Intel graphics, and an internet connection for the installation. For games, 8 GB of memory or more, graphics with Vulkan 1.3, and an SSD of 250 GB or more are recommended." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>", "Sekurang-kurangnya PC 64-bit dengan 2 teras, memori 4 GB, storan 40 GB, grafik AMD atau Intel, dan sambungan internet untuk pemasangan. Untuk permainan, memori 8 GB atau lebih, grafik dengan Vulkan 1.3 dan SSD 250 GB atau lebih disyorkan." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
     </div>
-  </div>
-</section>
-
-<section class="section home-news-section" id="news">
-  <div class="wrap">
-    <div class="section-head reveal">
-      {b("span", "News &amp; Updates", "Berita &amp; Kemas Kini", 'class="eyebrow"')}
-      {b("h2", "What is new", "Apa yang baharu")}
-      {b("p", "The latest posts. Read them in full, comment, and like or dislike them on blog.choutes.com.", "Hantaran terbaharu. Baca sepenuhnya, ulas, dan suka atau tidak suka di blog.choutes.com.")}
-    </div>
-    <div class="home-news"><!--HOME-NEWS-->{b("p", f'The news is on <a href="{BLOG}">blog.choutes.com</a>.', f'Berita ada di <a href="{BLOG}">blog.choutes.com</a>.', 'class="muted home-news-empty"')}<!--/HOME-NEWS--></div>
-    <div class="btn-row" style="justify-content:center;margin-top:24px"><a class="btn btn-outline" href="{BLOG}">{t("All news", "Semua berita")}{svg(I["arrow"])}</a></div>
   </div>
 </section>
 
@@ -1191,15 +1191,30 @@ async function latestNews(ctx) {
   ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(posts), { headers: { "content-type": "application/json", "cache-control": "public, max-age=" + (posts.length ? 300 : 60) } })));
   return posts;
 }
+// "Just now", "5 minutes ago", "2 hours ago", "3 days ago", "2 weeks ago"; after 30 days the date.
+function ago(sec) {
+  const s = Math.max(0, Math.floor(Date.now() / 1000) - sec);
+  const n = function (v, one, many, ms) { return '<span lang="en">' + v + " " + (v === 1 ? one : many) + ' ago</span><span lang="ms">' + v + " " + ms + " lalu</span>"; };
+  let text;
+  if (s < 60) text = '<span lang="en">Just now</span><span lang="ms">Baru sahaja</span>';
+  else if (s < 3600) text = n(Math.floor(s / 60), "minute", "minutes", "minit");
+  else if (s < 86400) text = n(Math.floor(s / 3600), "hour", "hours", "jam");
+  else if (s < 7 * 86400) text = n(Math.floor(s / 86400), "day", "days", "hari");
+  else if (s < 30 * 86400) text = n(Math.floor(s / (7 * 86400)), "week", "weeks", "minggu");
+  else {
+    const d = new Date(sec * 1000);
+    text = both(d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }),
+                d.toLocaleDateString("ms-MY", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }));
+  }
+  return '<time datetime="' + new Date(sec * 1000).toISOString().slice(0, 10) + '">' + text + "</time>";
+}
 async function withNews(page, ctx) {
   const a = page.indexOf("<!--HOME-NEWS-->"), z = page.indexOf("<!--/HOME-NEWS-->");
   if (a < 0 || z < a) return page;
   const posts = await latestNews(ctx);
   if (!posts.length) return page;
   const cards = posts.map(function (p) {
-    const d = new Date(p.created_at * 1000);
-    const day = both(d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }),
-                     d.toLocaleDateString("ms-MY", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }));
+    const day = ago(p.created_at);
     const cover = p.cover ? '<span class="hn-cover"><img src="' + esc(p.cover.indexOf("/assets/") === 0 ? p.cover : p.cover.indexOf("/") === 0 ? "https://blog.choutes.com" + p.cover : p.cover) + '" alt="" loading="lazy"></span>' : "";
     return '<a class="hn-card reveal" href="https://blog.choutes.com/p/' + encodeURIComponent(p.slug) + '">' + cover + '<span class="hn-body"><span class="news-date">' + day + "</span>" +
       "<strong>" + both(p.title_en, p.title_ms) + "</strong>" + (p.summary_en ? '<span class="hn-sum">' + both(p.summary_en, p.summary_ms) + "</span>" : "") +

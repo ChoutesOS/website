@@ -121,7 +121,7 @@
 
 /* ---- the account page ---- */
 .wrap.narrow { max-width: 760px; }
-#bl-account { display: grid; gap: 16px; }
+#bl-account { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .bl-msg { min-height: 1.2em; margin: 2px 0 0; font-size: .92rem; }
 .bl-panel { display: grid; gap: 12px; align-content: start; border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); padding: 22px 24px; }
 .bl-panel h2 { font-size: 1.2rem; margin: 0; }
@@ -129,6 +129,9 @@
 .bl-panel input:not([type=checkbox]):not([type=radio]):not([type=file]), .bl-field input, .bl-field textarea, .bl-user-search input {
   height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); font: 500 .95rem var(--font-text); }
 .bl-panel .btn { justify-self: start; }
+.bl-panel, .bl-panel label, .bl-panel fieldset { min-width: 0; }
+.bl-panel input:not([type=checkbox]):not([type=radio]):not([type=file]) { width: 100%; min-width: 0; box-sizing: border-box; }
+.bl-panel .btn { max-width: 100%; white-space: normal; height: auto; min-height: 44px; text-align: center; }
 .bl-urgent { border-color: var(--accent); }
 .bl-danger-panel { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
 .btn-danger { background: var(--bad); color: #fff; border: 0; }

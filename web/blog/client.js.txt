@@ -15,13 +15,22 @@
   }
   function errText(e) { var d = e.data || {}; return d.error ? both(esc(d.error), esc(d.error_ms || d.error)) : both("Something went wrong. Try again.", "Sesuatu tidak kena. Cuba lagi."); }
   function day(sec) { return new Date(sec * 1000).toISOString().slice(0, 10); }
+  // "Just now", "5 minutes ago", "2 hours ago", "3 days ago", "2 weeks ago"; after 30 days the date.
   function when(sec) {
-    var d = new Date(sec * 1000), diff = Date.now() / 1000 - sec;
-    if (diff < 60) return both("just now", "baru sahaja");
-    if (diff < 3600) { var mi = Math.floor(diff / 60); return both(mi + " min ago", mi + " min lalu"); }
-    if (diff < 86400) { var h = Math.floor(diff / 3600); return both(h + " h ago", h + " jam lalu"); }
-    return both(esc(d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })), esc(d.toLocaleDateString("ms-MY", { day: "numeric", month: "short", year: "numeric" })));
+    var s = Math.max(0, Math.floor(Date.now() / 1000 - sec));
+    var n = function (v, one, many, m) { return both(v + " " + (v === 1 ? one : many) + " ago", v + " " + m + " lalu"); };
+    if (s < 60) return both("Just now", "Baru sahaja");
+    if (s < 3600) return n(Math.floor(s / 60), "minute", "minutes", "minit");
+    if (s < 86400) return n(Math.floor(s / 3600), "hour", "hours", "jam");
+    if (s < 7 * 86400) return n(Math.floor(s / 86400), "day", "days", "hari");
+    if (s < 30 * 86400) return n(Math.floor(s / 604800), "week", "weeks", "minggu");
+    var d = new Date(sec * 1000), o = { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" };
+    return both(esc(d.toLocaleDateString("en-GB", o)), esc(d.toLocaleDateString("ms-MY", o)));
   }
+  function tick() {
+    document.querySelectorAll("time[data-ts]").forEach(function (el) { el.innerHTML = when(parseInt(el.getAttribute("data-ts"), 10)); });
+  }
+  setInterval(tick, 60000);
   // A picture: the own one (url), else one of the mascots in a colour; null: a deleted account.
   function avatar(a, url, size) {
     var st = ' style="width:' + size + "px;height:" + size + 'px"';
@@ -104,7 +113,7 @@
           var gone = c.deleted_account;
           var name = gone ? both("Deleted account", "Akaun dipadam") : esc(c.display_name);
           return '<article class="bl-c' + (gone ? " bl-c-gone" : "") + '" id="c' + c.id + '">' + avatar(gone ? null : c.avatar, gone ? null : c.avatar_url, 40) + '<div class="bl-c-main"><header><strong>' + name + "</strong>" +
-            (!gone && c.display_name !== c.username ? ' <span class="bl-muted">@' + esc(c.username) + "</span>" : "") + ' <span class="bl-muted">· ' + when(c.created_at) + "</span></header>" +
+            (!gone && c.display_name !== c.username ? ' <span class="bl-muted">@' + esc(c.username) + "</span>" : "") + ' <span class="bl-muted">· <time data-ts="' + c.created_at + '">' + when(c.created_at) + "</time></span></header>" +
             '<p class="bl-c-text">' + esc(c.body).replace(/\n/g, "<br>") + "</p><footer>" + reactBar("comment", c.id, c.likes, c.dislikes, c.mine) +
             (c.own ? '<button type="button" class="linklike bl-c-del" data-id="' + c.id + '">' + both("Delete", "Padam") + "</button>" : "") + "</footer></div></article>";
         }).join("") : '<p class="bl-muted">' + both("No comments yet. Be the first.", "Belum ada ulasan. Jadilah yang pertama.") + "</p>";

@@ -62,6 +62,20 @@ function dateText(sec) {
   const ms = d.toLocaleDateString("ms-MY", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
   return t(esc(en), esc(ms));
 }
+// When a post was written, the way search engines show it: "2 hours ago", "3 days ago", "2 weeks ago";
+// after 30 days the date. The page updates it every minute (data-ts).
+function ago(sec) {
+  const s = Math.max(0, now() - sec);
+  const n = (v, one, many, ms) => t(`${v} ${v === 1 ? one : many} ago`, `${v} ${ms} lalu`);
+  let text;
+  if (s < 60) text = t("Just now", "Baru sahaja");
+  else if (s < 3600) text = n(Math.floor(s / 60), "minute", "minutes", "minit");
+  else if (s < DAY) text = n(Math.floor(s / 3600), "hour", "hours", "jam");
+  else if (s < 7 * DAY) text = n(Math.floor(s / DAY), "day", "days", "hari");
+  else if (s < 30 * DAY) text = n(Math.floor(s / (7 * DAY)), "week", "weeks", "minggu");
+  else text = dateText(sec);
+  return `<time datetime="${new Date(sec * 1000).toISOString().slice(0, 10)}" data-ts="${sec}">${text}</time>`;
+}
 function sameOrigin(request) {
   const o = request.headers.get("origin");
   return !o || o === HOST;
@@ -250,16 +264,16 @@ function stats(p) {
   return `<span class="bl-stats" title="Likes · comments">▲ ${p.likes || 0} · 💬 ${p.comments || 0}</span>`;
 }
 function lead(p) {
-  return `<article class="bl-lead">${cover(p, "bl-lead-img")}<div class="bl-lead-text"><span class="bl-kicker">${t("Latest", "Terkini")} · ${dateText(p.created_at)}</span>
+  return `<article class="bl-lead">${cover(p, "bl-lead-img")}<div class="bl-lead-text"><span class="bl-kicker">${t("Latest", "Terkini")} · ${ago(p.created_at)}</span>
     <h2><a href="/p/${esc(p.slug)}">${both(p.title_en, p.title_ms)}</a></h2>${p.summary_en ? `<p>${both(p.summary_en, p.summary_ms)}</p>` : ""}
     <div class="bl-meta"><a class="bl-more" href="/p/${esc(p.slug)}">${t("Read the story", "Baca berita")} →</a>${stats(p)}</div></div></article>`;
 }
 function tile(p) {
-  return `<article class="bl-tile">${cover(p, "bl-tile-img")}<span class="bl-kicker">${dateText(p.created_at)}</span>
+  return `<article class="bl-tile">${cover(p, "bl-tile-img")}<span class="bl-kicker">${ago(p.created_at)}</span>
     <h3><a href="/p/${esc(p.slug)}">${both(p.title_en, p.title_ms)}</a></h3>${p.summary_en ? `<p>${both(p.summary_en, p.summary_ms)}</p>` : ""}${stats(p)}</article>`;
 }
 function row(p) {
-  return `<article class="bl-row"><span class="bl-kicker">${dateText(p.created_at)}</span><div><h3><a href="/p/${esc(p.slug)}">${both(p.title_en, p.title_ms)}</a></h3>
+  return `<article class="bl-row"><span class="bl-kicker">${ago(p.created_at)}</span><div><h3><a href="/p/${esc(p.slug)}">${both(p.title_en, p.title_ms)}</a></h3>
     ${p.summary_en ? `<p>${both(p.summary_en, p.summary_ms)}</p>` : ""}</div>${cover(p, "bl-row-img")}</article>`;
 }
 
@@ -310,7 +324,7 @@ async function postPage(env, ctx, slug) {
   const nav = (newer || older) ? `<nav class="bl-prevnext">${older ? `<a href="/p/${esc(older.slug)}"><small>← ${t("Older", "Lebih lama")}</small>${both(older.title_en, older.title_ms)}</a>` : "<span></span>"}${newer ? `<a class="next" href="/p/${esc(newer.slug)}"><small>${t("Newer", "Lebih baharu")} →</small>${both(newer.title_en, newer.title_ms)}</a>` : ""}</nav>` : "";
   const body = masthead("", true) + `<section class="section bl-section bl-post-section"><div class="wrap"><div class="bl-columns"><div class="bl-main">
     <article class="bl-post" data-post="${p.id}">
-      <div class="bl-post-head"><span class="bl-kicker">${dateText(p.created_at)} · ${readingTime(html)}${p.updated_at > p.created_at + DAY ? ` · ${t("updated", "dikemas kini")} ${dateText(p.updated_at)}` : ""}</span>
+      <div class="bl-post-head"><span class="bl-kicker">${ago(p.created_at)} · ${readingTime(html)}${p.updated_at > p.created_at + DAY ? ` · ${t("updated", "dikemas kini")} ${ago(p.updated_at)}` : ""}</span>
       <h1>${both(p.title_en, p.title_ms)}</h1>${p.summary_en ? `<p class="bl-standfirst">${both(p.summary_en, p.summary_ms)}</p>` : ""}
       <div class="bl-byline"><img src="/assets/img/icon.svg" alt="" width="28" height="28"><span>Choutes Project</span><button type="button" class="bl-share" data-url="${HOST}/p/${esc(p.slug)}">${t("Copy link", "Salin pautan")}</button></div></div>
       ${hero}
