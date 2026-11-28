@@ -179,9 +179,9 @@
     };
     var pw = function (name, en, m, auto, hint) { return field(name, en, m, "password", 'required maxlength="128" autocomplete="' + auto + '"', hint); };
     var METER = '<div class="bl-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="bl-hint bl-meter-text">' +
-      both("At least 8 characters; not your username.", "Sekurang-kurangnya 8 aksara; bukan nama pengguna anda.") + "</span>";
+      both("At least 10 characters; not your username.", "Sekurang-kurangnya 10 aksara; bukan nama pengguna anda.") + "</span>";
     var KEYIN = 'required spellcheck="false" autocomplete="off" placeholder="XXXX-XXXX-…"';
-    var PW_RULE = '<p class="bl-hint">' + both("At least 8 characters. Not your username, and not an easy one like 12345678.", "Sekurang-kurangnya 8 aksara. Bukan nama pengguna anda, dan bukan yang mudah seperti 12345678.") + "</p>";
+    var PW_RULE = '<p class="bl-hint">' + both("At least 10 characters. Not your username, not an easy one, and not one used on other websites.", "Sekurang-kurangnya 10 aksara. Bukan nama pengguna anda, bukan yang mudah, dan bukan yang digunakan di laman web lain.") + "</p>";
     var SAME = both("The two passwords are not the same.", "Dua kata laluan itu tidak sama.");
     var msgOf = function (f) { return f.querySelector(".bl-msg"); };
     var layout = function (signed) { var a = document.getElementById("bl-auth"); if (a) a.classList.toggle("signed", !!signed); };
@@ -198,15 +198,15 @@
       var i = e.target;
       if (!i.form || (i.name !== "password" && i.name !== "new_password") || !i.form.querySelector(".bl-meter")) return;
       var v = i.value, s = 0;
-      if (v.length >= 8) s++;
-      if (v.length >= 12) s++;
+      if (v.length >= 10) s++;
+      if (v.length >= 14) s++;
       if (/[a-z]/.test(v) && /[A-Z]/.test(v)) s++;
       if (/\d/.test(v) && /[^A-Za-z0-9]/.test(v)) s++;
-      if (v.length < 8) s = v.length ? 1 : 0;
+      if (v.length < 10) s = v.length ? 1 : 0;
       var meter = i.form.querySelector(".bl-meter"), text = i.form.querySelector(".bl-meter-text");
       meter.setAttribute("data-s", s);
-      text.innerHTML = !v.length ? both("At least 8 characters; not your username.", "Sekurang-kurangnya 8 aksara; bukan nama pengguna anda.")
-        : v.length < 8 ? both("Too short", "Terlalu pendek") : s <= 2 ? both("Fair: a longer one is safer", "Sederhana: yang lebih panjang lebih selamat") : s === 3 ? both("Good", "Baik") : both("Strong", "Kuat");
+      text.innerHTML = !v.length ? both("At least 10 characters; not your username.", "Sekurang-kurangnya 10 aksara; bukan nama pengguna anda.")
+        : v.length < 10 ? both("Too short", "Terlalu pendek") : s <= 2 ? both("Fair: a longer one is safer", "Sederhana: yang lebih panjang lebih selamat") : s === 3 ? both("Good", "Baik") : both("Strong", "Kuat");
     });
 
     var signedOut = function (mode, note) {
@@ -250,7 +250,7 @@
           if (!window.turnstile && ++tries < 50) return;
           clearInterval(wait);
           if (window.turnstile && widget === null && f.isConnected)
-            widget = window.turnstile.render(f.querySelector(".bl-ts"), { sitekey: site, theme: root.getAttribute("data-theme") === "light" ? "light" : "dark", language: ms() ? "ms" : "en", size: "flexible" });
+            widget = window.turnstile.render(f.querySelector(".bl-ts"), { sitekey: site, theme: root.getAttribute("data-theme") === "light" ? "light" : "dark", language: ms() ? "ms" : "en", size: "flexible", action: mode, "refresh-expired": "auto" });
         }, 200);
       }
       var busy = function (on) { var b = f.querySelector("button[type=submit]"); b.disabled = on; b.classList.toggle("is-busy", on); };

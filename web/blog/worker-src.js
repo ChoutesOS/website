@@ -20,16 +20,21 @@ const SITE = "https://choutes.com";
 const HOST = "https://blog.choutes.com";
 const TEAM = "red-feather-63c2.cloudflareaccess.com";
 const DISCORD = "https://discord.gg/nYdsKv7Fra";
-const V = "7";                       // version of the client files and of the edge cache keys
+const V = "8";                       // version of the client files and of the edge cache keys
 const DAY = 86400;
 const AVATAR_POSES = ["stand", "wave", "celebrate", "explorer"];
 const AVATAR_COLOURS = ["violet", "blue", "teal", "green", "orange", "pink"];
 const SECURITY = {
+  "strict-transport-security": "max-age=31536000",
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
-  "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), display-capture=(), interest-cohort=()",
   "x-frame-options": "SAMEORIGIN",
+  "cross-origin-opener-policy": "same-origin-allow-popups",
+  "x-permitted-cross-domain-policies": "none",
 };
+// The cookies: "__Host-" keeps them on blog.choutes.com only, over HTTPS; Strict: never sent by other websites.
+const SESSION = "__Host-cb_session", ANON = "__Host-cb_anon";
 
 // ---- small helpers -------------------------------------------------------------------------------
 const now = () => Math.floor(Date.now() / 1000);
@@ -76,10 +81,14 @@ function ago(sec) {
   else text = dateText(sec);
   return `<time datetime="${new Date(sec * 1000).toISOString().slice(0, 10)}" data-ts="${sec}">${text}</time>`;
 }
+// A change (POST) must come from a page of blog.choutes.com itself: never from another website.
 function sameOrigin(request) {
-  const o = request.headers.get("origin");
-  return !o || o === HOST;
+  const o = request.headers.get("origin"), site = request.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin") return false;
+  return o ? o === HOST : !site;
 }
+// Names and texts: no invisible characters, and no characters that turn the direction of the text around.
+function clean(s) { return String(s == null ? "" : s).normalize("NFC").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, ""); }
 
 // ---- rude words ------------------------------------------------------------------------------------
 // Whole words (after the letters are normalised), and a few that are rude inside any word.
@@ -207,7 +216,7 @@ async function csp(html) {
   }
   return [`default-src 'self'`, `script-src 'self' https://choutes.com https://challenges.cloudflare.com ${hashes.join(" ")}`, `style-src 'self' 'unsafe-inline'`,
     `img-src 'self' data: https://choutes.com`, `font-src 'self'`, `connect-src 'self'`, `frame-src https://challenges.cloudflare.com`,
-    `form-action 'self'`, `base-uri 'self'`, `object-src 'none'`, `frame-ancestors 'self'`].join("; ");
+    `form-action 'self'`, `base-uri 'self'`, `object-src 'none'`, `frame-ancestors 'self'`, `worker-src 'none'`, `manifest-src 'self'`, `upgrade-insecure-requests`].join("; ");
 }
 
 async function page(ctx, { title, titleMs, desc, path, body, status, noindex, image }) {
@@ -464,11 +473,23 @@ function same(a, b) {
   return d === 0;
 }
 const COMMON = new Set(["password", "password1", "password123", "12345678", "123456789", "1234567890", "11111111", "00000000", "qwerty123", "qwertyuiop", "iloveyou", "choutes123", "choutesproject", "abcd1234", "admin123", "letmein123", "88888888", "asdfghjkl"]);
-function passwordProblem(username, pw) {
+const MIN_PW = 10;
+async function pwned(pw) {
+  try {
+    const d = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(pw));
+    const h = [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+    const r = await fetch(`https://api.pwnedpasswords.com/range/${h.slice(0, 5)}`, { headers: { "add-padding": "true", "user-agent": "blog.choutes.com" }, signal: AbortSignal.timeout(3000) });
+    if (!r.ok) return false;
+    const rest = h.slice(5);
+    return (await r.text()).split("\n").some((l) => { const [suf, n] = l.trim().split(":"); return suf === rest && parseInt(n, 10) > 0; });
+  } catch (e) { return false; }   // the check never stops someone from signing up
+}
+async function passwordProblem(username, pw) {
   pw = String(pw || "");
-  if (pw.length < 8) return ["A password has at least 8 characters.", "Kata laluan mempunyai sekurang-kurangnya 8 aksara."];
+  if (pw.length < MIN_PW) return [`A password has at least ${MIN_PW} characters.`, `Kata laluan mempunyai sekurang-kurangnya ${MIN_PW} aksara.`];
   if (pw.length > 128) return ["A password has at most 128 characters.", "Kata laluan mempunyai paling banyak 128 aksara."];
-  if (COMMON.has(pw.toLowerCase()) || pw.toLowerCase().includes(username)) return ["This password is too easy to guess.", "Kata laluan ini terlalu mudah diteka."];
+  if (COMMON.has(pw.toLowerCase()) || pw.toLowerCase().includes(username) || /^(.)\1+$/.test(pw)) return ["This password is too easy to guess.", "Kata laluan ini terlalu mudah diteka."];
+  if (await pwned(pw)) return ["This password appeared in a data breach of another website, so it is not safe. Choose another one.", "Kata laluan ini pernah bocor dalam kebocoran data laman web lain, jadi ia tidak selamat. Pilih yang lain."];
   return null;
 }
 function cookieValue(request, name) {
@@ -479,7 +500,7 @@ async function log(env, userId, kind, detail) {
   try { await env.DB.prepare("INSERT INTO events (user_id, kind, detail, at) VALUES (?1, ?2, ?3, ?4)").bind(userId, kind, detail == null ? null : String(detail).slice(0, 300), now()).run(); } catch (e) { /* the log never stops a request */ }
 }
 async function currentUser(request, env) {
-  const raw = cookieValue(request, "cb_session");
+  const raw = cookieValue(request, SESSION) || cookieValue(request, "cb_session");
   if (!raw) return null;
   const u = await env.DB.prepare("SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.hash=?1 AND s.expires>?2").bind(await sha256(raw), now()).first();
   if (u && now() - (u.last_seen || 0) > 3600) {
@@ -498,20 +519,35 @@ async function startSession(env, userId) {
   const raw = b64url(randomBytes(32));
   await env.DB.prepare("INSERT INTO sessions (hash, user_id, expires) VALUES (?1, ?2, ?3)").bind(await sha256(raw), userId, now() + 30 * DAY).run();
   await env.DB.prepare("UPDATE users SET last_seen=?1 WHERE id=?2").bind(now(), userId).run();
-  return { cookie: `cb_session=${raw}; Path=/; Max-Age=${30 * DAY}; HttpOnly; Secure; SameSite=Lax`, hash: await sha256(raw) };
+  return { cookie: `${SESSION}=${raw}; Path=/; Max-Age=${30 * DAY}; HttpOnly; Secure; SameSite=Strict`, hash: await sha256(raw) };
 }
-const NO_COOKIE = "cb_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax";
-async function turnstileOK(env, token, request) {
+const NO_COOKIE = `${SESSION}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict`;
+async function turnstileOK(env, token, request, action) {
   if (!env.TURNSTILE_SECRET) return true;
-  if (!token) return false;
-  const form = new FormData();
-  form.append("secret", env.TURNSTILE_SECRET);
-  form.append("response", token);
-  const ip = request.headers.get("cf-connecting-ip");
-  if (ip) form.append("remoteip", ip);
-  const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
-  const d = await r.json().catch(() => ({}));
-  return !!d.success;
+  if (!token || typeof token !== "string" || token.length > 2048) return false;
+  const key = crypto.randomUUID();
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const form = new FormData();
+      form.append("secret", env.TURNSTILE_SECRET);
+      form.append("response", token);
+      form.append("idempotency_key", key);
+      const ip = request.headers.get("cf-connecting-ip");
+      if (ip) form.append("remoteip", ip);
+      const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form, signal: AbortSignal.timeout(5000) });
+      const d = await r.json();
+      if ((d["error-codes"] || []).includes("internal-error") && attempt === 0) continue;
+      return !!d.success && d.hostname === "blog.choutes.com" && (!action || d.action === action);
+    } catch (e) { if (attempt === 1) return false; }
+  }
+  return false;
+}
+// Limits per connection (the bindings RL_AUTH and RL keep nothing): sign-in forms; comments and likes.
+async function limited(env, request, what) {
+  const rl = what === "auth" ? env.RL_AUTH : env.RL;
+  if (!rl) return false;
+  const { success } = await rl.limit({ key: what + ":" + (request.headers.get("cf-connecting-ip") || "-") });
+  return !success;
 }
 const USERNAME = /^[a-z0-9_]{3,20}$/;
 const RESERVED = new Set(["admin", "administrator", "choutes", "choutesproject", "choutes_project", "moderator", "mod", "staff", "official", "support", "root", "system", "deleted"]);
@@ -549,7 +585,7 @@ async function deleteUser(env, id, removeComments) {
 }
 
 async function anonId(request, env) {
-  const raw = cookieValue(request, "cb_anon");
+  const raw = cookieValue(request, ANON);
   return raw && /^[A-Za-z0-9_-]{32}$/.test(raw) ? sha256(`${env.PEPPER}:anon:${raw}`) : null;
 }
 function signedIn(u) { return u ? null : fail(401, "Sign in first.", "Log masuk dahulu."); }
@@ -558,7 +594,13 @@ async function api(request, env, ctx, path) {
   const method = request.method;
   if (method !== "GET" && !sameOrigin(request)) return fail(403, "Not allowed.", "Tidak dibenarkan.");
   if (path === "avatar" && method === "POST") return avatarUpload(request, env);
+  if (method === "POST" && parseInt(request.headers.get("content-length") || "0", 10) > 32 * 1024) return fail(413, "The request is too large.", "Permintaan terlalu besar.");
+  if (method === "POST" && !path.startsWith("admin/") && !/^application\/json\b/.test(request.headers.get("content-type") || "")) return fail(415, "Not allowed.", "Tidak dibenarkan.");
+  const limits = { login: "auth", register: "auth", recover: "auth", password: "auth", "recovery-key": "auth", "account/delete": "auth", react: "react" };
+  if (method === "POST" && limits[path] && await limited(env, request, limits[path])) return fail(429, "Too many tries from this connection. Wait a minute.", "Terlalu banyak cubaan dari sambungan ini. Tunggu seminit.");
+  if (method === "POST" && /^posts\/\d+\/comments$/.test(path) && await limited(env, request, "comment")) return fail(429, "Too many comments from this connection. Wait a minute.", "Terlalu banyak ulasan dari sambungan ini. Tunggu seminit.");
   const body = method === "POST" ? await request.json().catch(() => ({})) : {};
+  if (!body || typeof body !== "object" || Array.isArray(body)) return fail(400, "Not allowed.", "Tidak dibenarkan.");
   let m;
 
   // The latest posts, for the home page of choutes.com.
@@ -574,9 +616,9 @@ async function api(request, env, ctx, path) {
     const username = String(body.username || "").trim().toLowerCase();
     if (!USERNAME.test(username)) return fail(400, "A username has 3 to 20 letters, digits, or _.", "Nama pengguna mempunyai 3 hingga 20 huruf, digit atau _.");
     if (RESERVED.has(username) || rude(username)) return fail(400, "This username cannot be used.", "Nama pengguna ini tidak boleh digunakan.");
-    const bad = passwordProblem(username, body.password);
+    const bad = await passwordProblem(username, body.password);
     if (bad) return fail(400, ...bad);
-    if (!(await turnstileOK(env, body.turnstile, request))) return fail(400, "The check that you are a person did not pass. Try again.", "Semakan bahawa anda manusia tidak lulus. Cuba lagi.");
+    if (!(await turnstileOK(env, body.turnstile, request, "register"))) return fail(400, "The check that you are a person did not pass. Try again.", "Semakan bahawa anda manusia tidak lulus. Cuba lagi.");
     const exists = await env.DB.prepare("SELECT id FROM users WHERE username=?1").bind(username).first();
     if (exists) return fail(409, "This username is taken.", "Nama pengguna ini sudah diambil.");
     const key = newToken(), salt = hex(randomBytes(16));
@@ -590,17 +632,18 @@ async function api(request, env, ctx, path) {
   }
 
   if (path === "login" && method === "POST") {
-    const username = String(body.username || "").trim().toLowerCase();
+    const username = String(body.username || "").trim().toLowerCase().slice(0, 40);
+    const bad = () => fail(401, "The username or the password is not right. After 5 wrong tries, wait 15 minutes.", "Nama pengguna atau kata laluan tidak betul. Selepas 5 cubaan salah, tunggu 15 minit.");
+    if (!(await turnstileOK(env, body.turnstile, request, "login"))) return fail(400, "The check that you are a person did not pass. Try again.", "Semakan bahawa anda manusia tidak lulus. Cuba lagi.");
     const u = await env.DB.prepare("SELECT * FROM users WHERE username=?1").bind(username).first();
-    const bad = () => fail(401, "The username or the password is not right.", "Nama pengguna atau kata laluan tidak betul.");
-    if (!(await turnstileOK(env, body.turnstile, request))) return fail(400, "The check that you are a person did not pass. Try again.", "Semakan bahawa anda manusia tidak lulus. Cuba lagi.");
-    if (!u) return bad();
-    if (u.fails >= 5 && now() - (u.last_fail || 0) < 900) return fail(429, "Too many tries. Wait 15 minutes.", "Terlalu banyak cubaan. Tunggu 15 minit.");
+    // The same work when the account does not exist, so the answer time tells nothing.
+    if (!u) { await passwordHash(env, body.password, "00000000000000000000000000000000"); return bad(); }
+    const locked = u.fails >= 5 && now() - (u.last_fail || 0) < 900;
     // An account of the first weeks has no password yet: its token signs in once, then a password is set.
     const ok = u.pass_hash ? same(await passwordHash(env, body.password, u.pass_salt), u.pass_hash) : same(await tokenHash(env, username, body.password), u.token_hash);
-    if (!ok) {
-      await env.DB.prepare("UPDATE users SET fails=CASE WHEN ?2-last_fail>900 THEN 1 ELSE fails+1 END, last_fail=?2 WHERE id=?1").bind(u.id, now()).run();
-      await log(env, u.id, "login_failed", null);
+    if (locked || !ok) {
+      if (!locked) await env.DB.prepare("UPDATE users SET fails=CASE WHEN ?2-last_fail>900 THEN 1 ELSE fails+1 END, last_fail=?2 WHERE id=?1").bind(u.id, now()).run();
+      await log(env, u.id, locked ? "login_locked" : "login_failed", null);
       return bad();
     }
     await env.DB.prepare("UPDATE users SET fails=0 WHERE id=?1").bind(u.id).run();
@@ -610,18 +653,18 @@ async function api(request, env, ctx, path) {
   }
 
   if (path === "recover" && method === "POST") {
-    const username = String(body.username || "").trim().toLowerCase();
-    const u = await env.DB.prepare("SELECT * FROM users WHERE username=?1").bind(username).first();
+    // The recovery key has 160 random bits: it cannot be guessed, so the waiting time of the sign-in does not
+    // apply here (someone who knows only the username cannot lock its owner out of the recovery).
+    const username = String(body.username || "").trim().toLowerCase().slice(0, 40);
     const bad = () => fail(401, "The username or the recovery key is not right.", "Nama pengguna atau kunci pemulihan tidak betul.");
-    if (!(await turnstileOK(env, body.turnstile, request))) return fail(400, "The check that you are a person did not pass. Try again.", "Semakan bahawa anda manusia tidak lulus. Cuba lagi.");
-    if (!u) return bad();
-    if (u.fails >= 5 && now() - (u.last_fail || 0) < 900) return fail(429, "Too many tries. Wait 15 minutes.", "Terlalu banyak cubaan. Tunggu 15 minit.");
-    if (!same(await tokenHash(env, username, body.key), u.token_hash)) {
-      await env.DB.prepare("UPDATE users SET fails=CASE WHEN ?2-last_fail>900 THEN 1 ELSE fails+1 END, last_fail=?2 WHERE id=?1").bind(u.id, now()).run();
-      await log(env, u.id, "recover_failed", null);
+    if (!(await turnstileOK(env, body.turnstile, request, "recover"))) return fail(400, "The check that you are a person did not pass. Try again.", "Semakan bahawa anda manusia tidak lulus. Cuba lagi.");
+    const u = await env.DB.prepare("SELECT * FROM users WHERE username=?1").bind(username).first();
+    const keyOK = same(await tokenHash(env, username, body.key), u ? u.token_hash : "-");
+    if (!u || !keyOK) {
+      if (u) await log(env, u.id, "recover_failed", null);
       return bad();
     }
-    const badPw = passwordProblem(username, body.new_password);
+    const badPw = await passwordProblem(username, body.new_password);
     if (badPw) return fail(400, ...badPw);
     const salt = hex(randomBytes(16));
     await env.DB.batch([
@@ -634,7 +677,7 @@ async function api(request, env, ctx, path) {
   }
 
   if (path === "logout" && method === "POST") {
-    const raw = cookieValue(request, "cb_session");
+    const raw = cookieValue(request, SESSION) || cookieValue(request, "cb_session");
     if (raw) {
       const u = await currentUser(request, env);
       await env.DB.prepare("DELETE FROM sessions WHERE hash=?1").bind(await sha256(raw)).run();
@@ -648,10 +691,10 @@ async function api(request, env, ctx, path) {
     if (!u) return signedIn(u);
     const ok = u.pass_hash ? same(await passwordHash(env, body.current, u.pass_salt), u.pass_hash) : same(await tokenHash(env, u.username, body.current), u.token_hash);
     if (!ok && !same(await tokenHash(env, u.username, body.current), u.token_hash)) return fail(401, "The current password is not right.", "Kata laluan semasa tidak betul.");
-    const badPw = passwordProblem(u.username, body.new_password);
+    const badPw = await passwordProblem(u.username, body.new_password);
     if (badPw) return fail(400, ...badPw);
     const salt = hex(randomBytes(16));
-    const raw = cookieValue(request, "cb_session");
+    const raw = cookieValue(request, SESSION) || cookieValue(request, "cb_session");
     await env.DB.batch([
       env.DB.prepare("UPDATE users SET pass_hash=?1, pass_salt=?2 WHERE id=?3").bind(await passwordHash(env, body.new_password, salt), salt, u.id),
       env.DB.prepare("DELETE FROM sessions WHERE user_id=?1 AND hash<>?2").bind(u.id, await sha256(raw)),
@@ -673,7 +716,7 @@ async function api(request, env, ctx, path) {
   if (path === "profile" && method === "POST") {
     const u = await currentUser(request, env);
     if (!u) return signedIn(u);
-    const name = String(body.display_name || "").replace(/\s+/g, " ").trim().slice(0, 32) || u.username;
+    const name = clean(body.display_name).replace(/\s+/g, " ").trim().slice(0, 32) || u.username;
     const [pose, colour] = String(body.avatar || "").split("-");
     if (!AVATAR_POSES.includes(pose) || !AVATAR_COLOURS.includes(colour)) return fail(400, "Choose one of the pictures.", "Pilih salah satu gambar.");
     if (rude(name)) {
@@ -725,7 +768,7 @@ async function api(request, env, ctx, path) {
     if (method === "POST") {
       if (!u) return fail(401, "Sign in to comment.", "Log masuk untuk mengulas.");
       if (u.blocked_until > now()) return blockedFail(u.blocked_until);
-      const text = String(body.body || "").replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+      const text = clean(body.body).replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
       if (text.length < 2) return fail(400, "The comment is empty.", "Ulasan kosong.");
       if (text.length > 1000) return fail(400, "A comment has at most 1000 characters.", "Ulasan mempunyai paling banyak 1000 aksara.");
       if (now() - u.last_comment < 20) return fail(429, "Wait a few seconds before the next comment.", "Tunggu beberapa saat sebelum ulasan seterusnya.");
@@ -762,14 +805,10 @@ async function api(request, env, ctx, path) {
       else await env.DB.prepare("INSERT INTO reactions (kind, target_id, user_id, value) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(kind, target_id, user_id) DO UPDATE SET value=excluded.value").bind(kind, id, u.id, value).run();
       await log(env, u.id, "react", `${value === 1 ? "like" : value === -1 ? "dislike" : "undo"} ${kind} ${id}`);
     } else {
-      if (env.RL) {
-        const { success } = await env.RL.limit({ key: "react:" + (request.headers.get("cf-connecting-ip") || "-") });
-        if (!success) return fail(429, "Too many likes and dislikes. Wait a minute.", "Terlalu banyak suka dan tidak suka. Tunggu seminit.");
-      }
-      let raw = cookieValue(request, "cb_anon");
+      let raw = cookieValue(request, ANON);
       if (!raw || !/^[A-Za-z0-9_-]{32}$/.test(raw)) {
         raw = b64url(randomBytes(24));
-        headers["set-cookie"] = `cb_anon=${raw}; Path=/; Max-Age=${365 * DAY}; HttpOnly; Secure; SameSite=Lax`;
+        headers["set-cookie"] = `${ANON}=${raw}; Path=/; Max-Age=${365 * DAY}; HttpOnly; Secure; SameSite=Strict`;
       }
       const anon = await sha256(`${env.PEPPER}:anon:${raw}`);
       if (value === 0) await env.DB.prepare("DELETE FROM anon_reactions WHERE kind=?1 AND target_id=?2 AND anon=?3").bind(kind, id, anon).run();
