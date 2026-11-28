@@ -205,7 +205,7 @@ async function csp(html) {
     const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(m[1]));
     hashes.push(`'sha256-${btoa(String.fromCharCode(...new Uint8Array(d)))}'`);
   }
-  return [`default-src 'self'`, `script-src 'self' https://challenges.cloudflare.com ${hashes.join(" ")}`, `style-src 'self' 'unsafe-inline'`,
+  return [`default-src 'self'`, `script-src 'self' https://choutes.com https://challenges.cloudflare.com ${hashes.join(" ")}`, `style-src 'self' 'unsafe-inline'`,
     `img-src 'self' data: https://choutes.com`, `font-src 'self'`, `connect-src 'self'`, `frame-src https://challenges.cloudflare.com`,
     `form-action 'self'`, `base-uri 'self'`, `object-src 'none'`, `frame-ancestors 'self'`].join("; ");
 }
@@ -218,6 +218,8 @@ async function page(ctx, { title, titleMs, desc, path, body, status, noindex, im
   if (image) s = s.replace(/https:\/\/choutes\.com\/assets\/img\/og-image\.jpg/g, image.startsWith("/") ? HOST + image : image);
   if (noindex && !s.includes('name="robots"')) s = s.replace("</head>", '<meta name="robots" content="noindex">\n</head>');
   s = s.replace("</head>", `<link rel="stylesheet" href="/static/blog.css?v=${V}">\n<link rel="alternate" type="application/rss+xml" title="Choutes Project News &amp; Updates" href="/feed.xml">\n</head>`);
+  // The loading screen comes from choutes.com itself, so its pictures are the ones the browser has already.
+  s = s.replace('src="/assets/js/splash.js', 'src="https://choutes.com/assets/js/splash.js');
   s = s.replace("@@BODY@@", body);
   return new Response(s, { status: status || 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache",
     "content-security-policy": await csp(s), ...SECURITY } });

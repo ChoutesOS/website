@@ -3,7 +3,9 @@
    the original logo, and the dot of the "j" drops, becomes the stick figure, climbs the "j", becomes
    the dot again, and sparkles. The screen leaves when the page
    has loaded and the stick figure is done (sooner on a click, a tap, or a key).
-   Shown when a visitor arrives from outside the site or loads a page again (see common6.py). */
+   Shown when a visitor arrives from outside the Choutes Project websites or loads a page again (see
+   common6.py). The animation starts only when its pictures are there; when they are not there within
+   1.5 seconds (a slow connection), the screen leaves at once, so the page is never blurred for nothing. */
 (function () {
   "use strict";
   var root = document.documentElement, box = document.getElementById("splash");
@@ -17,10 +19,11 @@ var A = {"seqY":[198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,
   for (var p = 0; p < 10; p++) names.push("pose-" + p);
   for (var h = 0; h < 4; h++) names.push("halo-" + h);
   for (var s = 0; s < 6; s++) names.push("star-" + s);
-  var waiting = names.length;
+  var waiting = names.length, broken = false;
   names.forEach(function (n) {
     var im = new Image();
-    im.onload = im.onerror = function () { waiting--; };
+    im.onload = function () { waiting--; };
+    im.onerror = function () { waiting--; broken = true; };
     im.src = base + n + ".webp?v=2026.11.20-3";
     img[n] = im;
   });
@@ -49,11 +52,17 @@ var A = {"seqY":[198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,
     ctx.drawImage(im, x, y, w, h);
   }
 
-  var t0 = performance.now(), loaded = document.readyState === "complete", leaving = false, raf = 0;
+  var t0 = performance.now(), start = 0, loaded = document.readyState === "complete", leaving = false, raf = 0;
   window.addEventListener("load", function () { loaded = true; });
 
   function draw(now) {
-    var frame = Math.floor((now - t0) / 20);        // 50 frames a second, like the boot splash
+    if (waiting > 0 || broken) {                     // the pictures are not there (yet)
+      if (!leaving && (broken || now - t0 > 1500)) leave();
+      raf = requestAnimationFrame(draw);
+      return;
+    }
+    if (!start) start = now;
+    var frame = Math.floor((now - start) / 20);     // 50 frames a second, like the boot splash
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     var tall = ICON + ICON * 0.14 + TEXT_H;
@@ -78,7 +87,7 @@ var A = {"seqY":[198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,198.19,
       }
     }
     ctx.globalAlpha = 1;
-    if (!leaving && loaded && waiting <= 0 && (k >= TOTAL || now - t0 > 7000)) leave();
+    if (!leaving && loaded && (k >= TOTAL || now - start > 7000)) leave();
     raf = requestAnimationFrame(draw);
   }
 

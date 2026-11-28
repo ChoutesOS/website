@@ -31,7 +31,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.28-4"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.28-5"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "28 November 2026"
 LEGAL_DATE_MS = "28 November 2026"
 
@@ -268,12 +268,12 @@ def footer():
 
 # ---- loading screen (the boot splash of Choutes Project, on glass) -----------------------------
 SPLASH_HEAD = """<script>
-  // Loading screen: when a visitor arrives from outside or loads the page again (not between pages).
+  // Loading screen: when a visitor arrives from outside the Choutes Project websites or loads the page again.
   (function () {
     try {
       var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
       var type = nav ? nav.type : "navigate", inside = false;
-      try { inside = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
+      try { inside = !!document.referrer && /(^|[.])choutes[.]com$/.test(new URL(document.referrer).hostname); } catch (e) {}
       if (type === "back_forward" || (type === "navigate" && inside)) return;
       document.documentElement.classList.add("splash-on");
       setTimeout(function () { document.documentElement.classList.remove("splash-on"); }, 9000);
@@ -374,7 +374,7 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 {body}
 </main>
 {"" if bare else footer()}
-{"" if bare else f'<script src="assets/js/splash.js?v=2026.11.20-3" defer></script>'}
+{"" if bare else f'<script src="assets/js/splash.js?v=2026.11.28-5" defer></script>'}
 {js}</body>
 </html>
 """
