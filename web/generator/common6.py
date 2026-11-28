@@ -31,7 +31,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.28-6"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.28-7"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "28 November 2026"
 LEGAL_DATE_MS = "28 November 2026"
 
@@ -174,6 +174,7 @@ def header(current):
         nav(link("main", "donate.html"), "Donate", "Derma", "donate.html", "nav-link nav-only-mobile"),
     ])
     return f"""<a class="skip" href="#main">{t("Skip to content", "Langkau ke kandungan")}</a>
+<div class="dw-bar" role="region" aria-label="DistroWatch"><div class="wrap dw-row"><span class="dw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg></span><p class="dw-text"><span class="dw-long">{t("Help Choutes Project get listed on DistroWatch: press <strong>Recommend</strong> next to it.<span class='dw-free'> Free, no account needed.</span>", "Bantu Choutes Project disenaraikan di DistroWatch: tekan <strong>Recommend</strong> di sebelahnya.<span class='dw-free'> Percuma, tanpa akaun.</span>")}</span><span class="dw-short">{t("Help Choutes Project get listed on DistroWatch.", "Bantu Choutes Project disenaraikan di DistroWatch.")}</span></p><a class="dw-btn" href="https://distrowatch.com/dwres.php?resource=links#new" target="_blank" rel="noopener"><span class="dw-long">{t("Recommend on DistroWatch", "Cadangkan di DistroWatch")}</span><span class="dw-short">{t("Recommend", "Cadangkan")}</span>{svg(I["external"])}</a><button type="button" class="dw-close" data-dw-close aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
 <header class="site-header" data-header>
   <div class="wrap bar">
     <a class="brand" href="{link("main", "")}" aria-label="Choutes Project">{logo_imgs()}</a>
@@ -300,6 +301,7 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
     var light = p === "light" || (p === "system" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
     d.setAttribute("data-theme", light ? "light" : "dark");
     d.setAttribute("data-theme-pref", p);
+    try { if ((ck("choutes-dw-notice") || localStorage.getItem("choutes-dw-notice")) === "closed") d.classList.add("dw-off"); } catch (e) {}
   })();
 </script>
 """

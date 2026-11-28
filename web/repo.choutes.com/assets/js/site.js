@@ -286,6 +286,13 @@
     });
   })();
 
+  // ---- the DistroWatch notice: the close button hides it for good in this browser ----
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-dw-close]")) return;
+    store("choutes-dw-notice", "closed");
+    root.classList.add("dw-off");
+  });
+
   // ---- copy buttons ----
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-copy]");
