@@ -401,6 +401,47 @@ async function accountPage(ctx, turnstileSite) {
   return page(ctx, { title: "Account", titleMs: "Akaun", desc: "Sign in to the news of Choutes Project.", path: "account", body, noindex: true });
 }
 
+// The public profile of an account: name, picture, bio, gender (when given), and its latest comments.
+async function profileData(env, username) {
+  const u = await env.DB.prepare(`SELECT id, username, display_name, avatar, avatar_key, bio, gender, created_at,
+      (SELECT COUNT(*) FROM comments c WHERE c.user_id=users.id AND c.deleted=0) AS comments,
+      (SELECT COUNT(*) FROM reactions r JOIN comments c ON r.kind='comment' AND r.target_id=c.id WHERE c.user_id=users.id AND c.deleted=0 AND r.value=1)
+      + (SELECT COUNT(*) FROM anon_reactions a JOIN comments c ON a.kind='comment' AND a.target_id=c.id WHERE c.user_id=users.id AND c.deleted=0 AND a.value=1) AS likes
+    FROM users WHERE username=?1`).bind(username).first();
+  if (!u) return null;
+  const recent = (await env.DB.prepare(`SELECT c.id, c.body, c.created_at, p.slug, p.title_en, p.title_ms FROM comments c JOIN posts p ON p.id=c.post_id
+    WHERE c.user_id=?1 AND c.deleted=0 AND p.published=1 ORDER BY c.created_at DESC LIMIT 20`).bind(u.id).all()).results;
+  return { user: { username: u.username, display_name: u.display_name || u.username, avatar: u.avatar, avatar_url: avatarURL(u), bio: u.bio || "",
+    gender: u.gender || "", created_at: u.created_at, comments: u.comments, likes: u.likes }, comments: recent };
+}
+function avatarHTML(u, size) {
+  const st = `width:${size}px;height:${size}px`;
+  if (u.avatar_url) return `<span class="bl-av bl-av-own" style="${st}"><img src="${esc(u.avatar_url)}" alt=""></span>`;
+  const [pose, colour] = String(u.avatar || "stand-violet").split("-");
+  return `<span class="bl-av bl-av-${esc(colour || "violet")}" style="${st}"><img src="/assets/img/mascot-${esc(pose || "stand")}.svg" alt=""></span>`;
+}
+const GENDER = { male: ["Male", "Lelaki"], female: ["Female", "Perempuan"] };
+async function profilePage(env, ctx, username) {
+  const d = await profileData(env, username);
+  if (!d) return notFound(ctx);
+  const u = d.user;
+  const list = d.comments.length ? d.comments.map((c) => `<article class="bl-pc"><a class="bl-pc-post" href="/p/${esc(c.slug)}#c${c.id}">${both(c.title_en, c.title_ms)}</a>
+      <p>${esc(c.body).replace(/\n/g, "<br>")}</p><span class="bl-muted">${ago(c.created_at)}</span></article>`).join("")
+    : `<p class="bl-muted">${t("No comments yet.", "Belum ada ulasan.")}</p>`;
+  const body = masthead("", true) + `<section class="section bl-section"><div class="wrap"><div class="bl-profile" data-profile="${esc(u.username)}">
+    <div class="bl-card bl-profile-card">${avatarHTML(u, 112)}
+      <h1>${esc(u.display_name)}</h1><span class="bl-muted">@${esc(u.username)}</span>
+      ${u.gender ? `<span class="bl-gender bl-gender-${u.gender}">${t(...GENDER[u.gender])}</span>` : ""}
+      ${u.bio ? `<p class="bl-bio">${esc(u.bio).replace(/\n/g, "<br>")}</p>` : ""}
+      <div class="bl-pstats"><div><b>${u.comments}</b><span>${t("comments", "ulasan")}</span></div><div><b>${u.likes}</b><span>${t("likes received", "suka diterima")}</span></div>
+        <div><b>${(() => { const d = new Date(u.created_at * 1000), o = { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }; return t(esc(d.toLocaleDateString("en-GB", o)), esc(d.toLocaleDateString("ms-MY", o))); })()}</b><span>${t("member since", "ahli sejak")}</span></div></div>
+      <a class="btn btn-glass btn-small bl-own-only" href="/account" hidden>${t("Edit my profile", "Sunting profil saya")}</a>
+    </div>
+    <div class="bl-profile-main"><h2 class="bl-section-title">${t("Latest comments", "Ulasan terkini")}</h2><div class="bl-pcs">${list}</div></div>
+  </div></div></section><script src="/static/blog.js?v=${V}" defer></script>`;
+  return page(ctx, { title: `${u.display_name} (@${u.username})`, desc: `The profile of @${u.username} on the news of Choutes Project.`, path: `u/${u.username}`, body, noindex: true });
+}
+
 async function adminPage(ctx) {
   const body = head("Admin", "Admin", "News &amp; Updates: admin", "") +
     `<section class="section bl-section"><div class="wrap"><div id="bl-admin"><p class="bl-muted">Loading…</p></div></div></section>
@@ -513,6 +554,7 @@ function avatarURL(u) { return u && u.avatar_key ? `/${u.avatar_key}` : null; }
 function publicUser(u) {
   if (!u) return null;
   return { id: u.id, username: u.username, display_name: u.display_name || u.username, avatar: u.avatar, avatar_url: avatarURL(u),
+           bio: u.bio || "", gender: u.gender || "",
            has_password: !!u.pass_hash, blocked_until: u.blocked_until > now() ? u.blocked_until : 0, created_at: u.created_at };
 }
 async function startSession(env, userId) {
@@ -578,6 +620,8 @@ async function deleteUser(env, id, removeComments) {
     env.DB.prepare("DELETE FROM reactions WHERE user_id=?1").bind(id),
     env.DB.prepare("DELETE FROM sessions WHERE user_id=?1").bind(id),
     env.DB.prepare("DELETE FROM events WHERE user_id=?1").bind(id),
+    env.DB.prepare("UPDATE reports SET reporter_id=NULL WHERE reporter_id=?1").bind(id),
+    removeComments ? env.DB.prepare("UPDATE reports SET status='closed' WHERE status='open' AND comment_id IN (SELECT id FROM comments WHERE deleted=1)") : env.DB.prepare("SELECT 1"),
     env.DB.prepare("DELETE FROM users WHERE id=?1").bind(id),
   ]);
   if (u.avatar_key) await env.IMG.delete(u.avatar_key).catch(() => {});
@@ -725,15 +769,25 @@ async function api(request, env, ctx, path) {
                   `Nama ini kasar, jadi anda tidak boleh mengulas sehingga ${new Date(until * 1000).toISOString().slice(0, 10)}.`);
     }
     if (/choutes/i.test(name.replace(/\s/g, "")) || /^(admin|moderator|official|deleted account)$/i.test(name)) return fail(400, "This name cannot be used.", "Nama ini tidak boleh digunakan.");
+    const bio = body.bio === undefined ? (u.bio || "") : clean(body.bio).replace(/\r\n?/g, "\n").replace(/\n{2,}/g, "\n").trim();
+    if (bio.length > 160) return fail(400, "A bio has at most 160 characters.", "Bio mempunyai paling banyak 160 aksara.");
+    if (bio && rude(bio)) {
+      const until = await strike(env, u, `bio: ${bio}`);
+      return fail(400, `This bio is rude, so you cannot comment until ${new Date(until * 1000).toISOString().slice(0, 10)}.`,
+                  `Bio ini kasar, jadi anda tidak boleh mengulas sehingga ${new Date(until * 1000).toISOString().slice(0, 10)}.`);
+    }
+    if (/https?:\/\/|www\.|discord\.gg/i.test(bio)) return fail(400, "A bio cannot have links.", "Bio tidak boleh mempunyai pautan.");
+    const gender = body.gender === undefined ? (u.gender || "") : ["male", "female"].includes(body.gender) ? body.gender : "";
     const usePreset = !!body.use_preset;
-    await env.DB.prepare("UPDATE users SET display_name=?1, avatar=?2 WHERE id=?3").bind(name, `${pose}-${colour}`, u.id).run();
+    await env.DB.prepare("UPDATE users SET display_name=?1, avatar=?2, bio=?3, gender=?4 WHERE id=?5").bind(name, `${pose}-${colour}`, bio || null, gender || null, u.id).run();
     if (usePreset && u.avatar_key) {
       await env.IMG.delete(u.avatar_key).catch(() => {});
       await env.DB.prepare("UPDATE users SET avatar_key=NULL WHERE id=?1").bind(u.id).run();
       u.avatar_key = null;
     }
-    if (name !== (u.display_name || u.username) || `${pose}-${colour}` !== u.avatar) await log(env, u.id, "profile", `name: ${name}; picture: ${usePreset ? pose + "-" + colour : "own"}`);
-    return json({ user: publicUser({ ...u, display_name: name, avatar: `${pose}-${colour}` }) });
+    if (name !== (u.display_name || u.username) || `${pose}-${colour}` !== u.avatar || bio !== (u.bio || "") || gender !== (u.gender || ""))
+      await log(env, u.id, "profile", `name: ${name}; picture: ${usePreset ? pose + "-" + colour : "own"}; gender: ${gender || "-"}; bio: ${bio.slice(0, 80)}`);
+    return json({ user: publicUser({ ...u, display_name: name, avatar: `${pose}-${colour}`, bio, gender }) });
   }
 
   if (path === "account/delete" && method === "POST") {
@@ -780,10 +834,33 @@ async function api(request, env, ctx, path) {
     }
   }
 
+  // Report a comment to the maintainer: signed in, once per comment, not the own one.
+  if ((m = path.match(/^comments\/(\d+)\/report$/)) && method === "POST") {
+    const u = await currentUser(request, env);
+    if (!u) return fail(401, "Sign in to report a comment.", "Log masuk untuk melaporkan ulasan.");
+    const c = await env.DB.prepare("SELECT c.id, c.user_id, c.body, p.slug FROM comments c JOIN posts p ON p.id=c.post_id WHERE c.id=?1 AND c.deleted=0").bind(parseInt(m[1], 10)).first();
+    if (!c) return fail(404, "This comment does not exist any more.", "Ulasan ini tidak wujud lagi.");
+    if (c.user_id === u.id) return fail(400, "You cannot report your own comment.", "Anda tidak boleh melaporkan ulasan sendiri.");
+    const reason = ["spam", "rude", "offtopic", "false", "other"].includes(body.reason) ? body.reason : null;
+    if (!reason) return fail(400, "Choose a reason.", "Pilih sebab.");
+    const note = clean(body.note).replace(/\s+/g, " ").trim().slice(0, 300);
+    const today = (await env.DB.prepare("SELECT COUNT(*) AS n FROM reports WHERE reporter_id=?1 AND at>?2").bind(u.id, now() - DAY).first()).n;
+    if (today >= 20) return fail(429, "You sent many reports today. Thank you; try again tomorrow.", "Anda telah menghantar banyak laporan hari ini. Terima kasih; cuba lagi esok.");
+    const r = await env.DB.prepare("INSERT OR IGNORE INTO reports (comment_id, reporter_id, reason, note, at) VALUES (?1, ?2, ?3, ?4, ?5)").bind(c.id, u.id, reason, note || null, now()).run();
+    if (r.meta.changes) await log(env, u.id, "report", `#c${c.id} on /p/${c.slug}: ${reason}${note ? " – " + note.slice(0, 100) : ""}`);
+    return json({ ok: true, already: !r.meta.changes });
+  }
+
+  if ((m = path.match(/^users\/([a-z0-9_]{3,20})$/)) && method === "GET") {
+    const p = await profileData(env, m[1]);
+    return p ? json(p) : fail(404, "This account does not exist.", "Akaun ini tidak wujud.");
+  }
+
   if ((m = path.match(/^comments\/(\d+)\/delete$/)) && method === "POST") {
     const u = await currentUser(request, env);
     if (!u) return signedIn(u);
     const r = await env.DB.prepare("UPDATE comments SET deleted=1 WHERE id=?1 AND user_id=?2").bind(parseInt(m[1], 10), u.id).run();
+    if (r.meta.changes) await env.DB.prepare("UPDATE reports SET status='closed' WHERE comment_id=?1 AND status='open'").bind(parseInt(m[1], 10)).run();
     if (r.meta.changes) await log(env, u.id, "comment_deleted", `#c${m[1]}`);
     return json({ ok: true });
   }
@@ -884,7 +961,7 @@ async function adminApi(request, env, path, body) {
       (SELECT COUNT(*) FROM users WHERE created_at>?1) AS new_week, (SELECT COUNT(*) FROM users WHERE blocked_until>?2) AS blocked,
       (SELECT COUNT(*) FROM comments WHERE deleted=0) AS comments, (SELECT COUNT(*) FROM comments WHERE created_at>?3 AND deleted=0) AS comments_day,
       (SELECT COUNT(*) FROM posts WHERE published=1) AS posts, (SELECT COUNT(*) FROM posts WHERE published=0) AS drafts,
-      (SELECT COUNT(*) FROM reactions) + (SELECT COUNT(*) FROM anon_reactions) AS reactions, (SELECT COUNT(*) FROM events WHERE kind='rude' AND at>?1) AS rude_week`).bind(t0 - 7 * DAY, t0, t0 - DAY).first();
+      (SELECT COUNT(*) FROM reactions) + (SELECT COUNT(*) FROM anon_reactions) AS reactions, (SELECT COUNT(*) FROM reports WHERE status='open') AS reports, (SELECT COUNT(*) FROM events WHERE kind='rude' AND at>?1) AS rude_week`).bind(t0 - 7 * DAY, t0, t0 - DAY).first();
     const recent = (await env.DB.prepare("SELECT e.kind, e.detail, e.at, e.user_id, u.username FROM events e LEFT JOIN users u ON u.id=e.user_id ORDER BY e.id DESC LIMIT 40").all()).results;
     return json({ counts: c, recent, now: t0 });
   }
@@ -929,6 +1006,22 @@ async function adminApi(request, env, path, body) {
   }
   if ((m = path.match(/^comments\/(\d+)\/delete$/)) && method === "POST") {
     await env.DB.prepare("UPDATE comments SET deleted=1 WHERE id=?1").bind(parseInt(m[1], 10)).run();
+    await env.DB.prepare("UPDATE reports SET status='removed' WHERE comment_id=?1 AND status='open'").bind(parseInt(m[1], 10)).run();
+    return json({ ok: true });
+  }
+  if (path === "reports" && method === "GET") {
+    const rows = (await env.DB.prepare(`SELECT r.id, r.reason, r.note, r.at, r.status, r.comment_id, c.body, c.deleted, c.created_at AS comment_at, p.slug,
+        a.id AS author_id, a.username AS author, r.reporter_id, b.username AS reporter,
+        (SELECT COUNT(*) FROM reports x WHERE x.comment_id=r.comment_id) AS times
+      FROM reports r JOIN comments c ON c.id=r.comment_id JOIN posts p ON p.id=c.post_id LEFT JOIN users a ON a.id=c.user_id LEFT JOIN users b ON b.id=r.reporter_id
+      ORDER BY (r.status='open') DESC, r.at DESC LIMIT 300`).all()).results;
+    return json({ reports: rows, now: now() });
+  }
+  if ((m = path.match(/^reports\/(\d+)\/(dismiss|remove)$/)) && method === "POST") {
+    const r = await env.DB.prepare("SELECT * FROM reports WHERE id=?1").bind(parseInt(m[1], 10)).first();
+    if (!r) return fail(404, "No such report.", "Tiada laporan ini.");
+    if (m[2] === "remove") await env.DB.prepare("UPDATE comments SET deleted=1 WHERE id=?1").bind(r.comment_id).run();
+    await env.DB.prepare("UPDATE reports SET status=?1 WHERE comment_id=?2 AND status='open'").bind(m[2] === "remove" ? "removed" : "dismissed", r.comment_id).run();
     return json({ ok: true });
   }
   if (path === "users" && method === "GET") {
@@ -943,7 +1036,7 @@ async function adminApi(request, env, path, body) {
   }
   if ((m = path.match(/^users\/(\d+)$/)) && method === "GET") {
     const id = parseInt(m[1], 10);
-    const u = await env.DB.prepare(`SELECT id, username, display_name, avatar, avatar_key, created_at, last_seen, blocked_until, strikes, last_strike,
+    const u = await env.DB.prepare(`SELECT id, username, display_name, avatar, avatar_key, bio, gender, created_at, last_seen, blocked_until, strikes, last_strike,
         (pass_hash IS NOT NULL) AS has_password, fails, last_fail FROM users WHERE id=?1`).bind(id).first();
     if (!u) return fail(404, "No such account.", "Tiada akaun ini.");
     const events = (await env.DB.prepare("SELECT kind, detail, at FROM events WHERE user_id=?1 ORDER BY id DESC LIMIT 300").bind(id).all()).results;
@@ -968,7 +1061,7 @@ async function adminApi(request, env, path, body) {
       await env.DB.prepare("UPDATE users SET avatar_key=NULL WHERE id=?1").bind(id).run();
       await log(env, id, "picture_removed_by_admin", null);
     } else if (act === "rename") {
-      await env.DB.prepare("UPDATE users SET display_name=username WHERE id=?1").bind(id).run();
+      await env.DB.prepare("UPDATE users SET display_name=username, bio=NULL WHERE id=?1").bind(id).run();
       await log(env, id, "name_reset_by_admin", u.display_name);
     } else if (act === "delete") {
       await deleteUser(env, id, body.comments === "delete");
@@ -1039,6 +1132,7 @@ export default {
       let m = path.match(/^\/p\/([a-z0-9.-]{1,100})\/?$/);
       if (m) return postPage(env, ctx, m[1]);
       if (path === "/account") return accountPage(ctx, env.TURNSTILE_SITE);
+      if ((m = path.match(/^\/u\/([a-z0-9_]{3,20})\/?$/))) return profilePage(env, ctx, m[1]);
       if (path === "/admin" || path === "/admin/") return adminPage(ctx);
       if (path === "/feed.xml") return feed(request, env, ctx);
       if (path === `/static/blog.js`) return staticFile(CLIENT_JS, "text/javascript; charset=utf-8");

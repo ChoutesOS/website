@@ -328,3 +328,53 @@
 .bl-rx-err { margin-left: 8px; color: var(--bad); font-size: .82rem; }
 @media (max-width: 1180px) { .bl-acct-btn .bl-acct-label, .bl-acct-btn .bl-caret { display: none; } .bl-acct-btn { padding: 0 3px; width: 38px; justify-content: center; } }
 @media (max-width: 1180px) { .bl-acct-in { width: 38px; padding: 0; justify-content: center; } .bl-acct-in .bl-acct-label { display: none; } }
+
+/* ---- comments: profile links and reports ---- */
+.bl-c-name { color: var(--text); text-decoration: none; }
+.bl-c-name:hover { color: var(--accent-text); text-decoration: underline; }
+.bl-c > a { align-self: start; border-radius: 50%; }
+.bl-c-rep { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: .84rem; }
+.bl-c-rep:hover { color: var(--bad); }
+.bl-c-rep[disabled] { opacity: .5; pointer-events: none; }
+.bl-flag { width: 14px; height: 14px; }
+.bl-rep-box:empty { display: none; }
+.bl-rep-box { margin-top: 10px; }
+.bl-rep { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); }
+.bl-rep .bl-check { font-size: .9rem; }
+.bl-rep textarea { width: 100%; box-sizing: border-box; min-height: 60px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); font: 500 .92rem/1.45 var(--font-text); resize: vertical; }
+.bl-rep-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.bl-panel textarea, .bl-panel select { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); font: 500 .95rem/1.45 var(--font-text); }
+.bl-panel select { height: 42px; padding: 0 12px; }
+.bl-panel textarea { resize: vertical; min-height: 72px; }
+
+/* ---- a profile ---- */
+.bl-profile { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; max-width: 1080px; margin: 0 auto; }
+.bl-profile-card { justify-items: center; text-align: center; gap: 10px; position: sticky; top: calc(var(--head-h) + 20px); }
+.bl-profile-card .bl-av { box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px color-mix(in srgb, var(--accent) 45%, transparent); }
+.bl-profile-card h1 { font: 700 1.6rem/1.15 var(--font-display); letter-spacing: -.02em; margin: 8px 0 0; overflow-wrap: anywhere; }
+.bl-gender { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px; font-size: .82rem; font-weight: 600; background: var(--tint); }
+.bl-gender-male { color: #3E7BFA; background: color-mix(in srgb, #3E7BFA 14%, transparent); }
+.bl-gender-female { color: #E0529C; background: color-mix(in srgb, #E0529C 14%, transparent); }
+.bl-bio { margin: 4px 0 0; color: var(--text); line-height: 1.55; overflow-wrap: anywhere; }
+.bl-pstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.bl-pstats div { display: grid; gap: 2px; }
+.bl-pstats b { font: 700 1.05rem/1.2 var(--font-display); }
+.bl-pstats span { color: var(--muted); font-size: .76rem; }
+.bl-profile-main .bl-section-title { margin-top: 0; }
+.bl-pcs { display: grid; gap: 12px; }
+.bl-pc { padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); }
+.bl-pc-post { font-weight: 600; font-size: .9rem; text-decoration: none; }
+.bl-pc p { margin: 6px 0; overflow-wrap: anywhere; }
+.bl-pc .bl-muted { font-size: .84rem; }
+
+/* ---- admin: reports ---- */
+.bl-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: var(--bad); color: #fff; font-size: .74rem; font-weight: 700; }
+.bl-quote { margin: 8px 0; padding: 8px 14px; border-left: 3px solid var(--line-strong); background: var(--tint); border-radius: 0 10px 10px 0; overflow-wrap: anywhere; }
+.bl-rep-btns { display: grid; gap: 8px; align-content: start; flex: none; }
+@media (max-width: 860px) {
+  .bl-profile { grid-template-columns: minmax(0, 1fr); max-width: 620px; }
+  .bl-profile-card { position: static; }
+  .bl-mod-row { flex-direction: column; }
+  .bl-rep-btns { grid-auto-flow: column; justify-content: start; }
+}
+.bl-own-only[hidden] { display: none !important; }
