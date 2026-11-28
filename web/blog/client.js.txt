@@ -135,81 +135,128 @@
     var next = new URLSearchParams(location.search).get("next");
     if (!next || next.charAt(0) !== "/" || next.charAt(1) === "/") next = "/";
     var site = acc.getAttribute("data-turnstile"), widget = null, avatars = { poses: [], colours: [] };
-    var field = function (name, en, m, type, extra) {
-      return "<label>" + both(en, m) + '<input name="' + name + '" type="' + (type || "text") + '" ' + (extra || "") + "></label>";
+    var EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var field = function (name, en, m, type, extra, hint) {
+      var input = '<input name="' + name + '" type="' + (type || "text") + '" ' + (extra || "") + ">";
+      if (type === "password") input = '<span class="bl-pw">' + input + '<button type="button" class="bl-eye" aria-label="Show the password" title="Show the password">' + EYE + "</button></span>";
+      return '<label class="bl-fld"><span class="bl-lbl">' + both(en, m) + "</span>" + input + (hint ? '<span class="bl-hint">' + hint + "</span>" : "") + "</label>";
     };
-    var pw = function (name, en, m, auto) { return field(name, en, m, "password", 'required maxlength="128" autocomplete="' + auto + '"'); };
+    var pw = function (name, en, m, auto, hint) { return field(name, en, m, "password", 'required maxlength="128" autocomplete="' + auto + '"', hint); };
+    var METER = '<div class="bl-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="bl-hint bl-meter-text">' +
+      both("At least 8 characters; not your username.", "Sekurang-kurangnya 8 aksara; bukan nama pengguna anda.") + "</span>";
     var KEYIN = 'required spellcheck="false" autocomplete="off" placeholder="XXXX-XXXX-…"';
-    var PW_RULE = '<p class="bl-muted small">' + both("At least 8 characters. Not your username, and not an easy one like 12345678.", "Sekurang-kurangnya 8 aksara. Bukan nama pengguna anda, dan bukan yang mudah seperti 12345678.") + "</p>";
+    var PW_RULE = '<p class="bl-hint">' + both("At least 8 characters. Not your username, and not an easy one like 12345678.", "Sekurang-kurangnya 8 aksara. Bukan nama pengguna anda, dan bukan yang mudah seperti 12345678.") + "</p>";
     var SAME = both("The two passwords are not the same.", "Dua kata laluan itu tidak sama.");
     var msgOf = function (f) { return f.querySelector(".bl-msg"); };
+    var layout = function (signed) { var a = document.getElementById("bl-auth"); if (a) a.classList.toggle("signed", !!signed); };
+    // Show or hide a password; the strength of a new password.
+    acc.addEventListener("click", function (e) {
+      var b = e.target.closest(".bl-eye");
+      if (!b) return;
+      var i = b.parentNode.querySelector("input"), show = i.type === "password";
+      i.type = show ? "text" : "password";
+      b.classList.toggle("on", show);
+      b.setAttribute("aria-label", show ? "Hide the password" : "Show the password");
+    });
+    acc.addEventListener("input", function (e) {
+      var i = e.target;
+      if (!i.form || (i.name !== "password" && i.name !== "new_password") || !i.form.querySelector(".bl-meter")) return;
+      var v = i.value, s = 0;
+      if (v.length >= 8) s++;
+      if (v.length >= 12) s++;
+      if (/[a-z]/.test(v) && /[A-Z]/.test(v)) s++;
+      if (/\d/.test(v) && /[^A-Za-z0-9]/.test(v)) s++;
+      if (v.length < 8) s = v.length ? 1 : 0;
+      var meter = i.form.querySelector(".bl-meter"), text = i.form.querySelector(".bl-meter-text");
+      meter.setAttribute("data-s", s);
+      text.innerHTML = !v.length ? both("At least 8 characters; not your username.", "Sekurang-kurangnya 8 aksara; bukan nama pengguna anda.")
+        : v.length < 8 ? both("Too short", "Terlalu pendek") : s <= 2 ? both("Fair: a longer one is safer", "Sederhana: yang lebih panjang lebih selamat") : s === 3 ? both("Good", "Baik") : both("Strong", "Kuat");
+    });
 
     var signedOut = function (mode, note) {
       mode = mode || "login";
       widget = null;
-      var tab = function (k, en, m) { return '<button type="button" role="tab" data-mode="' + k + '"' + (mode === k ? ' class="on" aria-selected="true"' : "") + ">" + both(en, m) + "</button>"; };
-      var body;
+      layout(false);
+      var tab = function (k, en, m) { return '<button type="button" role="tab" data-mode="' + k + '" aria-selected="' + (mode === k) + '"' + (mode === k ? ' class="on"' : "") + ">" + both(en, m) + "</button>"; };
+      var go = function (k, en, m) { return '<button type="button" class="linklike" data-mode="' + k + '">' + both(en, m) + "</button>"; };
+      var head, form, foot;
       if (mode === "login") {
-        body = '<form class="bl-panel" id="bl-form"><h2>' + both("Sign in", "Log masuk") + "</h2>" +
-          field("username", "Username", "Nama pengguna", "text", 'autocomplete="username" required maxlength="20"') +
+        head = ["Welcome back", "Selamat kembali", "Sign in with your username and password.", "Log masuk dengan nama pengguna dan kata laluan anda."];
+        form = field("username", "Username", "Nama pengguna", "text", 'autocomplete="username" autocapitalize="none" required maxlength="20"') +
           pw("password", "Password", "Kata laluan", "current-password") +
-          '<p class="bl-muted small">' + both("An account made before passwords came signs in here once with its token, then sets a password.", "Akaun yang dibuat sebelum ada kata laluan log masuk di sini sekali dengan tokennya, kemudian menetapkan kata laluan.") + "</p>" +
-          '<button class="btn btn-light" type="submit">' + both("Sign in", "Log masuk") + '</button><p class="bl-msg" aria-live="polite"></p></form>';
+          '<button class="btn btn-light bl-block" type="submit">' + both("Sign in", "Log masuk") + "</button>";
+        foot = '<p>' + both("No account yet?", "Belum ada akaun?") + " " + go("register", "Create one", "Buat akaun") + "</p><p>" + go("recover", "Forgot the password?", "Lupa kata laluan?") + "</p>" +
+          '<p class="bl-hint">' + both("An account made before passwords came signs in once with its token in the password field, then sets a password.", "Akaun yang dibuat sebelum ada kata laluan log masuk sekali dengan tokennya di ruangan kata laluan, kemudian menetapkan kata laluan.") + "</p>";
       } else if (mode === "register") {
-        body = '<form class="bl-panel" id="bl-form"><h2>' + both("Create an account", "Buat akaun") + "</h2>" +
-          field("username", "Username", "Nama pengguna", "text", 'autocomplete="username" required maxlength="20" pattern="[a-zA-Z0-9_]{3,20}"') +
-          '<p class="bl-muted small">' + both("3 to 20 letters, digits, or _. It cannot be changed later; your display name can. No e-mail is needed.", "3 hingga 20 huruf, digit atau _. Ia tidak boleh ditukar kemudian; nama paparan boleh. Tiada e-mel diperlukan.") + "</p>" +
-          pw("password", "Password", "Kata laluan", "new-password") + pw("password2", "Password again", "Kata laluan sekali lagi", "new-password") + PW_RULE +
-          '<div class="bl-ts"></div><button class="btn btn-light" type="submit">' + both("Create account", "Buat akaun") + '</button><p class="bl-msg" aria-live="polite"></p></form>';
+        head = ["Create your account", "Buat akaun anda", "It takes a few seconds. No e-mail is needed.", "Hanya beberapa saat. Tiada e-mel diperlukan."];
+        form = field("username", "Username", "Nama pengguna", "text", 'autocomplete="username" autocapitalize="none" required maxlength="20" pattern="[a-zA-Z0-9_]{3,20}"',
+            both("3 to 20 letters, digits, or _. It cannot be changed later; your display name can.", "3 hingga 20 huruf, digit atau _. Ia tidak boleh ditukar kemudian; nama paparan boleh.")) +
+          pw("password", "Password", "Kata laluan", "new-password", METER) + pw("password2", "Password again", "Kata laluan sekali lagi", "new-password") +
+          '<div class="bl-ts"></div><button class="btn btn-light bl-block" type="submit">' + both("Create account", "Buat akaun") + "</button>";
+        foot = "<p>" + both("Already have an account?", "Sudah ada akaun?") + " " + go("login", "Sign in", "Log masuk") + "</p>";
       } else {
-        body = '<form class="bl-panel" id="bl-form"><h2>' + both("Forgot the password", "Lupa kata laluan") + "</h2>" +
-          '<p class="bl-muted small">' + both("Use the recovery key that was shown when the account was made (for an older account: its token).", "Gunakan kunci pemulihan yang ditunjukkan semasa akaun dibuat (untuk akaun lama: tokennya).") + "</p>" +
-          field("username", "Username", "Nama pengguna", "text", 'autocomplete="username" required maxlength="20"') +
+        head = ["Set a new password", "Tetapkan kata laluan baharu", "With the recovery key that was shown when the account was made (for an older account: its token).", "Dengan kunci pemulihan yang ditunjukkan semasa akaun dibuat (untuk akaun lama: tokennya)."];
+        form = field("username", "Username", "Nama pengguna", "text", 'autocomplete="username" autocapitalize="none" required maxlength="20"') +
           field("key", "Recovery key", "Kunci pemulihan", "text", KEYIN) +
-          pw("new_password", "New password", "Kata laluan baharu", "new-password") + pw("new_password2", "New password again", "Kata laluan baharu sekali lagi", "new-password") + PW_RULE +
-          '<button class="btn btn-light" type="submit">' + both("Set the new password", "Tetapkan kata laluan baharu") + '</button><p class="bl-msg" aria-live="polite"></p></form>';
+          pw("new_password", "New password", "Kata laluan baharu", "new-password", METER) + pw("new_password2", "New password again", "Kata laluan baharu sekali lagi", "new-password") +
+          '<button class="btn btn-light bl-block" type="submit">' + both("Set the new password", "Tetapkan kata laluan baharu") + "</button>";
+        foot = "<p>" + both("Remembered it?", "Sudah ingat?") + " " + go("login", "Sign in", "Log masuk") + "</p>";
       }
-      acc.innerHTML = (note ? '<p class="bl-ok">' + note + "</p>" : "") + '<div class="bl-tabs bl-acc-tabs" role="tablist">' + tab("login", "Sign in", "Log masuk") +
-        tab("register", "Create an account", "Buat akaun") + tab("recover", "Forgot the password", "Lupa kata laluan") + "</div>" + body;
-      acc.querySelectorAll(".bl-acc-tabs button").forEach(function (b) { b.addEventListener("click", function () { signedOut(b.getAttribute("data-mode")); }); });
+      acc.innerHTML = '<div class="bl-card bl-auth-card">' + (note ? '<p class="bl-ok bl-alert">' + note + "</p>" : "") +
+        '<div class="bl-seg" role="tablist">' + tab("login", "Sign in", "Log masuk") + tab("register", "Create account", "Buat akaun") + tab("recover", "Reset password", "Set semula") + "</div>" +
+        '<div class="bl-card-head"><h1>' + both(head[0], head[1]) + "</h1><p>" + both(head[2], head[3]) + "</p></div>" +
+        '<form id="bl-form" novalidate>' + form + '<p class="bl-msg" aria-live="polite"></p></form>' +
+        '<div class="bl-card-foot">' + foot + "</div></div>";
+      acc.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { signedOut(b.getAttribute("data-mode")); }); });
       var f = acc.querySelector("#bl-form"), m = msgOf(f);
       if (mode === "register" && site) {
         var tries = 0, wait = setInterval(function () {
           if (!window.turnstile && ++tries < 50) return;
           clearInterval(wait);
           if (window.turnstile && widget === null && f.isConnected)
-            widget = window.turnstile.render(f.querySelector(".bl-ts"), { sitekey: site, theme: root.getAttribute("data-theme") === "light" ? "light" : "dark", language: ms() ? "ms" : "en" });
+            widget = window.turnstile.render(f.querySelector(".bl-ts"), { sitekey: site, theme: root.getAttribute("data-theme") === "light" ? "light" : "dark", language: ms() ? "ms" : "en", size: "flexible" });
         }, 200);
       }
+      var busy = function (on) { var b = f.querySelector("button[type=submit]"); b.disabled = on; b.classList.toggle("is-busy", on); };
       f.addEventListener("submit", function (e) {
         e.preventDefault();
         m.innerHTML = "";
+        var empty = [].filter.call(f.querySelectorAll("input[required]"), function (i) { return !i.value.trim(); })[0];
+        if (empty) { m.innerHTML = both("Fill in every field.", "Isi setiap ruangan."); empty.focus(); return; }
+        var fail = function (err) { busy(false); m.innerHTML = errText(err); };
         if (mode === "login") {
+          busy(true);
           api("login", { username: f.username.value, password: f.password.value }).then(function (d) {
             if (d.user && !d.user.has_password) start(); else location.href = next;
-          }).catch(function (err) { m.innerHTML = errText(err); });
+          }).catch(fail);
         } else if (mode === "register") {
           if (f.password.value !== f.password2.value) { m.innerHTML = SAME; return; }
           var ts = site && window.turnstile && widget !== null ? window.turnstile.getResponse(widget) : "";
+          busy(true);
           api("register", { username: f.username.value, password: f.password.value, turnstile: ts }).then(function (d) { showKey(d.username, d.recovery_key, true); })
-            .catch(function (err) { m.innerHTML = errText(err); if (window.turnstile && widget !== null) window.turnstile.reset(widget); });
+            .catch(function (err) { fail(err); if (window.turnstile && widget !== null) window.turnstile.reset(widget); });
         } else {
           if (f.new_password.value !== f.new_password2.value) { m.innerHTML = SAME; return; }
-          api("recover", { username: f.username.value, key: f.key.value, new_password: f.new_password.value }).then(function () { location.href = next; })
-            .catch(function (err) { m.innerHTML = errText(err); });
+          busy(true);
+          api("recover", { username: f.username.value, key: f.key.value, new_password: f.new_password.value }).then(function () { location.href = next; }).catch(fail);
         }
       });
+      var first = f.querySelector("input");
+      if (first && window.matchMedia("(min-width: 900px)").matches) first.focus();
     };
 
     var showKey = function (username, key, fresh) {
-      acc.innerHTML = '<div class="bl-panel bl-token"><h2>' + (fresh ? both("Your account is ready", "Akaun anda sudah sedia") : both("Your new recovery key", "Kunci pemulihan baharu anda")) + "</h2>" +
-        "<p>" + both("Username:", "Nama pengguna:") + " <strong>" + esc(username) + "</strong></p>" +
-        '<p class="bl-warn">' + both("This is your recovery key. If you forget your password, it is the only way back into the account. Write it down or keep it in a password manager now: it is shown only this once, and nobody can send it to you.",
-          "Ini kunci pemulihan anda. Jika anda lupa kata laluan, ini satu-satunya cara untuk masuk semula ke akaun. Tulis atau simpan dalam pengurus kata laluan sekarang: ia ditunjukkan sekali ini sahaja, dan tiada sesiapa boleh menghantarnya kepada anda.") + "</p>" +
-        '<div class="pk-code bl-tok"><code>' + esc(key) + '</code><button type="button" class="copy" data-copy="' + esc(key) + '">' + both("Copy", "Salin") + "</button></div>" +
-        (fresh ? "" : '<p class="bl-muted small">' + both("The old recovery key does not work any more.", "Kunci pemulihan lama tidak berfungsi lagi.") + "</p>") +
+      layout(false);
+      acc.innerHTML = '<div class="bl-card bl-auth-card bl-token"><div class="bl-card-head"><span class="bl-ico big ok">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h1>' +
+        (fresh ? both("Your account is ready", "Akaun anda sudah sedia") : both("Your new recovery key", "Kunci pemulihan baharu anda")) + "</h1><p>" +
+        both("Username:", "Nama pengguna:") + " <strong>" + esc(username) + "</strong></p></div>" +
+        '<div class="bl-alert bl-alert-warn">' + both("This is your recovery key. If you forget your password, it is the only way back into the account. Save it now in a password manager or write it down: it is shown only this once, and nobody can send it to you.",
+          "Ini kunci pemulihan anda. Jika anda lupa kata laluan, ini satu-satunya cara untuk masuk semula ke akaun. Simpan sekarang dalam pengurus kata laluan atau tulis: ia ditunjukkan sekali ini sahaja, dan tiada sesiapa boleh menghantarnya kepada anda.") + "</div>" +
+        '<div class="bl-keybox"><code>' + esc(key) + '</code><button type="button" class="btn btn-glass btn-small copy" data-copy="' + esc(key) + '">' + both("Copy", "Salin") + "</button></div>" +
+        (fresh ? "" : '<p class="bl-hint">' + both("The old recovery key does not work any more.", "Kunci pemulihan lama tidak berfungsi lagi.") + "</p>") +
         '<label class="bl-check"><input type="checkbox" id="bl-saved"> ' + both("I have saved my recovery key.", "Saya sudah menyimpan kunci pemulihan saya.") + "</label>" +
-        '<button class="btn btn-light" type="button" id="bl-continue" disabled>' + both("Continue", "Teruskan") + "</button></div>";
+        '<button class="btn btn-light bl-block" type="button" id="bl-continue" disabled>' + both("Continue", "Teruskan") + "</button></div>";
       var c = acc.querySelector("#bl-continue");
       acc.querySelector("#bl-saved").addEventListener("change", function (e) { c.disabled = !e.target.checked; });
       acc.querySelector(".copy").addEventListener("click", function (e) {
@@ -220,6 +267,7 @@
     };
 
     var signedIn = function (note) {
+      layout(true);
       var opts = "";
       if (me.avatar_url) opts += '<label class="bl-av-opt" title="Own picture"><input type="radio" name="avatar" value="own" checked>' + avatar(me.avatar, me.avatar_url, 48) + "</label>";
       avatars.poses.forEach(function (p) { avatars.colours.forEach(function (c) {

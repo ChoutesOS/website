@@ -343,16 +343,41 @@ async function postPage(env, ctx, slug) {
   return page(ctx, { title: p.title_en, titleMs: p.title_ms || p.title_en, desc: p.summary_en || p.title_en, path: `p/${p.slug}`, body, image: p.cover });
 }
 
+const ICON = {
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  thumb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 012 2v4h5.5a2 2 0 012 2.3l-1.2 7A2 2 0 0117.3 20H7"/></svg>',
+  user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/><path d="M4 4l16 16"/></svg>',
+  key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>',
+  bug: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M7 12H3M21 12h-4M7 17l-3 2M17 17l3 2M7 9L4 7M17 9l3-2"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
+  rss: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h.01M5 11a8 8 0 018 8M5 4a15 15 0 0115 15"/></svg>',
+};
+const item = (icon, en, ms, den, dms) => `<li><span class="bl-ico">${ICON[icon]}</span><div><strong>${t(en, ms)}</strong><span>${t(den, dms)}</span></div></li>`;
+
 async function accountPage(ctx, turnstileSite) {
-  const body = masthead("", true) + `<section class="section bl-section"><div class="wrap narrow"><div id="bl-account" data-turnstile="${esc(turnstileSite || "")}"><p class="bl-muted">${t("Loading…", "Memuatkan…")}</p></div>
-    <div class="bl-rules"><h2>${t("The rules", "Peraturan")}</h2><ul>
-      <li>${t("This is a place for the news of Choutes Project: comment on the posts, ask about them, report what you see.", "Ini tempat untuk berita Choutes Project: ulas hantaran, tanya tentangnya, laporkan apa yang anda lihat.")}</li>
-      <li>${t("Be kind. A rude comment is not posted, and you cannot comment for 7 days. If it happens again within a year, you cannot comment for a year.", "Bersopan. Ulasan kasar tidak dihantar, dan anda tidak boleh mengulas selama 7 hari. Jika ia berlaku lagi dalam setahun, anda tidak boleh mengulas selama setahun.")}</li>
-      <li>${t("An account that is not used for 30 days is deleted by itself. Its comments stay, shown as “Deleted account”.", "Akaun yang tidak digunakan selama 30 hari dipadam dengan sendirinya. Ulasannya kekal, ditunjukkan sebagai “Akaun dipadam”.")}</li>
-      <li>${t("There is no e-mail: keep your password and your recovery key safe. Without them the account cannot be opened again.", "Tiada e-mel: simpan kata laluan dan kunci pemulihan anda dengan selamat. Tanpanya akaun tidak boleh dibuka lagi.")}</li>
-      <li>${t('Problems with Choutes Project are solved fastest in the #bug-reports channel on <a href="' + DISCORD + '" target="_blank" rel="noopener">Discord</a>.', 'Masalah Choutes Project diselesaikan paling pantas di saluran #bug-reports di <a href="' + DISCORD + '" target="_blank" rel="noopener">Discord</a>.')}</li>
-      <li>${t('What is kept about you is in the <a href="https://choutes.com/privacy.html">Privacy Policy</a>.', 'Apa yang disimpan tentang anda ada dalam <a href="https://choutes.com/privacy.html">Dasar Privasi</a>.')}</li>
-    </ul></div></div></section>
+  const body = masthead("", true) + `<section class="section bl-section bl-auth-section"><div class="wrap"><div class="bl-auth" id="bl-auth">
+    <div id="bl-account" data-turnstile="${esc(turnstileSite || "")}"><div class="bl-card bl-loading"><span class="bl-spinner" aria-hidden="true"></span>${t("Loading…", "Memuatkan…")}</div></div>
+    <aside class="bl-auth-side">
+      <h2>${t("Your account for the news", "Akaun anda untuk berita")}</h2>
+      <p class="bl-muted">${t("Reading needs no account. With one you can join in:", "Membaca tidak memerlukan akaun. Dengan akaun anda boleh turut serta:")}</p>
+      <ul class="bl-feats">
+        ${item("chat", "Comment on the posts", "Ulas hantaran", "Ask about an update, or tell what you see on your computer.", "Tanya tentang kemas kini, atau ceritakan apa yang anda lihat pada komputer anda.")}
+        ${item("thumb", "Like or dislike", "Suka atau tidak suka", "Posts and comments, so the useful ones stand out.", "Hantaran dan ulasan, supaya yang berguna menonjol.")}
+        ${item("user", "Your own name and picture", "Nama dan gambar anda sendiri", "A picture of the website, or your own (at most 500 KB).", "Gambar laman web, atau gambar anda sendiri (paling besar 500 KB).")}
+      </ul>
+      <h3>${t("Good to know", "Perlu tahu")}</h3>
+      <ul class="bl-feats small">
+        ${item("mail", "No e-mail", "Tiada e-mel", "A username and a password are all. Keep the recovery key: it is the only way back when you forget the password.", "Nama pengguna dan kata laluan sahaja. Simpan kunci pemulihan: itu satu-satunya cara masuk semula jika anda lupa kata laluan.")}
+        ${item("clock", "30 days", "30 hari", "An account not used for 30 days is deleted by itself; its comments stay, as “Deleted account”.", "Akaun yang tidak digunakan selama 30 hari dipadam dengan sendirinya; ulasannya kekal, sebagai “Akaun dipadam”.")}
+        ${item("heart", "Be kind", "Bersopan", "A rude comment is not posted and blocks comments for 7 days; again within a year, for a year.", "Ulasan kasar tidak dihantar dan menyekat ulasan selama 7 hari; berulang dalam setahun, selama setahun.")}
+        ${item("bug", "Found a problem?", "Jumpa masalah?", `Reports are solved fastest in #bug-reports on <a href="${DISCORD}" target="_blank" rel="noopener">Discord</a>.`, `Laporan diselesaikan paling pantas di #bug-reports di <a href="${DISCORD}" target="_blank" rel="noopener">Discord</a>.`)}
+        ${item("shield", "Your data", "Data anda", 'What is kept is in the <a href="https://choutes.com/privacy.html">Privacy Policy</a>. No IP address, no tracking.', 'Apa yang disimpan ada dalam <a href="https://choutes.com/privacy.html">Dasar Privasi</a>. Tiada alamat IP, tiada penjejakan.')}
+      </ul>
+    </aside>
+  </div></div></section>
     ${turnstileSite ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>' : ""}
     <script src="/static/blog.js?v=${V}" defer></script>`;
   return page(ctx, { title: "Account", titleMs: "Akaun", desc: "Sign in to the news of Choutes Project.", path: "account", body, noindex: true });
@@ -371,13 +396,45 @@ async function notFound(ctx) {
       t('This page does not exist. <a href="/">See all news</a>.', 'Halaman ini tidak wujud. <a href="/">Lihat semua berita</a>.')) });
 }
 
-async function feed(env) {
+// The feed: XML for feed readers; a browser that opens the address gets a page that explains it.
+async function feed(request, env, ctx) {
   const rows = (await env.DB.prepare("SELECT * FROM posts WHERE published=1 ORDER BY created_at DESC LIMIT 20").all()).results;
-  const items = rows.map((p) => `<item><title>${esc(p.title_en)}</title><link>${HOST}/p/${esc(p.slug)}</link><guid>${HOST}/p/${esc(p.slug)}</guid>` +
-    `<pubDate>${new Date(p.created_at * 1000).toUTCString()}</pubDate><description>${esc(p.summary_en || "")}</description></item>`).join("");
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Choutes Project News &amp; Updates</title><link>${HOST}/</link>` +
-    `<description>News and updates of Choutes Project</description><language>en</language>${items}</channel></rss>`,
-    { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=300" } });
+  const browser = request.headers.get("sec-fetch-dest") === "document" && !new URL(request.url).searchParams.has("xml");
+  if (browser) {
+    const list = rows.map(row).join("");
+    const body = masthead("", true) + `<section class="section bl-section"><div class="wrap"><div class="bl-columns"><div>
+      <div class="bl-feed-head"><span class="bl-ico big">${ICON.rss}</span><div><h1>${t("Follow the news", "Ikuti berita")}</h1>
+      <p class="bl-muted">${t("This is the RSS feed of the news of Choutes Project. Add its address to a feed reader app, and every new post appears there by itself. No account and no e-mail are needed.",
+        "Ini suapan RSS berita Choutes Project. Tambah alamatnya ke aplikasi pembaca suapan, dan setiap hantaran baharu muncul di sana dengan sendirinya. Tiada akaun dan tiada e-mel diperlukan.")}</p></div></div>
+      <div class="bl-feed-url"><code>${HOST}/feed.xml</code><button type="button" class="btn btn-light btn-small bl-share" data-url="${HOST}/feed.xml">${t("Copy the address", "Salin alamat")}</button>
+      <a class="btn btn-glass btn-small" href="/feed.xml?xml">${t("View the XML", "Lihat XML")}</a></div>
+      <h2 class="bl-section-title">${t("In the feed now", "Dalam suapan sekarang")}</h2><div class="bl-rows">${list}</div></div>${SIDE}</div></div></section>
+      <script src="/static/blog.js?v=${V}" defer></script>`;
+    return page(ctx, { title: "RSS feed", titleMs: "Suapan RSS", desc: "The RSS feed of the news of Choutes Project.", path: "feed.xml", body, noindex: true });
+  }
+  const items = rows.map((p) => `
+  <item>
+    <title>${esc(p.title_en)}</title>
+    <link>${HOST}/p/${esc(p.slug)}</link>
+    <guid isPermaLink="true">${HOST}/p/${esc(p.slug)}</guid>
+    <pubDate>${new Date(p.created_at * 1000).toUTCString()}</pubDate>
+    <description>${esc(p.summary_en || "")}</description>${p.cover ? `
+    <enclosure url="${esc(p.cover.startsWith("/assets/") ? SITE + p.cover : p.cover.startsWith("/") ? HOST + p.cover : p.cover)}" type="image/${p.cover.endsWith(".png") ? "png" : p.cover.endsWith(".jpg") ? "jpeg" : "webp"}" length="0"/>` : ""}
+  </item>`).join("");
+  const last = rows.length ? new Date(Math.max(...rows.map((p) => p.updated_at || p.created_at)) * 1000).toUTCString() : new Date().toUTCString();
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Choutes Project News &amp; Updates</title>
+  <link>${HOST}/</link>
+  <atom:link href="${HOST}/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>New versions, updates, and what is coming for Choutes Project.</description>
+  <language>en</language>
+  <lastBuildDate>${last}</lastBuildDate>
+  <image><url>${SITE}/assets/img/apple-touch-icon.png</url><title>Choutes Project News &amp; Updates</title><link>${HOST}/</link></image>${items}
+</channel>
+</rss>
+`, { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=300", "vary": "sec-fetch-dest", "x-content-type-options": "nosniff" } });
 }
 
 // ---- accounts ----------------------------------------------------------------------------------------
@@ -910,7 +967,7 @@ export default {
       if (m) return postPage(env, ctx, m[1]);
       if (path === "/account") return accountPage(ctx, env.TURNSTILE_SITE);
       if (path === "/admin" || path === "/admin/") return adminPage(ctx);
-      if (path === "/feed.xml") return feed(env);
+      if (path === "/feed.xml") return feed(request, env, ctx);
       if (path === `/static/blog.js`) return staticFile(CLIENT_JS, "text/javascript; charset=utf-8");
       if (path === `/static/admin.js`) return staticFile(ADMIN_JS, "text/javascript; charset=utf-8");
       if (path === `/static/blog.css`) return staticFile(BLOG_CSS, "text/css; charset=utf-8");
