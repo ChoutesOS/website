@@ -303,8 +303,8 @@ page("appearance", "use", "Appearance", "Rupa",
      + H2("boot", "Boot splash", "Skrin but")
      + P("The boot splash shows the Choutes Project logo with a progress bar, in light or dark like the first account of the computer. When that account changes between the Light and Dark themes, the boot images are made again in the background for about a minute; turning the computer off waits until that is done.",
          "Skrin but menunjukkan logo Choutes Project dengan bar kemajuan, terang atau gelap seperti akaun pertama komputer. Apabila akaun itu bertukar antara tema Light dan Dark, imej but dibuat semula di latar belakang selama kira-kira seminit; mematikan komputer akan menunggu sehingga ia selesai.")
-     + NOTE("info", "Other desktop environments and window managers cannot be installed: Choutes Project is made around its own KDE Plasma desktop, and they would break it.",
-            "Persekitaran desktop dan pengurus tetingkap lain tidak boleh dipasang: Choutes Project dibina berdasarkan desktop KDE Plasma sendiri, dan ia akan merosakkannya."),
+     + NOTE("info", "Other desktop environments and window managers cannot be installed: Choutes Project is made for KDE Plasma and its settings, and they would break it.",
+            "Persekitaran desktop dan pengurus tetingkap lain tidak boleh dipasang: Choutes Project dibina untuk KDE Plasma dan tetapannya, dan ia akan merosakkannya."),
      "theme dark light global theme accent colour color wallpaper icons whitesur cursor choutes login screen lock screen sddm clock 12 24 hour region language picture avatar plymouth boot splash")
 
 page("applications", "use", "Included applications", "Aplikasi yang disertakan",

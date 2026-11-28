@@ -69,8 +69,8 @@ home = f"""<section class="hero">
       </div>
     </div>
     {b("h1", 'Built for play. <span class="grad">Ready for everything else.</span>', 'Dibina untuk bermain. <span class="grad">Sedia untuk segalanya.</span>')}
-    {b("p", "A free Linux system for your PC, built on Arch Linux, with a KDE Plasma desktop of its own, Steam ready to go, and the right drivers found for you.",
-           "Sistem Linux percuma untuk PC anda, dibina di atas Arch Linux, dengan desktop KDE Plasma tersendiri, Steam yang sedia digunakan, dan pemacu yang betul dicarikan untuk anda.", 'class="lead"')}
+    {b("p", "A free Linux system for your PC, built on Arch Linux, with the KDE Plasma desktop set up and themed for you, Steam ready to go, and the right drivers found for you.",
+           "Sistem Linux percuma untuk PC anda, dibina di atas Arch Linux, dengan desktop KDE Plasma yang sudah disediakan dan ditema untuk anda, Steam yang sedia digunakan, dan pemacu yang betul dicarikan untuk anda.", 'class="lead"')}
     <div class="btn-row">
       {DL_BTN}
       <a class="btn btn-glass btn-big" href="features.html">{t("Explore the features", "Terokai ciri-cirinya")}{svg(I["arrow"])}</a>
@@ -307,7 +307,7 @@ home = f"""<section class="hero">
   </div>
 </section>"""
 page(OUT, "index.html", "Choutes Project", "Choutes Project",
-     "Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux with a KDE Plasma desktop of its own.",
+     "Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux, with the KDE Plasma desktop.",
      home, current="index.html")
 
 # ================================================================================================
@@ -337,7 +337,7 @@ feat_sections = [
      "Drivers mengumpulkan perkakasan anda, menunjukkan apa yang tiada atau lapuk, dan memasangnya dengan satu klik. Cari mana-mana pemacu yang anda perlukan, seperti pencetak atau pengawal permainan. Choutes Project dibuat dan diuji untuk grafik AMD dan Intel.",
      "drivers", [("AMD and Intel graphics drivers, ready from the first start", "Pemacu grafik AMD dan Intel, sedia sejak permulaan pertama"),
                  ("Wi-Fi, printers, processors, and game controllers", "Wi-Fi, pencetak, pemproses dan pengawal permainan")]),
-    ("desktop", "Desktop", "Desktop", "KDE Plasma with a look of its own", "KDE Plasma dengan rupa tersendiri",
+    ("desktop", "Desktop", "Desktop", "KDE Plasma in the Choutes Project look", "KDE Plasma dalam rupa Choutes Project",
      "Choutes Dark and Choutes Light, eight accent colours, the Choutes cursors, and wallpapers that change by themselves. The login screen, the boot screen, and the Choutes Project apps follow your choice.",
      "Choutes Dark dan Choutes Light, lapan warna aksen, kursor Choutes, dan kertas dinding yang bertukar sendiri. Skrin log masuk, skrin but dan aplikasi Choutes Project mengikut pilihan anda.",
      "desktop", [("Wayland with smooth animations, KDE Plasma 6.8", "Wayland dengan animasi yang lancar, KDE Plasma 6.8"),
@@ -833,8 +833,8 @@ about = page_head(("About", "Perihal"), ("Why Choutes Project exists", "Mengapa 
     <div class="split">
       <div class="split-text reveal">
         {b("h2", "Arch Linux, made ready", "Arch Linux, dijadikan sedia")}
-        {b("p", "Arch Linux is fast, current, and flexible, but it starts as a blank page. Choutes Project keeps those strengths and adds what most people want from day one: an installer, the drivers, the gaming tools, the everyday apps, and a desktop with its own identity.",
-               "Arch Linux pantas, terkini dan fleksibel, tetapi bermula sebagai halaman kosong. Choutes Project mengekalkan kekuatan itu dan menambah apa yang kebanyakan orang mahukan dari hari pertama: pemasang, pemacu, alat permainan, aplikasi harian dan desktop dengan identiti tersendiri.")}
+        {b("p", "Arch Linux is fast, current, and flexible, but it starts as a blank page. Choutes Project keeps those strengths and adds what most people want from day one: an installer, the drivers, the gaming tools, the everyday apps, and the KDE Plasma desktop, ready to use.",
+               "Arch Linux pantas, terkini dan fleksibel, tetapi bermula sebagai halaman kosong. Choutes Project mengekalkan kekuatan itu dan menambah apa yang kebanyakan orang mahukan dari hari pertama: pemasang, pemacu, alat permainan, aplikasi harian dan desktop KDE Plasma yang sedia digunakan.")}
         {b("p", "It stays free to download and use, with no advertising.",
                "Ia kekal percuma untuk dimuat turun dan digunakan, tanpa iklan.")}
       </div>
