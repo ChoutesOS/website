@@ -1,10 +1,13 @@
 // blog.choutes.com: News & Updates of Choutes Project (Worker choutes-blog).
 //   Posts: written by the maintainer on /admin (Cloudflare Access: only the maintainer can open it),
 //   with pictures (R2 bucket choutes-blog), in English and Malay.
-//   Readers: an account is a username and a token (no e-mail, no password). The token is shown once
-//   when the account is made; without it the account cannot be used again. Signed-in readers can
-//   comment, and like or dislike posts and comments. A rude comment is not posted and blocks comments
-//   for 7 days; doing it again within a year blocks comments for a year.
+//   Readers: an account is a username and a password (no e-mail). A recovery key is shown once when the
+//   account is made; it is the only way to set a new password. Signed-in readers can comment, like or
+//   dislike posts and comments, and upload their own picture (PNG, JPEG, or WebP, at most 500 KB).
+//   A rude comment is not posted and blocks comments for 7 days; doing it again within a year blocks
+//   comments for a year. An account not used for 30 days is deleted every day by the cron trigger; its
+//   comments stay, shown as "Deleted account". What accounts do is kept for 90 days (no IP address), for
+//   the maintainer on /admin.
 //   The design (header, footer, styles) is the one of choutes.com: /blog-shell.html of choutes.com,
 //   and /assets/* from choutes.com through this Worker.
 // Bindings: DB (D1 choutes-blog), IMG (R2 choutes-blog), PEPPER (secret), TURNSTILE_SECRET (secret),
@@ -17,9 +20,8 @@ const SITE = "https://choutes.com";
 const HOST = "https://blog.choutes.com";
 const TEAM = "red-feather-63c2.cloudflareaccess.com";
 const DISCORD = "https://discord.gg/nYdsKv7Fra";
-const V = "6";                       // version of the client files and of the edge cache keys
+const V = "7";                       // version of the client files and of the edge cache keys
 const DAY = 86400;
-const PER_PAGE = 10;
 const AVATAR_POSES = ["stand", "wave", "celebrate", "explorer"];
 const AVATAR_COLOURS = ["violet", "blue", "teal", "green", "orange", "pink"];
 const SECURITY = {
@@ -179,6 +181,21 @@ async function shell(ctx) {
   return text;
 }
 
+// Content Security Policy: only this site, the pictures of choutes.com, and Turnstile; inline scripts of
+// the frame are allowed by their hash.
+async function csp(html) {
+  const hashes = [];
+  const re = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(m[1]));
+    hashes.push(`'sha256-${btoa(String.fromCharCode(...new Uint8Array(d)))}'`);
+  }
+  return [`default-src 'self'`, `script-src 'self' https://challenges.cloudflare.com ${hashes.join(" ")}`, `style-src 'self' 'unsafe-inline'`,
+    `img-src 'self' data: https://choutes.com`, `font-src 'self'`, `connect-src 'self'`, `frame-src https://challenges.cloudflare.com`,
+    `form-action 'self'`, `base-uri 'self'`, `object-src 'none'`, `frame-ancestors 'self'`].join("; ");
+}
+
 async function page(ctx, { title, titleMs, desc, path, body, status, noindex, image }) {
   let s = await shell(ctx);
   const ttl = esc(title), ttlMs = esc(titleMs || title);
@@ -188,12 +205,26 @@ async function page(ctx, { title, titleMs, desc, path, body, status, noindex, im
   if (noindex && !s.includes('name="robots"')) s = s.replace("</head>", '<meta name="robots" content="noindex">\n</head>');
   s = s.replace("</head>", `<link rel="stylesheet" href="/static/blog.css?v=${V}">\n<link rel="alternate" type="application/rss+xml" title="Choutes Project News &amp; Updates" href="/feed.xml">\n</head>`);
   s = s.replace("@@BODY@@", body);
-  return new Response(s, { status: status || 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", ...SECURITY } });
+  return new Response(s, { status: status || 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache",
+    "content-security-policy": await csp(s), ...SECURITY } });
 }
 
 function head(eyebrowEn, eyebrowMs, h1, lead) {
-  return `<section class="page-head"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="grid-bg" aria-hidden="true"></div>
-  <div class="wrap"><span class="eyebrow">${t(eyebrowEn, eyebrowMs)}</span><h1>${h1}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}</div></section>`;
+  return `<section class="page-head bl-head"><div class="wrap"><span class="eyebrow">${t(eyebrowEn, eyebrowMs)}</span><h1>${h1}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}</div></section>`;
+}
+
+function today() {
+  const d = new Date();
+  const o = { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" };
+  return t(esc(d.toLocaleDateString("en-GB", o)), esc(d.toLocaleDateString("ms-MY", o)));
+}
+function masthead(q, small) {
+  return `<section class="bl-mast${small ? " small" : ""}"><div class="wrap">
+    <div class="bl-mast-top"><span>${today()}</span><span class="bl-mast-links"><a href="/feed.xml">RSS</a><a href="/account" data-bl-account>${t("Sign in", "Log masuk")}</a></span></div>
+    <a class="bl-mast-title" href="/"><span>Choutes Project</span> <b>${t("News", "Berita")}</b></a>
+    <div class="bl-mast-bar"><span class="bl-mast-sub">${t("New versions, updates, and what is coming", "Versi baharu, kemas kini, dan apa yang akan datang")}</span>
+    <form class="bl-search" action="/" role="search"><input type="search" name="q" value="${esc(q || "")}" placeholder="Search the news" data-placeholder-en="Search the news" data-placeholder-ms="Cari berita" aria-label="Search the news"><button class="btn btn-light btn-small" type="submit">${t("Search", "Cari")}</button></form></div>
+  </div></section>`;
 }
 
 const SIDE = `<aside class="bl-side">
@@ -202,44 +233,70 @@ const SIDE = `<aside class="bl-side">
     <div class="bl-links"><a class="btn btn-light btn-small" href="${DISCORD}" target="_blank" rel="noopener">Discord</a>
     <a class="btn btn-glass btn-small" href="https://github.com/Choutes-Project/Choutes-Project/issues/new?template=bug_report.yml" target="_blank" rel="noopener">GitHub</a></div></div>
   <div class="bl-box"><h2>${t("Your account", "Akaun anda")}</h2>
-    <p>${t("Sign in with a username and a token to comment, and to like or dislike posts and comments. No e-mail and no password.", "Log masuk dengan nama pengguna dan token untuk mengulas, dan suka atau tidak suka hantaran dan ulasan. Tiada e-mel dan tiada kata laluan.")}</p>
+    <p>${t("Sign in to comment, and to like or dislike posts and comments. A username and a password: no e-mail.", "Log masuk untuk mengulas, dan suka atau tidak suka hantaran dan ulasan. Nama pengguna dan kata laluan: tiada e-mel.")}</p>
     <a class="btn btn-glass btn-small" href="/account" data-bl-account>${t("Sign in or create an account", "Log masuk atau buat akaun")}</a></div>
-  <div class="bl-box"><h2>${t("Follow", "Ikuti")}</h2>
-    <p>${t('New posts come in the <a href="/feed.xml">RSS feed</a> and on the <a href="' + DISCORD + '" target="_blank" rel="noopener">Discord server</a>.', 'Hantaran baharu ada dalam <a href="/feed.xml">suapan RSS</a> dan di <a href="' + DISCORD + '" target="_blank" rel="noopener">pelayan Discord</a>.')}</p></div>
+  <div class="bl-box"><h2>${t("Download", "Muat turun")}</h2>
+    <p>${t("The newest version of Choutes Project.", "Versi terbaharu Choutes Project.")}</p>
+    <a class="btn btn-glass btn-small" href="${SITE}/download.html">${t("Download Choutes Project", "Muat turun Choutes Project")}</a></div>
 </aside>`;
 
-function card(p) {
-  const cover = p.cover ? `<a class="bl-cover" href="/p/${esc(p.slug)}"><img src="${esc(p.cover)}" alt="" loading="lazy"></a>` : "";
-  return `<article class="bl-card">${cover}<div class="bl-card-body"><span class="news-date">${dateText(p.created_at)}</span>
-    <h2><a href="/p/${esc(p.slug)}">${both(p.title_en, p.title_ms)}</a></h2>
-    ${p.summary_en ? `<p>${both(p.summary_en, p.summary_ms)}</p>` : ""}
-    <div class="bl-meta"><a class="bl-more" href="/p/${esc(p.slug)}">${t("Read more", "Baca lagi")}</a>
-    <span class="bl-counts" title="Likes, dislikes, comments">▲ ${p.likes || 0} · ▼ ${p.dislikes || 0} · 💬 ${p.comments || 0}</span></div></div></article>`;
+const COUNTS = `(SELECT COUNT(*) FROM reactions r WHERE r.kind='post' AND r.target_id=p.id AND r.value=1) AS likes,
+  (SELECT COUNT(*) FROM reactions r WHERE r.kind='post' AND r.target_id=p.id AND r.value=-1) AS dislikes,
+  (SELECT COUNT(*) FROM comments c WHERE c.post_id=p.id AND c.deleted=0) AS comments`;
+function cover(p, cls) {
+  return p.cover ? `<a class="${cls}" href="/p/${esc(p.slug)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.cover)}" alt="" loading="lazy"></a>` : "";
+}
+function stats(p) {
+  return `<span class="bl-stats" title="Likes · comments">▲ ${p.likes || 0} · 💬 ${p.comments || 0}</span>`;
+}
+function lead(p) {
+  return `<article class="bl-lead">${cover(p, "bl-lead-img")}<div class="bl-lead-text"><span class="bl-kicker">${t("Latest", "Terkini")} · ${dateText(p.created_at)}</span>
+    <h2><a href="/p/${esc(p.slug)}">${both(p.title_en, p.title_ms)}</a></h2>${p.summary_en ? `<p>${both(p.summary_en, p.summary_ms)}</p>` : ""}
+    <div class="bl-meta"><a class="bl-more" href="/p/${esc(p.slug)}">${t("Read the story", "Baca berita")} →</a>${stats(p)}</div></div></article>`;
+}
+function tile(p) {
+  return `<article class="bl-tile">${cover(p, "bl-tile-img")}<span class="bl-kicker">${dateText(p.created_at)}</span>
+    <h3><a href="/p/${esc(p.slug)}">${both(p.title_en, p.title_ms)}</a></h3>${p.summary_en ? `<p>${both(p.summary_en, p.summary_ms)}</p>` : ""}${stats(p)}</article>`;
+}
+function row(p) {
+  return `<article class="bl-row"><span class="bl-kicker">${dateText(p.created_at)}</span><div><h3><a href="/p/${esc(p.slug)}">${both(p.title_en, p.title_ms)}</a></h3>
+    ${p.summary_en ? `<p>${both(p.summary_en, p.summary_ms)}</p>` : ""}</div>${cover(p, "bl-row-img")}</article>`;
 }
 
 async function listPage(request, env, ctx) {
   const url = new URL(request.url);
   const n = Math.max(1, parseInt(url.searchParams.get("page") || "1", 10) || 1);
   const q = (url.searchParams.get("q") || "").trim().slice(0, 60);
-  const where = q ? "AND (title_en LIKE ?1 OR title_ms LIKE ?1 OR summary_en LIKE ?1 OR body_en LIKE ?1 OR body_ms LIKE ?1)" : "";
-  const args = q ? [`%${q}%`] : [];
-  const rows = (await env.DB.prepare(`SELECT p.*,
-      (SELECT COUNT(*) FROM reactions r WHERE r.kind='post' AND r.target_id=p.id AND r.value=1) AS likes,
-      (SELECT COUNT(*) FROM reactions r WHERE r.kind='post' AND r.target_id=p.id AND r.value=-1) AS dislikes,
-      (SELECT COUNT(*) FROM comments c WHERE c.post_id=p.id AND c.deleted=0) AS comments
-    FROM posts p WHERE published=1 ${where} ORDER BY created_at DESC LIMIT ${PER_PAGE + 1} OFFSET ${(n - 1) * PER_PAGE}`).bind(...args).all()).results;
-  const more = rows.length > PER_PAGE;
-  const list = rows.slice(0, PER_PAGE).map(card).join("") ||
-    `<p class="bl-empty">${q ? t("No post matches your search.", "Tiada hantaran sepadan dengan carian anda.") : t("No posts yet.", "Belum ada hantaran.")}</p>`;
+  const front = n === 1 && !q;
+  const per = front ? 24 : 20;
+  const offset = front ? 0 : 24 + (n - 2) * 20;
+  const where = q ? "AND (title_en LIKE ?1 OR title_ms LIKE ?1 OR summary_en LIKE ?1 OR summary_ms LIKE ?1 OR body_en LIKE ?1 OR body_ms LIKE ?1)" : "";
+  const rows = (await env.DB.prepare(`SELECT p.*, ${COUNTS} FROM posts p WHERE published=1 ${where} ORDER BY created_at DESC LIMIT ${per + 1} OFFSET ${q ? (n - 1) * 20 : Math.max(0, offset)}`)
+    .bind(...(q ? [`%${q}%`] : [])).all()).results;
+  const more = rows.length > per;
+  const list = rows.slice(0, per);
+  let main;
+  if (!list.length) {
+    main = `<p class="bl-empty">${q ? t("No post matches your search.", "Tiada hantaran sepadan dengan carian anda.") : t("No posts yet.", "Belum ada hantaran.")}</p>`;
+  } else if (front) {
+    const top = list.slice(1, 4), rest = list.slice(4);
+    main = lead(list[0]) +
+      (top.length ? `<h2 class="bl-section-title">${t("Top stories", "Berita utama")}</h2><div class="bl-tiles">${top.map(tile).join("")}</div>` : "") +
+      (rest.length ? `<div class="bl-columns"><div><h2 class="bl-section-title">${t("More news", "Berita lain")}</h2><div class="bl-rows">${rest.map(row).join("")}</div></div>${SIDE}</div>` : `<div class="bl-columns"><div></div>${SIDE}</div>`);
+  } else {
+    main = `<div class="bl-columns"><div>${q ? `<h2 class="bl-section-title">${t("Search", "Carian")}: “${esc(q)}”</h2>` : `<h2 class="bl-section-title">${t("Older news", "Berita lama")}</h2>`}<div class="bl-rows">${list.map(row).join("")}</div></div>${SIDE}</div>`;
+  }
   const qs = (k) => `?${q ? "q=" + encodeURIComponent(q) + "&" : ""}page=${k}`;
-  const pager = (n > 1 || more) ? `<nav class="bl-pager">${n > 1 ? `<a class="btn btn-glass btn-small" href="${qs(n - 1)}">${t("Newer", "Lebih baharu")}</a>` : "<span></span>"}${more ? `<a class="btn btn-glass btn-small" href="${qs(n + 1)}">${t("Older", "Lebih lama")}</a>` : ""}</nav>` : "";
-  const body = head("News &amp; Updates", "Berita &amp; Kemas Kini", t("News &amp; Updates", "Berita &amp; Kemas Kini"),
-      t("New versions of Choutes Project, updates for installed computers, and what is coming.", "Versi baharu Choutes Project, kemas kini untuk komputer yang dipasang, dan apa yang akan datang.")) +
-    `<section class="section bl-section"><div class="wrap bl-layout"><div class="bl-main">
-      <form class="bl-search" action="/" role="search"><input type="search" name="q" value="${esc(q)}" placeholder="Search the news" data-placeholder-en="Search the news" data-placeholder-ms="Cari berita" aria-label="Search the news"><button class="btn btn-light btn-small" type="submit">${t("Search", "Cari")}</button></form>
-      <div class="bl-list">${list}</div>${pager}</div>${SIDE}</div></section>
+  const pager = (n > 1 || more) ? `<nav class="bl-pager">${n > 1 ? `<a class="btn btn-glass btn-small" href="${n === 2 && !q ? "/" : qs(n - 1)}">← ${t("Newer", "Lebih baharu")}</a>` : "<span></span>"}${more ? `<a class="btn btn-glass btn-small" href="${qs(n + 1)}">${t("Older", "Lebih lama")} →</a>` : ""}</nav>` : "";
+  const body = masthead(q, false) + `<section class="section bl-section"><div class="wrap">${main}${pager}</div></section>
     <script src="/static/blog.js?v=${V}" defer></script>`;
-  return page(ctx, { title: "News & Updates", titleMs: "Berita & Kemas Kini", desc: "News and updates of Choutes Project: new versions, the updates for installed computers, and what is coming.", path: n > 1 ? qs(n) : "", body });
+  return page(ctx, { title: "News & Updates", titleMs: "Berita & Kemas Kini", desc: "News and updates of Choutes Project: new versions, the updates for installed computers, and what is coming.", path: n > 1 || q ? qs(n) : "", body });
+}
+
+function readingTime(html) {
+  const words = String(html || "").replace(/<span lang="ms">[\s\S]*?<\/span>|<div lang="ms">[\s\S]*?<\/div>/g, "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  const m = Math.max(1, Math.round(words / 200));
+  return t(`${m} min read`, `${m} min bacaan`);
 }
 
 async function postPage(env, ctx, slug) {
@@ -247,30 +304,36 @@ async function postPage(env, ctx, slug) {
   if (!p) return notFound(ctx);
   const html = bodyHTML(p);
   const hero = p.cover && !html.includes(p.cover.replace(/\.webp$/, "")) ? `<figure class="bl-hero"><img src="${esc(p.cover)}" alt=""></figure>` : "";
-  const body = `<section class="section bl-section bl-post-section"><div class="wrap bl-layout"><div class="bl-main">
-    <a class="bl-back" href="/">← ${t("All news", "Semua berita")}</a>
+  const others = (await env.DB.prepare(`SELECT p.*, ${COUNTS} FROM posts p WHERE published=1 AND id<>?1 ORDER BY created_at DESC LIMIT 3`).bind(p.id).all()).results;
+  const newer = await env.DB.prepare("SELECT slug, title_en, title_ms FROM posts WHERE published=1 AND created_at>?1 ORDER BY created_at ASC LIMIT 1").bind(p.created_at).first();
+  const older = await env.DB.prepare("SELECT slug, title_en, title_ms FROM posts WHERE published=1 AND created_at<?1 ORDER BY created_at DESC LIMIT 1").bind(p.created_at).first();
+  const nav = (newer || older) ? `<nav class="bl-prevnext">${older ? `<a href="/p/${esc(older.slug)}"><small>← ${t("Older", "Lebih lama")}</small>${both(older.title_en, older.title_ms)}</a>` : "<span></span>"}${newer ? `<a class="next" href="/p/${esc(newer.slug)}"><small>${t("Newer", "Lebih baharu")} →</small>${both(newer.title_en, newer.title_ms)}</a>` : ""}</nav>` : "";
+  const body = masthead("", true) + `<section class="section bl-section bl-post-section"><div class="wrap"><div class="bl-columns"><div class="bl-main">
     <article class="bl-post" data-post="${p.id}">
-      <span class="news-date">${dateText(p.created_at)}${p.updated_at > p.created_at + DAY ? ` · ${t("updated", "dikemas kini")} ${dateText(p.updated_at)}` : ""}</span>
-      <h1>${both(p.title_en, p.title_ms)}</h1>
+      <div class="bl-post-head"><span class="bl-kicker">${dateText(p.created_at)} · ${readingTime(html)}${p.updated_at > p.created_at + DAY ? ` · ${t("updated", "dikemas kini")} ${dateText(p.updated_at)}` : ""}</span>
+      <h1>${both(p.title_en, p.title_ms)}</h1>${p.summary_en ? `<p class="bl-standfirst">${both(p.summary_en, p.summary_ms)}</p>` : ""}
+      <div class="bl-byline"><img src="/assets/img/icon.svg" alt="" width="28" height="28"><span>Choutes Project</span><button type="button" class="bl-share" data-url="${HOST}/p/${esc(p.slug)}">${t("Copy link", "Salin pautan")}</button></div></div>
       ${hero}
       <div class="bl-body">${html}</div>
       <div class="bl-react" data-kind="post" data-id="${p.id}"></div>
     </article>
+    ${nav}
     <section class="bl-comments" id="comments" data-post="${p.id}" data-slug="${esc(p.slug)}">
       <h2>${t("Comments", "Ulasan")}</h2><div class="bl-comment-form"></div><div class="bl-comment-list"><p class="bl-muted">${t("Loading the comments…", "Memuatkan ulasan…")}</p></div>
-    </section></div>${SIDE}</div></section>
+    </section></div>${SIDE}</div>
+    ${others.length ? `<h2 class="bl-section-title">${t("More news", "Berita lain")}</h2><div class="bl-tiles">${others.map(tile).join("")}</div>` : ""}
+    </div></section>
     <script src="/static/blog.js?v=${V}" defer></script>`;
   return page(ctx, { title: p.title_en, titleMs: p.title_ms || p.title_en, desc: p.summary_en || p.title_en, path: `p/${p.slug}`, body, image: p.cover });
 }
 
 async function accountPage(ctx, turnstileSite) {
-  const body = head("Account", "Akaun", t("Your account", "Akaun anda"),
-      t("A username and a token: no e-mail and no password. Keep the token safe: it is the only way to sign in, and it cannot be sent again.",
-        "Nama pengguna dan token: tiada e-mel dan tiada kata laluan. Simpan token dengan selamat: ia satu-satunya cara untuk log masuk, dan ia tidak boleh dihantar semula.")) +
-    `<section class="section bl-section"><div class="wrap narrow"><div id="bl-account" data-turnstile="${esc(turnstileSite || "")}"><p class="bl-muted">${t("Loading…", "Memuatkan…")}</p></div>
+  const body = masthead("", true) + `<section class="section bl-section"><div class="wrap narrow"><div id="bl-account" data-turnstile="${esc(turnstileSite || "")}"><p class="bl-muted">${t("Loading…", "Memuatkan…")}</p></div>
     <div class="bl-rules"><h2>${t("The rules", "Peraturan")}</h2><ul>
-      <li>${t("This is a place for news and updates of Choutes Project: comment on the posts, ask about them, report what you see.", "Ini tempat untuk berita dan kemas kini Choutes Project: ulas hantaran, tanya tentangnya, laporkan apa yang anda lihat.")}</li>
+      <li>${t("This is a place for the news of Choutes Project: comment on the posts, ask about them, report what you see.", "Ini tempat untuk berita Choutes Project: ulas hantaran, tanya tentangnya, laporkan apa yang anda lihat.")}</li>
       <li>${t("Be kind. A rude comment is not posted, and you cannot comment for 7 days. If it happens again within a year, you cannot comment for a year.", "Bersopan. Ulasan kasar tidak dihantar, dan anda tidak boleh mengulas selama 7 hari. Jika ia berlaku lagi dalam setahun, anda tidak boleh mengulas selama setahun.")}</li>
+      <li>${t("An account that is not used for 30 days is deleted by itself. Its comments stay, shown as “Deleted account”.", "Akaun yang tidak digunakan selama 30 hari dipadam dengan sendirinya. Ulasannya kekal, ditunjukkan sebagai “Akaun dipadam”.")}</li>
+      <li>${t("There is no e-mail: keep your password and your recovery key safe. Without them the account cannot be opened again.", "Tiada e-mel: simpan kata laluan dan kunci pemulihan anda dengan selamat. Tanpanya akaun tidak boleh dibuka lagi.")}</li>
       <li>${t('Problems with Choutes Project are solved fastest in the #bug-reports channel on <a href="' + DISCORD + '" target="_blank" rel="noopener">Discord</a>.', 'Masalah Choutes Project diselesaikan paling pantas di saluran #bug-reports di <a href="' + DISCORD + '" target="_blank" rel="noopener">Discord</a>.')}</li>
       <li>${t('What is kept about you is in the <a href="https://choutes.com/privacy.html">Privacy Policy</a>.', 'Apa yang disimpan tentang anda ada dalam <a href="https://choutes.com/privacy.html">Dasar Privasi</a>.')}</li>
     </ul></div></div></section>
@@ -288,7 +351,7 @@ async function adminPage(ctx) {
 
 async function notFound(ctx) {
   return page(ctx, { title: "Page not found", titleMs: "Halaman tidak ditemui", desc: "This page does not exist.", path: "", status: 404, noindex: true,
-    body: head("News &amp; Updates", "Berita &amp; Kemas Kini", t("Page not found", "Halaman tidak ditemui"),
+    body: masthead("", true) + head("News &amp; Updates", "Berita &amp; Kemas Kini", t("Page not found", "Halaman tidak ditemui"),
       t('This page does not exist. <a href="/">See all news</a>.', 'Halaman ini tidak wujud. <a href="/">Lihat semua berita</a>.')) });
 }
 
@@ -303,29 +366,59 @@ async function feed(env) {
 
 // ---- accounts ----------------------------------------------------------------------------------------
 const tokenHash = (env, username, token) => sha256(`${env.PEPPER}:${username}:${normToken(token)}`);
+const PBKDF2_ROUNDS = 12000;
+function hex(bytes) { return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+function unhex(s) { return new Uint8Array((String(s).match(/../g) || []).map((h) => parseInt(h, 16))); }
+async function passwordHash(env, password, saltHex) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(password).normalize("NFKC")), "PBKDF2", false, ["deriveBits"]);
+  const salt = new Uint8Array([...unhex(saltHex), ...new TextEncoder().encode(env.PEPPER || "")]);
+  return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: PBKDF2_ROUNDS }, key, 256));
+}
+function same(a, b) {
+  a = String(a || ""); b = String(b || "");
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+const COMMON = new Set(["password", "password1", "password123", "12345678", "123456789", "1234567890", "11111111", "00000000", "qwerty123", "qwertyuiop", "iloveyou", "choutes123", "choutesproject", "abcd1234", "admin123", "letmein123", "88888888", "asdfghjkl"]);
+function passwordProblem(username, pw) {
+  pw = String(pw || "");
+  if (pw.length < 8) return ["A password has at least 8 characters.", "Kata laluan mempunyai sekurang-kurangnya 8 aksara."];
+  if (pw.length > 128) return ["A password has at most 128 characters.", "Kata laluan mempunyai paling banyak 128 aksara."];
+  if (COMMON.has(pw.toLowerCase()) || pw.toLowerCase().includes(username)) return ["This password is too easy to guess.", "Kata laluan ini terlalu mudah diteka."];
+  return null;
+}
 function cookieValue(request, name) {
   const m = (request.headers.get("cookie") || "").match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
   return m ? m[1] : null;
 }
+async function log(env, userId, kind, detail) {
+  try { await env.DB.prepare("INSERT INTO events (user_id, kind, detail, at) VALUES (?1, ?2, ?3, ?4)").bind(userId, kind, detail == null ? null : String(detail).slice(0, 300), now()).run(); } catch (e) { /* the log never stops a request */ }
+}
 async function currentUser(request, env) {
   const raw = cookieValue(request, "cb_session");
   if (!raw) return null;
-  const s = await env.DB.prepare("SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.hash=?1 AND s.expires>?2")
-    .bind(await sha256(raw), now()).first();
-  return s || null;
+  const u = await env.DB.prepare("SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.hash=?1 AND s.expires>?2").bind(await sha256(raw), now()).first();
+  if (u && now() - (u.last_seen || 0) > 3600) {
+    await env.DB.prepare("UPDATE users SET last_seen=?1 WHERE id=?2").bind(now(), u.id).run();
+    u.last_seen = now();
+  }
+  return u || null;
 }
+function avatarURL(u) { return u && u.avatar_key ? `/${u.avatar_key}` : null; }
 function publicUser(u) {
   if (!u) return null;
-  return { id: u.id, username: u.username, display_name: u.display_name || u.username, avatar: u.avatar,
-           blocked_until: u.blocked_until > now() ? u.blocked_until : 0 };
+  return { id: u.id, username: u.username, display_name: u.display_name || u.username, avatar: u.avatar, avatar_url: avatarURL(u),
+           has_password: !!u.pass_hash, blocked_until: u.blocked_until > now() ? u.blocked_until : 0, created_at: u.created_at };
 }
 async function startSession(env, userId) {
   const raw = b64url(randomBytes(32));
-  const expires = now() + 180 * DAY;
-  await env.DB.prepare("INSERT INTO sessions (hash, user_id, expires) VALUES (?1, ?2, ?3)").bind(await sha256(raw), userId, expires).run();
-  await env.DB.prepare("DELETE FROM sessions WHERE expires<?1").bind(now()).run();
-  return `cb_session=${raw}; Path=/; Max-Age=${180 * DAY}; HttpOnly; Secure; SameSite=Lax`;
+  await env.DB.prepare("INSERT INTO sessions (hash, user_id, expires) VALUES (?1, ?2, ?3)").bind(await sha256(raw), userId, now() + 30 * DAY).run();
+  await env.DB.prepare("UPDATE users SET last_seen=?1 WHERE id=?2").bind(now(), userId).run();
+  return { cookie: `cb_session=${raw}; Path=/; Max-Age=${30 * DAY}; HttpOnly; Secure; SameSite=Lax`, hash: await sha256(raw) };
 }
+const NO_COOKIE = "cb_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax";
 async function turnstileOK(env, token, request) {
   if (!env.TURNSTILE_SECRET) return true;
   if (!token) return false;
@@ -339,14 +432,15 @@ async function turnstileOK(env, token, request) {
   return !!d.success;
 }
 const USERNAME = /^[a-z0-9_]{3,20}$/;
-const RESERVED = new Set(["admin", "administrator", "choutes", "choutesproject", "choutes_project", "moderator", "mod", "staff", "official", "support", "root", "system"]);
+const RESERVED = new Set(["admin", "administrator", "choutes", "choutesproject", "choutes_project", "moderator", "mod", "staff", "official", "support", "root", "system", "deleted"]);
 
 // A rude text: the user may not comment for 7 days, or for a year when it happens again within a year.
-async function strike(env, u) {
+async function strike(env, u, what) {
   const t0 = now();
   const repeat = u.strikes > 0 && t0 - u.last_strike < 365 * DAY;
   const until = t0 + (repeat ? 365 : 7) * DAY;
   await env.DB.prepare("UPDATE users SET strikes=strikes+1, last_strike=?1, blocked_until=MAX(blocked_until, ?2) WHERE id=?3").bind(t0, until, u.id).run();
+  await log(env, u.id, "rude", `${what}; blocked until ${new Date(until * 1000).toISOString().slice(0, 10)}`);
   return until;
 }
 function blockedFail(until) {
@@ -354,9 +448,30 @@ function blockedFail(until) {
   return fail(403, `You cannot comment until ${d}.`, `Anda tidak boleh mengulas sehingga ${d}.`, { blocked_until: until });
 }
 
+// Deletes an account. Its comments stay (user 0: shown as “Deleted account”) unless removeComments; its likes and
+// dislikes keep counting, under a number that no other account can get.
+async function deleteUser(env, id, removeComments) {
+  const u = await env.DB.prepare("SELECT avatar_key FROM users WHERE id=?1").bind(id).first();
+  if (!u) return false;
+  await env.DB.batch([
+    removeComments ? env.DB.prepare("UPDATE comments SET deleted=1, user_id=0 WHERE user_id=?1").bind(id)
+                   : env.DB.prepare("UPDATE comments SET user_id=0 WHERE user_id=?1").bind(id),
+    env.DB.prepare("UPDATE OR IGNORE reactions SET user_id=-user_id-1000000000 WHERE user_id=?1").bind(id),
+    env.DB.prepare("DELETE FROM reactions WHERE user_id=?1").bind(id),
+    env.DB.prepare("DELETE FROM sessions WHERE user_id=?1").bind(id),
+    env.DB.prepare("DELETE FROM events WHERE user_id=?1").bind(id),
+    env.DB.prepare("DELETE FROM users WHERE id=?1").bind(id),
+  ]);
+  if (u.avatar_key) await env.IMG.delete(u.avatar_key).catch(() => {});
+  return true;
+}
+
+function signedIn(u) { return u ? null : fail(401, "Sign in first.", "Log masuk dahulu."); }
+
 async function api(request, env, ctx, path) {
   const method = request.method;
   if (method !== "GET" && !sameOrigin(request)) return fail(403, "Not allowed.", "Tidak dibenarkan.");
+  if (path === "avatar" && method === "POST") return avatarUpload(request, env);
   const body = method === "POST" ? await request.json().catch(() => ({})) : {};
   let m;
 
@@ -366,87 +481,158 @@ async function api(request, env, ctx, path) {
     const rows = (await env.DB.prepare(`SELECT slug, title_en, title_ms, summary_en, summary_ms, cover, created_at FROM posts WHERE published=1 ORDER BY created_at DESC LIMIT ${n}`).all()).results;
     return json({ posts: rows }, 200, { "cache-control": "public, max-age=60", "access-control-allow-origin": "*" });
   }
+
   if (path === "me") return json({ user: publicUser(await currentUser(request, env)), avatars: { poses: AVATAR_POSES, colours: AVATAR_COLOURS } });
 
   if (path === "register" && method === "POST") {
     const username = String(body.username || "").trim().toLowerCase();
     if (!USERNAME.test(username)) return fail(400, "A username has 3 to 20 letters, digits, or _.", "Nama pengguna mempunyai 3 hingga 20 huruf, digit atau _.");
     if (RESERVED.has(username) || rude(username)) return fail(400, "This username cannot be used.", "Nama pengguna ini tidak boleh digunakan.");
+    const bad = passwordProblem(username, body.password);
+    if (bad) return fail(400, ...bad);
     if (!(await turnstileOK(env, body.turnstile, request))) return fail(400, "The check that you are a person did not pass. Try again.", "Semakan bahawa anda manusia tidak lulus. Cuba lagi.");
     const exists = await env.DB.prepare("SELECT id FROM users WHERE username=?1").bind(username).first();
     if (exists) return fail(409, "This username is taken.", "Nama pengguna ini sudah diambil.");
-    const token = newToken();
+    const key = newToken(), salt = hex(randomBytes(16));
     const avatar = `${AVATAR_POSES[Math.floor(Math.random() * AVATAR_POSES.length)]}-${AVATAR_COLOURS[Math.floor(Math.random() * AVATAR_COLOURS.length)]}`;
-    const r = await env.DB.prepare("INSERT INTO users (username, token_hash, display_name, avatar, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
-      .bind(username, await tokenHash(env, username, token), username, avatar, now()).run();
-    const cookie = await startSession(env, r.meta.last_row_id);
-    return json({ username, token }, 200, { "set-cookie": cookie });
+    const r = await env.DB.prepare("INSERT INTO users (username, token_hash, pass_hash, pass_salt, display_name, avatar, created_at, last_seen) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7)")
+      .bind(username, await tokenHash(env, username, key), await passwordHash(env, body.password, salt), salt, username, avatar, now()).run();
+    const id = r.meta.last_row_id;
+    await log(env, id, "register", null);
+    const s = await startSession(env, id);
+    return json({ username, recovery_key: key }, 200, { "set-cookie": s.cookie });
   }
 
   if (path === "login" && method === "POST") {
     const username = String(body.username || "").trim().toLowerCase();
     const u = await env.DB.prepare("SELECT * FROM users WHERE username=?1").bind(username).first();
-    const bad = () => fail(401, "The username or the token is not right.", "Nama pengguna atau token tidak betul.");
+    const bad = () => fail(401, "The username or the password is not right.", "Nama pengguna atau kata laluan tidak betul.");
     if (!u) return bad();
     if (u.fails >= 5 && now() - (u.last_fail || 0) < 900) return fail(429, "Too many tries. Wait 15 minutes.", "Terlalu banyak cubaan. Tunggu 15 minit.");
-    if ((await tokenHash(env, username, body.token)) !== u.token_hash) {
+    // An account of the first weeks has no password yet: its token signs in once, then a password is set.
+    const ok = u.pass_hash ? same(await passwordHash(env, body.password, u.pass_salt), u.pass_hash) : same(await tokenHash(env, username, body.password), u.token_hash);
+    if (!ok) {
       await env.DB.prepare("UPDATE users SET fails=CASE WHEN ?2-last_fail>900 THEN 1 ELSE fails+1 END, last_fail=?2 WHERE id=?1").bind(u.id, now()).run();
+      await log(env, u.id, "login_failed", null);
       return bad();
     }
     await env.DB.prepare("UPDATE users SET fails=0 WHERE id=?1").bind(u.id).run();
-    return json({ user: publicUser(u) }, 200, { "set-cookie": await startSession(env, u.id) });
+    await log(env, u.id, "login", null);
+    const s = await startSession(env, u.id);
+    return json({ user: publicUser(u) }, 200, { "set-cookie": s.cookie });
+  }
+
+  if (path === "recover" && method === "POST") {
+    const username = String(body.username || "").trim().toLowerCase();
+    const u = await env.DB.prepare("SELECT * FROM users WHERE username=?1").bind(username).first();
+    const bad = () => fail(401, "The username or the recovery key is not right.", "Nama pengguna atau kunci pemulihan tidak betul.");
+    if (!u) return bad();
+    if (u.fails >= 5 && now() - (u.last_fail || 0) < 900) return fail(429, "Too many tries. Wait 15 minutes.", "Terlalu banyak cubaan. Tunggu 15 minit.");
+    if (!same(await tokenHash(env, username, body.key), u.token_hash)) {
+      await env.DB.prepare("UPDATE users SET fails=CASE WHEN ?2-last_fail>900 THEN 1 ELSE fails+1 END, last_fail=?2 WHERE id=?1").bind(u.id, now()).run();
+      await log(env, u.id, "recover_failed", null);
+      return bad();
+    }
+    const badPw = passwordProblem(username, body.new_password);
+    if (badPw) return fail(400, ...badPw);
+    const salt = hex(randomBytes(16));
+    await env.DB.batch([
+      env.DB.prepare("UPDATE users SET pass_hash=?1, pass_salt=?2, fails=0 WHERE id=?3").bind(await passwordHash(env, body.new_password, salt), salt, u.id),
+      env.DB.prepare("DELETE FROM sessions WHERE user_id=?1").bind(u.id),
+    ]);
+    await log(env, u.id, "password_recovered", null);
+    const s = await startSession(env, u.id);
+    return json({ user: publicUser(u) }, 200, { "set-cookie": s.cookie });
   }
 
   if (path === "logout" && method === "POST") {
     const raw = cookieValue(request, "cb_session");
-    if (raw) await env.DB.prepare("DELETE FROM sessions WHERE hash=?1").bind(await sha256(raw)).run();
-    return json({ ok: true }, 200, { "set-cookie": "cb_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax" });
+    if (raw) {
+      const u = await currentUser(request, env);
+      await env.DB.prepare("DELETE FROM sessions WHERE hash=?1").bind(await sha256(raw)).run();
+      if (u) await log(env, u.id, "logout", null);
+    }
+    return json({ ok: true }, 200, { "set-cookie": NO_COOKIE });
+  }
+
+  if (path === "password" && method === "POST") {
+    const u = await currentUser(request, env);
+    if (!u) return signedIn(u);
+    const ok = u.pass_hash ? same(await passwordHash(env, body.current, u.pass_salt), u.pass_hash) : same(await tokenHash(env, u.username, body.current), u.token_hash);
+    if (!ok && !same(await tokenHash(env, u.username, body.current), u.token_hash)) return fail(401, "The current password is not right.", "Kata laluan semasa tidak betul.");
+    const badPw = passwordProblem(u.username, body.new_password);
+    if (badPw) return fail(400, ...badPw);
+    const salt = hex(randomBytes(16));
+    const raw = cookieValue(request, "cb_session");
+    await env.DB.batch([
+      env.DB.prepare("UPDATE users SET pass_hash=?1, pass_salt=?2 WHERE id=?3").bind(await passwordHash(env, body.new_password, salt), salt, u.id),
+      env.DB.prepare("DELETE FROM sessions WHERE user_id=?1 AND hash<>?2").bind(u.id, await sha256(raw)),
+    ]);
+    await log(env, u.id, u.pass_hash ? "password_changed" : "password_set", null);
+    return json({ ok: true });
+  }
+
+  if (path === "recovery-key" && method === "POST") {
+    const u = await currentUser(request, env);
+    if (!u) return signedIn(u);
+    if (!u.pass_hash || !same(await passwordHash(env, body.password, u.pass_salt), u.pass_hash)) return fail(401, "The password is not right.", "Kata laluan tidak betul.");
+    const key = newToken();
+    await env.DB.prepare("UPDATE users SET token_hash=?1 WHERE id=?2").bind(await tokenHash(env, u.username, key), u.id).run();
+    await log(env, u.id, "recovery_key_new", null);
+    return json({ recovery_key: key });
   }
 
   if (path === "profile" && method === "POST") {
     const u = await currentUser(request, env);
-    if (!u) return fail(401, "Sign in first.", "Log masuk dahulu.");
+    if (!u) return signedIn(u);
     const name = String(body.display_name || "").replace(/\s+/g, " ").trim().slice(0, 32) || u.username;
     const [pose, colour] = String(body.avatar || "").split("-");
     if (!AVATAR_POSES.includes(pose) || !AVATAR_COLOURS.includes(colour)) return fail(400, "Choose one of the pictures.", "Pilih salah satu gambar.");
     if (rude(name)) {
-      const until = await strike(env, u);
+      const until = await strike(env, u, `display name: ${name}`);
       return fail(400, `This name is rude, so you cannot comment until ${new Date(until * 1000).toISOString().slice(0, 10)}.`,
                   `Nama ini kasar, jadi anda tidak boleh mengulas sehingga ${new Date(until * 1000).toISOString().slice(0, 10)}.`);
     }
-    if (/choutes/i.test(name.replace(/\s/g, "")) || /^(admin|moderator|official)$/i.test(name)) return fail(400, "This name cannot be used.", "Nama ini tidak boleh digunakan.");
+    if (/choutes/i.test(name.replace(/\s/g, "")) || /^(admin|moderator|official|deleted account)$/i.test(name)) return fail(400, "This name cannot be used.", "Nama ini tidak boleh digunakan.");
+    const usePreset = !!body.use_preset;
     await env.DB.prepare("UPDATE users SET display_name=?1, avatar=?2 WHERE id=?3").bind(name, `${pose}-${colour}`, u.id).run();
+    if (usePreset && u.avatar_key) {
+      await env.IMG.delete(u.avatar_key).catch(() => {});
+      await env.DB.prepare("UPDATE users SET avatar_key=NULL WHERE id=?1").bind(u.id).run();
+      u.avatar_key = null;
+    }
+    if (name !== (u.display_name || u.username) || `${pose}-${colour}` !== u.avatar) await log(env, u.id, "profile", `name: ${name}; picture: ${usePreset ? pose + "-" + colour : "own"}`);
     return json({ user: publicUser({ ...u, display_name: name, avatar: `${pose}-${colour}` }) });
   }
 
   if (path === "account/delete" && method === "POST") {
     const u = await currentUser(request, env);
-    if (!u) return fail(401, "Sign in first.", "Log masuk dahulu.");
-    await env.DB.batch([
-      env.DB.prepare("DELETE FROM reactions WHERE user_id=?1").bind(u.id),
-      env.DB.prepare("DELETE FROM comments WHERE user_id=?1").bind(u.id),
-      env.DB.prepare("DELETE FROM sessions WHERE user_id=?1").bind(u.id),
-      env.DB.prepare("DELETE FROM users WHERE id=?1").bind(u.id),
-    ]);
-    return json({ ok: true }, 200, { "set-cookie": "cb_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax" });
+    if (!u) return signedIn(u);
+    const ok = u.pass_hash ? same(await passwordHash(env, body.password, u.pass_salt), u.pass_hash) : same(await tokenHash(env, u.username, body.password), u.token_hash);
+    if (!ok) return fail(401, "The password is not right.", "Kata laluan tidak betul.");
+    await deleteUser(env, u.id, !!body.remove_comments);
+    return json({ ok: true }, 200, { "set-cookie": NO_COOKIE });
   }
 
   if ((m = path.match(/^posts\/(\d+)\/comments$/))) {
     const postId = parseInt(m[1], 10);
-    const post = await env.DB.prepare("SELECT id FROM posts WHERE id=?1 AND published=1").bind(postId).first();
+    const post = await env.DB.prepare("SELECT id, slug FROM posts WHERE id=?1 AND published=1").bind(postId).first();
     if (!post) return fail(404, "No such post.", "Tiada hantaran ini.");
     const u = await currentUser(request, env);
     if (method === "GET") {
-      const rows = (await env.DB.prepare(`SELECT c.id, c.body, c.created_at, c.user_id, u.username, u.display_name, u.avatar,
+      const rows = (await env.DB.prepare(`SELECT c.id, c.body, c.created_at, c.user_id, u.username, u.display_name, u.avatar, u.avatar_key,
           (SELECT COUNT(*) FROM reactions r WHERE r.kind='comment' AND r.target_id=c.id AND r.value=1) AS likes,
           (SELECT COUNT(*) FROM reactions r WHERE r.kind='comment' AND r.target_id=c.id AND r.value=-1) AS dislikes,
           (SELECT value FROM reactions r WHERE r.kind='comment' AND r.target_id=c.id AND r.user_id=?2) AS mine
-        FROM comments c JOIN users u ON u.id=c.user_id WHERE c.post_id=?1 AND c.deleted=0 ORDER BY c.created_at DESC LIMIT 200`).bind(postId, u ? u.id : 0).all()).results;
+        FROM comments c LEFT JOIN users u ON u.id=c.user_id WHERE c.post_id=?1 AND c.deleted=0 ORDER BY c.created_at DESC LIMIT 300`).bind(postId, u ? u.id : 0).all()).results;
       const pr = await env.DB.prepare(`SELECT
           (SELECT COUNT(*) FROM reactions WHERE kind='post' AND target_id=?1 AND value=1) AS likes,
           (SELECT COUNT(*) FROM reactions WHERE kind='post' AND target_id=?1 AND value=-1) AS dislikes,
           (SELECT value FROM reactions WHERE kind='post' AND target_id=?1 AND user_id=?2) AS mine`).bind(postId, u ? u.id : 0).first();
-      return json({ user: publicUser(u), post: pr, comments: rows.map((c) => ({ ...c, own: !!u && c.user_id === u.id, display_name: c.display_name || c.username })) });
+      return json({ user: publicUser(u), post: pr, comments: rows.map((c) => ({
+        id: c.id, body: c.body, created_at: c.created_at, likes: c.likes, dislikes: c.dislikes, mine: c.mine,
+        deleted_account: !c.username, username: c.username || null, display_name: c.username ? (c.display_name || c.username) : null,
+        avatar: c.avatar || null, avatar_url: c.avatar_key ? `/${c.avatar_key}` : null, own: !!u && c.user_id === u.id })) });
     }
     if (method === "POST") {
       if (!u) return fail(401, "Sign in to comment.", "Log masuk untuk mengulas.");
@@ -455,17 +641,19 @@ async function api(request, env, ctx, path) {
       if (text.length < 2) return fail(400, "The comment is empty.", "Ulasan kosong.");
       if (text.length > 1000) return fail(400, "A comment has at most 1000 characters.", "Ulasan mempunyai paling banyak 1000 aksara.");
       if (now() - u.last_comment < 20) return fail(429, "Wait a few seconds before the next comment.", "Tunggu beberapa saat sebelum ulasan seterusnya.");
-      if (rude(text)) return blockedFail(await strike(env, u));
+      if (rude(text)) return blockedFail(await strike(env, u, `comment on /p/${post.slug}: ${text.slice(0, 120)}`));
       const r = await env.DB.prepare("INSERT INTO comments (post_id, user_id, body, created_at) VALUES (?1, ?2, ?3, ?4)").bind(postId, u.id, text, now()).run();
       await env.DB.prepare("UPDATE users SET last_comment=?1 WHERE id=?2").bind(now(), u.id).run();
+      await log(env, u.id, "comment", `/p/${post.slug}#c${r.meta.last_row_id}: ${text.slice(0, 160)}`);
       return json({ id: r.meta.last_row_id });
     }
   }
 
   if ((m = path.match(/^comments\/(\d+)\/delete$/)) && method === "POST") {
     const u = await currentUser(request, env);
-    if (!u) return fail(401, "Sign in first.", "Log masuk dahulu.");
-    await env.DB.prepare("UPDATE comments SET deleted=1 WHERE id=?1 AND user_id=?2").bind(parseInt(m[1], 10), u.id).run();
+    if (!u) return signedIn(u);
+    const r = await env.DB.prepare("UPDATE comments SET deleted=1 WHERE id=?1 AND user_id=?2").bind(parseInt(m[1], 10), u.id).run();
+    if (r.meta.changes) await log(env, u.id, "comment_deleted", `#c${m[1]}`);
     return json({ ok: true });
   }
 
@@ -481,12 +669,38 @@ async function api(request, env, ctx, path) {
     if (!exists) return fail(404, "Not found.", "Tidak ditemui.");
     if (value === 0) await env.DB.prepare("DELETE FROM reactions WHERE kind=?1 AND target_id=?2 AND user_id=?3").bind(kind, id, u.id).run();
     else await env.DB.prepare("INSERT INTO reactions (kind, target_id, user_id, value) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(kind, target_id, user_id) DO UPDATE SET value=excluded.value").bind(kind, id, u.id, value).run();
+    await log(env, u.id, "react", `${value === 1 ? "like" : value === -1 ? "dislike" : "undo"} ${kind} ${id}`);
     const c = await env.DB.prepare("SELECT SUM(value=1) AS likes, SUM(value=-1) AS dislikes FROM reactions WHERE kind=?1 AND target_id=?2").bind(kind, id).first();
     return json({ likes: c.likes || 0, dislikes: c.dislikes || 0, mine: value || null });
   }
 
   if (path.startsWith("admin/")) return adminApi(request, env, path.slice(6), body);
   return fail(404, "Unknown address.", "Alamat tidak diketahui.");
+}
+
+// The own picture of an account: PNG, JPEG, or WebP of at most 500 KB.
+async function avatarUpload(request, env) {
+  const u = await currentUser(request, env);
+  if (!u) return signedIn(u);
+  if (now() - (u.last_avatar || 0) < 30) return fail(429, "Wait a moment before the next picture.", "Tunggu sebentar sebelum gambar seterusnya.");
+  const len = parseInt(request.headers.get("content-length") || "0", 10);
+  if (len > 600 * 1024) return fail(413, "The picture is larger than 500 KB.", "Gambar lebih besar daripada 500 KB.");
+  const form = await request.formData().catch(() => null);
+  const file = form && form.get("file");
+  if (!file || typeof file === "string") return fail(400, "No picture.", "Tiada gambar.");
+  if (file.size > 500 * 1024) return fail(413, "The picture is larger than 500 KB.", "Gambar lebih besar daripada 500 KB.");
+  const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  let type = null, ext = null;
+  if (head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47) { type = "image/png"; ext = "png"; }
+  else if (head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff) { type = "image/jpeg"; ext = "jpg"; }
+  else if (head[0] === 0x52 && head[1] === 0x49 && head[2] === 0x46 && head[3] === 0x46 && head[8] === 0x57 && head[9] === 0x45 && head[10] === 0x42 && head[11] === 0x50) { type = "image/webp"; ext = "webp"; }
+  if (!type) return fail(400, "PNG, JPEG, or WebP only.", "PNG, JPEG atau WebP sahaja.");
+  const key = `av/${u.id}-${b64url(randomBytes(6))}.${ext}`;
+  await env.IMG.put(key, await file.arrayBuffer(), { httpMetadata: { contentType: type, cacheControl: "public, max-age=86400" } });
+  if (u.avatar_key) await env.IMG.delete(u.avatar_key).catch(() => {});
+  await env.DB.prepare("UPDATE users SET avatar_key=?1, last_avatar=?2 WHERE id=?3").bind(key, now(), u.id).run();
+  await log(env, u.id, "picture", `${Math.round(file.size / 1024)} KB ${ext}`);
+  return json({ avatar_url: `/${key}` });
 }
 
 // ---- the maintainer (Cloudflare Access) ----------------------------------------------------------------
@@ -515,12 +729,22 @@ function slugify(s) {
   return String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9.]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
 }
 async function adminApi(request, env, path, body) {
-  if (!(await accessEmail(request, env))) return fail(403, "Only the maintainer can do this.", "Hanya penyelenggara boleh melakukan ini.");
+  const who = await accessEmail(request, env);
+  if (!who) return fail(403, "Only the maintainer can do this.", "Hanya penyelenggara boleh melakukan ini.");
   const method = request.method;
+  const url = new URL(request.url);
   let m;
-  if (path === "posts" && method === "GET") {
-    return json({ posts: (await env.DB.prepare("SELECT * FROM posts ORDER BY created_at DESC").all()).results });
+  if (path === "overview" && method === "GET") {
+    const t0 = now();
+    const c = await env.DB.prepare(`SELECT (SELECT COUNT(*) FROM users) AS users, (SELECT COUNT(*) FROM users WHERE last_seen>?1) AS active_week,
+      (SELECT COUNT(*) FROM users WHERE created_at>?1) AS new_week, (SELECT COUNT(*) FROM users WHERE blocked_until>?2) AS blocked,
+      (SELECT COUNT(*) FROM comments WHERE deleted=0) AS comments, (SELECT COUNT(*) FROM comments WHERE created_at>?3 AND deleted=0) AS comments_day,
+      (SELECT COUNT(*) FROM posts WHERE published=1) AS posts, (SELECT COUNT(*) FROM posts WHERE published=0) AS drafts,
+      (SELECT COUNT(*) FROM reactions) AS reactions, (SELECT COUNT(*) FROM events WHERE kind='rude' AND at>?1) AS rude_week`).bind(t0 - 7 * DAY, t0, t0 - DAY).first();
+    const recent = (await env.DB.prepare("SELECT e.kind, e.detail, e.at, e.user_id, u.username FROM events e LEFT JOIN users u ON u.id=e.user_id ORDER BY e.id DESC LIMIT 40").all()).results;
+    return json({ counts: c, recent, now: t0 });
   }
+  if (path === "posts" && method === "GET") return json({ posts: (await env.DB.prepare("SELECT * FROM posts ORDER BY created_at DESC").all()).results });
   if (path === "posts" && method === "POST") {
     const p = body || {};
     const title = String(p.title_en || "").trim();
@@ -528,7 +752,7 @@ async function adminApi(request, env, path, body) {
     if (!String(p.body_en || "").trim()) return fail(400, "The post needs a text.", "Hantaran perlukan teks.");
     const slug = slugify(p.slug || title) || `post-${now()}`;
     const created = p.created_at ? Math.floor(new Date(p.created_at).getTime() / 1000) || now() : now();
-    const f = ["title_en", "title_ms", "summary_en", "summary_ms", "body_en", "body_ms", "cover"].map((k) => (p[k] == null ? null : String(p[k])));
+    const f = ["title_en", "title_ms", "summary_en", "summary_ms", "body_en", "body_ms", "cover"].map((k) => (p[k] == null || p[k] === "" ? null : String(p[k])));
     const format = p.format === "html" ? "html" : "md";
     if (p.id) {
       await env.DB.prepare(`UPDATE posts SET slug=?1, title_en=?2, title_ms=?3, summary_en=?4, summary_ms=?5, body_en=?6, body_ms=?7, cover=?8,
@@ -552,20 +776,57 @@ async function adminApi(request, env, path, body) {
     return json({ ok: true });
   }
   if (path === "preview" && method === "POST") return json({ html: bodyHTML({ format: body.format === "html" ? "html" : "md", body_en: body.text || "" }) });
-  if (path === "upload" && method === "POST") return fail(400, "Send the picture as a file.", "Hantar gambar sebagai fail.");
   if (path === "comments" && method === "GET") {
-    const rows = (await env.DB.prepare(`SELECT c.id, c.body, c.created_at, c.deleted, c.post_id, p.slug, u.id AS user_id, u.username, u.display_name,
-        u.blocked_until, u.strikes FROM comments c JOIN users u ON u.id=c.user_id JOIN posts p ON p.id=c.post_id ORDER BY c.created_at DESC LIMIT 200`).all()).results;
-    const users = (await env.DB.prepare("SELECT id, username, display_name, created_at, blocked_until, strikes FROM users ORDER BY created_at DESC LIMIT 300").all()).results;
-    return json({ comments: rows, users, now: now() });
+    const rows = (await env.DB.prepare(`SELECT c.id, c.body, c.created_at, c.deleted, c.post_id, p.slug, u.id AS user_id, u.username, u.display_name
+        FROM comments c LEFT JOIN users u ON u.id=c.user_id JOIN posts p ON p.id=c.post_id ORDER BY c.created_at DESC LIMIT 300`).all()).results;
+    return json({ comments: rows, now: now() });
   }
   if ((m = path.match(/^comments\/(\d+)\/delete$/)) && method === "POST") {
     await env.DB.prepare("UPDATE comments SET deleted=1 WHERE id=?1").bind(parseInt(m[1], 10)).run();
     return json({ ok: true });
   }
-  if ((m = path.match(/^users\/(\d+)\/block$/)) && method === "POST") {
-    const days = Math.max(0, Math.min(3650, parseInt(body.days, 10) || 0));
-    await env.DB.prepare("UPDATE users SET blocked_until=?1 WHERE id=?2").bind(days ? now() + days * DAY : 0, parseInt(m[1], 10)).run();
+  if (path === "users" && method === "GET") {
+    const q = (url.searchParams.get("q") || "").trim().toLowerCase().slice(0, 40);
+    const rows = (await env.DB.prepare(`SELECT u.id, u.username, u.display_name, u.avatar, u.avatar_key, u.created_at, u.last_seen, u.blocked_until, u.strikes,
+        (u.pass_hash IS NOT NULL) AS has_password,
+        (SELECT COUNT(*) FROM comments c WHERE c.user_id=u.id AND c.deleted=0) AS comments,
+        (SELECT COUNT(*) FROM reactions r WHERE r.user_id=u.id) AS reactions,
+        (SELECT COUNT(*) FROM sessions s WHERE s.user_id=u.id AND s.expires>?2) AS sessions
+      FROM users u WHERE (?1='' OR u.username LIKE '%' || ?1 || '%' OR lower(u.display_name) LIKE '%' || ?1 || '%') ORDER BY u.last_seen DESC LIMIT 500`).bind(q, now()).all()).results;
+    return json({ users: rows, now: now() });
+  }
+  if ((m = path.match(/^users\/(\d+)$/)) && method === "GET") {
+    const id = parseInt(m[1], 10);
+    const u = await env.DB.prepare(`SELECT id, username, display_name, avatar, avatar_key, created_at, last_seen, blocked_until, strikes, last_strike,
+        (pass_hash IS NOT NULL) AS has_password, fails, last_fail FROM users WHERE id=?1`).bind(id).first();
+    if (!u) return fail(404, "No such account.", "Tiada akaun ini.");
+    const events = (await env.DB.prepare("SELECT kind, detail, at FROM events WHERE user_id=?1 ORDER BY id DESC LIMIT 300").bind(id).all()).results;
+    const comments = (await env.DB.prepare("SELECT c.id, c.body, c.created_at, c.deleted, p.slug FROM comments c JOIN posts p ON p.id=c.post_id WHERE c.user_id=?1 ORDER BY c.created_at DESC LIMIT 200").bind(id).all()).results;
+    const reactions = (await env.DB.prepare("SELECT kind, target_id, value FROM reactions WHERE user_id=?1 ORDER BY rowid DESC LIMIT 200").bind(id).all()).results;
+    const sessions = (await env.DB.prepare("SELECT COUNT(*) AS n FROM sessions WHERE user_id=?1 AND expires>?2").bind(id, now()).first()).n;
+    return json({ user: u, events, comments, reactions, sessions, now: now() });
+  }
+  if ((m = path.match(/^users\/(\d+)\/(block|signout|picture|rename|delete)$/)) && method === "POST") {
+    const id = parseInt(m[1], 10), act = m[2];
+    const u = await env.DB.prepare("SELECT * FROM users WHERE id=?1").bind(id).first();
+    if (!u) return fail(404, "No such account.", "Tiada akaun ini.");
+    if (act === "block") {
+      const days = Math.max(0, Math.min(3650, parseInt(body.days, 10) || 0));
+      await env.DB.prepare("UPDATE users SET blocked_until=?1 WHERE id=?2").bind(days ? now() + days * DAY : 0, id).run();
+      await log(env, id, days ? "blocked_by_admin" : "unblocked_by_admin", days ? `${days} days` : null);
+    } else if (act === "signout") {
+      await env.DB.prepare("DELETE FROM sessions WHERE user_id=?1").bind(id).run();
+      await log(env, id, "signed_out_by_admin", null);
+    } else if (act === "picture") {
+      if (u.avatar_key) await env.IMG.delete(u.avatar_key).catch(() => {});
+      await env.DB.prepare("UPDATE users SET avatar_key=NULL WHERE id=?1").bind(id).run();
+      await log(env, id, "picture_removed_by_admin", null);
+    } else if (act === "rename") {
+      await env.DB.prepare("UPDATE users SET display_name=username WHERE id=?1").bind(id).run();
+      await log(env, id, "name_reset_by_admin", u.display_name);
+    } else if (act === "delete") {
+      await deleteUser(env, id, body.comments === "delete");
+    }
     return json({ ok: true });
   }
   return fail(404, "Unknown address.", "Alamat tidak diketahui.");
@@ -584,16 +845,37 @@ async function upload(request, env) {
   return json({ url: `/${key}` });
 }
 
+// ---- every day: accounts not used for 30 days, old sessions, and the activity older than 90 days --------
+async function daily(env) {
+  const t0 = now();
+  const old = (await env.DB.prepare("SELECT id FROM users WHERE MAX(COALESCE(last_seen, 0), created_at) < ?1 LIMIT 500").bind(t0 - 30 * DAY).all()).results;
+  for (const u of old) await deleteUser(env, u.id, false);
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM sessions WHERE expires<?1").bind(t0),
+    env.DB.prepare("DELETE FROM events WHERE at<?1").bind(t0 - 90 * DAY),
+  ]);
+  return old.length;
+}
+
 // ---- requests ------------------------------------------------------------------------------------
 async function assetProxy(request, url, ctx) {
-  const target = SITE + url.pathname + url.search;
-  const r = await fetch(target, { cf: { cacheTtl: 86400, cacheEverything: true } });
+  const r = await fetch(SITE + url.pathname + url.search, { cf: { cacheTtl: 86400, cacheEverything: true } });
   const h = new Headers(r.headers);
   h.delete("set-cookie");
   return new Response(r.body, { status: r.status, headers: h });
 }
 function staticFile(text, type) {
   return new Response(text, { headers: { "content-type": type, "cache-control": "public, max-age=604800", ...SECURITY } });
+}
+async function r2File(env, key, ctx) {
+  const obj = await env.IMG.get(key);
+  if (!obj) return null;
+  const h = new Headers();
+  obj.writeHttpMetadata(h);
+  h.set("etag", obj.httpEtag);
+  h.set("x-content-type-options", "nosniff");
+  h.set("content-security-policy", "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'");
+  return new Response(obj.body, { headers: h });
 }
 
 export default {
@@ -617,18 +899,14 @@ export default {
       if (path === `/static/admin.js`) return staticFile(ADMIN_JS, "text/javascript; charset=utf-8");
       if (path === `/static/blog.css`) return staticFile(BLOG_CSS, "text/css; charset=utf-8");
       if (path.startsWith("/assets/") || path === "/favicon.ico") return assetProxy(request, url, ctx);
-      if ((m = path.match(/^\/(img\/[A-Za-z0-9._-]+)$/))) {
-        const obj = await env.IMG.get(m[1]);
-        if (!obj) return notFound(ctx);
-        const h = new Headers();
-        obj.writeHttpMetadata(h);
-        h.set("etag", obj.httpEtag);
-        return new Response(obj.body, { headers: h });
-      }
+      if ((m = path.match(/^\/((?:img|av)\/[A-Za-z0-9._-]+)$/))) return (await r2File(env, m[1], ctx)) || notFound(ctx);
       if (path === "/robots.txt") return new Response("User-agent: *\nDisallow: /admin\nDisallow: /api/\nDisallow: /account\n", { headers: { "content-type": "text/plain" } });
       return notFound(ctx);
     } catch (e) {
       return new Response("The news cannot be shown right now. Try again in a moment.\n", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
     }
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(daily(env));
   },
 };

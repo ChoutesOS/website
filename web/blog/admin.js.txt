@@ -1,5 +1,5 @@
-/* blog.choutes.com/admin: write posts, add pictures, and look after the comments (only the maintainer,
-   through Cloudflare Access). */
+/* blog.choutes.com/admin: write posts, add pictures, look after the comments and the accounts (only the
+   maintainer, through Cloudflare Access). */
 (function () {
   "use strict";
   var app = document.getElementById("bl-admin");
@@ -12,19 +12,62 @@
       return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || ("HTTP " + r.status)); return d; });
     });
   }
-  function day(sec) { return new Date(sec * 1000).toISOString().slice(0, 10); }
+  function day(sec) { return sec ? new Date(sec * 1000).toISOString().slice(0, 10) : "–"; }
+  function stamp(sec) { return sec ? new Date(sec * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "–"; }
+  function ago(sec, t0) {
+    if (!sec) return "never";
+    var d = (t0 || Date.now() / 1000) - sec;
+    if (d < 120) return "just now";
+    if (d < 3600) return Math.floor(d / 60) + " min ago";
+    if (d < 86400) return Math.floor(d / 3600) + " h ago";
+    return Math.floor(d / 86400) + " days ago";
+  }
+  function av(u, size) {
+    var st = ' style="width:' + size + "px;height:" + size + 'px"';
+    if (u.avatar_key) return '<span class="bl-av bl-av-own"' + st + '><img src="/' + esc(u.avatar_key) + '" alt=""></span>';
+    var p = String(u.avatar || "stand-violet").split("-");
+    return '<span class="bl-av bl-av-' + esc(p[1] || "violet") + '"' + st + '><img src="/assets/img/mascot-' + esc(p[0] || "stand") + '.svg" alt=""></span>';
+  }
+  var KINDS = {
+    register: "Made the account", login: "Signed in", login_failed: "Wrong password", logout: "Signed out", recover_failed: "Wrong recovery key",
+    password_recovered: "New password with the recovery key", password_set: "Set a password", password_changed: "Changed the password",
+    recovery_key_new: "Made a new recovery key", profile: "Changed the profile", picture: "Uploaded a picture", comment: "Commented",
+    comment_deleted: "Deleted a comment", react: "Reacted", rude: "Rude text (blocked)", blocked_by_admin: "Blocked by you",
+    unblocked_by_admin: "Unblocked by you", signed_out_by_admin: "Signed out by you", picture_removed_by_admin: "Picture removed by you",
+    name_reset_by_admin: "Name reset by you"
+  };
+  function kind(k) { return '<span class="bl-ev bl-ev-' + esc(k) + '">' + esc(KINDS[k] || k) + "</span>"; }
   var posts = [];
 
   function tabs(active) {
-    return '<div class="bl-tabs"><button type="button" data-tab="posts"' + (active === "posts" ? ' class="on"' : "") + '>Posts</button>' +
-      '<button type="button" data-tab="new"' + (active === "new" ? ' class="on"' : "") + '>New post</button>' +
-      '<button type="button" data-tab="comments"' + (active === "comments" ? ' class="on"' : "") + '>Comments and accounts</button>' +
+    var t = function (k, label) { return '<button type="button" data-tab="' + k + '"' + (active === k ? ' class="on"' : "") + ">" + label + "</button>"; };
+    return '<div class="bl-tabs">' + t("overview", "Overview") + t("posts", "Posts") + t("new", "New post") + t("comments", "Comments") + t("users", "Accounts") +
       '<a class="bl-tab-link" href="/" target="_blank" rel="noopener">Open the blog ↗</a></div>';
   }
   app.addEventListener("click", function (e) {
     var b = e.target.closest("[data-tab]");
-    if (b) { var k = b.getAttribute("data-tab"); if (k === "posts") showPosts(); else if (k === "new") edit(null); else showComments(); }
+    if (b) { var k = b.getAttribute("data-tab"); if (k === "overview") showOverview(); else if (k === "posts") showPosts(); else if (k === "new") edit(null); else if (k === "comments") showComments(); else showUsers(""); return; }
+    var u = e.target.closest("[data-user]");
+    if (u) { e.preventDefault(); showUser(u.getAttribute("data-user")); }
   });
+  function fail(where) { return function (e) { app.innerHTML = tabs(where) + '<p class="bl-warn">' + esc(e.message) + "</p>"; }; }
+  function userLink(id, name) { return id ? '<a href="#" data-user="' + id + '">@' + esc(name) + "</a>" : '<span class="bl-muted">Deleted account</span>'; }
+
+  function showOverview() {
+    app.innerHTML = tabs("overview") + '<p class="bl-muted">Loading…</p>';
+    api("overview").then(function (d) {
+      var c = d.counts;
+      var tile = function (n, label) { return '<div class="bl-stat"><b>' + (n || 0) + "</b><span>" + label + "</span></div>"; };
+      app.innerHTML = tabs("overview") + '<div class="bl-stats-grid">' +
+        tile(c.users, "accounts") + tile(c.active_week, "used this week") + tile(c.new_week, "new this week") + tile(c.blocked, "blocked now") +
+        tile(c.posts, "posts") + tile(c.drafts, "drafts") + tile(c.comments, "comments") + tile(c.comments_day, "comments today") +
+        tile(c.reactions, "likes and dislikes") + tile(c.rude_week, "rude texts this week") + "</div>" +
+        '<p class="bl-muted small">Accounts not used for 30 days are deleted every day by themselves (their comments stay). The activity is kept for 90 days. No IP address is kept.</p>' +
+        "<h2>Latest activity</h2>" + (d.recent.length ? '<div class="table-scroll"><table class="req"><thead><tr><th>When</th><th>Account</th><th>What</th><th>Details</th></tr></thead><tbody>' +
+        d.recent.map(function (e) { return "<tr><td title=\"" + stamp(e.at) + "\">" + ago(e.at, d.now) + "</td><td>" + userLink(e.user_id, e.username) + "</td><td>" + kind(e.kind) + "</td><td class=\"bl-detail\">" + esc(e.detail || "") + "</td></tr>"; }).join("") +
+        "</tbody></table></div>" : '<p class="bl-muted">Nothing yet.</p>');
+    }).catch(fail("overview"));
+  }
 
   function showPosts() {
     app.innerHTML = tabs("posts") + '<p class="bl-muted">Loading…</p>';
@@ -38,7 +81,7 @@
       app.querySelectorAll("[data-edit]").forEach(function (b) { b.addEventListener("click", function () {
         edit(posts.filter(function (p) { return String(p.id) === b.getAttribute("data-edit"); })[0]);
       }); });
-    }).catch(function (e) { app.innerHTML = tabs("posts") + '<p class="bl-warn">' + esc(e.message) + "</p>"; });
+    }).catch(fail("posts"));
   }
 
   function field(name, label, value, opts) {
@@ -105,26 +148,81 @@
   function showComments() {
     app.innerHTML = tabs("comments") + '<p class="bl-muted">Loading…</p>';
     api("comments").then(function (d) {
-      var t0 = d.now;
-      function state(u) { return u.blocked_until > t0 ? "Blocked until " + day(u.blocked_until) : "Can comment"; }
       app.innerHTML = tabs("comments") + "<h2>Latest comments</h2>" + (d.comments.length ? '<div class="bl-mod">' + d.comments.map(function (c) {
-        return '<div class="bl-mod-row' + (c.deleted ? " gone" : "") + '"><div><strong>' + esc(c.display_name || c.username) + '</strong> <span class="bl-muted">@' + esc(c.username) + " · " + day(c.created_at) +
-          ' · <a href="/p/' + esc(c.slug) + '#comments" target="_blank" rel="noopener">/p/' + esc(c.slug) + "</a>" + (c.deleted ? " · deleted" : "") + "</span><p>" + esc(c.body) + "</p></div>" +
+        return '<div class="bl-mod-row' + (c.deleted ? " gone" : "") + '"><div><strong>' + (c.user_id ? esc(c.display_name || c.username) : "Deleted account") + '</strong> <span class="bl-muted">' +
+          (c.user_id ? userLink(c.user_id, c.username) + " · " : "") + day(c.created_at) +
+          ' · <a href="/p/' + esc(c.slug) + "#c" + c.id + '" target="_blank" rel="noopener">/p/' + esc(c.slug) + "</a>" + (c.deleted ? " · deleted" : "") + "</span><p>" + esc(c.body) + "</p></div>" +
           (c.deleted ? "" : '<button type="button" class="btn btn-ghost btn-small" data-del="' + c.id + '">Delete</button>') + "</div>";
-      }).join("") + "</div>" : '<p class="bl-muted">No comments yet.</p>') +
-        "<h2>Accounts</h2>" + '<div class="table-scroll"><table class="req"><thead><tr><th>Username</th><th>Name</th><th>Since</th><th>Rude texts</th><th>State</th><th></th></tr></thead><tbody>' +
-        d.users.map(function (u) {
-          return "<tr><td>@" + esc(u.username) + "</td><td>" + esc(u.display_name || "") + "</td><td>" + day(u.created_at) + "</td><td>" + u.strikes + "</td><td>" + state(u) + "</td><td>" +
-            '<button type="button" class="btn btn-ghost btn-small" data-block="' + u.id + '" data-days="7">7 days</button> ' +
-            '<button type="button" class="btn btn-ghost btn-small" data-block="' + u.id + '" data-days="365">1 year</button> ' +
-            '<button type="button" class="btn btn-ghost btn-small" data-block="' + u.id + '" data-days="0">Unblock</button></td></tr>';
-        }).join("") + "</tbody></table></div>";
+      }).join("") + "</div>" : '<p class="bl-muted">No comments yet.</p>');
       app.querySelectorAll("[data-del]").forEach(function (b) { b.addEventListener("click", function () { api("comments/" + b.getAttribute("data-del") + "/delete", {}).then(showComments); }); });
-      app.querySelectorAll("[data-block]").forEach(function (b) { b.addEventListener("click", function () {
-        api("users/" + b.getAttribute("data-block") + "/block", { days: parseInt(b.getAttribute("data-days"), 10) }).then(showComments);
-      }); });
-    }).catch(function (e) { app.innerHTML = tabs("comments") + '<p class="bl-warn">' + esc(e.message) + "</p>"; });
+    }).catch(fail("comments"));
   }
 
-  showPosts();
+  function showUsers(q) {
+    app.innerHTML = tabs("users") + '<p class="bl-muted">Loading…</p>';
+    api("users?q=" + encodeURIComponent(q || "")).then(function (d) {
+      var t0 = d.now;
+      app.innerHTML = tabs("users") + '<form class="bl-user-search"><input type="search" name="q" value="' + esc(q || "") + '" placeholder="Search a username or a name"><button class="btn btn-glass btn-small" type="submit">Search</button>' +
+        '<span class="bl-muted">' + d.users.length + " account" + (d.users.length === 1 ? "" : "s") + "</span></form>" +
+        (d.users.length ? '<div class="table-scroll"><table class="req bl-users"><thead><tr><th></th><th>Account</th><th>Since</th><th>Last used</th><th>Deleted on</th><th>Comments</th><th>Rude</th><th>State</th></tr></thead><tbody>' +
+        d.users.map(function (u) {
+          var seen = u.last_seen || u.created_at;
+          return '<tr><td>' + av(u, 32) + '</td><td><a href="#" data-user="' + u.id + '"><strong>' + esc(u.display_name || u.username) + "</strong></a><br><span class=\"bl-muted\">@" + esc(u.username) + (u.has_password ? "" : " · no password yet") + "</span></td>" +
+            "<td>" + day(u.created_at) + '</td><td title="' + stamp(seen) + '">' + ago(seen, t0) + "</td><td>" + day(seen + 30 * 86400) + "</td><td>" + u.comments + "</td><td>" + u.strikes + "</td><td>" +
+            (u.blocked_until > t0 ? '<span class="bl-ev bl-ev-rude">Blocked until ' + day(u.blocked_until) + "</span>" : "Can comment") + (u.sessions ? " · signed in" : "") + "</td></tr>";
+        }).join("") + "</tbody></table></div>" : '<p class="bl-muted">No account.</p>');
+      app.querySelector(".bl-user-search").addEventListener("submit", function (e) { e.preventDefault(); showUsers(e.target.q.value); });
+    }).catch(fail("users"));
+  }
+
+  function showUser(id) {
+    app.innerHTML = tabs("users") + '<p class="bl-muted">Loading…</p>';
+    api("users/" + id).then(function (d) {
+      var u = d.user, t0 = d.now, seen = u.last_seen || u.created_at;
+      var row = function (k, v) { return "<tr><th>" + k + "</th><td>" + v + "</td></tr>"; };
+      var likes = d.reactions.filter(function (r) { return r.value === 1; }).length, dislikes = d.reactions.length - likes;
+      app.innerHTML = tabs("users") + '<p><button type="button" class="linklike" data-tab="users">← All accounts</button></p>' +
+        '<div class="bl-user-head">' + av(u, 72) + "<div><h2>" + esc(u.display_name || u.username) + '</h2><span class="bl-muted">@' + esc(u.username) + " · account " + u.id + "</span></div></div>" +
+        '<div class="bl-user-grid"><table class="req bl-kv"><tbody>' +
+        row("Made", stamp(u.created_at)) + row("Last used", stamp(seen) + " (" + ago(seen, t0) + ")") +
+        row("Deleted by itself on", day(seen + 30 * 86400) + " if not used again") +
+        row("Password", u.has_password ? "set" : "not yet (signs in with the old token)") +
+        row("Signed in on", d.sessions + " device" + (d.sessions === 1 ? "" : "s")) +
+        row("Comments", d.comments.filter(function (c) { return !c.deleted; }).length + " (" + d.comments.filter(function (c) { return c.deleted; }).length + " deleted)") +
+        row("Likes / dislikes given", likes + " / " + dislikes) +
+        row("Rude texts", u.strikes + (u.last_strike ? " (last " + day(u.last_strike) + ")" : "")) +
+        row("Commenting", u.blocked_until > t0 ? "<b>blocked until " + day(u.blocked_until) + "</b>" : "allowed") +
+        row("Wrong passwords", (u.fails || 0) + (u.last_fail ? " (last " + stamp(u.last_fail) + ")" : "")) +
+        "</tbody></table>" +
+        '<div class="bl-actions-box"><h3>Actions</h3>' +
+        '<div class="btn-row"><button type="button" class="btn btn-glass btn-small" data-act="block" data-days="7">Block comments 7 days</button>' +
+        '<button type="button" class="btn btn-glass btn-small" data-act="block" data-days="365">Block comments 1 year</button>' +
+        '<button type="button" class="btn btn-glass btn-small" data-act="block" data-days="0">Unblock</button></div>' +
+        '<div class="btn-row"><button type="button" class="btn btn-glass btn-small" data-act="signout">Sign out everywhere</button>' +
+        (u.avatar_key ? '<button type="button" class="btn btn-glass btn-small" data-act="picture">Remove the picture</button>' : "") +
+        (u.display_name && u.display_name !== u.username ? '<button type="button" class="btn btn-glass btn-small" data-act="rename">Reset the name</button>' : "") + "</div>" +
+        '<div class="btn-row"><button type="button" class="btn btn-danger btn-small" data-act="delete" data-comments="keep">Delete the account, keep its comments</button>' +
+        '<button type="button" class="btn btn-danger btn-small" data-act="delete" data-comments="delete">Delete the account and its comments</button></div>' +
+        '<p class="bl-msg" aria-live="polite"></p></div></div>' +
+        "<h2>Activity</h2>" + (d.events.length ? '<div class="table-scroll"><table class="req"><thead><tr><th>When</th><th>What</th><th>Details</th></tr></thead><tbody>' +
+        d.events.map(function (e) { return "<tr><td>" + stamp(e.at) + "</td><td>" + kind(e.kind) + '</td><td class="bl-detail">' + esc(e.detail || "") + "</td></tr>"; }).join("") +
+        "</tbody></table></div>" : '<p class="bl-muted">No activity in the last 90 days.</p>') +
+        "<h2>Comments</h2>" + (d.comments.length ? '<div class="bl-mod">' + d.comments.map(function (c) {
+          return '<div class="bl-mod-row' + (c.deleted ? " gone" : "") + '"><div><span class="bl-muted">' + stamp(c.created_at) + ' · <a href="/p/' + esc(c.slug) + "#c" + c.id + '" target="_blank" rel="noopener">/p/' + esc(c.slug) + "</a>" +
+            (c.deleted ? " · deleted" : "") + "</span><p>" + esc(c.body) + "</p></div>" + (c.deleted ? "" : '<button type="button" class="btn btn-ghost btn-small" data-cdel="' + c.id + '">Delete</button>') + "</div>";
+        }).join("") + "</div>" : '<p class="bl-muted">No comments.</p>');
+      var msg = app.querySelector(".bl-actions-box .bl-msg");
+      app.querySelectorAll("[data-act]").forEach(function (b) { b.addEventListener("click", function () {
+        var act = b.getAttribute("data-act");
+        if (act === "delete" && !b.getAttribute("data-sure")) { b.setAttribute("data-sure", "1"); b.textContent = "Press again to delete @" + u.username + " for good"; return; }
+        msg.textContent = "…";
+        api("users/" + u.id + "/" + act, { days: parseInt(b.getAttribute("data-days") || "0", 10), comments: b.getAttribute("data-comments") }).then(function () {
+          if (act === "delete") showUsers(""); else showUser(u.id);
+        }).catch(function (e) { msg.textContent = e.message; });
+      }); });
+      app.querySelectorAll("[data-cdel]").forEach(function (b) { b.addEventListener("click", function () { api("comments/" + b.getAttribute("data-cdel") + "/delete", {}).then(function () { showUser(u.id); }); }); });
+    }).catch(fail("users"));
+  }
+
+  showOverview();
 })();
