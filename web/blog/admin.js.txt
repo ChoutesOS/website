@@ -1,0 +1,130 @@
+/* blog.choutes.com/admin: write posts, add pictures, and look after the comments (only the maintainer,
+   through Cloudflare Access). */
+(function () {
+  "use strict";
+  var app = document.getElementById("bl-admin");
+  if (!app) return;
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function api(path, body, raw) {
+    var o = { credentials: "same-origin" };
+    if (body !== undefined) { o.method = "POST"; if (raw) o.body = body; else { o.headers = { "content-type": "application/json" }; o.body = JSON.stringify(body); } }
+    return fetch("/api/admin/" + path, o).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || ("HTTP " + r.status)); return d; });
+    });
+  }
+  function day(sec) { return new Date(sec * 1000).toISOString().slice(0, 10); }
+  var posts = [];
+
+  function tabs(active) {
+    return '<div class="bl-tabs"><button type="button" data-tab="posts"' + (active === "posts" ? ' class="on"' : "") + '>Posts</button>' +
+      '<button type="button" data-tab="new"' + (active === "new" ? ' class="on"' : "") + '>New post</button>' +
+      '<button type="button" data-tab="comments"' + (active === "comments" ? ' class="on"' : "") + '>Comments and accounts</button>' +
+      '<a class="bl-tab-link" href="/" target="_blank" rel="noopener">Open the blog ↗</a></div>';
+  }
+  app.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tab]");
+    if (b) { var k = b.getAttribute("data-tab"); if (k === "posts") showPosts(); else if (k === "new") edit(null); else showComments(); }
+  });
+
+  function showPosts() {
+    app.innerHTML = tabs("posts") + '<p class="bl-muted">Loading…</p>';
+    api("posts").then(function (d) {
+      posts = d.posts;
+      app.innerHTML = tabs("posts") + '<div class="table-scroll"><table class="req"><thead><tr><th>Date</th><th>Title</th><th>Address</th><th>State</th><th></th></tr></thead><tbody>' +
+        posts.map(function (p) {
+          return "<tr><td>" + day(p.created_at) + "</td><td>" + esc(p.title_en) + "</td><td><a href=\"/p/" + esc(p.slug) + '" target="_blank" rel="noopener">/p/' + esc(p.slug) + "</a></td><td>" +
+            (p.published ? "Published" : "<b>Draft</b>") + '</td><td><button type="button" class="btn btn-glass btn-small" data-edit="' + p.id + '">Edit</button></td></tr>';
+        }).join("") + "</tbody></table></div>";
+      app.querySelectorAll("[data-edit]").forEach(function (b) { b.addEventListener("click", function () {
+        edit(posts.filter(function (p) { return String(p.id) === b.getAttribute("data-edit"); })[0]);
+      }); });
+    }).catch(function (e) { app.innerHTML = tabs("posts") + '<p class="bl-warn">' + esc(e.message) + "</p>"; });
+  }
+
+  function field(name, label, value, opts) {
+    opts = opts || {};
+    var input = opts.area ? '<textarea name="' + name + '" rows="' + (opts.rows || 4) + '"' + (opts.mono ? ' class="mono"' : "") + ">" + esc(value || "") + "</textarea>"
+      : '<input name="' + name + '" value="' + esc(value || "") + '"' + (opts.type ? ' type="' + opts.type + '"' : "") + ">";
+    return '<label class="bl-field' + (opts.wide ? " wide" : "") + '"><span>' + label + "</span>" + input + (opts.help ? "<small>" + opts.help + "</small>" : "") + "</label>";
+  }
+  function edit(p) {
+    p = p || { published: 1, format: "md" };
+    var html = p.format === "html";
+    app.innerHTML = tabs(p.id ? "" : "new") + '<form class="bl-editor">' +
+      '<h2>' + (p.id ? "Edit: " + esc(p.title_en) : "New post") + "</h2>" +
+      '<div class="bl-grid2">' + field("title_en", "Title (English)", p.title_en) + field("title_ms", "Title (Malay, optional)", p.title_ms) +
+      field("summary_en", "Summary (English)", p.summary_en, { help: "One or two sentences for the list of posts." }) + field("summary_ms", "Summary (Malay, optional)", p.summary_ms) +
+      field("slug", "Address (/p/…)", p.slug, { help: "Made from the title when empty." }) + field("created_at", "Date", p.created_at ? day(p.created_at) : new Date().toISOString().slice(0, 10), { type: "date" }) + "</div>" +
+      field("cover", "Cover picture (optional)", p.cover, { wide: true, help: "Upload a picture below and press Use as cover, or paste an address." }) +
+      '<div class="bl-upload"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" id="bl-file"><button type="button" class="btn btn-glass btn-small" id="bl-up">Upload picture</button>' +
+      '<span class="bl-muted" id="bl-up-msg"></span></div>' +
+      (html ? '<p class="bl-muted">This post was imported from the old News page and is written in HTML.</p>' :
+        '<p class="bl-muted small">Text: <code># Heading</code>, <code>**bold**</code>, <code>*italic*</code>, <code>- list</code>, <code>[link](https://…)</code>, <code>![picture](/img/…)</code>, <code>&gt; quote</code>, <code>```code```</code>.</p>') +
+      '<div class="bl-grid2">' + field("body_en", "Text (English)", p.body_en, { area: true, rows: 18, mono: true }) + field("body_ms", "Text (Malay, optional)", p.body_ms, { area: true, rows: 18, mono: true }) + "</div>" +
+      '<label class="bl-check"><input type="checkbox" name="published"' + (p.published ? " checked" : "") + "> Published (unticked: a draft only you can see here)</label>" +
+      '<div class="btn-row"><button class="btn btn-light" type="submit">' + (p.id ? "Save" : "Publish") + '</button><button class="btn btn-glass" type="button" id="bl-prev">Preview</button>' +
+      (p.id ? '<button class="btn btn-ghost bl-danger" type="button" id="bl-del">Delete post</button>' : "") + '</div><p class="bl-msg" aria-live="polite"></p>' +
+      '<div class="bl-preview bl-body" hidden></div></form>';
+    var f = app.querySelector("form"), msg = f.querySelector(".bl-msg");
+    var lastUpload = "";
+    f.querySelector("#bl-up").addEventListener("click", function () {
+      var file = f.querySelector("#bl-file").files[0], um = f.querySelector("#bl-up-msg");
+      if (!file) { um.textContent = "Choose a picture first."; return; }
+      var fd = new FormData(); fd.append("file", file);
+      um.textContent = "Uploading…";
+      api("upload", fd, true).then(function (d) {
+        lastUpload = d.url;
+        um.innerHTML = 'Uploaded: <code>' + esc(d.url) + '</code> <button type="button" class="linklike" id="bl-ins">Insert in the text</button> · <button type="button" class="linklike" id="bl-cov">Use as cover</button>';
+        um.querySelector("#bl-ins").addEventListener("click", function () {
+          var ta = f.body_en; var s = ta.selectionStart || ta.value.length;
+          ta.value = ta.value.slice(0, s) + (html ? '\n<figure><img src="' + lastUpload + '" alt=""></figure>\n' : "\n![](" + lastUpload + ")\n") + ta.value.slice(s);
+        });
+        um.querySelector("#bl-cov").addEventListener("click", function () { f.cover.value = lastUpload; });
+      }).catch(function (e) { um.textContent = e.message; });
+    });
+    f.querySelector("#bl-prev").addEventListener("click", function () {
+      var pv = f.querySelector(".bl-preview");
+      api("preview", { text: f.body_en.value, format: p.format }).then(function (d) { pv.innerHTML = d.html; pv.hidden = false; });
+    });
+    if (p.id) f.querySelector("#bl-del").addEventListener("click", function (e) {
+      var b = e.currentTarget;
+      if (!b.getAttribute("data-sure")) { b.setAttribute("data-sure", "1"); b.textContent = "Delete it and its comments for good?"; return; }
+      api("posts/" + p.id + "/delete", {}).then(showPosts);
+    });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      msg.textContent = "Saving…";
+      var data = { id: p.id, format: p.format };
+      ["title_en", "title_ms", "summary_en", "summary_ms", "slug", "created_at", "cover", "body_en", "body_ms"].forEach(function (k) { data[k] = f[k].value; });
+      data.published = f.published.checked;
+      api("posts", data).then(function (d) { msg.innerHTML = 'Saved: <a href="/p/' + esc(d.slug) + '" target="_blank" rel="noopener">/p/' + esc(d.slug) + "</a>"; p.id = d.id; p.slug = d.slug; })
+        .catch(function (err) { msg.textContent = err.message; });
+    });
+  }
+
+  function showComments() {
+    app.innerHTML = tabs("comments") + '<p class="bl-muted">Loading…</p>';
+    api("comments").then(function (d) {
+      var t0 = d.now;
+      function state(u) { return u.blocked_until > t0 ? "Blocked until " + day(u.blocked_until) : "Can comment"; }
+      app.innerHTML = tabs("comments") + "<h2>Latest comments</h2>" + (d.comments.length ? '<div class="bl-mod">' + d.comments.map(function (c) {
+        return '<div class="bl-mod-row' + (c.deleted ? " gone" : "") + '"><div><strong>' + esc(c.display_name || c.username) + '</strong> <span class="bl-muted">@' + esc(c.username) + " · " + day(c.created_at) +
+          ' · <a href="/p/' + esc(c.slug) + '#comments" target="_blank" rel="noopener">/p/' + esc(c.slug) + "</a>" + (c.deleted ? " · deleted" : "") + "</span><p>" + esc(c.body) + "</p></div>" +
+          (c.deleted ? "" : '<button type="button" class="btn btn-ghost btn-small" data-del="' + c.id + '">Delete</button>') + "</div>";
+      }).join("") + "</div>" : '<p class="bl-muted">No comments yet.</p>') +
+        "<h2>Accounts</h2>" + '<div class="table-scroll"><table class="req"><thead><tr><th>Username</th><th>Name</th><th>Since</th><th>Rude texts</th><th>State</th><th></th></tr></thead><tbody>' +
+        d.users.map(function (u) {
+          return "<tr><td>@" + esc(u.username) + "</td><td>" + esc(u.display_name || "") + "</td><td>" + day(u.created_at) + "</td><td>" + u.strikes + "</td><td>" + state(u) + "</td><td>" +
+            '<button type="button" class="btn btn-ghost btn-small" data-block="' + u.id + '" data-days="7">7 days</button> ' +
+            '<button type="button" class="btn btn-ghost btn-small" data-block="' + u.id + '" data-days="365">1 year</button> ' +
+            '<button type="button" class="btn btn-ghost btn-small" data-block="' + u.id + '" data-days="0">Unblock</button></td></tr>';
+        }).join("") + "</tbody></table></div>";
+      app.querySelectorAll("[data-del]").forEach(function (b) { b.addEventListener("click", function () { api("comments/" + b.getAttribute("data-del") + "/delete", {}).then(showComments); }); });
+      app.querySelectorAll("[data-block]").forEach(function (b) { b.addEventListener("click", function () {
+        api("users/" + b.getAttribute("data-block") + "/block", { days: parseInt(b.getAttribute("data-days"), 10) }).then(showComments);
+      }); });
+    }).catch(function (e) { app.innerHTML = tabs("comments") + '<p class="bl-warn">' + esc(e.message) + "</p>"; });
+  }
+
+  showPosts();
+})();

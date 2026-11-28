@@ -131,10 +131,15 @@ page("faq", "help", "Frequently asked questions", "Soalan lazim",
      "faq questions free arch who windows dual boot pacman aur secure boot nvidia windows games anti-cheat desktop privacy data remove uninstall")
 
 page("get-help", "help", "Get help", "Dapatkan bantuan",
-     "Where to ask, and what to send so that we can help quickly.",
-     "Di mana untuk bertanya, dan apa yang perlu dihantar supaya kami dapat membantu dengan cepat.",
-     P(f'Search the Help Center first: many answers are here. Ask questions and get help on the {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")}. Report bugs with the {A("https://github.com/Choutes-Project/Choutes-Project/issues/new?template=bug_report.yml", "bug report form", "borang laporan pepijat")} and share ideas with the {A("https://github.com/Choutes-Project/Choutes-Project/issues/new?template=suggestion.yml", "suggestion form", "borang cadangan")} on GitHub (a free GitHub account is needed).',
-       f'Cari dalam Pusat Bantuan dahulu: banyak jawapan ada di sini. Tanya soalan dan dapatkan bantuan di {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")}. Laporkan pepijat dengan {A("https://github.com/Choutes-Project/Choutes-Project/issues/new?template=bug_report.yml", "bug report form", "borang laporan pepijat")} dan kongsi idea dengan {A("https://github.com/Choutes-Project/Choutes-Project/issues/new?template=suggestion.yml", "suggestion form", "borang cadangan")} di GitHub (akaun GitHub percuma diperlukan).')
+     "Where to ask, and what to send so that a problem is solved quickly.",
+     "Di mana untuk bertanya, dan apa yang perlu dihantar supaya masalah diselesaikan dengan cepat.",
+     P("Search the Help Center first: many answers are here.", "Cari dalam Pusat Bantuan dahulu: banyak jawapan ada di sini.")
+     + UL((f'<strong>Fastest:</strong> the #bug-reports channel of the {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")}, for problems, and for questions in the other channels.',
+           f'<strong>Paling pantas:</strong> saluran #bug-reports di {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")}, untuk masalah, dan saluran lain untuk soalan.'),
+          (f'<strong>Also possible:</strong> {A("https://github.com/Choutes-Project/Choutes-Project/issues/new?template=bug_report.yml", "a bug report on GitHub", "laporan pepijat di GitHub")}, and {A("https://github.com/Choutes-Project/Choutes-Project/issues/new?template=suggestion.yml", "ideas", "idea")} there too.',
+           f'<strong>Juga boleh:</strong> {A("https://github.com/Choutes-Project/Choutes-Project/issues/new?template=bug_report.yml", "a bug report on GitHub", "laporan pepijat di GitHub")}, dan {A("https://github.com/Choutes-Project/Choutes-Project/issues/new?template=suggestion.yml", "ideas", "idea")} di sana juga.'),
+          (f'<strong>Like Choutes Project?</strong> {A("https://sourceforge.net/projects/choutes-project/reviews/", "Write a review on SourceForge", "Tulis ulasan di SourceForge")}.',
+           f'<strong>Suka Choutes Project?</strong> {A("https://sourceforge.net/projects/choutes-project/reviews/", "Write a review on SourceForge", "Tulis ulasan di SourceForge")}.'))
      + H2("send", "What to send", "Apa yang perlu dihantar")
      + UL(("What you did, what you expected, and what happened instead.", "Apa yang anda lakukan, apa yang anda jangkakan dan apa yang berlaku."),
           ("Your version (shown in About This System) and your computer (model, processor, graphics).", "Versi anda (ditunjukkan dalam About This System) dan komputer anda (model, pemproses, grafik)."),

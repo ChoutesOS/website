@@ -2,9 +2,9 @@
 // download starts. The browser cannot read the answer of another website, so this worker asks the
 // download host and tells the page whether the link works. Only the links of the download page
 // are checked (LINKS); nothing about the visitor is sent to the host.
-const LINKS = ["https://sourceforge.net/projects/choutes-project/files/2026.11.28/choutes-project-2026.11.28-stable-x86_64.iso/download", "https://sourceforge.net/projects/choutes-project/files/2026.11.28/", "https://www.mediafire.com/folder/1qqgrrjvliosa/2026.11.28", "https://drive.google.com/drive/folders/1BNFvrvDOujTtSnHewXNxzLM-Vs-Wb8xk?usp=sharing", "https://gofile.io/d/NGnK4SdR"];
+const LINKS = ["https://sourceforge.net/projects/choutes-project/files/2026.11.28/choutes-project-2026.11.28-stable-x86_64.iso/download", "https://sourceforge.net/projects/choutes-project/files/2026.11.28/", "https://www.mediafire.com/folder/1qqgrrjvliosa/2026.11.28", "https://drive.google.com/drive/folders/1BNFvrvDOujTtSnHewXNxzLM-Vs-Wb8xk?usp=sharing", "https://gofile.io/d/NGnK4SdR", "https://mega.nz/folder/F7YyBRLC#5RSZS8GakhKJhAvc_2W2CA"];
 // Which of the LINKS may be used now: SourceForge only. A closed server is refused here, whatever the page asks.
-const OPEN = [true, true, true, true, true];
+const OPEN = [true, true, true, true, true, true];
 const SECURITY = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
@@ -47,6 +47,8 @@ async function check(index, ctx) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // News & Updates is blog.choutes.com.
+    if (url.pathname === "/whats-new.html" || url.pathname === "/whats-new") return Response.redirect("https://blog.choutes.com/", 301);
     if (url.pathname === "/api/link") {
       const index = parseInt(url.searchParams.get("s") || "-1", 10) + 1;
       if (!(index >= 0 && index < LINKS.length)) return json({ ok: false, status: 400 }, 0);
@@ -59,6 +61,8 @@ export default {
     for (const [k, v] of Object.entries(SECURITY)) out.headers.set(k, v);
     const type = out.headers.get("content-type") || "";
     if (type.startsWith("text/html")) out.headers.set("cache-control", "no-cache");
+    // The frame of blog.choutes.com is a template, not a page of its own.
+    if (url.pathname === "/blog-shell.html" || url.pathname === "/blog-shell") out.headers.set("x-robots-tag", "noindex");
     else if (url.pathname.startsWith("/assets/")) out.headers.set("cache-control", "public, max-age=604800");
     return out;
   },

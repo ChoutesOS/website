@@ -206,7 +206,7 @@ def plain(text):
 if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir(parents=True)
-copy_assets(OUT, [f"{n}{x}.webp" for n in ("welcome", "software", "software-updates", "drivers", "game-1", "desktop", "desktop-light", "setup-usage", "kernel", "restore", "health", "game-center", "windows", "installer", "installer-kernel", "boot-menu", "task-manager") for x in ("", "-800")] + ["contour.webp"])
+copy_assets(OUT, [f"{n}{x}.webp" for n in ("welcome", "software", "software-updates", "drivers", "game-1", "desktop", "desktop-light", "setup-usage", "kernel", "restore", "health", "game-center", "windows", "installer", "installer-kernel", "boot-menu", "task-manager", "game-roblox") for x in ("", "-800")] + ["contour.webp"])
 shutil.copy(HERE_DIR / "wiki.css", OUT / "assets/css/wiki.css")
 shutil.copy(HERE_DIR / "wiki.js", OUT / "assets/js/wiki.js")
 index = []

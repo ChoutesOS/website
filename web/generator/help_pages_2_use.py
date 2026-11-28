@@ -247,6 +247,12 @@ page("gaming", "use", "Gaming", "Permainan",
      ])
      + P("More games and launchers are in the " + A("software.html", "Software", "Software") + ", for example <strong>PineconeMC</strong>, a Minecraft launcher with Ely.by accounts, under Games.",
          "Lebih banyak permainan dan pelancar ada dalam " + A("software.html", "Software", "Software") + ", contohnya <strong>PineconeMC</strong>, pelancar Minecraft dengan akaun Ely.by, di bawah Games.")
+     + H2("roblox", "Roblox", "Roblox")
+     + P("Sober runs Roblox on Choutes Project. Open it from the application menu or from Game Center, and sign in with your Roblox account.",
+         "Sober menjalankan Roblox pada Choutes Project. Bukanya dari menu aplikasi atau dari Game Center, dan log masuk dengan akaun Roblox anda.")
+     + SHOT("game-roblox", "Roblox in Sober on Choutes Project", "Roblox dalam Sober pada Choutes Project",
+            ("Roblox &copy; Roblox Corporation. Choutes Project is not affiliated with, endorsed by, or sponsored by Roblox Corporation.",
+             "Roblox &copy; Roblox Corporation. Choutes Project tidak bergabung dengan, disokong oleh atau ditaja oleh Roblox Corporation."))
      + H2("steam", "Steam", "Steam")
      + STEPS(("Sign in", "Log masuk", "Open Steam from the panel and sign in. The first start downloads the Steam runtime.",
               "Buka Steam dari panel dan log masuk. Permulaan pertama memuat turun runtime Steam."),

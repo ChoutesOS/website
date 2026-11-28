@@ -4,13 +4,13 @@
 
 **Choutes Project 2026.11.28** puts the main applications on the installation image, sets up the Choutes Project kernel for your processor, brings every update from the own mirror repo.choutes.com, and comes with a redesigned Software and the official logo everywhere.
 
-**[Download Choutes Project from choutes.com](https://choutes.com/download.html)** &nbsp;&middot;&nbsp; [How to install](https://help.choutes.com/installation.html) &nbsp;&middot;&nbsp; [System requirements](https://help.choutes.com/system-requirements.html) &nbsp;&middot;&nbsp; [News & Updates](https://choutes.com/whats-new.html)
+**[Download Choutes Project from choutes.com](https://choutes.com/download.html)** &nbsp;&middot;&nbsp; [How to install](https://help.choutes.com/installation.html) &nbsp;&middot;&nbsp; [System requirements](https://help.choutes.com/system-requirements.html) &nbsp;&middot;&nbsp; [News & Updates](https://blog.choutes.com)
 
 | Image | Size | SHA-256 |
 | --- | --- | --- |
 | `choutes-project-2026.11.28-stable-x86_64.iso` | 4.8 GB | `b9541a4c698d68a2d4f10db4035c3152d77dcbc9a42f83eb468547bd8c680549` |
 
-Download servers: [SourceForge](https://sourceforge.net/projects/choutes-project/files/2026.11.28/) &middot; [MediaFire](https://www.mediafire.com/folder/1qqgrrjvliosa/2026.11.28) &middot; [Google Drive](https://drive.google.com/drive/folders/1BNFvrvDOujTtSnHewXNxzLM-Vs-Wb8xk?usp=sharing) &middot; [Gofile](https://gofile.io/d/NGnK4SdR)
+Download servers: [SourceForge](https://sourceforge.net/projects/choutes-project/files/2026.11.28/) &middot; [MediaFire](https://www.mediafire.com/folder/1qqgrrjvliosa/2026.11.28) &middot; [Google Drive](https://drive.google.com/drive/folders/1BNFvrvDOujTtSnHewXNxzLM-Vs-Wb8xk?usp=sharing) &middot; [Gofile](https://gofile.io/d/NGnK4SdR) &middot; [MEGA](https://mega.nz/folder/F7YyBRLC#5RSZS8GakhKJhAvc_2W2CA)
 
 The checksum (`.sha256`) and the signature (`.sig`) of the image are attached below.
 
@@ -83,4 +83,4 @@ sudo /usr/lib/choutes/system-update choutes choutes-release
 
 ## Help
 
-Ask on the [Discord server](https://discord.gg/nYdsKv7Fra), read the [Help Center](https://help.choutes.com), or [report a problem](https://github.com/Choutes-Project/Choutes-Project/issues/new?template=bug_report.yml).
+Ask on the [Discord server](https://discord.gg/nYdsKv7Fra) (problems are solved fastest in #bug-reports), read the [Help Center](https://help.choutes.com), or [report a problem on GitHub](https://github.com/Choutes-Project/Choutes-Project/issues/new?template=bug_report.yml). Like Choutes Project? [Write a review on SourceForge](https://sourceforge.net/projects/choutes-project/reviews/).

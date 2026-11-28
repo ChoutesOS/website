@@ -16,6 +16,8 @@ HERE6 = _pl.Path(__file__).resolve().parent if "__file__" in globals() else _pl.
 SITE = "https://choutes.com/"
 HELP = "https://help.choutes.com/"
 PKGS = "https://repo.choutes.com/"
+BLOG = "https://blog.choutes.com/"
+SF_REVIEWS = "https://sourceforge.net/projects/choutes-project/reviews/"
 DISCORD = "https://discord.gg/nYdsKv7Fra"
 TIKTOK = "https://www.tiktok.com/@choutes"
 GITHUB = "https://github.com/Choutes-Project"
@@ -29,7 +31,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.28-2"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.28-3"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -116,7 +118,7 @@ CURVE = ""   # the earlier design drew a curve under the page head; kept for the
 # ---- links between the three sites -------------------------------------------------------------
 def link(site, path):
     """The address of `path` on `site` ("main", "help", or "pkgs"), seen from `here`."""
-    base = {"main": SITE, "help": HELP, "pkgs": PKGS}[site]
+    base = {"main": SITE, "help": HELP, "pkgs": PKGS, "blog": BLOG}[site]
     if site == CURRENT_SITE:
         return path or "./"
     return base + ("" if path in ("", "index.html") else path)
@@ -165,7 +167,7 @@ def header(current):
     links = "".join([
         nav(link("main", "features.html"), "Features", "Ciri", "features.html"),
         nav(link("main", "download.html"), "Download", "Muat turun", "download.html"),
-        nav(link("main", "whats-new.html"), "News", "Berita", "whats-new.html"),
+        nav(link("blog", ""), "News", "Berita", "news"),
         nav(link("main", "community.html"), "Community", "Komuniti", "community.html"),
         nav(link("help", ""), "Help Center", "Pusat Bantuan", "help"),
         nav(link("main", "about.html"), "About", "Perihal", "about.html"),
@@ -202,7 +204,7 @@ def footer():
         col("Choutes Project", "Choutes Project", [
             (link("main", "features.html"), "Features", "Ciri"),
             (link("main", "download.html"), "Download", "Muat turun"),
-            (link("main", "whats-new.html"), "News & Updates", "Berita & Kemas Kini"),
+            (link("blog", ""), "News & Updates", "Berita & Kemas Kini"),
             (RELEASE_NOTES, "Release notes", "Nota keluaran"),
             (link("pkgs", ""), "Package mirror", "Cermin pakej"),
         ]),
@@ -210,7 +212,8 @@ def footer():
             (link("help", ""), "Help Center", "Pusat Bantuan"),
             (link("help", "installation.html"), "How to install", "Cara memasang"),
             (link("help", "system-requirements.html"), "System requirements", "Keperluan sistem"),
-            (f"{HUB}/issues/new?template=bug_report.yml", "Report a problem", "Laporkan masalah"),
+            (DISCORD, "Report a problem (Discord)", "Laporkan masalah (Discord)"),
+            (f"{HUB}/issues/new?template=bug_report.yml", "Report on GitHub", "Lapor di GitHub"),
         ]),
         col("Community", "Komuniti", [
             (DISCORD, "Discord", "Discord"),
@@ -218,6 +221,7 @@ def footer():
             (GITHUB, "GitHub", "GitHub"),
             (link("main", "community.html"), "Get involved", "Sertai kami"),
             (link("main", "community.html#partners"), "Partners", "Rakan kongsi"),
+            (SF_REVIEWS, "Write a review", "Tulis ulasan"),
             (link("main", "donate.html"), "Donate", "Derma"),
         ]),
         col("Project", "Projek", [
@@ -255,8 +259,8 @@ def footer():
              "&copy; 2026 Choutes Project. Nama Choutes Project, logonya dan watak orang lidinya ialah tanda dagangan Choutes Project.")}
       {b("p", "Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. Choutes Project is built on Arch Linux and is not affiliated with or endorsed by the Arch Linux project. KDE&reg; is a registered trademark of KDE e.V. Other names and logos belong to their owners.",
              "Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. Choutes Project dibina di atas Arch Linux dan tidak bergabung dengan atau disokong oleh projek Arch Linux. KDE&reg; ialah tanda dagangan berdaftar KDE e.V. Nama dan logo lain milik pemiliknya masing-masing.")}
-      {b("p", f'Choutes Project costs nothing and shows no advertising; it is kept alive by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">Choutes Project package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to us</a>.',
-             f'Choutes Project tidak dikenakan bayaran dan tidak memaparkan iklan; ia bertahan atas <a href="{link("main", "donate.html")}">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">cermin pakej Choutes Project</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada kami</a>.')}
+      {b("p", f'Choutes Project costs nothing and shows no advertising; it is supported by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">Choutes Project package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to us</a>.',
+             f'Choutes Project tidak dikenakan bayaran dan tidak memaparkan iklan; ia disokong oleh <a href="{link("main", "donate.html")}">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">cermin pakej Choutes Project</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada kami</a>.')}
     </div>
   </div>
 </footer>"""
@@ -314,7 +318,7 @@ NOTICE_MS = ("Aplikasi utama kini ada dalam imej pemasangan, dan pemasang menyed
 
 
 def _notice(more):
-    link = (f' <a href="whats-new.html">{t("Read the news", "Baca berita")}</a>' if more else "")
+    link = (f' <a href="{BLOG}">{t("Read the news", "Baca berita")}</a>' if more else "")
     return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t(f"Choutes Project {VERSION} is here", f"Choutes Project {VERSION} kini tersedia")}</strong>'
             f'<p>{t(NOTICE_EN, NOTICE_MS)}{link}</p></div></div>')
 
@@ -332,7 +336,7 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
     """bare: no header, footer, or loading screen (the page that starts the download)."""
     full_en = f"{title_en} — Choutes Project" if title_en != "Choutes Project" else "Choutes Project — Linux for gaming and everyday computing"
     full_ms = f"{title_ms} — Choutes Project" if title_ms != "Choutes Project" else "Choutes Project — Linux untuk permainan dan kegunaan harian"
-    base = {"main": SITE, "help": HELP, "pkgs": PKGS}[CURRENT_SITE]
+    base = {"main": SITE, "help": HELP, "pkgs": PKGS, "blog": BLOG}[CURRENT_SITE]
     canon = canonical if canonical is not None else base + ("" if name == "index.html" else name)
     base_tag = '<base href="/">\n' if name == "404.html" else ""
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""

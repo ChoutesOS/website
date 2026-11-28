@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds choutes.com (design of 2026.11.14, second edition; content of 2026.11.28): pages6.py [OUT].
 The assets (CSS, JavaScript, fonts, pictures) are kept in OUT/assets; this writes the pages."""
+import re
 import json
 import shutil as _sh0
 import pathlib
@@ -57,7 +58,7 @@ DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["downloa
 home = f"""<section class="hero">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="pill" href="whats-new.html">{t(f"New: Choutes Project {VERSION}", f"Baharu: Choutes Project {VERSION}")}<b>{t("News", "Berita")}{svg(I["chev"])}</b></a>
+    <a class="pill" href="{BLOG}">{t(f"New: Choutes Project {VERSION}", f"Baharu: Choutes Project {VERSION}")}<b>{t("News", "Berita")}{svg(I["chev"])}</b></a>
     <div class="logo3d" aria-hidden="true">
       <div class="glow"></div>
       <div class="l3">
@@ -146,7 +147,7 @@ home = f"""<section class="hero">
       </div>
       <div class="frame reveal">
         {shot("game-1", "Zenless Zone Zero running on Choutes Project")}
-        {shot("game-3", "Roblox running on Choutes Project")}
+        {shot("game-roblox", "Roblox in Sober on Choutes Project")}
       </div>
       {b("p", "Screenshots: Zenless Zone Zero &copy; COGNOSPHERE (HoYoverse); Roblox &copy; Roblox Corporation. Choutes Project is not affiliated with, endorsed by, or sponsored by the owners of these games.",
              "Tangkapan skrin: Zenless Zone Zero &copy; COGNOSPHERE (HoYoverse); Roblox &copy; Roblox Corporation. Choutes Project tidak bergabung dengan, disokong oleh atau ditaja oleh pemilik permainan ini.", 'class="shot-credit"')}
@@ -288,6 +289,23 @@ home = f"""<section class="hero">
       <details class="faq-item reveal"><summary>{t("What does my computer need?", "Apa yang komputer saya perlukan?")}{svg(I["chev"])}</summary>
         {b("p", "At least a 64-bit PC with 2 cores, 4 GB of memory, 40 GB of storage, AMD or Intel graphics, and an internet connection for the installation. For games, 8 GB of memory or more, graphics with Vulkan 1.3, and an SSD of 250 GB or more are recommended." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>", "Sekurang-kurangnya PC 64-bit dengan 2 teras, memori 4 GB, storan 40 GB, grafik AMD atau Intel, dan sambungan internet untuk pemasangan. Untuk permainan, memori 8 GB atau lebih, grafik dengan Vulkan 1.3 dan SSD 250 GB atau lebih disyorkan." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
     </div>
+  </div>
+</section>
+
+<section class="section home-partners" id="partners">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("span", "Partners", "Rakan kongsi", 'class="eyebrow"')}
+      {b("h2", "Partners and sponsors", "Rakan kongsi dan penaja")}
+      {b("p", "Projects that work with Choutes Project.", "Projek yang bekerjasama dengan Choutes Project.")}
+    </div>
+    <div class="partners">
+      <a class="partner reveal" href="https://tokyomc.xyz/" target="_blank" rel="noopener">
+        <span class="logo"><img src="assets/img/partners/tokyomc.webp" width="80" height="78" alt="TokyoMC" loading="lazy"></span>
+        <span class="info">{b("h3", "TokyoMC", "TokyoMC")}{b("p", "A Minecraft server with its own hub of plugins and mods for Paper, Spigot, Fabric, Forge, and more.", "Pelayan Minecraft dengan hab plugin dan mod sendiri untuk Paper, Spigot, Fabric, Forge dan banyak lagi.")}<span class="more">tokyomc.xyz{svg(I["arrow"])}</span></span>
+      </a>
+    </div>
+    {b("p", f'Partners are independent projects; their own terms and privacy policies apply on their websites. <a href="community.html#partners">More about the community</a>.', f'Rakan kongsi ialah projek bebas; terma dan dasar privasi mereka sendiri terpakai di laman web mereka. <a href="community.html#partners">Lagi tentang komuniti</a>.', 'class="muted" style="margin-top:16px;font-size:.9rem;text-align:center"')}
   </div>
 </section>
 
@@ -436,11 +454,21 @@ USB = """<svg class="usb" viewBox="0 0 120 120" aria-hidden="true"><defs><linear
 <rect x="38" y="8" width="44" height="30" rx="5" fill="#D8D2EE"/><rect x="48" y="16" width="8" height="8" rx="1.5" fill="#9A92BE"/><rect x="64" y="16" width="8" height="8" rx="1.5" fill="#9A92BE"/>
 <rect x="28" y="34" width="64" height="80" rx="14" fill="url(#ug)"/><path d="M60 58v26m0 0l-10-10m10 10l10-10" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>"""
 
+
+def srv_icon(s):
+    """The icon of a download server: assets/img/servers/<name>.* when the pack could fetch it."""
+    key = re.sub(r"[^a-z0-9]+", "-", s["name"].lower()).strip("-")
+    d = OUT / "assets" / "img" / "servers"
+    for ext in ("png", "svg", "ico", "webp"):
+        if (d / f"{key}.{ext}").is_file() and (d / f"{key}.{ext}").stat().st_size > 64:
+            return f'<img src="assets/img/servers/{key}.{ext}" width="22" height="22" alt="">'
+    return svg(I["server"])
+
 def _server(i, s):
     if s.get("open", True):
-        return f"""<li><a href="{s['url']}" target="_blank" rel="noopener" data-start-download data-server="{i}"><span class="srv-icon">{svg(I["server"])}</span>
+        return f"""<li><a href="{s['url']}" target="_blank" rel="noopener" data-start-download data-server="{i}"><span class="srv-icon">{srv_icon(s)}</span>
   <span><strong>{s['name']}</strong><small>{t(s['note_en'], s['note_ms'])}</small></span>{svg(I["external"])}</a></li>"""
-    return f"""<li><div class="is-disabled-row" aria-disabled="true"><span class="srv-icon">{svg(I["server"])}</span>
+    return f"""<li><div class="is-disabled-row" aria-disabled="true"><span class="srv-icon">{srv_icon(s)}</span>
   <span><strong>{s['name']}</strong><small>{t("Closed for now. It will open again later.", "Ditutup buat sementara waktu. Ia akan dibuka semula kemudian.")}</small></span></div></li>"""
 
 
@@ -500,13 +528,14 @@ download = f"""<section class="page-head">
           </div>
           <div class="btn-row">
             <a class="btn btn-light btn-big" href="{REL['download']}" target="_blank" rel="noopener">{svg(I["download"])}{t("Download", "Muat turun")}</a>
-            <a class="btn btn-glass btn-big" href="whats-new.html">{t("What's new", "Apa yang baharu")}</a>
+            <a class="btn btn-glass btn-big" href="{BLOG}">{t("What's new", "Apa yang baharu")}</a>
           </div>
           {b("p", 'The Download button starts the download from SourceForge. The same files are on the other servers below.', 'Butang Muat turun memulakan muat turun dari SourceForge. Fail yang sama ada di pelayan lain di bawah.', 'class="hero-note"')}
           <div class="servers show glass" id="servers">
             {b("h2", "Download servers", "Pelayan muat turun")}
-            <ul>{"".join(f"""<li><a href="{s['url']}" target="_blank" rel="noopener"><span class="srv-icon">{svg(I["server"])}</span><span><strong>{s['name']}</strong><small>{t(s['note_en'], s['note_ms'])}</small></span>{svg(I["external"])}</a></li>""" for s in REL["servers"])}</ul>
+            <ul>{"".join(f"""<li><a href="{s['url']}" target="_blank" rel="noopener"><span class="srv-icon">{srv_icon(s)}</span><span><strong>{s['name']}</strong><small>{t(s['note_en'], s['note_ms'])}</small></span>{svg(I["external"])}</a></li>""" for s in REL["servers"])}</ul>
           </div>
+          {b("p", f'Like Choutes Project? <a href="{SF_REVIEWS}" target="_blank" rel="noopener">Write a review on SourceForge</a>; it helps other people find it.', f'Suka Choutes Project? <a href="{SF_REVIEWS}" target="_blank" rel="noopener">Tulis ulasan di SourceForge</a>; ia membantu orang lain menemuinya.', 'class="review-note"')}
         </div>
       </div>
       <aside class="glass dl-side">
@@ -729,8 +758,7 @@ news = f"""<section class="page-head">
   </article>
   </div>
 </section>"""
-page(OUT, "whats-new.html", "News & Updates", "Berita & Kemas Kini",
-     f"News and updates of Choutes Project: version {VERSION}, the updates for installed computers, and what is coming.", news, current="whats-new.html")
+# News & Updates moved to blog.choutes.com; whats-new.html is sent there by _worker.js.
 
 # ================================================================================================
 # The page that starts the download (opened in a new tab after the check)
@@ -787,10 +815,11 @@ community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih
     <div class="cards" style="margin-top:16px">
       {card(svg(GITHUB_MARK, fill=True), "Source code", "Kod sumber", "The packages, settings, and applications of Choutes Project, open on GitHub.", "Pakej, tetapan dan aplikasi Choutes Project, terbuka di GitHub.", GITHUB, ("Open GitHub", "Buka GitHub"))}
       {card("guide", "Help Center", "Pusat Bantuan", "Guides for installing, gaming, updating, and fixing common problems.", "Panduan untuk memasang, bermain, mengemas kini dan membaiki masalah biasa.", HELP, ("Open the Help Center", "Buka Pusat Bantuan"))}
-      {card("bug", "Report a problem", "Laporkan masalah", "Found a bug? Tell us on GitHub, with the report of choutes-diag.", "Jumpa pepijat? Beritahu kami di GitHub, bersama laporan choutes-diag.", f"{HUB}/issues/new?template=bug_report.yml", ("Open an issue", "Buka isu"))}
-      {card("sparkle", "Suggest an idea", "Cadangkan idea", "A feature you miss, or something that could work better.", "Ciri yang anda perlukan, atau sesuatu yang boleh berfungsi lebih baik.", f"{HUB}/issues/new?template=suggestion.yml", ("Share your idea", "Kongsi idea anda"))}
+      {card("bug", "Report a problem", "Laporkan masalah", "The #bug-reports channel on Discord is the fastest way, with the report of choutes-diag. GitHub issues work too.", "Saluran #bug-reports di Discord ialah cara paling pantas, bersama laporan choutes-diag. Isu GitHub juga boleh digunakan.", DISCORD, ("Report on Discord", "Lapor di Discord"))}
+      {card("sparkle", "Write a review", "Tulis ulasan", "Tried Choutes Project? A review on SourceForge helps other people find it.", "Sudah mencuba Choutes Project? Ulasan di SourceForge membantu orang lain menemuinya.", SF_REVIEWS, ("Write a review", "Tulis ulasan"))}
+      {card("chat", "Suggest an idea", "Cadangkan idea", "A feature you miss, or something that could work better.", "Ciri yang anda perlukan, atau sesuatu yang boleh berfungsi lebih baik.", f"{HUB}/issues/new?template=suggestion.yml", ("Share your idea", "Kongsi idea anda"))}
       {card("shield", "Security", "Keselamatan", "Report security problems privately, never in a public issue.", "Laporkan masalah keselamatan secara peribadi, bukan dalam isu awam.", SECURITY, ("Security policy", "Dasar keselamatan"))}
-      {card("heart", "Support the project", "Sokong projek", "Donations keep Choutes Project free and help test more hardware.", "Derma memastikan Choutes Project kekal percuma dan membantu menguji lebih banyak perkakasan.", "donate.html", ("Donate", "Derma"))}
+      {card("heart", "Support the project", "Sokong projek", "A donation gives me more time for Choutes Project and helps test more hardware.", "Derma memberi saya lebih masa untuk Choutes Project dan membantu menguji lebih banyak perkakasan.", "donate.html", ("Donate", "Derma"))}
     </div>
   </div>
 </section>
@@ -890,16 +919,16 @@ page(OUT, "about.html", "About", "Perihal", "Why Choutes Project exists, how it 
 # ================================================================================================
 # Donate
 # ================================================================================================
-donate = page_head(("Donate", "Derma"), ("Keep Choutes Project free", "Pastikan Choutes Project kekal percuma"),
-                   ("Choutes Project has no advertising, sells no data, and asks no fee. Donations from people who use it are what keep it going.",
-                    "Choutes Project tiada iklan, tidak menjual data dan tidak mengenakan bayaran. Derma daripada penggunanya yang memastikan ia terus bergerak."),
+donate = page_head(("Donate", "Derma"), ("Support Choutes Project", "Sokong Choutes Project"),
+                   ("Choutes Project is free and stays free: no advertising, no data sold, no fee. A donation is a way to say thank you, and it gives me more time to work on it.",
+                    "Choutes Project percuma dan kekal percuma: tiada iklan, tiada data dijual, tiada bayaran. Derma ialah cara untuk berterima kasih, dan ia memberi saya lebih masa untuk mengusahakannya."),
                    f'<div class="btn-row"><a class="btn btn-light btn-big" href="{DONATE_EXT}">{svg(I["heart"])}{t("Donate through Sociabuzz", "Derma melalui Sociabuzz")}</a></div>') + f"""
 <section class="section">
   <div class="wrap">
     <div class="cards">
       {card("bolt", "More time for development", "Lebih masa untuk pembangunan", "New features, fixes, and faster answers to problem reports.", "Ciri baharu, pembaikan dan jawapan lebih pantas kepada laporan masalah.")}
-      {card("chip", "Testing on more hardware", "Ujian pada lebih banyak perkakasan", "Graphics cards, laptops, and controllers that we cannot test today.", "Kad grafik, komputer riba dan pengawal yang belum dapat kami uji hari ini.")}
-      {card("globe", "Websites and downloads", "Laman web dan muat turun", "The domain, the websites, and the download servers.", "Domain, laman web dan pelayan muat turun.")}
+      {card("chip", "Testing on more hardware", "Ujian pada lebih banyak perkakasan", "Graphics cards, laptops, and controllers that I cannot test today.", "Kad grafik, komputer riba dan pengawal yang belum dapat saya uji hari ini.")}
+      {card("globe", "The domain and the websites", "Domain dan laman web", "choutes.com and its websites, the Help Center and the news.", "choutes.com dan laman webnya, Pusat Bantuan dan berita.")}
     </div>
     <div class="note-box reveal" style="margin-top: 32px">
       {b("p", "Donations are voluntary gifts. They do not buy a product, a service, or priority support, and Choutes Project stays the same for everyone whether they donate or not. The payment is handled by Sociabuzz under its own terms.",
@@ -914,7 +943,7 @@ donate = page_head(("Donate", "Derma"), ("Keep Choutes Project free", "Pastikan 
            f'Beritahu rakan anda tentang Choutes Project, bantu pengguna lain di <a href="{DISCORD}">pelayan Discord</a>, dan laporkan masalah supaya ia boleh dibaiki.', 'class="lead"')}
   </div>
 </section>"""
-page(OUT, "donate.html", "Donate", "Derma", "Donations keep Choutes Project free, without advertising.", donate)
+page(OUT, "donate.html", "Donate", "Derma", "Support Choutes Project with a donation. It is free and stays free for everyone.", donate)
 
 # ================================================================================================
 # Press kit
@@ -1079,7 +1108,7 @@ nf = f"""<section class="page-head center" style="min-height: 80svh; display:fle
 page(OUT, "404.html", "Page not found", "Halaman tidak ditemui", "This page does not exist.", nf, noindex=True)
 
 # ---- files for search engines and Cloudflare ----
-pages = ["", "features.html", "download.html", "whats-new.html", "community.html", "about.html", "donate.html", "press.html", "terms.html", "privacy.html", "cookies.html"]
+pages = ["", "features.html", "download.html", "community.html", "about.html", "donate.html", "press.html", "terms.html", "privacy.html", "cookies.html"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                  + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{'2026-11-28' if p in ('', 'features.html', 'download.html', 'whats-new.html', 'press.html') else '2026-11-14'}</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
@@ -1135,6 +1164,8 @@ async function check(index, ctx) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // News & Updates is blog.choutes.com.
+    if (url.pathname === "/whats-new.html" || url.pathname === "/whats-new") return Response.redirect("https://blog.choutes.com/", 301);
     if (url.pathname === "/api/link") {
       const index = parseInt(url.searchParams.get("s") || "-1", 10) + 1;
       if (!(index >= 0 && index < LINKS.length)) return json({ ok: false, status: 400 }, 0);
@@ -1147,6 +1178,8 @@ export default {
     for (const [k, v] of Object.entries(SECURITY)) out.headers.set(k, v);
     const type = out.headers.get("content-type") || "";
     if (type.startsWith("text/html")) out.headers.set("cache-control", "no-cache");
+    // The frame of blog.choutes.com is a template, not a page of its own.
+    if (url.pathname === "/blog-shell.html" || url.pathname === "/blog-shell") out.headers.set("x-robots-tag", "noindex");
     else if (url.pathname.startsWith("/assets/")) out.headers.set("cache-control", "public, max-age=604800");
     return out;
   },
@@ -1164,3 +1197,16 @@ export default {
   Cache-Control: public, max-age=604800
 """, encoding="utf-8")
 print(f"choutes.com written to {OUT}")
+
+
+# ---- the frame of blog.choutes.com (the Worker choutes-blog puts each page into it) ----
+set_site("blog")
+page(OUT, "blog-shell.html", "@@TITLE@@", "@@TITLE_MS@@", "@@DESC@@", "@@BODY@@", current="news", canonical=BLOG + "@@PATH@@")
+set_site("main")
+_shell = OUT / "blog-shell.html"
+_s = _shell.read_text(encoding="utf-8")
+_s = re.sub(r'(href|src)="(assets/)', r'\1="/\2', _s)
+_s = _s.replace('href="./"', 'href="/"')
+for _bad in re.findall(r'(?:href|src)="(?!/|https?:|mailto:|#)[^"]*"', _s):
+    sys.exit(f"pages6: blog-shell.html has a relative address: {_bad}")
+_shell.write_text(_s, encoding="utf-8")

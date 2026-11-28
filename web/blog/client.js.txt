@@ -1,0 +1,195 @@
+/* blog.choutes.com: comments, likes and dislikes, and the account page. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  function ms() { return root.getAttribute("lang") === "ms"; }
+  function both(en, m) { return '<span lang="en">' + en + '</span><span lang="ms">' + m + "</span>"; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function api(path, body) {
+    return fetch("/api/" + path, body === undefined ? { credentials: "same-origin" } : {
+      method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.error || r.status); e.data = d; throw e; } return d; });
+    });
+  }
+  function errText(e) { var d = e.data || {}; return d.error ? both(esc(d.error), esc(d.error_ms || d.error)) : both("Something went wrong. Try again.", "Sesuatu tidak kena. Cuba lagi."); }
+  function when(sec) {
+    var d = new Date(sec * 1000), diff = Date.now() / 1000 - sec;
+    if (diff < 60) return both("just now", "baru sahaja");
+    if (diff < 3600) { var mi = Math.floor(diff / 60); return both(mi + " min ago", mi + " min lalu"); }
+    if (diff < 86400) { var h = Math.floor(diff / 3600); return both(h + " h ago", h + " jam lalu"); }
+    return both(esc(d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })), esc(d.toLocaleDateString("ms-MY", { day: "numeric", month: "short", year: "numeric" })));
+  }
+  function avatar(a, size) {
+    var p = String(a || "stand-violet").split("-");
+    return '<span class="bl-av bl-av-' + esc(p[1] || "violet") + '" style="width:' + size + "px;height:" + size + 'px"><img src="/assets/img/mascot-' + esc(p[0] || "stand") + '.svg" alt=""></span>';
+  }
+  var UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 012 2v4h5.5a2 2 0 012 2.3l-1.2 7A2 2 0 0117.3 20H7"/></svg>';
+  var DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 13V4h3v9zM17 13l-4 8a2 2 0 01-2-2v-4H5.5a2 2 0 01-2-2.3l1.2-7A2 2 0 016.7 4H17"/></svg>';
+  var me = null;
+
+  function reactBar(kind, id, likes, dislikes, mine) {
+    return '<div class="bl-rx" data-kind="' + kind + '" data-id="' + id + '">' +
+      '<button type="button" class="bl-rx-btn' + (mine === 1 ? " on" : "") + '" data-v="1" aria-pressed="' + (mine === 1) + '" title="Like">' + UP + "<b>" + (likes || 0) + "</b></button>" +
+      '<button type="button" class="bl-rx-btn' + (mine === -1 ? " on" : "") + '" data-v="-1" aria-pressed="' + (mine === -1) + '" title="Dislike">' + DOWN + "<b>" + (dislikes || 0) + "</b></button></div>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".bl-rx-btn");
+    if (!b) return;
+    var bar = b.closest(".bl-rx");
+    if (!me) { location.href = "/account?next=" + encodeURIComponent(location.pathname + "#comments"); return; }
+    var v = parseInt(b.getAttribute("data-v"), 10);
+    if (b.classList.contains("on")) v = 0;
+    api("react", { kind: bar.getAttribute("data-kind"), id: parseInt(bar.getAttribute("data-id"), 10), value: v }).then(function (d) {
+      bar.outerHTML = reactBar(bar.getAttribute("data-kind"), bar.getAttribute("data-id"), d.likes, d.dislikes, d.mine);
+    }).catch(function () {});
+  });
+
+  // ---- a post: reactions and comments ----
+  var box = document.querySelector(".bl-comments");
+  if (box) {
+    var postId = box.getAttribute("data-post");
+    var list = box.querySelector(".bl-comment-list"), form = box.querySelector(".bl-comment-form");
+    var rx = document.querySelector(".bl-react");
+    function load() {
+      api("posts/" + postId + "/comments").then(function (d) {
+        me = d.user;
+        if (rx) rx.innerHTML = '<span class="bl-rx-label">' + both("Was this helpful?", "Adakah ini membantu?") + "</span>" + reactBar("post", postId, d.post.likes, d.post.dislikes, d.post.mine);
+        drawForm();
+        list.innerHTML = d.comments.length ? d.comments.map(function (c) {
+          return '<article class="bl-c" id="c' + c.id + '">' + avatar(c.avatar, 40) + '<div class="bl-c-main"><header><strong>' + esc(c.display_name) + "</strong>" +
+            (c.display_name !== c.username ? ' <span class="bl-muted">@' + esc(c.username) + "</span>" : "") + ' <span class="bl-muted">· ' + when(c.created_at) + "</span></header>" +
+            '<p class="bl-c-text">' + esc(c.body).replace(/\n/g, "<br>") + "</p><footer>" + reactBar("comment", c.id, c.likes, c.dislikes, c.mine) +
+            (c.own ? '<button type="button" class="linklike bl-c-del" data-id="' + c.id + '">' + both("Delete", "Padam") + "</button>" : "") + "</footer></div></article>";
+        }).join("") : '<p class="bl-muted">' + both("No comments yet.", "Belum ada ulasan.") + "</p>";
+      }).catch(function () { list.innerHTML = '<p class="bl-muted">' + both("The comments cannot be loaded right now.", "Ulasan tidak dapat dimuatkan sekarang.") + "</p>"; });
+    }
+    function drawForm() {
+      if (!me) {
+        form.innerHTML = '<p class="bl-note">' + both("Sign in to comment, and to like or dislike.", "Log masuk untuk mengulas, dan untuk suka atau tidak suka.") +
+          ' <a href="/account?next=' + encodeURIComponent(location.pathname + "#comments") + '">' + both("Sign in or create an account", "Log masuk atau buat akaun") + "</a></p>";
+        return;
+      }
+      if (me.blocked_until) {
+        var d = new Date(me.blocked_until * 1000).toISOString().slice(0, 10);
+        form.innerHTML = '<p class="bl-note bl-warn">' + both("You cannot comment until " + d + ".", "Anda tidak boleh mengulas sehingga " + d + ".") + "</p>";
+        return;
+      }
+      if (form.querySelector("textarea")) return;
+      form.innerHTML = '<div class="bl-c-new">' + avatar(me.avatar, 40) + '<form><textarea maxlength="1000" rows="3" required placeholder="Write a comment" data-placeholder-en="Write a comment" data-placeholder-ms="Tulis ulasan"></textarea>' +
+        '<div class="bl-c-actions"><span class="bl-muted bl-count">0 / 1000</span><button class="btn btn-light btn-small" type="submit">' + both("Comment", "Ulas") + "</button></div>" +
+        '<p class="bl-msg" aria-live="polite"></p></form></div>';
+      var ta = form.querySelector("textarea"), msg = form.querySelector(".bl-msg");
+      ta.placeholder = ms() ? "Tulis ulasan" : "Write a comment";
+      ta.addEventListener("input", function () { form.querySelector(".bl-count").textContent = ta.value.length + " / 1000"; });
+      form.querySelector("form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        msg.innerHTML = "";
+        api("posts/" + postId + "/comments", { body: ta.value }).then(function () { ta.value = ""; form.querySelector(".bl-count").textContent = "0 / 1000"; load(); })
+          .catch(function (err) { msg.innerHTML = errText(err); if (err.data && err.data.blocked_until) { me.blocked_until = err.data.blocked_until; drawForm(); } });
+      });
+    }
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest(".bl-c-del");
+      if (b && confirmDelete(b)) api("comments/" + b.getAttribute("data-id") + "/delete", {}).then(load);
+    });
+    function confirmDelete(b) {
+      if (b.getAttribute("data-sure")) return true;
+      b.setAttribute("data-sure", "1");
+      b.innerHTML = both("Delete for good?", "Padam terus?");
+      return false;
+    }
+    load();
+  }
+
+  // ---- the account page ----
+  var acc = document.getElementById("bl-account");
+  if (acc) {
+    var next = new URLSearchParams(location.search).get("next");
+    if (!next || next.charAt(0) !== "/" || next.charAt(1) === "/") next = "/";
+    var site = acc.getAttribute("data-turnstile"), widget = null;
+    function signedOut() {
+      acc.innerHTML = '<div class="bl-acc-grid">' +
+        '<form class="bl-panel" id="bl-login"><h2>' + both("Sign in", "Log masuk") + "</h2>" +
+        '<label>' + both("Username", "Nama pengguna") + '<input name="username" autocomplete="username" required maxlength="20"></label>' +
+        '<label>' + both("Token", "Token") + '<input name="token" autocomplete="current-password" required spellcheck="false" placeholder="XXXX-XXXX-…"></label>' +
+        '<button class="btn btn-light" type="submit">' + both("Sign in", "Log masuk") + '</button><p class="bl-msg" aria-live="polite"></p></form>' +
+        '<form class="bl-panel" id="bl-register"><h2>' + both("Create an account", "Buat akaun") + "</h2>" +
+        '<label>' + both("Username", "Nama pengguna") + '<input name="username" autocomplete="username" required maxlength="20" pattern="[a-zA-Z0-9_]{3,20}"></label>' +
+        '<p class="bl-muted small">' + both("3 to 20 letters, digits, or _. It cannot be changed later; your display name can.", "3 hingga 20 huruf, digit atau _. Ia tidak boleh ditukar kemudian; nama paparan boleh.") + "</p>" +
+        '<div class="bl-ts"></div><button class="btn btn-glass" type="submit">' + both("Create account", "Buat akaun") + '</button><p class="bl-msg" aria-live="polite"></p></form></div>';
+      var login = acc.querySelector("#bl-login"), reg = acc.querySelector("#bl-register");
+      login.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var m = login.querySelector(".bl-msg"); m.innerHTML = "";
+        api("login", { username: login.username.value, token: login.token.value }).then(function () { location.href = next; }).catch(function (err) { m.innerHTML = errText(err); });
+      });
+      function renderTs() {
+        if (!site || widget !== null || !window.turnstile) return;
+        widget = window.turnstile.render(reg.querySelector(".bl-ts"), { sitekey: site, theme: root.getAttribute("data-theme") === "light" ? "light" : "dark", language: ms() ? "ms" : "en" });
+      }
+      var tries = 0, wait = setInterval(function () { if (window.turnstile || ++tries > 50) { clearInterval(wait); renderTs(); } }, 200);
+      reg.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var m = reg.querySelector(".bl-msg"); m.innerHTML = "";
+        var ts = site && window.turnstile && widget !== null ? window.turnstile.getResponse(widget) : "";
+        api("register", { username: reg.username.value, turnstile: ts }).then(function (d) { showToken(d.username, d.token); })
+          .catch(function (err) { m.innerHTML = errText(err); if (window.turnstile && widget !== null) window.turnstile.reset(widget); });
+      });
+    }
+    function showToken(username, token) {
+      acc.innerHTML = '<div class="bl-panel bl-token"><h2>' + both("Your account is ready", "Akaun anda sudah sedia") + "</h2>" +
+        '<p>' + both("Username:", "Nama pengguna:") + " <strong>" + esc(username) + "</strong></p>" +
+        '<p class="bl-warn">' + both("This is your token. Write it down or keep it in a password manager now: it is shown only this once. Without it you can never sign in to this account again, and nobody can send it to you.",
+          "Ini token anda. Tulis atau simpan dalam pengurus kata laluan sekarang: ia ditunjukkan sekali ini sahaja. Tanpanya anda tidak boleh log masuk ke akaun ini lagi, dan tiada sesiapa boleh menghantarnya kepada anda.") + "</p>" +
+        '<div class="pk-code bl-tok"><code>' + esc(token) + '</code><button type="button" class="copy" data-copy="' + esc(token) + '">' + both("Copy", "Salin") + "</button></div>" +
+        '<label class="bl-check"><input type="checkbox" id="bl-saved"> ' + both("I have saved my token.", "Saya sudah menyimpan token saya.") + "</label>" +
+        '<button class="btn btn-light" type="button" id="bl-continue" disabled>' + both("Continue", "Teruskan") + "</button></div>";
+      var c = acc.querySelector("#bl-continue");
+      acc.querySelector("#bl-saved").addEventListener("change", function (e) { c.disabled = !e.target.checked; });
+      acc.querySelector(".copy").addEventListener("click", function (e) {
+        var t = e.currentTarget;
+        if (navigator.clipboard) navigator.clipboard.writeText(t.getAttribute("data-copy")).then(function () { t.innerHTML = both("Copied", "Disalin"); });
+      });
+      c.addEventListener("click", function () { api("me").then(function (d) { me = d.user; signedIn(d.avatars); }); });
+    }
+    function signedIn(av) {
+      var opts = "";
+      av.poses.forEach(function (p) { av.colours.forEach(function (c) {
+        var v = p + "-" + c;
+        opts += '<label class="bl-av-opt"><input type="radio" name="avatar" value="' + v + '"' + (me.avatar === v ? " checked" : "") + ">" + avatar(v, 48) + "</label>";
+      }); });
+      acc.innerHTML = '<form class="bl-panel" id="bl-profile"><div class="bl-me">' + avatar(me.avatar, 56) + "<div><strong>" + esc(me.display_name) + '</strong><span class="bl-muted">@' + esc(me.username) + "</span></div></div>" +
+        (me.blocked_until ? '<p class="bl-warn">' + both("You cannot comment until " + new Date(me.blocked_until * 1000).toISOString().slice(0, 10) + ".", "Anda tidak boleh mengulas sehingga " + new Date(me.blocked_until * 1000).toISOString().slice(0, 10) + ".") + "</p>" : "") +
+        '<label>' + both("Display name", "Nama paparan") + '<input name="display_name" maxlength="32" value="' + esc(me.display_name) + '"></label>' +
+        '<fieldset><legend>' + both("Picture", "Gambar") + '</legend><div class="bl-av-grid">' + opts + "</div></fieldset>" +
+        '<div class="btn-row"><button class="btn btn-light" type="submit">' + both("Save", "Simpan") + '</button><a class="btn btn-glass" href="' + esc(next) + '">' + both("Back to the news", "Kembali ke berita") + "</a></div>" +
+        '<p class="bl-msg" aria-live="polite"></p>' +
+        '<div class="bl-acc-foot"><button type="button" class="linklike" id="bl-logout">' + both("Sign out", "Log keluar") + '</button>' +
+        '<button type="button" class="linklike bl-danger" id="bl-delete">' + both("Delete my account", "Padam akaun saya") + "</button></div></form>";
+      var f = acc.querySelector("#bl-profile");
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var m = f.querySelector(".bl-msg"); m.innerHTML = "";
+        var a = f.querySelector("input[name=avatar]:checked");
+        api("profile", { display_name: f.display_name.value, avatar: a ? a.value : me.avatar }).then(function (d) { me = d.user; signedIn(av); acc.querySelector(".bl-msg").innerHTML = both("Saved.", "Disimpan."); })
+          .catch(function (err) { m.innerHTML = errText(err); });
+      });
+      acc.querySelector("#bl-logout").addEventListener("click", function () { api("logout", {}).then(function () { me = null; signedOut(); }); });
+      acc.querySelector("#bl-delete").addEventListener("click", function (e) {
+        var b = e.currentTarget;
+        if (!b.getAttribute("data-sure")) { b.setAttribute("data-sure", "1"); b.innerHTML = both("Delete the account and all its comments for good?", "Padam akaun dan semua ulasannya terus?"); return; }
+        api("account/delete", {}).then(function () { me = null; signedOut(); });
+      });
+    }
+    api("me").then(function (d) { me = d.user; if (me) signedIn(d.avatars); else signedOut(); }).catch(signedOut);
+  }
+
+  // The account link of the side box shows who is signed in.
+  var link = document.querySelector("[data-bl-account]");
+  if (link && !box) api("me").then(function (d) { if (d.user) link.innerHTML = both("Signed in as ", "Log masuk sebagai ") + esc(d.user.display_name); }).catch(function () {});
+  else if (link) setTimeout(function () { if (me) link.innerHTML = both("Signed in as ", "Log masuk sebagai ") + esc(me.display_name); }, 1500);
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () {
+    document.querySelectorAll("[data-placeholder-en]").forEach(function (i) { i.placeholder = i.getAttribute(ms() ? "data-placeholder-ms" : "data-placeholder-en"); });
+  }); });
+})();
