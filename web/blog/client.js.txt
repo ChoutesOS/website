@@ -42,6 +42,7 @@
   var UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 012 2v4h5.5a2 2 0 012 2.3l-1.2 7A2 2 0 0117.3 20H7"/></svg>';
   var DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 13V4h3v9zM17 13l-4 8a2 2 0 01-2-2v-4H5.5a2 2 0 01-2-2.3l1.2-7A2 2 0 016.7 4H17"/></svg>';
   var me = null;
+  var TRASH = '<svg class="bl-flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var FLAG = '<svg class="bl-flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   // The account button in the header: "Sign in" without an account; the picture and a menu with one.
@@ -114,11 +115,19 @@
     var postId = box.getAttribute("data-post");
     var list = box.querySelector(".bl-comment-list"), form = box.querySelector(".bl-comment-form");
     var rx = document.querySelector(".bl-react");
-    var jumped = false;
+    var jumped = false, order = "new";
+    box.addEventListener("click", function (e) {
+      var sb = e.target.closest("[data-sort]");
+      if (sb && sb.getAttribute("data-sort") !== order) { order = sb.getAttribute("data-sort"); load(); }
+    });
     var drawForm = function () {
       if (!me) {
-        form.innerHTML = '<p class="bl-note">' + both("Sign in to comment. Liking and disliking works without an account.", "Log masuk untuk mengulas. Suka dan tidak suka boleh tanpa akaun.") +
-          ' <a href="/account?next=' + encodeURIComponent(location.pathname + "#comments") + '">' + both("Sign in or create an account", "Log masuk atau buat akaun") + "</a></p>";
+        var nx = encodeURIComponent(location.pathname + "#comments");
+        form.innerHTML = '<div class="bl-join"><span class="bl-join-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>' +
+          "<div><strong>" + both("Join the conversation", "Sertai perbualan") + "</strong><span>" +
+          both("Sign in to comment. Liking and disliking works without an account.", "Log masuk untuk mengulas. Suka dan tidak suka boleh tanpa akaun.") + "</span></div>" +
+          '<div class="bl-join-btns"><a class="btn btn-light btn-small" href="/account?next=' + nx + '">' + both("Sign in", "Log masuk") + "</a>" +
+          '<a class="btn btn-glass btn-small" href="/account?mode=register&amp;next=' + nx + '">' + both("Create account", "Buat akaun") + "</a></div></div>";
         return;
       }
       if (me.blocked_until) {
@@ -146,7 +155,10 @@
         if (rx) rx.innerHTML = '<span class="bl-rx-label">' + both("Was this helpful?", "Adakah ini membantu?") + "</span>" + reactBar("post", postId, d.post.likes, d.post.dislikes, d.post.mine);
         drawForm();
         var h = box.querySelector("h2");
-        if (h) h.innerHTML = both("Comments", "Ulasan") + ' <span class="bl-count-badge">' + d.comments.length + "</span>";
+        if (h) h.innerHTML = both("Comments", "Ulasan") + ' <span class="bl-count-badge">' + d.comments.length + "</span>" +
+          (d.comments.length > 1 ? '<span class="bl-sort" role="group"><button type="button" data-sort="new"' + (order === "new" ? ' class="on"' : "") + ">" + both("Newest", "Terbaharu") + "</button>" +
+            '<button type="button" data-sort="top"' + (order === "top" ? ' class="on"' : "") + ">" + both("Top", "Teratas") + "</button></span>" : "");
+        if (order === "top") d.comments.sort(function (a, b) { return (b.likes - b.dislikes) - (a.likes - a.dislikes) || b.created_at - a.created_at; });
         list.innerHTML = d.comments.length ? d.comments.map(function (c) {
           var gone = c.deleted_account, prof = gone ? "" : "/u/" + encodeURIComponent(c.username);
           var name = gone ? both("Deleted account", "Akaun dipadam") : '<a class="bl-c-name" href="' + prof + '">' + esc(c.display_name) + "</a>";
@@ -154,10 +166,10 @@
           return '<article class="bl-c' + (gone ? " bl-c-gone" : "") + '" id="c' + c.id + '">' + (gone ? pic : '<a href="' + prof + '" tabindex="-1" aria-hidden="true">' + pic + "</a>") + '<div class="bl-c-main"><header><strong>' + name + "</strong>" +
             (!gone && c.display_name !== c.username ? ' <span class="bl-muted">@' + esc(c.username) + "</span>" : "") + ' <span class="bl-muted">· <time data-ts="' + c.created_at + '">' + when(c.created_at) + "</time></span></header>" +
             '<p class="bl-c-text">' + esc(c.body).replace(/\n/g, "<br>") + "</p><footer>" + reactBar("comment", c.id, c.likes, c.dislikes, c.mine) +
-            (c.own ? '<button type="button" class="linklike bl-c-del" data-id="' + c.id + '">' + both("Delete", "Padam") + "</button>"
-                   : '<button type="button" class="linklike bl-c-rep" data-id="' + c.id + '">' + FLAG + both("Report", "Lapor") + "</button>") +
+            (c.own ? '<button type="button" class="bl-c-act bl-c-del" data-id="' + c.id + '">' + TRASH + both("Delete", "Padam") + "</button>"
+                   : '<button type="button" class="bl-c-act bl-c-rep" data-id="' + c.id + '">' + FLAG + both("Report", "Lapor") + "</button>") +
             '</footer><div class="bl-rep-box"></div></div></article>';
-        }).join("") : '<p class="bl-muted">' + both("No comments yet. Be the first.", "Belum ada ulasan. Jadilah yang pertama.") + "</p>";
+        }).join("") : '<div class="bl-empty-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><strong>' + both("No comments yet", "Belum ada ulasan") + "</strong><span>" + both("Be the first to say what you think.", "Jadilah yang pertama memberi pendapat.") + "</span></div>";
         if (!jumped && location.hash.length > 1) { jumped = true; var tg = document.getElementById(location.hash.slice(1)); if (tg) tg.scrollIntoView(); }
       }).catch(function () { list.innerHTML = '<p class="bl-muted">' + both("The comments cannot be loaded right now.", "Ulasan tidak dapat dimuatkan sekarang.") + "</p>"; });
     };
@@ -193,7 +205,7 @@
       }
       var b = e.target.closest(".bl-c-del");
       if (!b) return;
-      if (!b.getAttribute("data-sure")) { b.setAttribute("data-sure", "1"); b.innerHTML = both("Delete for good?", "Padam terus?"); return; }
+      if (!b.getAttribute("data-sure")) { b.setAttribute("data-sure", "1"); b.innerHTML = TRASH + both("Delete for good?", "Padam terus?"); b.classList.add("sure"); return; }
       api("comments/" + b.getAttribute("data-id") + "/delete", {}).then(load);
     });
     load();
@@ -439,7 +451,9 @@
       });
     };
     var start = function () {
-      api("me").then(function (d) { me = d.user; avatars = d.avatars; showMe(); if (me) signedIn(); else signedOut(); }).catch(function () { signedOut(); });
+      var want = new URLSearchParams(location.search).get("mode");
+      if (want !== "register" && want !== "recover") want = "login";
+      api("me").then(function (d) { me = d.user; avatars = d.avatars; showMe(); if (me) signedIn(); else signedOut(want); }).catch(function () { signedOut(want); });
     };
     start();
   }

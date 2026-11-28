@@ -20,7 +20,7 @@ const SITE = "https://choutes.com";
 const HOST = "https://blog.choutes.com";
 const TEAM = "red-feather-63c2.cloudflareaccess.com";
 const DISCORD = "https://discord.gg/nYdsKv7Fra";
-const V = "8";                       // version of the client files and of the edge cache keys
+const V = "9";                       // version of the client files and of the edge cache keys
 const DAY = 86400;
 const AVATAR_POSES = ["stand", "wave", "celebrate", "explorer"];
 const AVATAR_COLOURS = ["violet", "blue", "teal", "green", "orange", "pink"];
@@ -264,7 +264,7 @@ const SIDE = `<aside class="bl-side">
     <p>${t("Tried it? A review on SourceForge takes a minute and helps other people find Choutes Project.", "Sudah mencuba? Ulasan di SourceForge hanya seminit dan membantu orang lain menemui Choutes Project.")}</p>
     <a class="btn btn-light btn-small" href="https://sourceforge.net/projects/choutes-project/reviews/" target="_blank" rel="noopener">${t("Write a review", "Tulis ulasan")}</a></div>
   <div class="bl-box"><h2>${t("Your account", "Akaun anda")}</h2>
-    <p>${t("Sign in to comment, and to like or dislike posts and comments. A username and a password: no e-mail.", "Log masuk untuk mengulas, dan suka atau tidak suka hantaran dan ulasan. Nama pengguna dan kata laluan: tiada e-mel.")}</p>
+    <p>${t("Sign in to comment and to have your own profile. Liking and disliking works without an account. Only a username and a password: no e-mail.", "Log masuk untuk mengulas dan mempunyai profil sendiri. Suka dan tidak suka boleh tanpa akaun. Hanya nama pengguna dan kata laluan: tiada e-mel.")}</p>
     <a class="btn btn-glass btn-small" href="/account" data-bl-account>${t("Sign in or create an account", "Log masuk atau buat akaun")}</a></div>
   <div class="bl-box"><h2>${t("Download", "Muat turun")}</h2>
     <p>${t("The newest version of Choutes Project.", "Versi terbaharu Choutes Project.")}</p>
@@ -276,11 +276,17 @@ const RX = (kind, id, v) => `((SELECT COUNT(*) FROM reactions WHERE kind='${kind
 const COUNTS = `${RX("post", "p.id", 1)} AS likes,
   ${RX("post", "p.id", -1)} AS dislikes,
   (SELECT COUNT(*) FROM comments c WHERE c.post_id=p.id AND c.deleted=0) AS comments`;
+// A post without a picture gets a cover of its own: the Choutes Project mark, and the version in its title.
 function cover(p, cls) {
-  return p.cover ? `<a class="${cls}" href="/p/${esc(p.slug)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.cover)}" alt="" loading="lazy"></a>` : "";
+  if (p.cover) return `<a class="${cls}" href="/p/${esc(p.slug)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.cover)}" alt="" loading="lazy"></a>`;
+  const ver = (String(p.title_en || "").match(/\d{4}\.\d{2}\.\d{2}/) || String(p.slug || "").match(/\d{4}\.\d{2}\.\d{2}/) || [""])[0];
+  return `<a class="${cls} bl-ph bl-ph-${(p.id || 0) % 4}" href="/p/${esc(p.slug)}" tabindex="-1" aria-hidden="true"><span class="bl-ph-in"><img src="/assets/img/icon.svg" alt="" width="44" height="44">
+    <span><b>Choutes Project</b>${ver ? `<em>${esc(ver)}</em>` : `<em>${t("News", "Berita")}</em>`}</span></span></a>`;
 }
+const I_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 012 2v4h5.5a2 2 0 012 2.3l-1.2 7A2 2 0 0117.3 20H7"/></svg>';
+const I_CHAT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>';
 function stats(p) {
-  return `<span class="bl-stats" title="Likes · comments">▲ ${p.likes || 0} · 💬 ${p.comments || 0}</span>`;
+  return `<span class="bl-stats"><span title="Likes">${I_UP}${p.likes || 0}</span><span title="Comments">${I_CHAT}${p.comments || 0}</span></span>`;
 }
 function lead(p) {
   return `<article class="bl-lead">${cover(p, "bl-lead-img")}<div class="bl-lead-text"><span class="bl-kicker">${t("Latest", "Terkini")} · ${ago(p.created_at)}</span>
