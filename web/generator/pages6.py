@@ -292,6 +292,18 @@ home = f"""<section class="hero">
   </div>
 </section>
 
+<section class="section home-news-section" id="news">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("span", "News &amp; Updates", "Berita &amp; Kemas Kini", 'class="eyebrow"')}
+      {b("h2", "What is new", "Apa yang baharu")}
+      {b("p", "The latest posts. Read them in full, comment, and like or dislike them on blog.choutes.com.", "Hantaran terbaharu. Baca sepenuhnya, ulas, dan suka atau tidak suka di blog.choutes.com.")}
+    </div>
+    <div class="home-news"><!--HOME-NEWS-->{b("p", f'The news is on <a href="{BLOG}">blog.choutes.com</a>.', f'Berita ada di <a href="{BLOG}">blog.choutes.com</a>.', 'class="muted home-news-empty"')}<!--/HOME-NEWS--></div>
+    <div class="btn-row" style="justify-content:center;margin-top:24px"><a class="btn btn-outline" href="{BLOG}">{t("All news", "Semua berita")}{svg(I["arrow"])}</a></div>
+  </div>
+</section>
+
 <section class="section home-partners" id="partners">
   <div class="wrap">
     <div class="section-head reveal">
@@ -1161,6 +1173,41 @@ async function check(index, ctx) {
   return res;
 }
 
+function esc(s) {
+  return String(s == null ? "" : s).split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
+}
+function both(en, ms) {
+  return ms && ms !== en ? '<span lang="en">' + esc(en) + '</span><span lang="ms">' + esc(ms) + "</span>" : esc(en);
+}
+async function latestNews(ctx) {
+  const key = new Request("https://choutes.com/_cache/home-news?v=1");
+  const hit = await caches.default.match(key);
+  if (hit) return hit.json();
+  let posts = [];
+  try {
+    const r = await fetch("https://blog.choutes.com/api/posts?limit=3", { headers: { "user-agent": "choutes.com" } });
+    if (r.ok) posts = (await r.json()).posts || [];
+  } catch (e) { posts = []; }
+  ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(posts), { headers: { "content-type": "application/json", "cache-control": "public, max-age=" + (posts.length ? 300 : 60) } })));
+  return posts;
+}
+async function withNews(page, ctx) {
+  const a = page.indexOf("<!--HOME-NEWS-->"), z = page.indexOf("<!--/HOME-NEWS-->");
+  if (a < 0 || z < a) return page;
+  const posts = await latestNews(ctx);
+  if (!posts.length) return page;
+  const cards = posts.map(function (p) {
+    const d = new Date(p.created_at * 1000);
+    const day = both(d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }),
+                     d.toLocaleDateString("ms-MY", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }));
+    const cover = p.cover ? '<span class="hn-cover"><img src="' + esc(p.cover.indexOf("/assets/") === 0 ? p.cover : p.cover.indexOf("/") === 0 ? "https://blog.choutes.com" + p.cover : p.cover) + '" alt="" loading="lazy"></span>' : "";
+    return '<a class="hn-card reveal" href="https://blog.choutes.com/p/' + encodeURIComponent(p.slug) + '">' + cover + '<span class="hn-body"><span class="news-date">' + day + "</span>" +
+      "<strong>" + both(p.title_en, p.title_ms) + "</strong>" + (p.summary_en ? '<span class="hn-sum">' + both(p.summary_en, p.summary_ms) + "</span>" : "") +
+      '<span class="hn-more"><span lang="en">Read on the blog</span><span lang="ms">Baca di blog</span> &rarr;</span></span></a>';
+  }).join("");
+  return page.slice(0, a) + "<!--HOME-NEWS-->" + cards + page.slice(z);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -1174,7 +1221,12 @@ export default {
       return check(index, ctx);
     }
     const res = await env.ASSETS.fetch(request);
-    const out = new Response(res.body, res);
+    let out = new Response(res.body, res);
+    // The home page shows the latest posts of blog.choutes.com (read on the server, kept for 5 minutes).
+    if ((url.pathname === "/" || url.pathname === "/index.html") && (out.headers.get("content-type") || "").startsWith("text/html")) {
+      const page = await out.text();
+      out = new Response(await withNews(page, ctx), out);
+    }
     for (const [k, v] of Object.entries(SECURITY)) out.headers.set(k, v);
     const type = out.headers.get("content-type") || "";
     if (type.startsWith("text/html")) out.headers.set("cache-control", "no-cache");

@@ -360,6 +360,12 @@ async function api(request, env, ctx, path) {
   const body = method === "POST" ? await request.json().catch(() => ({})) : {};
   let m;
 
+  // The latest posts, for the home page of choutes.com.
+  if (path === "posts" && method === "GET") {
+    const n = Math.max(1, Math.min(6, parseInt(new URL(request.url).searchParams.get("limit") || "3", 10) || 3));
+    const rows = (await env.DB.prepare(`SELECT slug, title_en, title_ms, summary_en, summary_ms, cover, created_at FROM posts WHERE published=1 ORDER BY created_at DESC LIMIT ${n}`).all()).results;
+    return json({ posts: rows }, 200, { "cache-control": "public, max-age=60", "access-control-allow-origin": "*" });
+  }
   if (path === "me") return json({ user: publicUser(await currentUser(request, env)), avatars: { poses: AVATAR_POSES, colours: AVATAR_COLOURS } });
 
   if (path === "register" && method === "POST") {
