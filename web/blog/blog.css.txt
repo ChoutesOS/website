@@ -292,3 +292,8 @@
   .bl-keybox { flex-direction: column; align-items: stretch; }
   .bl-feed-head { grid-template-columns: 1fr; gap: 12px; }
 }
+
+/* ---- the review box ---- */
+.bl-box-review { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: radial-gradient(140% 120% at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%), var(--surface); }
+.bl-stars { display: flex; gap: 4px; margin: 0 0 10px; color: #F5B83D; }
+.bl-stars svg { width: 18px; height: 18px; fill: currentColor; }

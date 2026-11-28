@@ -105,6 +105,23 @@ home = f"""<section class="hero">
   </div>
 </section>
 
+<section class="section home-review-section" id="review">
+  <div class="wrap">
+    <div class="home-review reveal">
+      <div class="hr-text">
+        <div class="hr-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg></div>
+        {b("h2", "Tried Choutes Project? Rate it", "Sudah mencuba Choutes Project? Beri penilaian")}
+        {b("p", "A review on SourceForge takes a minute and helps other people find Choutes Project. Good or bad, every honest review helps me make it better.", "Ulasan di SourceForge hanya mengambil seminit dan membantu orang lain menemui Choutes Project. Baik atau buruk, setiap ulasan jujur membantu saya memperbaikinya.")}
+      </div>
+      <div class="hr-actions">
+        <a class="btn btn-light btn-big" href="{SF_REVIEWS}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="hr-btn-star"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>{t("Write a review", "Tulis ulasan")}{svg(I["external"])}</a>
+        <a class="btn btn-glass btn-big" href="{DISCORD}" target="_blank" rel="noopener">{svg(I["bug"])}{t("Report a problem", "Laporkan masalah")}</a>
+        {b("p", "Something not working? Tell me on Discord first, so I can fix it.", "Ada yang tidak berfungsi? Beritahu saya di Discord dahulu, supaya saya boleh membaikinya.", 'class="hr-note"')}
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section white" id="start">
   <div class="wrap">
     <div class="section-head reveal">

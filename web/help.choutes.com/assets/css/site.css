@@ -991,3 +991,23 @@ a.bento-tile:hover { transform: translateY(-3px); }
   .hn-cover img { height: auto; aspect-ratio: 16 / 9; min-height: 0; }
   .hn-body { padding: 14px 16px 16px; }
 }
+
+/* the call for reviews on the home page */
+.home-review-section { padding-top: 0; }
+.home-review { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center;
+  padding: clamp(26px, 4vw, 48px); border-radius: var(--radius-l); border: 1px solid var(--line-strong); overflow: hidden;
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--surface); box-shadow: var(--shadow); }
+.hr-stars { display: flex; gap: 6px; margin-bottom: 14px; color: #F5B83D; }
+.hr-stars svg { width: 26px; height: 26px; fill: currentColor; }
+.home-review h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); letter-spacing: -.025em; margin: 0 0 10px; }
+.home-review .hr-text p { color: var(--muted); font-size: 1.05rem; margin: 0; max-width: 34em; }
+.hr-actions { display: grid; gap: 12px; }
+.hr-actions .btn { justify-content: center; width: 100%; }
+.hr-actions .btn svg { width: 18px; height: 18px; }
+.hr-btn-star { fill: currentColor; }
+.hr-note { color: var(--muted); font-size: .88rem; text-align: center; margin: 2px 0 0; }
+@media (max-width: 860px) {
+  .home-review { grid-template-columns: 1fr; text-align: center; }
+  .hr-stars { justify-content: center; }
+  .home-review .hr-text p { margin: 0 auto; }
+}

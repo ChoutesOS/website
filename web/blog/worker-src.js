@@ -248,6 +248,10 @@ const SIDE = `<aside class="bl-side">
     <p>${t("The fastest way is the #bug-reports channel on Discord. GitHub issues work too.", "Cara paling pantas ialah saluran #bug-reports di Discord. Isu GitHub juga boleh digunakan.")}</p>
     <div class="bl-links"><a class="btn btn-light btn-small" href="${DISCORD}" target="_blank" rel="noopener">Discord</a>
     <a class="btn btn-glass btn-small" href="https://github.com/Choutes-Project/Choutes-Project/issues/new?template=bug_report.yml" target="_blank" rel="noopener">GitHub</a></div></div>
+  <div class="bl-box bl-box-review"><h2>${t("Rate Choutes Project", "Nilai Choutes Project")}</h2>
+    <div class="bl-stars" aria-hidden="true">${'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>'.repeat(5)}</div>
+    <p>${t("Tried it? A review on SourceForge takes a minute and helps other people find Choutes Project.", "Sudah mencuba? Ulasan di SourceForge hanya seminit dan membantu orang lain menemui Choutes Project.")}</p>
+    <a class="btn btn-light btn-small" href="https://sourceforge.net/projects/choutes-project/reviews/" target="_blank" rel="noopener">${t("Write a review", "Tulis ulasan")}</a></div>
   <div class="bl-box"><h2>${t("Your account", "Akaun anda")}</h2>
     <p>${t("Sign in to comment, and to like or dislike posts and comments. A username and a password: no e-mail.", "Log masuk untuk mengulas, dan suka atau tidak suka hantaran dan ulasan. Nama pengguna dan kata laluan: tiada e-mel.")}</p>
     <a class="btn btn-glass btn-small" href="/account" data-bl-account>${t("Sign in or create an account", "Log masuk atau buat akaun")}</a></div>
