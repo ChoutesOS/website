@@ -220,6 +220,8 @@ async function page(ctx, { title, titleMs, desc, path, body, status, noindex, im
   s = s.replace("</head>", `<link rel="stylesheet" href="/static/blog.css?v=${V}">\n<link rel="alternate" type="application/rss+xml" title="Choutes Project News &amp; Updates" href="/feed.xml">\n</head>`);
   // The loading screen comes from choutes.com itself, so its pictures are the ones the browser has already.
   s = s.replace('src="/assets/js/splash.js', 'src="https://choutes.com/assets/js/splash.js');
+  // The account button in the header (filled in by blog.js: a picture and a menu when signed in).
+  s = s.replace('<button class="icon-btn menu-toggle"', `<div class="bl-acct" data-bl-acct><a class="icon-btn bl-acct-guest" href="/account" aria-label="Sign in" title="Sign in">${ICON_USER}</a></div><button class="icon-btn menu-toggle"`);
   s = s.replace("@@BODY@@", body);
   return new Response(s, { status: status || 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache",
     "content-security-policy": await csp(s), ...SECURITY } });
@@ -236,7 +238,7 @@ function today() {
 }
 function masthead(q, small) {
   return `<section class="bl-mast${small ? " small" : ""}"><div class="wrap">
-    <div class="bl-mast-top"><span>${today()}</span><span class="bl-mast-links"><a href="/feed.xml">RSS</a><a href="/account" data-bl-account>${t("Sign in", "Log masuk")}</a></span></div>
+    <div class="bl-mast-top"><span>${today()}</span><span class="bl-mast-links"><a href="/feed.xml">RSS</a></span></div>
     <a class="bl-mast-title" href="/"><span>Choutes Project</span> <b>${t("News", "Berita")}</b></a>
     <div class="bl-mast-bar"><span class="bl-mast-sub">${t("New versions, updates, and what is coming", "Versi baharu, kemas kini, dan apa yang akan datang")}</span>
     <form class="bl-search" action="/" role="search"><input type="search" name="q" value="${esc(q || "")}" placeholder="Search the news" data-placeholder-en="Search the news" data-placeholder-ms="Cari berita" aria-label="Search the news"><button class="btn btn-light btn-small" type="submit">${t("Search", "Cari")}</button></form></div>
@@ -260,8 +262,10 @@ const SIDE = `<aside class="bl-side">
     <a class="btn btn-glass btn-small" href="${SITE}/download.html">${t("Download Choutes Project", "Muat turun Choutes Project")}</a></div>
 </aside>`;
 
-const COUNTS = `(SELECT COUNT(*) FROM reactions r WHERE r.kind='post' AND r.target_id=p.id AND r.value=1) AS likes,
-  (SELECT COUNT(*) FROM reactions r WHERE r.kind='post' AND r.target_id=p.id AND r.value=-1) AS dislikes,
+// Likes and dislikes: of accounts (reactions) and of readers without an account (anon_reactions).
+const RX = (kind, id, v) => `((SELECT COUNT(*) FROM reactions WHERE kind='${kind}' AND target_id=${id} AND value=${v}) + (SELECT COUNT(*) FROM anon_reactions WHERE kind='${kind}' AND target_id=${id} AND value=${v}))`;
+const COUNTS = `${RX("post", "p.id", 1)} AS likes,
+  ${RX("post", "p.id", -1)} AS dislikes,
   (SELECT COUNT(*) FROM comments c WHERE c.post_id=p.id AND c.deleted=0) AS comments`;
 function cover(p, cls) {
   return p.cover ? `<a class="${cls}" href="/p/${esc(p.slug)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.cover)}" alt="" loading="lazy"></a>` : "";
@@ -347,6 +351,7 @@ async function postPage(env, ctx, slug) {
   return page(ctx, { title: p.title_en, titleMs: p.title_ms || p.title_en, desc: p.summary_en || p.title_en, path: `p/${p.slug}`, body, image: p.cover });
 }
 
+const ICON_USER = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21a8 8 0 0116 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const ICON = {
   chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
   thumb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 012 2v4h5.5a2 2 0 012 2.3l-1.2 7A2 2 0 0117.3 20H7"/></svg>',
@@ -543,6 +548,10 @@ async function deleteUser(env, id, removeComments) {
   return true;
 }
 
+async function anonId(request, env) {
+  const raw = cookieValue(request, "cb_anon");
+  return raw && /^[A-Za-z0-9_-]{32}$/.test(raw) ? sha256(`${env.PEPPER}:anon:${raw}`) : null;
+}
 function signedIn(u) { return u ? null : fail(401, "Sign in first.", "Log masuk dahulu."); }
 
 async function api(request, env, ctx, path) {
@@ -584,6 +593,7 @@ async function api(request, env, ctx, path) {
     const username = String(body.username || "").trim().toLowerCase();
     const u = await env.DB.prepare("SELECT * FROM users WHERE username=?1").bind(username).first();
     const bad = () => fail(401, "The username or the password is not right.", "Nama pengguna atau kata laluan tidak betul.");
+    if (!(await turnstileOK(env, body.turnstile, request))) return fail(400, "The check that you are a person did not pass. Try again.", "Semakan bahawa anda manusia tidak lulus. Cuba lagi.");
     if (!u) return bad();
     if (u.fails >= 5 && now() - (u.last_fail || 0) < 900) return fail(429, "Too many tries. Wait 15 minutes.", "Terlalu banyak cubaan. Tunggu 15 minit.");
     // An account of the first weeks has no password yet: its token signs in once, then a password is set.
@@ -603,6 +613,7 @@ async function api(request, env, ctx, path) {
     const username = String(body.username || "").trim().toLowerCase();
     const u = await env.DB.prepare("SELECT * FROM users WHERE username=?1").bind(username).first();
     const bad = () => fail(401, "The username or the recovery key is not right.", "Nama pengguna atau kunci pemulihan tidak betul.");
+    if (!(await turnstileOK(env, body.turnstile, request))) return fail(400, "The check that you are a person did not pass. Try again.", "Semakan bahawa anda manusia tidak lulus. Cuba lagi.");
     if (!u) return bad();
     if (u.fails >= 5 && now() - (u.last_fail || 0) < 900) return fail(429, "Too many tries. Wait 15 minutes.", "Terlalu banyak cubaan. Tunggu 15 minit.");
     if (!same(await tokenHash(env, username, body.key), u.token_hash)) {
@@ -697,15 +708,15 @@ async function api(request, env, ctx, path) {
     if (!post) return fail(404, "No such post.", "Tiada hantaran ini.");
     const u = await currentUser(request, env);
     if (method === "GET") {
+      const anon = u ? null : await anonId(request, env);
       const rows = (await env.DB.prepare(`SELECT c.id, c.body, c.created_at, c.user_id, u.username, u.display_name, u.avatar, u.avatar_key,
-          (SELECT COUNT(*) FROM reactions r WHERE r.kind='comment' AND r.target_id=c.id AND r.value=1) AS likes,
-          (SELECT COUNT(*) FROM reactions r WHERE r.kind='comment' AND r.target_id=c.id AND r.value=-1) AS dislikes,
-          (SELECT value FROM reactions r WHERE r.kind='comment' AND r.target_id=c.id AND r.user_id=?2) AS mine
-        FROM comments c LEFT JOIN users u ON u.id=c.user_id WHERE c.post_id=?1 AND c.deleted=0 ORDER BY c.created_at DESC LIMIT 300`).bind(postId, u ? u.id : 0).all()).results;
-      const pr = await env.DB.prepare(`SELECT
-          (SELECT COUNT(*) FROM reactions WHERE kind='post' AND target_id=?1 AND value=1) AS likes,
-          (SELECT COUNT(*) FROM reactions WHERE kind='post' AND target_id=?1 AND value=-1) AS dislikes,
-          (SELECT value FROM reactions WHERE kind='post' AND target_id=?1 AND user_id=?2) AS mine`).bind(postId, u ? u.id : 0).first();
+          ${RX("comment", "c.id", 1)} AS likes, ${RX("comment", "c.id", -1)} AS dislikes,
+          COALESCE((SELECT value FROM reactions r WHERE r.kind='comment' AND r.target_id=c.id AND r.user_id=?2),
+                   (SELECT value FROM anon_reactions a WHERE a.kind='comment' AND a.target_id=c.id AND a.anon=?3)) AS mine
+        FROM comments c LEFT JOIN users u ON u.id=c.user_id WHERE c.post_id=?1 AND c.deleted=0 ORDER BY c.created_at DESC LIMIT 300`).bind(postId, u ? u.id : 0, anon || "-").all()).results;
+      const pr = await env.DB.prepare(`SELECT ${RX("post", "?1", 1)} AS likes, ${RX("post", "?1", -1)} AS dislikes,
+          COALESCE((SELECT value FROM reactions WHERE kind='post' AND target_id=?1 AND user_id=?2),
+                   (SELECT value FROM anon_reactions WHERE kind='post' AND target_id=?1 AND anon=?3)) AS mine`).bind(postId, u ? u.id : 0, anon || "-").first();
       return json({ user: publicUser(u), post: pr, comments: rows.map((c) => ({
         id: c.id, body: c.body, created_at: c.created_at, likes: c.likes, dislikes: c.dislikes, mine: c.mine,
         deleted_account: !c.username, username: c.username || null, display_name: c.username ? (c.display_name || c.username) : null,
@@ -734,9 +745,10 @@ async function api(request, env, ctx, path) {
     return json({ ok: true });
   }
 
+  // Like or dislike: with an account, or without one (a random number in the cookie cb_anon, kept only as
+  // a hash). Readers without an account are limited per connection by the RL binding (nothing is stored).
   if (path === "react" && method === "POST") {
     const u = await currentUser(request, env);
-    if (!u) return fail(401, "Sign in to like or dislike.", "Log masuk untuk suka atau tidak suka.");
     const kind = body.kind === "comment" ? "comment" : body.kind === "post" ? "post" : null;
     const id = parseInt(body.id, 10), value = parseInt(body.value, 10);
     if (!kind || !(id > 0) || ![1, -1, 0].includes(value)) return fail(400, "Not a reaction.", "Bukan reaksi.");
@@ -744,11 +756,27 @@ async function api(request, env, ctx, path) {
       ? await env.DB.prepare("SELECT id FROM posts WHERE id=?1 AND published=1").bind(id).first()
       : await env.DB.prepare("SELECT id FROM comments WHERE id=?1 AND deleted=0").bind(id).first();
     if (!exists) return fail(404, "Not found.", "Tidak ditemui.");
-    if (value === 0) await env.DB.prepare("DELETE FROM reactions WHERE kind=?1 AND target_id=?2 AND user_id=?3").bind(kind, id, u.id).run();
-    else await env.DB.prepare("INSERT INTO reactions (kind, target_id, user_id, value) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(kind, target_id, user_id) DO UPDATE SET value=excluded.value").bind(kind, id, u.id, value).run();
-    await log(env, u.id, "react", `${value === 1 ? "like" : value === -1 ? "dislike" : "undo"} ${kind} ${id}`);
-    const c = await env.DB.prepare("SELECT SUM(value=1) AS likes, SUM(value=-1) AS dislikes FROM reactions WHERE kind=?1 AND target_id=?2").bind(kind, id).first();
-    return json({ likes: c.likes || 0, dislikes: c.dislikes || 0, mine: value || null });
+    const headers = {};
+    if (u) {
+      if (value === 0) await env.DB.prepare("DELETE FROM reactions WHERE kind=?1 AND target_id=?2 AND user_id=?3").bind(kind, id, u.id).run();
+      else await env.DB.prepare("INSERT INTO reactions (kind, target_id, user_id, value) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(kind, target_id, user_id) DO UPDATE SET value=excluded.value").bind(kind, id, u.id, value).run();
+      await log(env, u.id, "react", `${value === 1 ? "like" : value === -1 ? "dislike" : "undo"} ${kind} ${id}`);
+    } else {
+      if (env.RL) {
+        const { success } = await env.RL.limit({ key: "react:" + (request.headers.get("cf-connecting-ip") || "-") });
+        if (!success) return fail(429, "Too many likes and dislikes. Wait a minute.", "Terlalu banyak suka dan tidak suka. Tunggu seminit.");
+      }
+      let raw = cookieValue(request, "cb_anon");
+      if (!raw || !/^[A-Za-z0-9_-]{32}$/.test(raw)) {
+        raw = b64url(randomBytes(24));
+        headers["set-cookie"] = `cb_anon=${raw}; Path=/; Max-Age=${365 * DAY}; HttpOnly; Secure; SameSite=Lax`;
+      }
+      const anon = await sha256(`${env.PEPPER}:anon:${raw}`);
+      if (value === 0) await env.DB.prepare("DELETE FROM anon_reactions WHERE kind=?1 AND target_id=?2 AND anon=?3").bind(kind, id, anon).run();
+      else await env.DB.prepare("INSERT INTO anon_reactions (kind, target_id, anon, value, at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(kind, target_id, anon) DO UPDATE SET value=excluded.value, at=excluded.at").bind(kind, id, anon, value, now()).run();
+    }
+    const c = await env.DB.prepare(`SELECT ${RX(kind, "?1", 1)} AS likes, ${RX(kind, "?1", -1)} AS dislikes`).bind(id).first();
+    return json({ likes: c.likes || 0, dislikes: c.dislikes || 0, mine: value || null }, 200, headers);
   }
 
   if (path.startsWith("admin/")) return adminApi(request, env, path.slice(6), body);
@@ -817,7 +845,7 @@ async function adminApi(request, env, path, body) {
       (SELECT COUNT(*) FROM users WHERE created_at>?1) AS new_week, (SELECT COUNT(*) FROM users WHERE blocked_until>?2) AS blocked,
       (SELECT COUNT(*) FROM comments WHERE deleted=0) AS comments, (SELECT COUNT(*) FROM comments WHERE created_at>?3 AND deleted=0) AS comments_day,
       (SELECT COUNT(*) FROM posts WHERE published=1) AS posts, (SELECT COUNT(*) FROM posts WHERE published=0) AS drafts,
-      (SELECT COUNT(*) FROM reactions) AS reactions, (SELECT COUNT(*) FROM events WHERE kind='rude' AND at>?1) AS rude_week`).bind(t0 - 7 * DAY, t0, t0 - DAY).first();
+      (SELECT COUNT(*) FROM reactions) + (SELECT COUNT(*) FROM anon_reactions) AS reactions, (SELECT COUNT(*) FROM events WHERE kind='rude' AND at>?1) AS rude_week`).bind(t0 - 7 * DAY, t0, t0 - DAY).first();
     const recent = (await env.DB.prepare("SELECT e.kind, e.detail, e.at, e.user_id, u.username FROM events e LEFT JOIN users u ON u.id=e.user_id ORDER BY e.id DESC LIMIT 40").all()).results;
     return json({ counts: c, recent, now: t0 });
   }
@@ -846,8 +874,10 @@ async function adminApi(request, env, path, body) {
     const id = parseInt(m[1], 10);
     await env.DB.batch([
       env.DB.prepare("DELETE FROM reactions WHERE kind='comment' AND target_id IN (SELECT id FROM comments WHERE post_id=?1)").bind(id),
+      env.DB.prepare("DELETE FROM anon_reactions WHERE kind='comment' AND target_id IN (SELECT id FROM comments WHERE post_id=?1)").bind(id),
       env.DB.prepare("DELETE FROM comments WHERE post_id=?1").bind(id),
       env.DB.prepare("DELETE FROM reactions WHERE kind='post' AND target_id=?1").bind(id),
+      env.DB.prepare("DELETE FROM anon_reactions WHERE kind='post' AND target_id=?1").bind(id),
       env.DB.prepare("DELETE FROM posts WHERE id=?1").bind(id),
     ]);
     return json({ ok: true });

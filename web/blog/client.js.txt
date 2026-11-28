@@ -43,11 +43,48 @@
   var DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 13V4h3v9zM17 13l-4 8a2 2 0 01-2-2v-4H5.5a2 2 0 01-2-2.3l1.2-7A2 2 0 016.7 4H17"/></svg>';
   var me = null;
 
+  // The account button in the header: "Sign in" without an account; the picture and a menu with one.
+  var USER = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21a8 8 0 0116 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var CARET = '<svg class="bl-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  var OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function here() { return encodeURIComponent(location.pathname + location.search + location.hash); }
   function showMe() {
     document.querySelectorAll("[data-bl-account]").forEach(function (l) {
-      l.innerHTML = me ? both("Signed in as ", "Log masuk sebagai ") + esc(me.display_name) : both("Sign in", "Log masuk");
+      l.innerHTML = me ? both("Your account", "Akaun anda") : both("Sign in or create an account", "Log masuk atau buat akaun");
+    });
+    document.querySelectorAll("[data-bl-acct]").forEach(function (box) {
+      if (!me) {
+        box.innerHTML = '<a class="bl-acct-in" href="/account?next=' + here() + '">' + USER + '<span class="bl-acct-label">' + both("Sign in", "Log masuk") + "</span></a>";
+        return;
+      }
+      box.innerHTML = '<button type="button" class="bl-acct-btn" aria-haspopup="true" aria-expanded="false" title="' + esc(me.display_name) + '">' + avatar(me.avatar, me.avatar_url, 30) +
+        '<span class="bl-acct-label">' + esc(me.display_name) + "</span>" + CARET + "</button>" +
+        '<div class="bl-acct-menu" role="menu"><div class="bl-acct-head">' + avatar(me.avatar, me.avatar_url, 42) + "<div><strong>" + esc(me.display_name) + "</strong><span>@" + esc(me.username) + "</span></div></div>" +
+        (me.blocked_until ? '<p class="bl-acct-warn">' + both("Comments blocked until " + day(me.blocked_until), "Ulasan disekat sehingga " + day(me.blocked_until)) + "</p>" : "") +
+        '<a role="menuitem" href="/account">' + GEAR + both("Account settings", "Tetapan akaun") + "</a>" +
+        '<button type="button" role="menuitem" data-bl-signout>' + OUT + both("Sign out", "Log keluar") + "</button></div>";
     });
   }
+  document.addEventListener("click", function (e) {
+    var open = document.querySelector(".bl-acct.open");
+    var btn = e.target.closest(".bl-acct-btn");
+    if (btn) {
+      var box = btn.parentNode, on = !box.classList.contains("open");
+      box.classList.toggle("open", on);
+      btn.setAttribute("aria-expanded", on ? "true" : "false");
+      return;
+    }
+    if (e.target.closest("[data-bl-signout]")) {
+      api("logout", {}).then(function () { location.reload(); });
+      return;
+    }
+    if (open && !e.target.closest(".bl-acct-menu")) { open.classList.remove("open"); open.querySelector(".bl-acct-btn").setAttribute("aria-expanded", "false"); }
+  });
+  document.addEventListener("keydown", function (e) {
+    var open = document.querySelector(".bl-acct.open");
+    if (e.key === "Escape" && open) { open.classList.remove("open"); open.querySelector(".bl-acct-btn").focus(); }
+  });
   function reactBar(kind, id, likes, dislikes, mine) {
     return '<div class="bl-rx" data-kind="' + kind + '" data-id="' + id + '">' +
       '<button type="button" class="bl-rx-btn' + (mine === 1 ? " on" : "") + '" data-v="1" aria-pressed="' + (mine === 1) + '" title="Like">' + UP + "<b>" + (likes || 0) + "</b></button>" +
@@ -62,12 +99,11 @@
     var b = e.target.closest(".bl-rx-btn");
     if (!b) return;
     var bar = b.closest(".bl-rx");
-    if (!me) { location.href = "/account?next=" + encodeURIComponent(location.pathname + "#comments"); return; }
     var v = parseInt(b.getAttribute("data-v"), 10);
     if (b.classList.contains("on")) v = 0;
     api("react", { kind: bar.getAttribute("data-kind"), id: parseInt(bar.getAttribute("data-id"), 10), value: v }).then(function (d) {
       bar.outerHTML = reactBar(bar.getAttribute("data-kind"), bar.getAttribute("data-id"), d.likes, d.dislikes, d.mine);
-    }).catch(function () {});
+    }).catch(function (err) { bar.insertAdjacentHTML("afterend", '<span class="bl-rx-err">' + errText(err) + "</span>"); });
   });
 
   // ---- a post: reactions and comments ----
@@ -79,7 +115,7 @@
     var jumped = false;
     var drawForm = function () {
       if (!me) {
-        form.innerHTML = '<p class="bl-note">' + both("Sign in to comment, and to like or dislike.", "Log masuk untuk mengulas, dan untuk suka atau tidak suka.") +
+        form.innerHTML = '<p class="bl-note">' + both("Sign in to comment. Liking and disliking works without an account.", "Log masuk untuk mengulas. Suka dan tidak suka boleh tanpa akaun.") +
           ' <a href="/account?next=' + encodeURIComponent(location.pathname + "#comments") + '">' + both("Sign in or create an account", "Log masuk atau buat akaun") + "</a></p>";
         return;
       }
@@ -184,7 +220,7 @@
         head = ["Welcome back", "Selamat kembali", "Sign in with your username and password.", "Log masuk dengan nama pengguna dan kata laluan anda."];
         form = field("username", "Username", "Nama pengguna", "text", 'autocomplete="username" autocapitalize="none" required maxlength="20"') +
           pw("password", "Password", "Kata laluan", "current-password") +
-          '<button class="btn btn-light bl-block" type="submit">' + both("Sign in", "Log masuk") + "</button>";
+          '<div class="bl-ts"></div><button class="btn btn-light bl-block" type="submit">' + both("Sign in", "Log masuk") + "</button>";
         foot = '<p>' + both("No account yet?", "Belum ada akaun?") + " " + go("register", "Create one", "Buat akaun") + "</p><p>" + go("recover", "Forgot the password?", "Lupa kata laluan?") + "</p>" +
           '<p class="bl-hint">' + both("An account made before passwords came signs in once with its token in the password field, then sets a password.", "Akaun yang dibuat sebelum ada kata laluan log masuk sekali dengan tokennya di ruangan kata laluan, kemudian menetapkan kata laluan.") + "</p>";
       } else if (mode === "register") {
@@ -199,7 +235,7 @@
         form = field("username", "Username", "Nama pengguna", "text", 'autocomplete="username" autocapitalize="none" required maxlength="20"') +
           field("key", "Recovery key", "Kunci pemulihan", "text", KEYIN) +
           pw("new_password", "New password", "Kata laluan baharu", "new-password", METER) + pw("new_password2", "New password again", "Kata laluan baharu sekali lagi", "new-password") +
-          '<button class="btn btn-light bl-block" type="submit">' + both("Set the new password", "Tetapkan kata laluan baharu") + "</button>";
+          '<div class="bl-ts"></div><button class="btn btn-light bl-block" type="submit">' + both("Set the new password", "Tetapkan kata laluan baharu") + "</button>";
         foot = "<p>" + both("Remembered it?", "Sudah ingat?") + " " + go("login", "Sign in", "Log masuk") + "</p>";
       }
       acc.innerHTML = '<div class="bl-card bl-auth-card">' + (note ? '<p class="bl-ok bl-alert">' + note + "</p>" : "") +
@@ -209,7 +245,7 @@
         '<div class="bl-card-foot">' + foot + "</div></div>";
       acc.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { signedOut(b.getAttribute("data-mode")); }); });
       var f = acc.querySelector("#bl-form"), m = msgOf(f);
-      if (mode === "register" && site) {
+      if (site) {
         var tries = 0, wait = setInterval(function () {
           if (!window.turnstile && ++tries < 50) return;
           clearInterval(wait);
@@ -223,22 +259,22 @@
         m.innerHTML = "";
         var empty = [].filter.call(f.querySelectorAll("input[required]"), function (i) { return !i.value.trim(); })[0];
         if (empty) { m.innerHTML = both("Fill in every field.", "Isi setiap ruangan."); empty.focus(); return; }
-        var fail = function (err) { busy(false); m.innerHTML = errText(err); };
+        var ts = site && window.turnstile && widget !== null ? window.turnstile.getResponse(widget) : "";
+        if (site && !ts) { m.innerHTML = both("Wait for the check that you are a person to finish, then try again.", "Tunggu semakan bahawa anda manusia selesai, kemudian cuba lagi."); return; }
+        var fail = function (err) { busy(false); m.innerHTML = errText(err); if (window.turnstile && widget !== null) window.turnstile.reset(widget); };
         if (mode === "login") {
           busy(true);
-          api("login", { username: f.username.value, password: f.password.value }).then(function (d) {
+          api("login", { username: f.username.value, password: f.password.value, turnstile: ts }).then(function (d) {
             if (d.user && !d.user.has_password) start(); else location.href = next;
           }).catch(fail);
         } else if (mode === "register") {
           if (f.password.value !== f.password2.value) { m.innerHTML = SAME; return; }
-          var ts = site && window.turnstile && widget !== null ? window.turnstile.getResponse(widget) : "";
           busy(true);
-          api("register", { username: f.username.value, password: f.password.value, turnstile: ts }).then(function (d) { showKey(d.username, d.recovery_key, true); })
-            .catch(function (err) { fail(err); if (window.turnstile && widget !== null) window.turnstile.reset(widget); });
+          api("register", { username: f.username.value, password: f.password.value, turnstile: ts }).then(function (d) { showKey(d.username, d.recovery_key, true); }).catch(fail);
         } else {
           if (f.new_password.value !== f.new_password2.value) { m.innerHTML = SAME; return; }
           busy(true);
-          api("recover", { username: f.username.value, key: f.key.value, new_password: f.new_password.value }).then(function () { location.href = next; }).catch(fail);
+          api("recover", { username: f.username.value, key: f.key.value, new_password: f.new_password.value, turnstile: ts }).then(function () { location.href = next; }).catch(fail);
         }
       });
       var first = f.querySelector("input");
@@ -367,7 +403,7 @@
     start();
   }
 
-  if (!box && !acc && document.querySelector("[data-bl-account]")) api("me").then(function (d) { me = d.user; showMe(); }).catch(function () {});
+  if (!box && !acc && document.querySelector("[data-bl-account], [data-bl-acct]")) api("me").then(function (d) { me = d.user; showMe(); }).catch(function () {});
   document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () {
     document.querySelectorAll("[data-placeholder-en]").forEach(function (i) { i.placeholder = i.getAttribute(ms() ? "data-placeholder-ms" : "data-placeholder-en"); });
   }); });

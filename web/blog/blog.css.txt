@@ -112,7 +112,7 @@
 .bl-c footer { display: flex; align-items: center; gap: 14px; }
 .bl-c .bl-rx-btn { height: 28px; padding: 0 8px; font-size: .8rem; }
 .bl-av { display: inline-grid; place-items: end center; border-radius: 50%; overflow: hidden; flex: none; }
-.bl-av img { width: 70%; height: auto; }
+.bl-av img { width: 86%; height: auto; margin-bottom: -4%; }
 .bl-av-own { place-items: stretch; background: var(--surface); }
 .bl-av-own img { width: 100%; height: 100%; object-fit: cover; }
 .bl-av-gone { background: var(--tint-strong); }
@@ -297,3 +297,34 @@
 .bl-box-review { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: radial-gradient(140% 120% at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%), var(--surface); }
 .bl-stars { display: flex; gap: 4px; margin: 0 0 10px; color: #F5B83D; }
 .bl-stars svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* ---- the account button in the header ---- */
+.bl-acct { position: relative; flex: none; display: flex; align-items: center; }
+.bl-acct .icon-btn svg, .bl-acct-in svg { width: 19px; height: 19px; }
+.bl-acct-in { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 11px; border-radius: 10px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--text); font: 600 .9rem/1 var(--font-text); text-decoration: none; transition: border-color .15s, background-color .15s; }
+.bl-acct-in:hover { border-color: var(--accent); color: var(--text); }
+.bl-acct-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; max-width: 200px; padding: 0 10px 0 4px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--text); font: 600 .9rem/1 var(--font-text); cursor: pointer; transition: border-color .15s; }
+.bl-acct-btn:hover, .bl-acct.open .bl-acct-btn { border-color: var(--accent); }
+.bl-acct-btn .bl-av { box-shadow: 0 0 0 2px var(--bg); }
+.bl-acct-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.bl-caret { width: 15px; height: 15px; flex: none; color: var(--muted); transition: transform .15s; }
+.bl-acct.open .bl-caret { transform: rotate(180deg); }
+.bl-acct-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 260px; padding: 6px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 14px;
+  box-shadow: var(--shadow-l); opacity: 0; visibility: hidden; transform: translateY(-4px) scale(.98); transform-origin: top right;
+  transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s; z-index: 120; }
+.bl-acct.open .bl-acct-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.bl-acct-head { display: flex; align-items: center; gap: 12px; padding: 10px 10px 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.bl-acct-head strong { display: block; font-size: .98rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; }
+.bl-acct-head span { color: var(--muted); font-size: .84rem; }
+.bl-acct-warn { margin: 4px 6px 6px; padding: 8px 10px; border-radius: 9px; background: color-mix(in srgb, var(--bad) 13%, transparent); color: var(--bad); font-size: .82rem; font-weight: 600; }
+.bl-acct-menu a, .bl-acct-menu button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px; border: 0; border-radius: 9px; background: transparent;
+  color: var(--text); font: 500 .92rem/1.2 var(--font-text); text-decoration: none; cursor: pointer; text-align: left; }
+.bl-acct-menu a:hover, .bl-acct-menu button:hover { background: var(--tint); }
+.bl-acct-menu svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.bl-acct-menu [data-bl-signout] { color: var(--bad); }
+.bl-acct-menu [data-bl-signout] svg { color: var(--bad); }
+.bl-rx-err { margin-left: 8px; color: var(--bad); font-size: .82rem; }
+@media (max-width: 1180px) { .bl-acct-btn .bl-acct-label, .bl-acct-btn .bl-caret { display: none; } .bl-acct-btn { padding: 0 3px; width: 38px; justify-content: center; } }
+@media (max-width: 1180px) { .bl-acct-in { width: 38px; padding: 0; justify-content: center; } .bl-acct-in .bl-acct-label { display: none; } }
