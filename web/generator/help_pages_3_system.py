@@ -8,9 +8,9 @@ page("drivers", "system", "Drivers", "Drivers",
          "Drivers menyemak setiap peranti komputer anda (pemproses, grafik, rangkaian, Wi-Fi, bunyi, pencetak) dengan pemacu terbaharu Choutes Project dan Arch Linux, dan menandakan setiap satu sebagai tiada, lapuk, perlu perhatian atau terkini. Kebanyakan peranti tidak memerlukan apa-apa: kernel Linux dan Mesa sudah mengandungi pemacunya.")
      + H2("what", "What Drivers installs", "Apa yang dipasang oleh Drivers")
      + TABLE([("Device", "Peranti"), ("Driver", "Pemacu")], [
-         [("NVIDIA GeForce 16, RTX 20, and newer", "NVIDIA GeForce 16, RTX 20 dan lebih baharu"), ("The NVIDIA driver with the open kernel modules, for every installed kernel", "Pemacu NVIDIA dengan modul kernel terbuka, untuk setiap kernel yang dipasang")],
-         [("NVIDIA GeForce 900 and 10", "NVIDIA GeForce 900 dan 10"), ("The NVIDIA 580 legacy driver, built from the AUR", "Pemacu legasi NVIDIA 580, dibina daripada AUR")],
-         [("Older NVIDIA cards", "Kad NVIDIA yang lebih lama"), ("Nouveau (open source, already in use)", "Nouveau (sumber terbuka, sudah digunakan)")],
+         [("NVIDIA graphics", "Grafik NVIDIA"), ("Not supported: Choutes Project is made for AMD and Intel graphics", "Tidak disokong: Choutes Project dibuat untuk grafik AMD dan Intel")],
+         [("AMD and Intel graphics", "Grafik AMD dan Intel"), ("Mesa (open source, already in use)", "Mesa (sumber terbuka, sudah digunakan)")],
+         [("Game controllers", "Pengawal permainan"), ("In the kernel (already in use)", "Dalam kernel (sudah digunakan)")],
          [("Broadcom Wi-Fi that needs it", "Wi-Fi Broadcom yang memerlukannya"), ("broadcom-wl", "broadcom-wl")],
          [("HP printers (USB)", "Pencetak HP (USB)"), ("HPLIP", "HPLIP")],
          [("Intel and AMD processors", "Pemproses Intel dan AMD"), ("Processor microcode: security and stability fixes loaded at every start", "Mikrokod pemproses: pembaikan keselamatan dan kestabilan yang dimuatkan pada setiap permulaan")],
@@ -24,10 +24,10 @@ page("drivers", "system", "Drivers", "Drivers",
               "Berikan kata laluan anda. Pemacu dipasang bersama kemas kini terbaharu (Arch Linux memerlukan kemas kini lengkap), dengan snapshot sebelum dan selepas. Revert membatalkan pilihan anda sebelum anda menggunakannya."),
              ("Restart", "Mulakan semula", "Restart the computer to use the new driver.", "Mulakan semula komputer untuk menggunakan pemacu baharu."))
      + H2("check", "Check the graphics driver", "Semak pemacu grafik")
-     + CODE("lspci -k | grep -A3 -E 'VGA|3D'      # 'Kernel driver in use' shows the driver\nnvidia-smi                            # with the NVIDIA driver: the card and its load")
-     + NOTE("tip", "If the screen stays black after installing the NVIDIA driver, open the boot menu and start the LTS kernel or restore the snapshot from before; see " + A("troubleshooting.html#black-screen", "Troubleshooting", "Penyelesaian masalah") + ".",
-            "Jika skrin kekal hitam selepas memasang pemacu NVIDIA, buka menu but dan mulakan kernel LTS atau pulihkan snapshot sebelumnya; lihat " + A("troubleshooting.html#black-screen", "Troubleshooting", "Penyelesaian masalah") + "."),
-     "driver manager nvidia geforce rtx gtx open kernel modules 580 legacy nouveau broadcom wl wifi hp printer hplip microcode intel amd lspci nvidia-smi fix all revert")
+     + CODE("lspci -k | grep -A3 -E 'VGA|3D'      # 'Kernel driver in use' shows the driver\ncat /sys/class/drm/card*/device/vendor # 0x1002 is AMD, 0x8086 is Intel")
+     + NOTE("tip", "If the screen stays black after a driver change, open the boot menu and start the LTS kernel or restore the snapshot from before; see " + A("troubleshooting.html#black-screen", "Troubleshooting", "Penyelesaian masalah") + ".",
+            "Jika skrin kekal hitam selepas pertukaran pemacu, buka menu but dan mulakan kernel LTS atau pulihkan snapshot sebelumnya; lihat " + A("troubleshooting.html#black-screen", "Troubleshooting", "Penyelesaian masalah") + "."),
+     "driver manager amd intel mesa graphics nvidia broadcom wl wifi hp printer hplip microcode intel amd lspci fix all revert")
 
 page("hardware", "system", "Network, Bluetooth, sound, and printers", "Rangkaian, Bluetooth, bunyi dan pencetak",
      "Connect to networks and devices, and the firewall that protects the computer.",
@@ -95,21 +95,21 @@ page("performance", "system", "Performance and tuning", "Prestasi dan penalaan",
      "performance tuning zram swap swappiness sysctl vm.max_map_count dirty bytes nmi watchdog split lock io scheduler nvme bfq mq-deadline btrfs compression zstd noatime trim ntsync gamemode baloo boot quiet splash")
 
 page("kernels-and-boot", "system", "Kernels and the boot menu", "Kernel dan menu but",
-     "The Choutes Project kernels and the LTS kernel, the boot menu, and how to start the computer when something is wrong.",
-     "Kernel Choutes Project dan kernel LTS, menu but, dan cara memulakan komputer apabila ada masalah.",
-     H2("kernels", "The kernels", "Kernel")
+     "The Choutes Project kernels, the boot menu, and how to start the computer when something is wrong.",
+     "Kernel Choutes Project, menu but, dan cara memulakan komputer apabila ada masalah.",
+     H2("kernels", "The Choutes Project kernels", "Kernel Choutes Project")
      + TABLE([("Kernel", "Kernel"), ("Use", "Kegunaan")], [
-         [("<code>linux-choutesproject</code>", "<code>linux-choutesproject</code>"), ("The newest stable series (currently 7.3), built from linux-tkg for x86-64-v3: Intel Haswell and newer, AMD Ryzen and newer.", "Siri stabil terbaharu (kini 7.3), dibina daripada linux-tkg untuk x86-64-v3: Intel Haswell dan lebih baharu, AMD Ryzen dan lebih baharu.")],
-         [("<code>linux-choutesproject-lts</code>", "<code>linux-choutesproject-lts</code>"), ("The long-term series (currently 6.18), built from linux-tkg for every 64-bit x86 processor, including older ones without AVX2.", "Siri jangka panjang (kini 6.18), dibina daripada linux-tkg untuk setiap pemproses x86 64-bit, termasuk yang lebih lama tanpa AVX2.")],
-         [("Linux LTS (<code>linux-lts</code>)", "Linux LTS (<code>linux-lts</code>)"), ("The long-term support kernel of Arch Linux. It stays installed as a fallback in the boot menu.", "Kernel sokongan jangka panjang Arch Linux. Ia kekal dipasang sebagai sandaran dalam menu but.")],
+         [("Choutes Project (<code>linux-choutesproject</code>)", "Choutes Project (<code>linux-choutesproject</code>)"), ("On processors with x86-64-v3 (Intel Core 4th generation, AMD Ryzen, and newer): a current kernel tuned for the desktop and games.", "Pada pemproses dengan x86-64-v3 (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu): kernel semasa yang ditala untuk desktop dan permainan.")],
+         [("Choutes Project LTS (<code>linux-choutesproject-lts</code>)", "Choutes Project LTS (<code>linux-choutesproject-lts</code>)"), ("The long-term support kernel: on every processor, the only one on older processors, and the fallback next to the modern kernel.", "Kernel sokongan jangka panjang: pada setiap pemproses, satu-satunya pada pemproses lama, dan sandaran di sebelah kernel moden.")],
      ])
-     + P("Choutes Project picks the kernel that matches the processor. The kernels are updated in Software. See which one is running with <code>uname -r</code>. Every setting is public in the <a href=\"https://github.com/Choutes-Project/linux-choutesproject\" target=\"_blank\" rel=\"noopener\">linux-choutesproject</a> repository.",
-         "Choutes Project memilih kernel yang sepadan dengan pemproses. Kernel dikemas kini oleh Software. Lihat yang sedang berjalan dengan <code>uname -r</code>. Setiap tetapan terbuka di repositori <a href=\"https://github.com/Choutes-Project/linux-choutesproject\" target=\"_blank\" rel=\"noopener\">linux-choutesproject</a>.")
+     + P("Both are updated in Software. <strong>Kernel Manager</strong> shows the kernel that is running, switches between the Choutes Project kernels, and adds the kernels of Arch Linux (linux, linux-lts, linux-zen, linux-hardened, and more) next to them; kernels of the AUR such as CachyOS are built by Software. The Choutes Project kernel always starts first. In the terminal, <code>uname -r</code> shows the running kernel.",
+         "Kedua-duanya dikemas kini dalam Software. <strong>Kernel Manager</strong> menunjukkan kernel yang sedang berjalan, menukar antara kernel Choutes Project, dan menambah kernel Arch Linux (linux, linux-lts, linux-zen, linux-hardened dan lain-lain) di sebelahnya; kernel AUR seperti CachyOS dibina oleh Software. Kernel Choutes Project sentiasa dimulakan dahulu. Dalam terminal, <code>uname -r</code> menunjukkan kernel yang sedang berjalan.")
+     + SHOT("kernel", "Kernel Manager", "Kernel Manager")
      + H2("menu", "Open the boot menu", "Buka menu but")
-     + P("On a computer with only Choutes Project, the GRUB boot menu is hidden and waits one second. To show it, hold " + KBD("Shift") + " or press " + KBD("Esc") + " repeatedly right after the firmware logo disappears. With another system such as Windows, the menu is always shown for 5 seconds.",
-         "Pada komputer dengan Choutes Project sahaja, menu but GRUB disembunyikan dan menunggu satu saat. Untuk menunjukkannya, tahan " + KBD("Shift") + " atau tekan " + KBD("Esc") + " berulang kali sejurus selepas logo perisian tegar hilang. Dengan sistem lain seperti Windows, menu sentiasa ditunjukkan selama 5 saat.")
-     + P("The menu lists Choutes Project with each kernel, its recovery entries, and other systems. Choose the LTS kernel when the default one does not start.",
-         "Menu menyenaraikan Choutes Project dengan setiap kernel, entri pemulihannya, dan sistem lain. Pilih kernel LTS apabila kernel lalai tidak bermula.")
+     + P("With one kernel and only Choutes Project on the computer, the boot menu is hidden and waits one second. To show it, hold " + KBD("Shift") + " or press " + KBD("Esc") + " repeatedly right after the firmware logo disappears. With several kernels, or with another system such as Windows, the menu is shown for 5 seconds, with the Choutes Project kernel first. The same applies to systemd-boot (hold " + KBD("Space") + " to show its menu).",
+         "Dengan satu kernel dan Choutes Project sahaja pada komputer, menu but disembunyikan dan menunggu satu saat. Untuk menunjukkannya, tahan " + KBD("Shift") + " atau tekan " + KBD("Esc") + " berulang kali sejurus selepas logo perisian tegar hilang. Dengan beberapa kernel, atau dengan sistem lain seperti Windows, menu ditunjukkan selama 5 saat, dengan kernel Choutes Project di atas. Begitu juga untuk systemd-boot (tahan " + KBD("Space") + " untuk menunjukkan menunya).")
+     + P("The menu of GRUB lists Choutes Project with each kernel, its recovery entries, the snapshots, Restart, Shut Down, the memory test, and other systems. Choose the LTS kernel when the default one does not start.",
+         "Menu GRUB menyenaraikan Choutes Project dengan setiap kernel, entri pemulihannya, snapshot, Restart, Shut Down, ujian memori dan sistem lain. Pilih kernel LTS apabila kernel lalai tidak bermula.")
      + H2("params", "Start once with other settings", "Mulakan sekali dengan tetapan lain")
      + P("In the boot menu, select an entry and press " + KBD("e") + ". On the line that starts with <code>linux</code>, add a setting at the end, then press " + KBD("Ctrl", "X") + " to start. It applies to this start only. Useful settings:",
          "Dalam menu but, pilih entri dan tekan " + KBD("e") + ". Pada baris yang bermula dengan <code>linux</code>, tambah tetapan di hujungnya, kemudian tekan " + KBD("Ctrl", "X") + " untuk bermula. Ia hanya berkuat kuasa untuk permulaan ini. Tetapan berguna:")
@@ -124,30 +124,18 @@ page("kernels-and-boot", "system", "Kernels and the boot menu", "Kernel dan menu
      + H2("encrypted", "Encrypted disk", "Cakera tersulit")
      + P("With Encrypt system chosen in the installer, the passphrase is asked at every start, before Choutes Project starts. Type it and press Enter; unlocking takes a few seconds. If it is not accepted although it is right, the prompt may use the US English keyboard layout: type it as on a US keyboard.",
          "Jika Encrypt system dipilih dalam pemasang, frasa laluan diminta pada setiap permulaan, sebelum Choutes Project dimulakan. Taip dan tekan Enter; membuka kunci mengambil masa beberapa saat. Jika ia tidak diterima walaupun betul, ruang itu mungkin menggunakan susun atur papan kekunci Inggeris AS: taip seperti pada papan kekunci AS."),
-     "kernel linux-choutesproject linux-tkg lts linux-lts x86-64-v3 uname grub boot menu shift esc timeout recovery nomodeset quiet splash parameters cmdline grub-mkconfig encryption luks passphrase")
+     "kernel choutes lts linux-lts linux-choutesproject kernel manager x86-64-v3 uname grub boot menu shift esc timeout recovery nomodeset quiet splash parameters cmdline grub-mkconfig encryption luks passphrase")
 
-page("reset-system", "system", "Reset System", "Reset System",
-     "Start over with a fresh, up-to-date Choutes Project, as if it was just installed.",
-     "Mulakan semula dengan Choutes Project yang baharu dan terkini, seolah-olah baru dipasang.",
-     NOTE("warn", "Reset System erases everything on the computer: every account and all of its files (documents, pictures, music, videos, downloads, the desktop, and saved games), the applications you installed, your settings, saved Wi-Fi passwords, and browser data. None of it can be brought back afterwards. Copy everything you want to keep to a USB drive or to the cloud first.",
-          "Reset System memadam semua kandungan komputer: setiap akaun dan semua failnya (dokumen, gambar, muzik, video, muat turun, desktop dan simpanan permainan), aplikasi yang anda pasang, tetapan anda, kata laluan Wi-Fi yang disimpan dan data pelayar. Tiada satu pun boleh dikembalikan selepas itu. Salin dahulu semua yang ingin anda simpan ke pemacu USB atau ke awan.")
-     + H2("how", "Reset the computer", "Set semula komputer")
-     + STEPS(("Open Reset System", "Buka Reset System", "Open Reset System from the application menu. Plug in the charger first: a reset can take a long time, and it must not stop halfway.",
-              "Buka Reset System dari menu aplikasi. Pasang pengecas dahulu: set semula boleh mengambil masa yang lama, dan ia tidak boleh berhenti separuh jalan."),
-             ("Confirm twice", "Sahkan dua kali", "Tick that you have copied everything you want to keep, choose <strong>Reset This Computer</strong>, type <code>RESET</code>, and choose <strong>Erase and Reset</strong>. Nothing is erased until you confirm twice.",
-              "Tandakan bahawa anda telah menyalin semua yang ingin disimpan, pilih <strong>Reset This Computer</strong>, taip <code>RESET</code>, dan pilih <strong>Erase and Reset</strong>. Tiada apa dipadam sehingga anda mengesahkan dua kali."),
-             ("The newest updates are downloaded", "Kemas kini terbaharu dimuat turun", "So the fresh system is up to date right away. The internet is only needed when there are updates that are not downloaded yet.",
-              "Supaya sistem baharu terus terkini. Internet hanya diperlukan jika ada kemas kini yang belum dimuat turun."),
-             ("The computer restarts and resets", "Komputer dimulakan semula dan diset semula", "The start screen shows <strong>Resetting Choutes Project</strong> and the progress. It can take from a few minutes to over an hour; keep the power on. If anything goes wrong, nothing is changed and your current system starts again.",
-              "Skrin permulaan menunjukkan <strong>Resetting Choutes Project</strong> dan kemajuannya. Ia boleh mengambil masa beberapa minit hingga lebih sejam; pastikan kuasa sentiasa ada. Jika ada yang tidak kena, tiada apa diubah dan sistem semasa anda dimulakan semula."),
-             ("Choutes Project starts like new", "Choutes Project bermula seperti baharu", "You set up an account again, just like the first time; see " + A("first-start.html", "The first start", "Permulaan pertama") + ".",
-              "Anda menyediakan akaun semula, sama seperti kali pertama; lihat " + A("first-start.html", "The first start", "Permulaan pertama") + "."))
-     + H2("works", "How it works", "Cara ia berfungsi")
-     + P("The installer keeps a factory copy of the new system on the disk (a read-only Btrfs snapshot). Reset System makes a new system from that copy, brings it up to date with the downloaded packages, and only when that worked, puts the new system and an empty home folder in the place of the old ones. The old ones are deleted after the new system has started.",
-         "Pemasang menyimpan salinan kilang sistem baharu pada cakera (snapshot Btrfs baca sahaja). Reset System membuat sistem baharu daripada salinan itu, mengemas kininya dengan pakej yang dimuat turun, dan hanya apabila ia berjaya, meletakkan sistem baharu dan folder rumah kosong di tempat yang lama. Yang lama dipadam selepas sistem baharu dimulakan.")
-     + H2("unavailable", "When Reset System is not possible", "Apabila Reset System tidak boleh digunakan")
-     + UL(("The computer was installed with ext4 or XFS, or with manual partitions without the Btrfs layout of the installer.", "Komputer dipasang dengan ext4 atau XFS, atau dengan partisyen manual tanpa susun atur Btrfs pemasang."),
-          ("The computer was installed with a version before Reset System existed (2026.11.07 and earlier): it has no factory copy.", "Komputer dipasang dengan versi sebelum Reset System wujud (2026.11.07 dan lebih awal): ia tiada salinan kilang."))
-     + P("In both cases, Reset System says so. To start fresh, " + A("installation.html", "install Choutes Project again", "pasang Choutes Project semula") + " from the installation medium.",
-         "Dalam kedua-dua kes, Reset System memberitahunya. Untuk bermula semula, " + A("installation.html", "install Choutes Project again", "pasang Choutes Project semula") + " daripada media pemasangan."),
-     "reset system factory erase fresh start over restore reinstall wipe snapshot btrfs")
+page("reset-system", "system", "Starting fresh", "Bermula semula",
+     "Reset System was removed in 2026.11.28: how to undo changes, or start again with a fresh installation.",
+     "Reset System telah dibuang dalam 2026.11.28: cara membatalkan perubahan, atau bermula semula dengan pemasangan baharu.",
+     H2("removed", "Reset System is no longer an application", "Reset System bukan lagi aplikasi")
+     + P("Since Choutes Project 2026.11.28 there is no Reset System application, and the installer keeps no factory copy on the disk any more.",
+         "Sejak Choutes Project 2026.11.28 tiada lagi aplikasi Reset System, dan pemasang tidak lagi menyimpan salinan kilang pada cakera.")
+     + H2("undo", "Undo a change", "Batalkan perubahan")
+     + P("To take the system back to how it was before an update or an installation, use " + A("snapshots.html", "Restore Points") + ". Your files stay as they are.",
+         "Untuk mengembalikan sistem seperti sebelum kemas kini atau pemasangan, gunakan " + A("snapshots.html", "Restore Points") + ". Fail anda kekal seperti biasa.")
+     + H2("fresh", "Start fresh", "Bermula semula")
+     + P("To start with a clean system, save your files on another drive, then " + A("installation.html", "install Choutes Project again", "pasang Choutes Project semula") + " from the installation medium.",
+         "Untuk bermula dengan sistem yang bersih, simpan fail anda pada pemacu lain, kemudian " + A("installation.html", "install Choutes Project again", "pasang Choutes Project semula") + " daripada media pemasangan."),
+     "reset system factory erase fresh start over restore reinstall wipe snapshot btrfs removed")

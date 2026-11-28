@@ -6,6 +6,7 @@
   <a href="https://choutes.com"><b>Website</b></a> &nbsp;&middot;&nbsp;
   <a href="https://help.choutes.com"><b>Help Center</b></a> &nbsp;&middot;&nbsp;
   <a href="https://discord.gg/nYdsKv7Fra"><b>Discord</b></a> &nbsp;&middot;&nbsp;
+  <a href="https://www.tiktok.com/@choutes"><b>TikTok</b></a> &nbsp;&middot;&nbsp;
   <a href="https://sociabuzz.com/choutesproject/tribe"><b>Donate</b></a>
 </p>
 
@@ -15,7 +16,7 @@ Brand assets and the default community files of Choutes Project on GitHub.
 
 | File | Purpose |
 | --- | --- |
-| [assets/](assets) | Banner, logo, the Choutes Project stick figure, and screenshots |
+| [assets/](assets) | Banner, logo, the Choutes Project stick figure, and screenshots of version 2026.11.28 |
 | [FUNDING.yml](FUNDING.yml) | The Sponsor button of every repository |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Standards of behavior on the Discord server and on GitHub |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to report problems and submit changes |

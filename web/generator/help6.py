@@ -10,9 +10,9 @@ import sys
 
 HERE_DIR = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE_DIR.parent / "help6"
-SITE_SRC = HERE_DIR.parent / "site6"
+SITE_SRC = HERE_DIR.parent / "choutes.com" if (HERE_DIR.parent / "choutes.com").is_dir() else HERE_DIR.parent / "site6"
 WIKI_URL = "https://help.choutes.com/"
-LASTMOD = "2026-11-14"
+LASTMOD = "2026-11-28"
 exec(compile((HERE_DIR / "common6.py").read_text(encoding="utf-8"), str(HERE_DIR / "common6.py"), "exec"))
 set_site("help")
 WIKI_V = ASSET_V
@@ -162,7 +162,6 @@ def write(filename, title_en, title_ms, description, eyebrow, h1_en, h1_ms, lead
 {HEAD_SCRIPT}{SPLASH_HEAD}</head>
 <body>
 {SPLASH_BODY}{HEADER}
-{OLD_BAR}
 <main id="main">
 <section class="page-head wiki-head">
   {MESH}<div class="grid-bg" aria-hidden="true"></div>
@@ -194,6 +193,8 @@ def write(filename, title_en, title_ms, description, eyebrow, h1_en, h1_ms, lead
 </body>
 </html>
 """
+    # Pictures get ?v= too, so that a browser loads the new ones.
+    doc = re.sub(r'(assets/img/[A-Za-z0-9_./-]+\.(?:webp|png|svg|jpg))(?![A-Za-z0-9_?])', r'\1?v=' + WIKI_V, doc)
     (OUT / filename).write_text(doc, encoding="utf-8")
 
 
@@ -205,7 +206,7 @@ def plain(text):
 if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir(parents=True)
-copy_assets(OUT, [f"{n}{x}.webp" for n in ("welcome", "software", "drivers", "game-1", "desktop-light") for x in ("", "-800")] + ["contour.webp"])
+copy_assets(OUT, [f"{n}{x}.webp" for n in ("welcome", "software", "software-updates", "drivers", "game-1", "desktop", "desktop-light", "setup-usage", "kernel", "restore", "health", "game-center", "windows", "installer", "installer-kernel", "boot-menu", "task-manager") for x in ("", "-800")] + ["contour.webp"])
 shutil.copy(HERE_DIR / "wiki.css", OUT / "assets/css/wiki.css")
 shutil.copy(HERE_DIR / "wiki.js", OUT / "assets/js/wiki.js")
 index = []
@@ -247,7 +248,7 @@ write("404.html", "Page not found", "Halaman tidak ditemui", "This page of the C
       None, "Page not found", "Halaman tidak ditemui",
       "This page does not exist. Search the Help Center or choose a topic.",
       "Halaman ini tidak wujud. Cari dalam Pusat Bantuan atau pilih topik.", "",
-      f'<div class="help-hello">{MASCOT("stand", "help-mascot")}'
+      f'<div class="help-hello">{MASCOT("explorer", "help-mascot")}'
       + P(f'{A("index.html", "Go to the Help Center home", "Pergi ke laman utama Pusat Bantuan")}.', f'{A("index.html", "Go to the Help Center home", "Pergi ke laman utama Pusat Bantuan")}.')
       + '</div>')
 

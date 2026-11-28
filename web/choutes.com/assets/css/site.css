@@ -225,11 +225,7 @@ pre code { background: none; padding: 0; }
   .nav-foot { display: grid !important; gap: 12px; margin-top: auto; padding-top: 28px; }
   .nav-foot .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .92rem; padding: 4px 2px; }
   .nav-foot .btn { width: 100%; }
-  /* Lock the page behind the menu on the root only: a body with overflow hidden becomes its own scroller and the sticky
-     header scrolls away with the page. While the menu is open the header drops its blur, because a blurred header
-     would become the reference box of the fixed menu and carry it away too. */
-  html.menu-open { overflow: hidden; }
-  html.menu-open [data-header] { position: fixed; top: 0; left: 0; right: 0; backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
+  html.menu-open, html.menu-open body { overflow: hidden; }
 }
 @media (max-width: 420px) { .brand img { height: 30px; } .wrap { width: calc(100% - 32px); } }
 
@@ -960,9 +956,18 @@ a.bento-tile:hover { transform: translateY(-3px); }
 .check-box p strong { color: var(--text); }
 .hero-note.dl-warn-note { color: var(--muted); }
 
-/* ---- slim bar: the website still shows an older version ---- */
-.site-bar { display: flex; gap: 10px; align-items: flex-start; justify-content: center; padding: 10px 16px; text-align: left; font-size: .9rem; line-height: 1.5;
-  background: var(--tint); color: var(--text); border-bottom: 1px solid var(--line-strong); position: relative; z-index: 5; }
-.site-bar svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--accent-text); }
-.site-bar p { margin: 0; max-width: 980px; color: var(--text); }
-.site-bar a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+/* The stick figure stands still on the pages; only the loading screen moves (2026.11.21). */
+.mascot, .wave-in, .help-mascot, .pk-mascot, .mascot-pair img { animation: none !important; }
+
+/* ---- News & Updates (2026.11.21) ---- */
+.news-post { padding: 28px 0 8px; border-top: 1px solid var(--line); }
+.news-post:first-of-type { border-top: 0; padding-top: 0; }
+.news-date { display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 6px; }
+.news-post h2 { margin-top: 4px; }
+.news-post h3 { margin-top: 26px; }
+.news-post .shot { margin: 18px 0 6px; }
+.news-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 6px; }
+.news-pair .shot { margin: 0; }
+@media (max-width: 640px) { .news-pair { grid-template-columns: 1fr; } }
+.news-sum { margin-top: 14px; }
+.news-sum code { word-break: break-all; font-size: .85rem; }

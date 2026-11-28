@@ -22,10 +22,11 @@ function json(body, status, maxAge) {
   });
 }
 
-// One answer kept for 15 minutes at the edge, so GitHub is asked rarely.
+// One answer kept for one minute at the edge: the site shows a new publish within about a minute,
+// and GitHub is still asked only once a minute.
 async function cached(path, ctx, make) {
   // The version in the key: an answer of an earlier worker is never used.
-  const key = new Request("https://packages.choutes.com" + path + "?v=2");
+  const key = new Request("https://packages.choutes.com" + path + "?v=3");
   const hit = await caches.default.match(key);
   if (hit) return hit;
   const res = await make();
@@ -48,7 +49,7 @@ async function packages() {
       ...p, updated: iso(p.builddate), size: p.csize,
       download: FILES + p.filename, signature: FILES + p.filename + ".sig",
     }));
-    return json({ repository: index.repository, arch: index.arch, updated: iso(index.updated), detailed: true, packages: list }, 200, 900);
+    return json({ repository: index.repository, arch: index.arch, updated: iso(index.updated), detailed: true, packages: list }, 200, 60);
   } catch (e) {
     // Without the index (older release): the names and versions, from the files of the release.
     try {
@@ -64,7 +65,7 @@ async function packages() {
       }
       const list = [...newest.values()].sort((x, y) => x.name.localeCompare(y.name));
       const updated = list.reduce((d, p) => (p.updated > d ? p.updated : d), "");
-      return json({ repository: "choutes", arch: "x86_64", updated, detailed: false, packages: list }, 200, 300);
+      return json({ repository: "choutes", arch: "x86_64", updated, detailed: false, packages: list }, 200, 60);
     } catch (e2) {
       return json({ error: "GitHub could not be reached" }, 503);
     }
@@ -75,7 +76,7 @@ async function files(name) {
   try {
     const all = await getJSON(FILES + "choutes-files.json");
     if (!Object.prototype.hasOwnProperty.call(all, name)) return json({ error: "unknown package" }, 404);
-    return json({ name, files: all[name] }, 200, 900);
+    return json({ name, files: all[name] }, 200, 60);
   } catch (e) {
     return json({ error: "the list of files is not available" }, 503);
   }

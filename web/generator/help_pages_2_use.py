@@ -27,7 +27,7 @@ page("desktop", "use", "The desktop", "Desktop",
          [(KBD("Meta", "D"), KBD("Meta", "D")), ("Show the desktop", "Tunjukkan desktop")],
          [(KBD("Meta", "←") + " / " + KBD("Meta", "→"), KBD("Meta", "←") + " / " + KBD("Meta", "→")), ("Fill the left or right half of the screen", "Penuhi separuh kiri atau kanan skrin")],
          [(KBD("Print"), KBD("Print")), ("Take a screenshot (Spectacle)", "Ambil tangkapan skrin (Spectacle)")],
-         [(KBD("Ctrl", "Esc"), KBD("Ctrl", "Esc")), ("System Monitor: see and end programs", "System Monitor: lihat dan tamatkan program")],
+         [(KBD("Ctrl", "Shift", "Esc"), KBD("Ctrl", "Shift", "Esc")), ("Task Manager (Mission Center): see and end programs", "Task Manager (Mission Center): lihat dan tamatkan program")],
      ])
      + P("Change or add shortcuts in System Settings &gt; Keyboard &gt; Shortcuts.",
          "Ubah atau tambah pintasan dalam System Settings &gt; Keyboard &gt; Shortcuts.")
@@ -69,7 +69,7 @@ page("software", "use", "Software", "Software",
 page("updates", "use", "Updates", "Kemas kini",
      "How the system stays up to date, safely, and why updates come only from Software.",
      "Bagaimana sistem sentiasa dikemas kini dengan selamat, dan mengapa kemas kini hanya datang dari Software.",
-     SHOT("software", "Updates in Software", "Kemas kini dalam Software")
+     SHOT("software-updates", "Updates in Software", "Kemas kini dalam Software")
      + H2("store", "Install updates", "Pasang kemas kini")
      + STEPS(("Open Updates", "Buka Updates", "Open Software and choose Updates, or choose Update Now in its notification. Check Now looks for updates at once.",
               "Buka Software dan pilih Updates, atau pilih Update Now dalam pemberitahuannya. Check Now mencari kemas kini serta-merta."),
@@ -77,8 +77,8 @@ page("updates", "use", "Updates", "Kemas kini",
               "Setiap kemas kini menunjukkan apa ia (kernel, pemacu grafik, desktop, permainan, bunyi, rangkaian, sistem), saiznya, versi lama dan baharu, serta nota ringkas tentang perubahannya jika ada."),
              ("Update All", "Update All", "Give your password once. Software installs the system update first, then the Flatpak applications, then builds and installs the AUR packages.",
               "Berikan kata laluan anda sekali. Software memasang kemas kini sistem dahulu, kemudian aplikasi Flatpak, kemudian membina dan memasang pakej AUR."),
-             ("Restart when asked", "Mulakan semula apabila diminta", "A restart is asked for only after updates that change the running system: the kernel, systemd, glibc, Mesa, the processor microcode, firmware, Plasma Workspace, KWin, the NVIDIA driver, D-Bus, or Qt.",
-              "Mulakan semula hanya diminta selepas kemas kini yang mengubah sistem yang sedang berjalan: kernel, systemd, glibc, Mesa, mikrokod pemproses, perisian tegar, Plasma Workspace, KWin, pemacu NVIDIA, D-Bus atau Qt."))
+             ("Restart when asked", "Mulakan semula apabila diminta", "A restart is asked for only after updates that change the running system: the kernel, systemd, glibc, Mesa, the processor microcode, firmware, Plasma Workspace, KWin, D-Bus, or Qt.",
+              "Mulakan semula hanya diminta selepas kemas kini yang mengubah sistem yang sedang berjalan: kernel, systemd, glibc, Mesa, mikrokod pemproses, perisian tegar, Plasma Workspace, KWin, D-Bus atau Qt."))
      + H2("kernel", "Kernel updates at a restart", "Kemas kini kernel semasa dimulakan semula")
      + P("When an update brings a new kernel, it is installed while the computer restarts, before anyone logs in, so that nothing is in use while the kernel changes.",
          "Apabila kemas kini membawa kernel baharu, ia dipasang semasa komputer dimulakan semula, sebelum sesiapa log masuk, supaya tiada apa yang sedang digunakan semasa kernel bertukar.")
@@ -95,8 +95,8 @@ page("updates", "use", "Updates", "Kemas kini",
           ("After a start with the new kernel, the files that were left of the old one are removed by themselves. Nothing is removed while the computer still runs the old kernel.",
            "Selepas bermula dengan kernel baharu, fail yang tertinggal daripada kernel lama dibuang dengan sendirinya. Tiada apa yang dibuang semasa komputer masih menjalankan kernel lama."))
      + H2("whole", "One system update", "Satu kemas kini sistem")
-     + P("Choutes Project is based on Arch Linux, a rolling release: there are no big upgrades every few years, but a steady flow of small updates. Arch Linux supports only a complete update of all packages at once (partial updates can break programs). So Software always installs the Choutes Project and Arch Linux packages together, with fresh package lists (the same as <code>pacman -Syyu</code>). The one exception is a new KDE Plasma version that is still being tested; see " + A("#plasma", "below", "di bawah") + ".",
-         "Choutes Project berasaskan Arch Linux, keluaran bergulir: tiada naik taraf besar setiap beberapa tahun, tetapi aliran kemas kini kecil yang berterusan. Arch Linux hanya menyokong kemas kini lengkap semua pakej sekali gus (kemas kini separa boleh merosakkan program). Jadi Software sentiasa memasang pakej Choutes Project dan Arch Linux bersama, dengan senarai pakej yang segar (sama seperti <code>pacman -Syyu</code>). Satu-satunya pengecualian ialah versi KDE Plasma baharu yang masih diuji; lihat " + A("#plasma", "below", "di bawah") + ".")
+     + P("Choutes Project is based on Arch Linux and uses a stable model: every Arch Linux package comes from one tested date, and a new version of Choutes Project moves that date for all packages together. Arch Linux supports only a complete update of all packages at once (partial updates can break programs), so Software always installs the Choutes Project and Arch Linux packages together, as one system update.",
+         "Choutes Project berasaskan Arch Linux dan menggunakan model stabil: setiap pakej Arch Linux datang daripada satu tarikh yang diuji, dan versi baharu Choutes Project mengalihkan tarikh itu untuk semua pakej sekali gus. Arch Linux hanya menyokong kemas kini lengkap semua pakej sekali gus (kemas kini separa boleh merosakkan program), jadi Software sentiasa memasang pakej Choutes Project dan Arch Linux bersama, sebagai satu kemas kini sistem.")
      + H2("plasma", "New KDE Plasma versions are tested first", "Versi KDE Plasma baharu diuji dahulu")
      + P("The desktop of Choutes Project is built on KDE Plasma, with its own themes, lock screen, login screen, and first-start screen. Every new Plasma version, also a small bug-fix release, is tested with them before it is installed on your computer.",
          "Desktop Choutes Project dibina di atas KDE Plasma, dengan tema, skrin kunci, skrin log masuk dan skrin permulaan pertama tersendiri. Setiap versi Plasma baharu, termasuk keluaran pembaikan pepijat yang kecil, diuji bersamanya sebelum dipasang pada komputer anda.")
@@ -119,15 +119,19 @@ page("updates", "use", "Updates", "Kemas kini",
      + P("Software updates everything together, the tested way, with snapshots, and tells you when a restart is needed. An update of installed packages from anywhere else is also stopped by pacman itself before it changes anything, so Choutes Project cannot end up half updated. Installing and removing applications from a terminal stays possible; see " + A("terminal.html", "Software in the terminal", "Perisian dalam terminal") + ".",
          "Software mengemas kini semuanya bersama, dengan cara yang telah diuji, dengan snapshot, dan memberitahu apabila perlu dimulakan semula. Kemas kini pakej yang dipasang dari tempat lain juga dihentikan oleh pacman sendiri sebelum ia mengubah apa-apa, jadi Choutes Project tidak boleh terkemas kini separuh. Memasang dan membuang aplikasi dari terminal masih boleh; lihat " + A("terminal.html", "Software in the terminal", "Perisian dalam terminal") + ".")
      + H2("repository", "Where the updates come from", "Dari mana kemas kini datang")
-     + UL(("<strong>Arch Linux</strong> (core, extra, multilib): the base system, the desktop, drivers, and most programs, from the Arch Linux mirrors.", "<strong>Arch Linux</strong> (core, extra, multilib): sistem asas, desktop, pemacu dan kebanyakan program, dari cermin Arch Linux."),
-          ("<strong>Choutes Project</strong> (choutes): the Choutes Project packages (themes, tools, settings, branding), signed with the project key and published on " + A("https://github.com/Choutes-Project/packages", "github.com/Choutes-Project/packages") + ".", "<strong>Choutes Project</strong> (choutes): pakej Choutes Project (tema, alat, tetapan, penjenamaan), ditandatangani dengan kunci projek dan diterbitkan di " + A("https://github.com/Choutes-Project/packages", "github.com/Choutes-Project/packages") + "."),
+     + UL(("<strong>Arch Linux</strong> (core, extra, multilib): the base system, the desktop, drivers, and most programs, from one tested date: first from the Choutes Project mirror " + A("https://repo.choutes.com/", "repo.choutes.com") + ", then from the Arch Linux Archive for any file the mirror does not hold.",
+           "<strong>Arch Linux</strong> (core, extra, multilib): sistem asas, desktop, pemacu dan kebanyakan program, daripada satu tarikh yang diuji: dahulu dari cermin Choutes Project " + A("https://repo.choutes.com/", "repo.choutes.com") + ", kemudian dari Arch Linux Archive untuk fail yang tiada dalam cermin."),
+          ("<strong>Choutes Project</strong> (choutes): the Choutes Project packages (themes, tools, settings, branding, kernels), signed with the project key, from " + A("https://repo.choutes.com/", "repo.choutes.com") + ", with " + A("https://github.com/Choutes-Project/packages", "GitHub") + " as the fallback.",
+           "<strong>Choutes Project</strong> (choutes): pakej Choutes Project (tema, alatan, tetapan, penjenamaan, kernel), ditandatangani dengan kunci projek, dari " + A("https://repo.choutes.com/", "repo.choutes.com") + ", dengan " + A("https://github.com/Choutes-Project/packages", "GitHub") + " sebagai sandaran."),
           ("<strong>Flathub</strong>: the Flatpak applications.", "<strong>Flathub</strong>: aplikasi Flatpak."),
           ("<strong>AUR</strong>: the AUR packages you installed, built on your computer.", "<strong>AUR</strong>: pakej AUR yang anda pasang, dibina pada komputer anda."))
-     + P("This repository comes first, so its packages always take the place of Arch Linux packages with the same name. pacman checks the signature of every package before installing it.",
-         "Repositori ini diletakkan di tempat pertama, jadi pakejnya sentiasa menggantikan pakej Arch Linux yang sama nama. pacman menyemak tandatangan setiap pakej sebelum memasangnya.")
+     + P("The Choutes Project repository comes first, so its packages always take the place of Arch Linux packages with the same name. pacman checks the signature of every package before installing it.",
+         "Repositori Choutes Project diletakkan di tempat pertama, jadi pakejnya sentiasa menggantikan pakej Arch Linux yang sama nama. pacman menyemak tandatangan setiap pakej sebelum memasangnya.")
      + H2("versions", "New versions of Choutes Project", "Versi baharu Choutes Project")
-     + P("Each version is named after its release date, for example 2026.11.14. A new version arrives as a normal update; you never need to download or install Choutes Project again. About This System shows your version, and Software tells you when a newer one is out. Computers installed with 2026.11.07 or earlier do not receive 2026.11.14 as an update: install Choutes Project again from the new image (copy your files first).",
-         "Setiap versi dinamakan mengikut tarikh keluarannya, contohnya 2026.11.14. Versi baharu tiba sebagai kemas kini biasa; anda tidak perlu memuat turun atau memasang Choutes Project lagi. About This System menunjukkan versi anda, dan Software memberitahu apabila versi lebih baharu keluar. Komputer yang dipasang dengan 2026.11.07 atau lebih awal tidak menerima 2026.11.14 sebagai kemas kini: pasang Choutes Project semula daripada imej baharu (salin fail anda dahulu).")
+     + P("Each version is named after its release date, for example 2026.11.28. A new version arrives as a normal update; you do not need to download or install Choutes Project again. About This System shows your version, and Software tells you when a newer one is available.",
+         "Setiap versi dinamakan mengikut tarikh keluarannya, contohnya 2026.11.28. Versi baharu tiba sebagai kemas kini biasa; anda tidak perlu memuat turun atau memasang Choutes Project lagi. About This System menunjukkan versi anda, dan Software memberitahu apabila versi baharu tersedia.")
+     + NOTE("info", "Computers with 2026.11.14 run this once in a terminal, then update in Software: <code>sudo /usr/lib/choutes/system-update choutes choutes-release</code>. It moves them to the tested date of the packages, so the update can be installed in one piece.",
+            "Komputer dengan 2026.11.14 menjalankan ini sekali dalam terminal, kemudian mengemas kini dalam Software: <code>sudo /usr/lib/choutes/system-update choutes choutes-release</code>. Ia memindahkan komputer ke tarikh pakej yang diuji, supaya kemas kini boleh dipasang sekali gus.")
      + H2("history", "What was updated", "Apa yang telah dikemas kini")
      + P("Every installed, updated, and removed package is written to <code>/var/log/pacman.log</code>. To see the last ones:",
          "Setiap pakej yang dipasang, dikemas kini dan dibuang ditulis ke <code>/var/log/pacman.log</code>. Untuk melihat yang terakhir:")
@@ -135,7 +139,7 @@ page("updates", "use", "Updates", "Kemas kini",
      + H2("failed", "When an update fails", "Apabila kemas kini gagal")
      + P(f'Choose <strong>Copy Log</strong>, then <strong>Discord</strong>, and paste the log in the help channel of the {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")}. An update that fails before it starts changes nothing; for other cases, see {A("troubleshooting.html#update-failed", "Troubleshooting", "Penyelesaian masalah")}.',
          f'Pilih <strong>Copy Log</strong>, kemudian <strong>Discord</strong>, dan tampal log di saluran bantuan {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")}. Kemas kini yang gagal sebelum bermula tidak mengubah apa-apa; untuk kes lain, lihat {A("troubleshooting.html#update-failed", "Troubleshooting", "Penyelesaian masalah")}.'),
-     "update upgrade pacman syu syyu sy paru yay restart reboot version rolling release partial snapshot repository mirror github signature keyring flathub aur log history copy log failed kde plasma tested being tested wait hold priority kernel linux-choutesproject restart offline start screen shut down power button old kernel")
+     "update upgrade pacman syu syyu sy paru yay restart reboot version stable release partial mirror repo.choutes.com snapshot repository mirror github signature keyring flathub aur log history copy log failed kde plasma tested being tested wait hold priority kernel choutes restart offline start screen shut down power button old kernel")
 
 page("terminal", "use", "Software in the terminal", "Perisian dalam terminal",
      "What you can do with pacman, paru, and flatpak in Konsole, and what is reserved for Software.",
@@ -177,7 +181,11 @@ page("snapshots", "use", "Snapshots", "Snapshot",
           ("Every hour (timeline). Older ones are thinned out and removed automatically, so they do not fill the disk.", "Setiap jam (garis masa). Yang lama dikurangkan dan dibuang secara automatik, supaya tidak memenuhkan cakera."))
      + NOTE("info", "Snapshots cover the system (/), not your home folder (@home), the package cache, or the logs. Restoring a snapshot never changes your personal files. Snapshots are not a backup: keep copies of important files on another drive.",
             "Snapshot meliputi sistem (/), bukan folder rumah anda (@home), cache pakej atau log. Memulihkan snapshot tidak pernah mengubah fail peribadi anda. Snapshot bukan sandaran: simpan salinan fail penting pada pemacu lain.")
-     + H2("restore", "Restore a snapshot", "Pulihkan snapshot")
+     + H2("restore-points", "Restore Points", "Restore Points")
+     + P("<strong>Restore Points</strong> is the easy way: it lists the restore points (the snapshots before an update or an installation), and <strong>Go back</strong> takes the system back to one of them at the next start. Your files in the home folder stay as they are. You can also make a restore point of your own before a change.",
+         "<strong>Restore Points</strong> ialah cara mudah: ia menyenaraikan titik pemulihan (snapshot sebelum kemas kini atau pemasangan), dan <strong>Go back</strong> mengembalikan sistem kepada salah satunya pada permulaan seterusnya. Fail anda dalam folder rumah kekal seperti biasa. Anda juga boleh membuat titik pemulihan sendiri sebelum sesuatu perubahan.")
+     + SHOT("restore", "Restore Points", "Restore Points")
+     + H2("restore", "Restore a snapshot with Btrfs Assistant", "Pulihkan snapshot dengan Btrfs Assistant")
      + STEPS(("Open Btrfs Assistant", "Buka Btrfs Assistant", "Find it in the application menu and give your password.",
               "Cari dalam menu aplikasi dan berikan kata laluan anda."),
              ("Choose the snapshot", "Pilih snapshot", "In the Snapper part, choose Browse/Restore, then the snapshot from just before the update that caused the problem: a pre snapshot whose description names the update, or a timeline snapshot from before it.",
@@ -191,9 +199,9 @@ page("snapshots", "use", "Snapshots", "Snapshot",
      + H2("space", "Disk space", "Ruang cakera")
      + P("Old snapshots keep the files that were changed since, so they can grow after many updates. Btrfs Assistant shows the space of each, and you can delete snapshots there. Snapper removes old ones by itself.",
          "Snapshot lama menyimpan fail yang telah berubah sejak itu, jadi ia boleh membesar selepas banyak kemas kini. Btrfs Assistant menunjukkan ruang setiap satu, dan anda boleh memadam snapshot di situ. Snapper membuang yang lama dengan sendirinya.")
-     + P("ext4 and XFS have no snapshots: there, keep backups of important files.",
-         "ext4 dan XFS tidak mempunyai snapshot: di situ, simpan sandaran fail penting."),
-     "snapshot btrfs snapper snap-pac restore rollback undo btrfs assistant timeline pre post backup space subvolume")
+     + P("Every installation is on Btrfs. Computers installed with an earlier version on ext4 or XFS have no snapshots: there, keep backups of important files.",
+         "Setiap pemasangan adalah pada Btrfs. Komputer yang dipasang dengan versi lebih awal pada ext4 atau XFS tiada snapshot: di situ, simpan sandaran fail penting."),
+     "restore points go back snapshot btrfs snapper snap-pac restore rollback undo btrfs assistant timeline pre post backup space subvolume")
 
 page("cleaner", "use", "Cleaner", "Cleaner",
      "Free up space, by hand or by itself once a week.",
@@ -258,26 +266,26 @@ page("gaming", "use", "Gaming", "Permainan",
          [("<code>gamescope -W 1920 -H 1080 -f -- %command%</code>", "<code>gamescope -W 1920 -H 1080 -f -- %command%</code>"), ("The game in its own compositor that fills the screen at 1920×1080; helps games with a wrong resolution or display mode", "Permainan dalam pengkompositnya sendiri yang memenuhi skrin pada 1920×1080; membantu permainan dengan resolusi atau mod paparan yang salah")],
      ])
      + H2("tuned", "Tuned for games", "Ditala untuk permainan")
-     + UL(("<strong>Choutes Project kernel</strong>, built from linux-tkg: the EEVDF scheduler, a 1000 Hz timer, full preemption, and Fsync for Wine and Proton.", "<strong>Kernel Choutes Project</strong>, dibina daripada linux-tkg: penjadual EEVDF, pemasa 1000 Hz, preemption penuh, dan Fsync untuk Wine dan Proton."),
+     + UL(("<strong>Choutes Project kernel</strong> built for x86-64-v3, tuned for a responsive desktop and games; the Choutes Project LTS kernel on older processors.", "<strong>Kernel Choutes Project</strong> yang dibina untuk x86-64-v3, ditala untuk desktop yang responsif dan permainan; kernel Choutes Project LTS pada pemproses yang lebih lama."),
           ("<strong>ntsync</strong>: Windows synchronisation in the kernel, which Wine and Proton use to make many Windows games run faster and smoother.", "<strong>ntsync</strong>: penyegerakan Windows dalam kernel, yang digunakan oleh Wine dan Proton untuk menjadikan banyak permainan Windows berjalan lebih laju dan lancar."),
           ("<strong>vm.max_map_count</strong> raised, so games that need many memory areas (for example many Proton games) do not crash.", "<strong>vm.max_map_count</strong> dinaikkan, supaya permainan yang memerlukan banyak kawasan memori (contohnya banyak permainan Proton) tidak ranap."),
           ("<strong>Split lock mitigation off</strong>: some Windows games are no longer slowed down on processors that detect split locks.", "<strong>Mitigasi split lock dimatikan</strong>: sesetengah permainan Windows tidak lagi diperlahankan pada pemproses yang mengesan split lock."),
           ("<strong>Your account</strong> is in the gamemode group, and MangoHud works in Flatpak games too.", "<strong>Akaun anda</strong> berada dalam kumpulan gamemode, dan MangoHud juga berfungsi dalam permainan Flatpak."))
      + H2("tips", "Tips", "Petua")
-     + UL(("With NVIDIA graphics, install the NVIDIA driver in " + A("drivers.html", "Drivers") + " before playing.", "Dengan grafik NVIDIA, pasang pemacu NVIDIA dalam " + A("drivers.html", "Drivers") + " sebelum bermain."),
+     + UL(("Keep the graphics driver up to date: open " + A("drivers.html", "Drivers") + " before playing.", "Pastikan pemacu grafik terkini: buka " + A("drivers.html", "Drivers") + " sebelum bermain."),
           ("On laptops, choose the power profile Performance in the battery icon of the panel, and keep the charger connected.", "Pada komputer riba, pilih profil kuasa Performance dalam ikon bateri di panel, dan kekalkan pengecas disambungkan."),
           ("On laptops with two graphics processors, Steam uses the dedicated one by itself; for other programs, right-click them in the application menu &gt; Run using dedicated graphics card... when the option is shown.", "Pada komputer riba dengan dua pemproses grafik, Steam menggunakan pemproses grafik khusus dengan sendirinya; untuk program lain, klik kanan dalam menu aplikasi &gt; Run using dedicated graphics card... jika pilihan itu ditunjukkan."),
           ("Controllers (Xbox, PlayStation, Switch) work in Steam through Steam Input.", "Pengawal (Xbox, PlayStation, Switch) berfungsi dalam Steam melalui Steam Input."))
      + NOTE("warn", "Some online games with kernel anti-cheat (for example Valorant, Fortnite, and several Call of Duty games) do not run on Linux at all, because their makers do not allow it. Check a game on areweanticheatyet.com before buying it.",
             "Sesetengah permainan dalam talian dengan anti-tipu kernel (contohnya Valorant, Fortnite dan beberapa permainan Call of Duty) langsung tidak berjalan di Linux, kerana pembuatnya tidak membenarkannya. Semak permainan di areweanticheatyet.com sebelum membelinya."),
-     "gaming games steam proton protondb wine winetricks faugus umu protonplus ge-proton prism minecraft sober roblox gamemode mangohud gamescope launch options fps ntsync linux-choutesproject anti-cheat controller nvidia laptop performance")
+     "gaming games steam proton protondb wine winetricks faugus umu protonplus ge-proton prism minecraft sober roblox gamemode mangohud gamescope launch options fps ntsync kernel anti-cheat controller nvidia laptop performance")
 
 page("appearance", "use", "Appearance", "Rupa",
      "Choutes Dark and Light, your accent colour, and how the login, lock, and boot screens follow them.",
      "Choutes Dark dan Light, warna aksen anda, dan bagaimana skrin log masuk, skrin kunci dan skrin but mengikutinya.",
      H2("theme", "Dark or light", "Gelap atau terang")
-     + P("Open System Settings &gt; Colours &amp; Themes &gt; Global Theme and choose Choutes Dark or Choutes Light, then Apply. Colours, icons (WhiteSur with purple folders), cursor (Bibata Modern Classic), wallpaper (Choutes Project, contour lines that follow light and dark), the login splash, and the included applications change with it.",
-         "Buka System Settings &gt; Colours &amp; Themes &gt; Global Theme dan pilih Choutes Dark atau Choutes Light, kemudian Apply. Warna, ikon (WhiteSur dengan folder ungu), kursor (Bibata Modern Classic), kertas dinding (Choutes Project, garisan hitam atau putih), skrin splash log masuk dan aplikasi yang disertakan berubah bersamanya.")
+     + P("Open System Settings &gt; Colours &amp; Themes &gt; Global Theme and choose Choutes Dark or Choutes Light, then Apply. Colours, icons (WhiteSur with purple folders), cursor (Choutes or Choutes Light), wallpaper (Choutes Project, contour lines that follow light and dark), the login splash, and the included applications change with it.",
+         "Buka System Settings &gt; Colours &amp; Themes &gt; Global Theme dan pilih Choutes Dark atau Choutes Light, kemudian Apply. Warna, ikon (WhiteSur dengan folder ungu), kursor (Choutes atau Choutes Light), kertas dinding (Choutes Project, garisan hitam atau putih), skrin splash log masuk dan aplikasi yang disertakan berubah bersamanya.")
      + H2("accent", "Accent colour", "Warna aksen")
      + P("System Settings &gt; Colours &amp; Themes &gt; Colours: choose an accent colour, or let it follow the wallpaper. The Choutes Project applications and the login and lock screens use it too.",
          "System Settings &gt; Colours &amp; Themes &gt; Colours: pilih warna aksen, atau biarkan ia mengikut kertas dinding. Aplikasi Choutes Project serta skrin log masuk dan skrin kunci juga menggunakannya.")
@@ -297,18 +305,18 @@ page("appearance", "use", "Appearance", "Rupa",
          "Skrin but menunjukkan logo Choutes Project dengan bar kemajuan, terang atau gelap seperti akaun pertama komputer. Apabila akaun itu bertukar antara tema Light dan Dark, imej but dibuat semula di latar belakang selama kira-kira seminit; mematikan komputer akan menunggu sehingga ia selesai.")
      + NOTE("info", "Other desktop environments and window managers cannot be installed: Choutes Project is made around its own KDE Plasma desktop, and they would break it.",
             "Persekitaran desktop dan pengurus tetingkap lain tidak boleh dipasang: Choutes Project dibina berdasarkan desktop KDE Plasma sendiri, dan ia akan merosakkannya."),
-     "theme dark light global theme accent colour color wallpaper icons whitesur cursor bibata login screen lock screen sddm clock 12 24 hour region language picture avatar plymouth boot splash")
+     "theme dark light global theme accent colour color wallpaper icons whitesur cursor choutes login screen lock screen sddm clock 12 24 hour region language picture avatar plymouth boot splash")
 
 page("applications", "use", "Included applications", "Aplikasi yang disertakan",
      "What is ready to use after the installation.",
      "Apa yang sedia digunakan selepas pemasangan.",
      TABLE([("Use", "Kegunaan"), ("Applications", "Aplikasi")], [
-         [("Internet", "Internet"), ("Helium browser (the default browser), Vesktop (Discord), ZapZap (WhatsApp)", "Pelayar Helium (pelayar lalai), Vesktop (Discord), ZapZap (WhatsApp)")],
+         [("Internet", "Internet"), ("Helium browser (the default browser), Discord, ZapZap (WhatsApp)", "Pelayar Helium (pelayar lalai), Discord, ZapZap (WhatsApp)")],
          [("Games", "Permainan"), ("Steam, Faugus Launcher, ProtonPlus, Prism Launcher, Sober", "Steam, Faugus Launcher, ProtonPlus, Prism Launcher, Sober")],
          [("Media", "Media"), ("Spotify, Gwenview (pictures), Okular (PDF and documents), Spectacle (screenshots and screen recording)", "Spotify, Gwenview (gambar), Okular (PDF dan dokumen), Spectacle (tangkapan skrin dan rakaman skrin)")],
          [("Everyday", "Harian"), ("Dolphin (files), Kate (text), Konsole (terminal), Ark (archives), KCalc (calculator)", "Dolphin (fail), Kate (teks), Konsole (terminal), Ark (arkib), KCalc (kalkulator)")],
-         [("Choutes Project", "Choutes Project"), ("Software, Drivers, Cleaner, Welcome to Choutes Project, About This System", "Software, Drivers, Cleaner, Welcome to Choutes Project, About This System")],
-         [("System", "Sistem"), ("System Settings, System Monitor, GNOME Disks, Btrfs Assistant, Flatseal", "System Settings, System Monitor, GNOME Disks, Btrfs Assistant, Flatseal")],
+         [("Choutes Project", "Choutes Project"), ("Software, Drivers, Game Center, Kernel Manager, Restore Points, System Health, Windows App Support, Cleaner, Welcome to Choutes Project, About This System", "Software, Drivers, Game Center, Kernel Manager, Restore Points, System Health, Windows App Support, Cleaner, Welcome to Choutes Project, About This System")],
+         [("System", "Sistem"), ("System Settings, Task Manager (Mission Center), GNOME Disks, Btrfs Assistant, Flatseal", "System Settings, Task Manager (Mission Center), GNOME Disks, Btrfs Assistant, Flatseal")],
          [("Virtual machines", "Mesin maya"), ("GNOME Boxes", "GNOME Boxes")],
      ])
      + H2("helium", "Helium browser", "Pelayar Helium")
@@ -323,4 +331,4 @@ page("applications", "use", "Included applications", "Aplikasi yang disertakan",
      + H2("more", "More applications", "Lebih banyak aplikasi")
      + P(f'Thousands more are in the {A("software.html", "Software")}. Applications you do not need can be removed there.',
          f'Ribuan lagi ada dalam {A("software.html", "Software")}. Aplikasi yang anda tidak perlukan boleh dibuang di situ.'),
-     "applications apps helium browser chromium vesktop discord zapzap whatsapp spotify gwenview okular spectacle dolphin kate konsole ark kcalc gnome boxes virtual machine vt-x amd-v svm disks btrfs assistant flatseal")
+     "applications apps helium browser chromium discord zapzap whatsapp spotify gwenview okular spectacle dolphin kate konsole ark kcalc gnome boxes virtual machine vt-x amd-v svm disks btrfs assistant flatseal")

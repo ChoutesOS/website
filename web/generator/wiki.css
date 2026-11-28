@@ -104,7 +104,7 @@ details.faq p { padding: 0 18px 14px; margin: 0; color: var(--muted); }
 
 /* Help Center: the stick figure next to the greeting. */
 .help-hello { display: flex; align-items: center; gap: 18px; }
-.help-hello .help-mascot { width: 64px; flex: none; animation: mascot-bob 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.help-hello .help-mascot { width: 64px; flex: none; transform-origin: 50% 100%; }
 .help-hello p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .help-hello .help-mascot { animation: none; } }
 .wiki-article, .wiki-side { min-width: 0; }

@@ -1,5 +1,5 @@
 """Shared parts of choutes.com, help.choutes.com, and packages.choutes.com (design of 2026.11.14,
-second edition): constants, the two languages, icons, the header, the footer, the loading screen,
+second edition; content of 2026.11.28): constants, the two languages, icons, the header, the footer, the loading screen,
 and the page frame. Every page is written in English and Malay; the visitor switches between them
 (site.js), and the choice is kept in the browser (localStorage "choutes-lang").
 
@@ -15,7 +15,7 @@ HERE6 = _pl.Path(__file__).resolve().parent if "__file__" in globals() else _pl.
 # ---- addresses --------------------------------------------------------------------------------
 SITE = "https://choutes.com/"
 HELP = "https://help.choutes.com/"
-PKGS = "https://packages.choutes.com/"
+PKGS = "https://repo.choutes.com/"
 DISCORD = "https://discord.gg/nYdsKv7Fra"
 TIKTOK = "https://www.tiktok.com/@choutes"
 GITHUB = "https://github.com/Choutes-Project"
@@ -29,8 +29,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-FX_V = "2026.11.23-3"   # raise after every change of fx.css or fx.js (the home page motion layer)
-ASSET_V = "2026.11.23-1"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.28-1"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "14 November 2026"
 LEGAL_DATE_MS = "14 November 2026"
 
@@ -151,8 +150,8 @@ LANG_SWITCH = """<div class="lang" role="group" aria-label="Language / Bahasa">
 
 def logo_imgs(lazy=False):
     lz = ' loading="lazy"' if lazy else ""
-    return (f'<img class="logo-dark" src="assets/img/logo-white.png" width="149" height="44" alt="Choutes Project"{lz}>'
-            f'<img class="logo-light" src="assets/img/logo-dark.png" width="149" height="44" alt="Choutes Project"{lz}>')
+    return (f'<img class="logo-dark" src="assets/img/logo-white.png" width="129" height="44" alt="Choutes Project"{lz}>'
+            f'<img class="logo-light" src="assets/img/logo-dark.png" width="129" height="44" alt="Choutes Project"{lz}>')
 
 
 def header(current):
@@ -166,6 +165,7 @@ def header(current):
     links = "".join([
         nav(link("main", "features.html"), "Features", "Ciri", "features.html"),
         nav(link("main", "download.html"), "Download", "Muat turun", "download.html"),
+        nav(link("main", "whats-new.html"), "News", "Berita", "whats-new.html"),
         nav(link("main", "community.html"), "Community", "Komuniti", "community.html"),
         nav(link("help", ""), "Help Center", "Pusat Bantuan", "help"),
         nav(link("main", "about.html"), "About", "Perihal", "about.html"),
@@ -202,8 +202,9 @@ def footer():
         col("Choutes Project", "Choutes Project", [
             (link("main", "features.html"), "Features", "Ciri"),
             (link("main", "download.html"), "Download", "Muat turun"),
+            (link("main", "whats-new.html"), "News & Updates", "Berita & Kemas Kini"),
             (RELEASE_NOTES, "Release notes", "Nota keluaran"),
-            (link("pkgs", ""), "Package server", "Pelayan pakej"),
+            (link("pkgs", ""), "Package mirror", "Cermin pakej"),
         ]),
         col("Help", "Bantuan", [
             (link("help", ""), "Help Center", "Pusat Bantuan"),
@@ -254,8 +255,8 @@ def footer():
              "&copy; 2026 Choutes Project. Nama Choutes Project, logonya dan watak orang lidinya ialah tanda dagangan Choutes Project.")}
       {b("p", "Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. Choutes Project is built on Arch Linux and is not affiliated with or endorsed by the Arch Linux project. KDE&reg; is a registered trademark of KDE e.V. Other names and logos belong to their owners.",
              "Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. Choutes Project dibina di atas Arch Linux dan tidak bergabung dengan atau disokong oleh projek Arch Linux. KDE&reg; ialah tanda dagangan berdaftar KDE e.V. Nama dan logo lain milik pemiliknya masing-masing.")}
-      {b("p", f'Choutes Project costs nothing and shows no advertising; it is kept alive by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">Choutes Project package server</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to us</a>.',
-             f'Choutes Project tidak dikenakan bayaran dan tidak memaparkan iklan; ia bertahan atas <a href="{link("main", "donate.html")}">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">pelayan pakej Choutes Project</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada kami</a>.')}
+      {b("p", f'Choutes Project costs nothing and shows no advertising; it is kept alive by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">Choutes Project package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to us</a>.',
+             f'Choutes Project tidak dikenakan bayaran dan tidak memaparkan iklan; ia bertahan atas <a href="{link("main", "donate.html")}">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">cermin pakej Choutes Project</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada kami</a>.')}
     </div>
   </div>
 </footer>"""
@@ -300,19 +301,21 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 """
 
 
-UPDATE_VERSION = "2026.11.21"
-
-NOTICE_EN = (f"Version {UPDATE_VERSION} is available. If you use {VERSION}, open Software and update; a fresh installation is not required. 60 of the 61 identified bugs are fixed; the Wi-Fi problem in the installer (a wrong password is reported on some PCs although it is correct) is not fixed yet. "
-             f"The ISO of the new version is not available yet. For now you can still use the {VERSION} ISO, and we recommend the online installer. "
-             "If you use the offline installer, update afterwards in Software. The planned move to an atomic system is cancelled.")
-NOTICE_MS = (f"Versi {UPDATE_VERSION} sudah tersedia. Jika anda menggunakan {VERSION}, buka Software dan kemas kini; pemasangan baharu tidak diperlukan. 60 daripada 61 pepijat yang dikenal pasti telah dibaiki; masalah Wi-Fi dalam pemasang (kata laluan dilaporkan salah pada sesetengah PC walaupun betul) belum dibaiki. "
-             f"ISO versi baharu belum tersedia buat masa ini. Buat masa ini anda masih boleh menggunakan ISO {VERSION}, dan kami mengesyorkan pemasang dalam talian (online installer). "
-             "Jika anda menggunakan pemasang luar talian (offline installer), kemas kini selepas itu dalam Software. Perpindahan ke sistem atomic yang dirancang telah dibatalkan.")
+RELEASED_EN = "28 November 2026"
+RELEASED_MS = "28 November 2026"
+NOTICE_EN = ("The main applications are on the installation image, and the installer sets up the Choutes Project kernel "
+             "for your processor, with GRUB or systemd-boot. Updates now come from the Choutes Project mirror, "
+             "repo.choutes.com, and Software is redesigned. Computers that already run Choutes Project receive "
+             "the updates through Software; there is no need to install again.")
+NOTICE_MS = ("Aplikasi utama kini ada dalam imej pemasangan, dan pemasang menyediakan kernel Choutes Project "
+             "untuk pemproses anda, dengan GRUB atau systemd-boot. Kemas kini kini datang dari cermin Choutes Project, "
+             "repo.choutes.com, dan Software direka semula. Komputer yang sudah menggunakan Choutes Project menerima "
+             "kemas kini melalui Software; tidak perlu memasang semula.")
 
 
 def _notice(more):
-    link = (f' <a href="whats-new.html">{t("Read the details", "Baca butirannya")}</a>' if more else "")
-    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t(f"Version {UPDATE_VERSION} is available", f"Versi {UPDATE_VERSION} sudah tersedia")}</strong>'
+    link = (f' <a href="whats-new.html">{t("Read the news", "Baca berita")}</a>' if more else "")
+    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t(f"Choutes Project {VERSION} is here", f"Choutes Project {VERSION} kini tersedia")}</strong>'
             f'<p>{t(NOTICE_EN, NOTICE_MS)}{link}</p></div></div>')
 
 
@@ -320,15 +323,10 @@ NOTICE_BOX = _notice(True)
 NOTICE_BOX_PLAIN = _notice(False)
 
 NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini?")}</strong>'
-               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. You can download it from SourceForge now. Join our Discord to hear about new versions and what is happening.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Anda boleh memuat turunnya dari SourceForge sekarang. Sertai Discord kami untuk tahu tentang versi baharu dan perkembangan terkini.")}</p></div>'
+               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. Download it from SourceForge, MediaFire, Google Drive, or Gofile. Join our Discord to hear about new versions and what is happening.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turunnya dari SourceForge, MediaFire, Google Drive atau Gofile. Sertai Discord kami untuk tahu tentang versi baharu dan perkembangan terkini.")}</p></div>'
                f'<a class="btn btn-light" href="{DISCORD}" target="_blank" rel="noopener">{t("Join the Discord", "Sertai Discord")}</a></div>')
 
 # ---- the page frame ----------------------------------------------------------------------------
-OLD_BAR = (f'<div class="site-bar" role="note">{svg(I["info"])}<p>'
-           f'{t("The screenshots and descriptions on this website show an older version. The newest version looks completely different, and its kernel is no longer XanMod. We will update this website and the Help Center on Saturday, 28 November 2026, or later.", "Tangkapan skrin dan penerangan di laman web ini menunjukkan versi lama. Versi terbaharu kelihatan berbeza sepenuhnya, dan kernelnya bukan lagi XanMod. Kami akan mengemas kini laman web ini dan Pusat Bantuan pada hari Sabtu, 28 November 2026, atau lebih lewat.")} '
-           f'<a href="{link("main", "whats-new.html")}">{t("What\'s new", "Apa yang baharu")}</a></p></div>')
-
-
 def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None, extra_head="",
          scripts=("site.js",), body_class="", noindex=False, bare=False):
     """bare: no header, footer, or loading screen (the page that starts the download)."""
@@ -338,7 +336,7 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
     canon = canonical if canonical is not None else base + ("" if name == "index.html" else name)
     base_tag = '<base href="/">\n' if name == "404.html" else ""
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
-    js = "".join(f'<script src="assets/js/{s}?v={FX_V if s.startswith("fx") else ASSET_V}" defer></script>\n' for s in scripts)
+    js = "".join(f'<script src="assets/js/{s}?v={ASSET_V}" defer></script>\n' for s in scripts)
     bc = f' class="{body_class}"' if body_class else ""
     html = f"""<!doctype html>
 <html lang="en" data-theme="dark" data-theme-pref="system" data-title-en="{full_en}" data-title-ms="{full_ms}">
@@ -354,11 +352,11 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 <meta property="og:title" content="{full_en}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg?v={ASSET_V}">
+<meta property="og:image" content="https://choutes.com/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg?v={ASSET_V}">
+<meta name="twitter:image" content="https://choutes.com/assets/img/og-image.jpg">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -368,12 +366,11 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 {extra_head}{HEAD_SCRIPT}{"" if bare else SPLASH_HEAD}</head>
 <body{bc}>
 {"" if bare else SPLASH_BODY + header(current or name)}
-{"" if bare else OLD_BAR}
 <main id="main">
 {body}
 </main>
 {"" if bare else footer()}
-{"" if bare else f'<script src="assets/js/splash.js?v={ASSET_V}" defer></script>'}
+{"" if bare else f'<script src="assets/js/splash.js?v=2026.11.20-3" defer></script>'}
 {js}</body>
 </html>
 """
@@ -387,7 +384,7 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 def copy_assets(out, img_names=None):
     """Copies the shared assets (CSS, JavaScript, fonts, logo, splash) into another site."""
     import shutil
-    src = HERE6.parent / "site6" / "assets"
+    src = (HERE6.parent / "choutes.com" if (HERE6.parent / "choutes.com").is_dir() else HERE6.parent / "site6") / "assets"
     out = _pl.Path(out) / "assets"
     for d in ("fonts", "img/splash"):
         shutil.copytree(src / d, out / d, dirs_exist_ok=True)
@@ -398,5 +395,5 @@ def copy_assets(out, img_names=None):
     shutil.copy(src / "js" / "splash.js", out / "js" / "splash.js")
     (out / "img").mkdir(parents=True, exist_ok=True)
     for n in ["logo-white.png", "logo-dark.png", "icon.svg", "favicon-32.png", "apple-touch-icon.png",
-              "mascot-stand.svg", "mascot-wave.svg", "mascot-celebrate.svg"] + list(img_names or []):
+              "mascot-stand.svg", "mascot-wave.svg", "mascot-celebrate.svg", "mascot-explorer.svg"] + list(img_names or []):
         shutil.copy(src / "img" / n, out / "img" / n)
