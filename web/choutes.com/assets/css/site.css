@@ -1017,8 +1017,8 @@ a.bento-tile:hover { transform: translateY(-3px); }
   background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 20%, var(--bg)), color-mix(in srgb, var(--accent) 7%, var(--bg)) 55%, var(--bg)); }
 .dw-off .dw-bar, .menu-open .dw-bar { display: none; }
 .dw-row { display: flex; align-items: center; gap: 14px; min-height: 46px; padding-top: 6px; padding-bottom: 6px; }
-.dw-badge { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: color-mix(in srgb, #F5B83D 18%, transparent); color: #F5B83D; }
-.dw-badge svg { width: 16px; height: 16px; fill: currentColor; }
+.dw-badge { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+.dw-badge svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .dw-text { flex: 1; min-width: 0; margin: 0; font-size: .9rem; line-height: 1.35; color: var(--text); }
 .dw-text strong { font-weight: 700; }
 .dw-free { color: var(--muted); }
