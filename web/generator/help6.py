@@ -12,7 +12,7 @@ HERE_DIR = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE_DIR.parent / "help6"
 SITE_SRC = HERE_DIR.parent / "choutes.com" if (HERE_DIR.parent / "choutes.com").is_dir() else HERE_DIR.parent / "site6"
 WIKI_URL = "https://help.choutes.com/"
-LASTMOD = "2026-11-28"
+LASTMOD = "2026-11-29"
 exec(compile((HERE_DIR / "common6.py").read_text(encoding="utf-8"), str(HERE_DIR / "common6.py"), "exec"))
 set_site("help")
 WIKI_V = ASSET_V
@@ -88,8 +88,10 @@ def A(href, en, ms=None):
 SECTIONS = [
     ("start", "Getting started", "Bermula"),
     ("use", "Using Choutes Project", "Menggunakan Choutes Project"),
+    ("tools", "Choutes Project tools", "Alat Choutes Project"),
     ("system", "System and hardware", "Sistem dan perkakasan"),
     ("help", "Help", "Bantuan"),
+    ("more", "Privacy and the project", "Privasi dan projek"),
 ]
 PAGES = []
 
@@ -103,8 +105,30 @@ def KBD(*keys):
     return "+".join(f"<kbd>{k}</kbd>" for k in keys)
 
 
+EXTRA = {}
+
+
+def extra(slug, body):
+    """More text at the end of a page of another part (added after every part is read)."""
+    EXTRA[slug] = EXTRA.get(slug, "") + body
+
+
 for _part in sorted(HERE_DIR.glob("help_pages_*.py")):
     exec(_part.read_text(encoding="utf-8"))
+for _p in PAGES:
+    _p["body"] += EXTRA.pop(_p["slug"], "")
+assert not EXTRA, f"extra() for pages that do not exist: {sorted(EXTRA)}"
+# The order of the pages (the contents and Previous/Next); pages not listed follow at the end.
+ORDER = ["system-requirements", "download", "usb", "before-installing", "installation", "dual-boot", "first-start",
+         "desktop", "keyboard-shortcuts", "everyday-tasks", "software", "updates", "older-versions", "terminal",
+         "snapshots", "cleaner", "gaming", "appearance", "applications",
+         "welcome", "system-health", "restore-points", "game-center", "windows-apps", "kernel-manager", "choutes-command",
+         "drivers", "hardware", "laptops", "accessibility", "performance", "kernels-and-boot", "reset-system",
+         "troubleshooting", "logs-and-reports", "faq", "get-help",
+         "privacy-and-security", "repo-mirror", "news-site", "glossary"]
+_keys = [s[0] for s in SECTIONS]
+PAGES.sort(key=lambda p: (_keys.index(p["section"]), ORDER.index(p["slug"]) if p["slug"] in ORDER else len(ORDER)))
+assert len({p["slug"] for p in PAGES}) == len(PAGES), "two pages with one address"
 
 
 # --- Page template -----------------------------------------------------------------------------
