@@ -38,7 +38,7 @@
   --bg: #08080C; --bg-alt: #0D0D13; --surface: #121219; --surface-2: #17171F; --raised: #1C1C26;
   --line: rgba(255, 255, 255, .08); --line-strong: rgba(255, 255, 255, .14);
   --text: #F3F3F7; --muted: #A2A2B3; --faint: #8A8AA0;
-  --accent: #7C3AED; --accent-hover: #8B5CF6; --accent-text: #B79CFF; --on-accent: #FFFFFF;
+  --accent: #8B5CF6; --accent-hover: #9D74F8; --accent-text: #B79CFF; --on-accent: #FFFFFF;
   --tint: rgba(139, 92, 246, .12); --tint-strong: rgba(139, 92, 246, .22);
   --code-bg: rgba(255, 255, 255, .07);
   --glow-a: rgba(124, 58, 237, .32); --glow-b: rgba(59, 76, 230, .22);
@@ -1160,18 +1160,6 @@ input[type="checkbox"]:disabled, input[type="radio"]:disabled { opacity: .45; cu
 .svc-note { color: var(--muted); max-width: 46em; }
 @media (prefers-reduced-motion: reduce) { .svc, .svc:hover { transition: none; transform: none; } }
 
-/* ---- light motion: the glow behind the headings drifts slowly; buttons and cards answer the pointer ---- */
-@keyframes glow-drift-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(60px, 26px, 0) scale(1.08); } }
-@keyframes glow-drift-b { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-54px, 34px, 0) scale(1.1); } }
-.mesh i:nth-child(1) { animation: glow-drift-a 16s ease-in-out infinite alternate; will-change: transform; }
-.mesh i:nth-child(2) { animation: glow-drift-b 19s ease-in-out infinite alternate; will-change: transform; }
-.btn { transition: transform .18s var(--ease), background-color .2s, border-color .2s, box-shadow .2s, color .2s; }
-.btn-light:hover, .btn-violet:hover { box-shadow: 0 10px 26px rgba(124, 58, 237, .32); transform: translateY(-1px); }
-.card { transition: transform .25s var(--ease), border-color .25s, box-shadow .25s; }
-@media (prefers-reduced-motion: reduce) {
-  .mesh i:nth-child(1), .mesh i:nth-child(2) { animation: none; }
-  .btn-light:hover, .btn-violet:hover { transform: none; }
-}
 /* ---- weak devices (html.lite, set before the page is drawn): no blur, no glass, no moving light ---- */
 html.lite .mesh i { filter: none; animation: none; will-change: auto; opacity: .55;
   background: radial-gradient(closest-side, var(--glow-a), transparent) !important; }
@@ -1182,30 +1170,4 @@ html.lite .reveal { transform: none; transition: opacity .35s ease; }
 html.lite .mascot, html.lite .d-heart, html.lite .donate-art img { animation: none !important; }
 html.lite .card:hover, html.lite .svc:hover, html.lite .wiki-home-body .wiki-card:hover { transform: none; }
 
-/* ---- home: a dusk sky behind the first screen, with the contour lines of the Choutes Project wallpaper ---- */
-.hero { position: relative; isolation: isolate;
-  background:
-    radial-gradient(90% 55% at 50% 78%, rgba(96, 165, 250, .20), transparent 70%),
-    radial-gradient(70% 45% at 22% 30%, rgba(167, 139, 250, .16), transparent 70%),
-    linear-gradient(180deg, #08070F 0%, #120C2C 30%, #22175A 58%, #15103A 78%, var(--bg) 100%); }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: url("../img/contour.webp") center 30% / cover no-repeat; opacity: .3; mix-blend-mode: screen;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 64%, transparent 92%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 64%, transparent 92%); }
-:root[data-theme="light"] .hero {
-  background:
-    radial-gradient(90% 55% at 50% 78%, rgba(96, 165, 250, .22), transparent 70%),
-    radial-gradient(70% 45% at 22% 30%, rgba(167, 139, 250, .20), transparent 70%),
-    linear-gradient(180deg, #FFFFFF 0%, #F3EEFF 30%, #E6DDFF 58%, #EEF3FF 80%, var(--bg) 100%); }
-:root[data-theme="light"] .hero::before { filter: invert(1); mix-blend-mode: multiply; opacity: .10; }
-.hero h1 { font-weight: 700; }
-/* The main button of the first screen is white on the dark sky (purple on the light one). */
-:root:not([data-theme="light"]) .hero .btn-row .btn-light { background: #FFFFFF; color: #0C0C14; border-color: #FFFFFF; }
-:root:not([data-theme="light"]) .hero .btn-row .btn-light:hover { background: #EDE9FE; color: #0C0C14; box-shadow: 0 12px 30px rgba(255, 255, 255, .16); }
-.hero .btn-row .btn-glass { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-:root[data-theme="light"] .hero .btn-row .btn-glass { background: rgba(255, 255, 255, .7); border-color: var(--line-strong); }
-.hero .pill { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); background: rgba(255, 255, 255, .05); }
-:root[data-theme="light"] .hero .pill { background: rgba(255, 255, 255, .75); }
-html.lite .hero::before { display: none; }
-/* Softer, rounder cards everywhere. */
-.card, .svc, .wiki-card { border-radius: 20px; }
 .notice-zh { padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--tint); color: var(--text); margin: 0 0 20px; }

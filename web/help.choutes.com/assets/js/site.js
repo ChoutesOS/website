@@ -195,13 +195,7 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    // Cards of one row appear one after another (a short delay each).
-    items.forEach(function (el) {
-      var sib = el.parentElement ? [].filter.call(el.parentElement.children, function (x) { return x.classList.contains("reveal"); }) : [];
-      var i = sib.indexOf(el);
-      if (i > 0 && !root.classList.contains("lite")) el.style.transitionDelay = Math.min(i, 6) * 70 + "ms";
-      io.observe(el);
-    });
+    items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add("in"); });
   }
