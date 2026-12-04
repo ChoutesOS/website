@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds wiki.choutes.com, the Choutes Project Wiki (English first, Malay second), with the
+"""Builds help.choutes.com, the Choutes Project Wiki (English first, Malay second), with the
 header, footer, fonts, and language switch of choutes.com: help5.py [OUT]."""
 import html
 import json
@@ -11,7 +11,7 @@ import sys
 HERE_DIR = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE_DIR.parent / "help6"
 SITE_SRC = HERE_DIR.parent / "choutes.com" if (HERE_DIR.parent / "choutes.com").is_dir() else HERE_DIR.parent / "site6"
-WIKI_URL = "https://wiki.choutes.com/"
+WIKI_URL = "https://help.choutes.com/"
 LASTMOD = "2026-11-29"
 exec(compile((HERE_DIR / "common6.py").read_text(encoding="utf-8"), str(HERE_DIR / "common6.py"), "exec"))
 set_site("help")
@@ -320,7 +320,7 @@ write("404.html", "Page not found", "Halaman tidak ditemui", "This page of the C
 (OUT / "_headers").write_text(
     "# Cloudflare Pages: browsers always ask for the newest pages.\n/*.html\n  Cache-Control: no-cache\n/\n  Cache-Control: no-cache\n",
     encoding="utf-8")
-(OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://wiki.choutes.com/sitemap.xml\n", encoding="utf-8")
+(OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://help.choutes.com/sitemap.xml\n", encoding="utf-8")
 urls = [""] + [f'{p["slug"]}.html' for p in PAGES]
 (OUT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -330,10 +330,10 @@ urls = [""] + [f'{p["slug"]}.html' for p in PAGES]
     "# Addresses of pages that were renamed in 2026.11.14 (links in older versions keep working).\n"
     "/choutesos-store.html /software.html 301\n/choutesos-store /software 301\n"
     "/driver-manager.html /drivers.html 301\n/driver-manager /drivers 301\n", encoding="utf-8")
-# The Wiki was the Help Center at help.choutes.com: every old address goes to the same page of
-# wiki.choutes.com. The worker also tells the page the country of the visitor (only the two letters
+# The Wiki is at help.choutes.com (pack 264g, the maintainer's choice): every address of
+# wiki.choutes.com, used for a few days in December 2026, goes to the same page of help.choutes.com. The worker also tells the page the country of the visitor (only the two letters
 # that Cloudflare gives every request; nothing is kept), so the page can choose the language.
-(OUT / "_worker.js").write_text("""// wiki.choutes.com (Cloudflare Pages): the pages of the Wiki.
+(OUT / "_worker.js").write_text("""// help.choutes.com (Cloudflare Pages): the pages of the Wiki.
 const OLD = { "/choutesos-store.html": "/software.html", "/choutesos-store": "/software",
   "/driver-manager.html": "/drivers.html", "/driver-manager": "/drivers" };
 const SECURITY = {
@@ -344,8 +344,8 @@ const SECURITY = {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === "help.choutes.com") {
-      url.hostname = "wiki.choutes.com";
+    if (url.hostname === "wiki.choutes.com") {
+      url.hostname = "help.choutes.com";
       return Response.redirect(url.toString(), 301);
     }
     if (OLD[url.pathname]) return Response.redirect(new URL(OLD[url.pathname] + url.search, url).toString(), 301);
@@ -362,5 +362,5 @@ export default {
   },
 };
 """, encoding="utf-8")
-(OUT / "CNAME").write_text("wiki.choutes.com\n", encoding="utf-8")
+(OUT / "CNAME").write_text("help.choutes.com\n", encoding="utf-8")
 print(f"Wiki written to {OUT}: {len(PAGES) + 2} pages")

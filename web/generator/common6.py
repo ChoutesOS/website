@@ -1,4 +1,4 @@
-"""Shared parts of choutes.com, wiki.choutes.com, and packages.choutes.com (design of 2026.11.14,
+"""Shared parts of choutes.com, help.choutes.com, and packages.choutes.com (design of 2026.11.14,
 second edition; content of 2026.11.28): constants, the two languages, icons, the header, the footer, the loading screen,
 and the page frame. Every page is written in English and Malay; the visitor switches between them
 (site.js), and the choice is kept in the browser (localStorage "choutes-lang").
@@ -14,7 +14,7 @@ HERE6 = _pl.Path(__file__).resolve().parent if "__file__" in globals() else _pl.
 
 # ---- addresses --------------------------------------------------------------------------------
 SITE = "https://choutes.com/"
-HELP = "https://wiki.choutes.com/"
+HELP = "https://help.choutes.com/"
 PKGS = "https://repo.choutes.com/"
 BLOG = "https://blog.choutes.com/"
 SF_REVIEWS = "https://sourceforge.net/projects/choutes-project/reviews/"
@@ -32,7 +32,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.28-15"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.28-16"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "4 December 2026"
 LEGAL_DATE_MS = "4 Disember 2026"
 

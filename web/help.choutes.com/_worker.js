@@ -1,4 +1,4 @@
-// wiki.choutes.com (Cloudflare Pages): the pages of the Wiki.
+// help.choutes.com (Cloudflare Pages): the pages of the Wiki.
 const OLD = { "/choutesos-store.html": "/software.html", "/choutesos-store": "/software",
   "/driver-manager.html": "/drivers.html", "/driver-manager": "/drivers" };
 const SECURITY = {
@@ -9,8 +9,8 @@ const SECURITY = {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === "help.choutes.com") {
-      url.hostname = "wiki.choutes.com";
+    if (url.hostname === "wiki.choutes.com") {
+      url.hostname = "help.choutes.com";
       return Response.redirect(url.toString(), 301);
     }
     if (OLD[url.pathname]) return Response.redirect(new URL(OLD[url.pathname] + url.search, url).toString(), 301);

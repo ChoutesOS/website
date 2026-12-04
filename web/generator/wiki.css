@@ -1,4 +1,4 @@
-/* wiki.choutes.com: the Wiki layout on top of the styles of choutes.com */
+/* help.choutes.com: the Wiki layout on top of the styles of choutes.com */
 .wiki-head { padding-bottom: clamp(64px, 8vw, 110px); }
 .wiki-head h1 { font-size: clamp(2rem, 4vw, 3rem); }
 

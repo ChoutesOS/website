@@ -7,7 +7,7 @@
     if (!isNaN(until) && Date.now() >= until) nodes[i].hidden = true;
   }
 })();
-/* wiki.choutes.com: search in the pages of the Wiki (English and Malay). */
+/* help.choutes.com: search in the pages of the Wiki (English and Malay). */
 (function () {
   "use strict";
   var input = document.getElementById("wiki-search");

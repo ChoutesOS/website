@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://wiki.choutes.com/sitemap.xml
+Sitemap: https://help.choutes.com/sitemap.xml

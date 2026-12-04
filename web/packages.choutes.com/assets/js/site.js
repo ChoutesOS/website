@@ -1,4 +1,4 @@
-/* choutes.com, wiki.choutes.com, packages.choutes.com: language (English, Malay, or Chinese), theme (the
+/* choutes.com, help.choutes.com, packages.choutes.com: language (English, Malay, or Chinese), theme (the
    device's, light, or dark), the menu, the header on scroll, sections that appear on scroll, the
    3D logo, and the download (a quick check, then a countdown, then SourceForge in a new tab). */
 (function () {
@@ -6,7 +6,7 @@
   var root = document.documentElement;
   root.classList.remove("no-js");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Settings live in a cookie of choutes.com (shared by choutes.com, wiki.choutes.com, and
+  // Settings live in a cookie of choutes.com (shared by choutes.com, help.choutes.com, and
   // packages.choutes.com, so all three follow the same choice) and in local storage.
   var SHARED = /(^|\.)choutes\.com$/.test(location.hostname) ? "; Domain=choutes.com" : "";
   function cookie(key, value) {
