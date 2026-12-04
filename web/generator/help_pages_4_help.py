@@ -25,8 +25,8 @@ page("troubleshooting", "help", "Troubleshooting", "Penyelesaian masalah",
      + H2("black-screen", "Black screen at the start", "Skrin hitam semasa permulaan")
      + STEPS(("Wait a minute", "Tunggu seminit", "The first start after an update of the graphics driver can take longer.",
               "Permulaan pertama selepas kemas kini pemacu grafik boleh mengambil masa lebih lama."),
-             ("Start the LTS kernel", "Mulakan kernel LTS", "Open the boot menu (hold Shift or press Esc right after the firmware logo) and choose the entry with linux-lts.",
-              "Buka menu but (tahan Shift atau tekan Esc sejurus selepas logo perisian tegar) dan pilih entri dengan linux-lts."),
+             ("Start the LTS kernel", "Mulakan kernel LTS", "Open the boot menu (hold Shift or press Esc right after the firmware logo) and choose the entry of the LTS kernel (linux-choutesproject-lts).",
+              "Buka menu but (tahan Shift atau tekan Esc sejurus selepas logo perisian tegar) dan pilih entri kernel LTS (linux-choutesproject-lts)."),
              ("Start with nomodeset", "Mulakan dengan nomodeset", "Select the entry, press e, add nomodeset at the end of the line that starts with linux, and press Ctrl+X. Then install or change the graphics driver in Drivers.",
               "Pilih entri, tekan e, tambah nomodeset di hujung baris yang bermula dengan linux, dan tekan Ctrl+X. Kemudian pasang atau tukar pemacu grafik dalam Drivers."),
              ("Restore a snapshot", "Pulihkan snapshot", "If it started after an update, restore the snapshot from before it; see " + A("snapshots.html", "Snapshots", "Snapshot") + ".",
@@ -62,8 +62,8 @@ page("troubleshooting", "help", "Troubleshooting", "Penyelesaian masalah",
              ("Ask for help", "Minta bantuan", "If it fails again, paste the log on the Choutes Project Discord server. Do not force it from a terminal.",
               "Jika gagal lagi, tampal log di pelayan Discord Choutes Project. Jangan paksa dari terminal."))
      + H2("after-update", "Something stopped working after an update", "Sesuatu berhenti berfungsi selepas kemas kini")
-     + P(f'Restart first: many updates take effect only then. If it still does not work, restore {A("snapshots.html", "the snapshot", "snapshot")} from before the update and tell us on Discord which update it was.',
-         f'Mulakan semula dahulu: banyak kemas kini hanya berkuat kuasa selepas itu. Jika masih tidak berfungsi, pulihkan {A("snapshots.html", "the snapshot", "snapshot")} sebelum kemas kini dan beritahu kami di Discord kemas kini mana.')
+     + P(f'Restart first: many updates take effect only then. If it still does not work, restore {A("snapshots.html", "the snapshot", "snapshot")} from before the update and tell me on Discord which update it was.',
+         f'Mulakan semula dahulu: banyak kemas kini hanya berkuat kuasa selepas itu. Jika masih tidak berfungsi, pulihkan {A("snapshots.html", "the snapshot", "snapshot")} sebelum kemas kini dan beritahu saya di Discord kemas kini mana.')
      + H2("lock", "\"unable to lock database\"", "\"unable to lock database\"")
      + P("Another task of pacman is running, or one was cut off. See " + A("terminal.html#lock", "Software in the terminal", "Perisian dalam terminal") + ".",
          "Tugas pacman lain sedang berjalan, atau satu telah terputus. Lihat " + A("terminal.html#lock", "Software in the terminal", "Perisian dalam terminal") + ".")
@@ -133,7 +133,7 @@ page("faq", "help", "Frequently asked questions", "Soalan lazim",
 page("get-help", "help", "Get help", "Dapatkan bantuan",
      "Where to ask, and what to send so that a problem is solved quickly.",
      "Di mana untuk bertanya, dan apa yang perlu dihantar supaya masalah diselesaikan dengan cepat.",
-     P("Search the Help Center first: many answers are here.", "Cari dalam Pusat Bantuan dahulu: banyak jawapan ada di sini.")
+     P("Search the Wiki first: many answers are here.", "Cari dalam Wiki dahulu: banyak jawapan ada di sini.")
      + UL((f'<strong>Fastest:</strong> the #bug-reports channel of the {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")}, for problems, and for questions in the other channels.',
            f'<strong>Paling pantas:</strong> saluran #bug-reports di {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")}, untuk masalah, dan saluran lain untuk soalan.'),
           (f'<strong>Also possible:</strong> {A("https://github.com/Choutes-Project/Choutes-Project/issues/new?template=bug_report.yml", "a bug report on GitHub", "laporan pepijat di GitHub")}, and {A("https://github.com/Choutes-Project/Choutes-Project/issues/new?template=suggestion.yml", "ideas", "idea")} there too.',

@@ -304,7 +304,7 @@ home = f"""<section class="hero">
     <div class="section-head left reveal">
       {b("span", "Questions", "Soalan", 'class="eyebrow"')}
       {b("h2", "Good to know", "Perlu tahu")}
-      {b("p", f'More answers are in the <a href="{HELP}faq.html">Help Center</a>.', f'Lebih banyak jawapan dalam <a href="{HELP}faq.html">Pusat Bantuan</a>.')}
+      {b("p", f'More answers are in the <a href="{HELP}faq.html">Wiki</a>.', f'Lebih banyak jawapan dalam <a href="{HELP}faq.html">Wiki</a>.')}
     </div>
     <div class="faq">
       <details class="faq-item reveal"><summary>{t("Is Choutes Project really free?", "Adakah Choutes Project benar-benar percuma?")}{svg(I["chev"])}</summary>
@@ -491,7 +491,7 @@ release_js = json.dumps({"version": VERSION, "download": REL["download"], "serve
 FAIL_VIEW = f"""<div class="fail-view" role="alert">
       <div class="check-badge bad">{svg(I["info"])}</div>
       {b("h2", "This download link is temporarily unavailable", "Pautan muat turun ini tidak tersedia buat sementara waktu")}
-      {b("p", 'Please report it so we can fix it, and try again in a little while. The other servers are closed for now. <span class="fail-code"></span>', 'Sila laporkan supaya kami dapat membaikinya, dan cuba lagi sebentar nanti. Pelayan lain ditutup buat sementara waktu. <span class="fail-code"></span>')}
+      {b("p", 'Please report it so I can fix it, and try again in a little while. The other servers are closed for now. <span class="fail-code"></span>', 'Sila laporkan supaya saya dapat membaikinya, dan cuba lagi sebentar nanti. Pelayan lain ditutup buat sementara waktu. <span class="fail-code"></span>')}
       <div class="btn-row" style="justify-content:center">
         <a class="btn btn-light" data-report href="mailto:{EMAIL}">{svg(I["mail"])}{t("Report the problem", "Laporkan masalah")}</a>
         <a class="btn btn-glass" href="{DISCORD}" target="_blank" rel="noopener">{svg(DISCORD_MARK, fill=True)}Discord</a>
@@ -764,7 +764,7 @@ news = f"""<section class="page-head">
 
   <article class="news-post">
     {b("h2", "Follow the news and report a problem", "Ikuti berita dan laporkan masalah")}
-    <p>{t(f'New versions and updates are announced here and on <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a>. If something does not work, tell us in the #bug-reports channel on Discord, <a href="{HUB}/issues/new?template=bug_report.yml">report it on GitHub</a>, or write to <a href="mailto:{EMAIL}">{EMAIL}</a>. Thank you for helping to improve Choutes Project.', f'Versi baharu dan kemas kini diumumkan di sini dan di <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a>. Jika sesuatu tidak berfungsi, beritahu kami di saluran #bug-reports di Discord, <a href="{HUB}/issues/new?template=bug_report.yml">laporkan di GitHub</a>, atau tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>. Terima kasih kerana membantu memperbaiki Choutes Project.')}</p>
+    <p>{t(f'New versions and updates are announced here and on <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a>. If something does not work, tell me in the #bug-reports channel on Discord, <a href="{HUB}/issues/new?template=bug_report.yml">report it on GitHub</a>, or write to <a href="mailto:{EMAIL}">{EMAIL}</a>. Thank you for helping to improve Choutes Project.', f'Versi baharu dan kemas kini diumumkan di sini dan di <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a>. Jika sesuatu tidak berfungsi, beritahu saya di saluran #bug-reports di Discord, <a href="{HUB}/issues/new?template=bug_report.yml">laporkan di GitHub</a>, atau tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>. Terima kasih kerana membantu memperbaiki Choutes Project.')}</p>
   </article>
   </div>
 </section>"""
@@ -814,8 +814,8 @@ page(OUT, "download-start.html", "Starting your download", "Memulakan muat turun
 # Community
 # ================================================================================================
 community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih baik bersama"),
-                      ("Ask for help, share what you made with Choutes Project, and tell us what to improve.",
-                       "Minta bantuan, kongsikan hasil anda dengan Choutes Project, dan beritahu kami apa yang perlu diperbaiki.")) + f"""
+                      ("Ask for help, share what you made with Choutes Project, and tell me what to improve.",
+                       "Minta bantuan, kongsikan hasil anda dengan Choutes Project, dan beritahu saya apa yang perlu diperbaiki.")) + f"""
 <section class="section">
   <div class="wrap">
     <div class="cards two">
@@ -824,7 +824,7 @@ community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih
     </div>
     <div class="cards" style="margin-top:16px">
       {card(svg(GITHUB_MARK, fill=True), "Source code", "Kod sumber", "The packages, settings, and applications of Choutes Project, open on GitHub.", "Pakej, tetapan dan aplikasi Choutes Project, terbuka di GitHub.", GITHUB, ("Open GitHub", "Buka GitHub"))}
-      {card("guide", "Help Center", "Pusat Bantuan", "Guides for installing, gaming, updating, and fixing common problems.", "Panduan untuk memasang, bermain, mengemas kini dan membaiki masalah biasa.", HELP, ("Open the Help Center", "Buka Pusat Bantuan"))}
+      {card("guide", "Wiki", "Wiki", "Guides for installing, gaming, updating, and fixing common problems.", "Panduan untuk memasang, bermain, mengemas kini dan membaiki masalah biasa.", HELP, ("Open the Wiki", "Buka Wiki"))}
       {card("bug", "Report a problem", "Laporkan masalah", "On Discord (#bug-reports, the fastest way) or as a GitHub issue, with the report of choutes-diag.", "Di Discord (#bug-reports, cara paling pantas) atau sebagai isu GitHub, bersama laporan choutes-diag.", DISCORD, ("Report on Discord", "Lapor di Discord"))}
       {card("sparkle", "Write a review", "Tulis ulasan", "Tried Choutes Project? A review on SourceForge helps other people find it.", "Sudah mencuba Choutes Project? Ulasan di SourceForge membantu orang lain menemuinya.", SF_REVIEWS, ("Write a review", "Tulis ulasan"))}
       {card("chat", "Suggest an idea", "Cadangkan idea", "A feature you miss, or something that could work better: on GitHub, or in the suggestions channel on Discord.", "Ciri yang anda perlukan, atau sesuatu yang boleh berfungsi lebih baik: di GitHub, atau dalam saluran cadangan di Discord.", f"{HUB}/issues/new?template=suggestion.yml", ("Share your idea", "Kongsi idea anda"))}
@@ -836,12 +836,12 @@ community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih
 <section class="section white">
   <div class="wrap narrow center">
     {b("h2", "Help without writing code", "Bantu tanpa menulis kod")}
-    {b("p", "Try Choutes Project on your computer and tell us on Discord what works and what does not, answer questions from new users, and share it with friends who play on PC. Please follow the Code of Conduct in every community space.",
-           "Cuba Choutes Project pada komputer anda dan beritahu kami di Discord apa yang berfungsi dan apa yang tidak, jawab soalan pengguna baharu, dan kongsikan dengan rakan yang bermain di PC. Sila patuhi Kod Etika di setiap ruang komuniti.", 'class="lead"')}
+    {b("p", "Try Choutes Project on your computer and tell me on Discord what works and what does not, answer questions from new users, and share it with friends who play on PC. Please follow the Code of Conduct in every community space.",
+           "Cuba Choutes Project pada komputer anda dan beritahu saya di Discord apa yang berfungsi dan apa yang tidak, jawab soalan pengguna baharu, dan kongsikan dengan rakan yang bermain di PC. Sila patuhi Kod Etika di setiap ruang komuniti.", 'class="lead"')}
     <div class="btn-row" style="justify-content:center"><a class="btn btn-outline" href="{CONDUCT}">{t("Code of Conduct", "Kod Etika")}{svg(I["arrow"])}</a></div>
   </div>
 </section>"""
-page(OUT, "community.html", "Community", "Komuniti", "Discord, the Help Center, problem reports, and ways to help Choutes Project.", community)
+page(OUT, "community.html", "Community", "Komuniti", "Discord, the Wiki, problem reports, and ways to help Choutes Project.", community)
 
 # ================================================================================================
 # About
@@ -962,7 +962,7 @@ donate = f"""<section class="page-head donate-hero">
     <div class="cards four">
       {card("bolt", "More time for development", "Lebih masa untuk pembangunan", "New features, fixes, and faster answers to problem reports.", "Ciri baharu, pembaikan dan jawapan lebih pantas kepada laporan masalah.")}
       {card("chip", "Testing on more hardware", "Ujian pada lebih banyak perkakasan", "Graphics cards, laptops, and controllers that I cannot test today.", "Kad grafik, komputer riba dan pengawal yang belum dapat saya uji hari ini.")}
-      {card("globe", "The domain and the websites", "Domain dan laman web", "choutes.com, the Help Center, the news, and the mirror of the packages.", "choutes.com, Pusat Bantuan, berita dan cermin pakej.")}
+      {card("globe", "The domain and the websites", "Domain dan laman web", "choutes.com, the Wiki, the news, and the mirror of the packages.", "choutes.com, Wiki, berita dan cermin pakej.")}
       {card("users", "Help for everyone", "Bantuan untuk semua", "Answers on Discord, guides, and translations, free for every user.", "Jawapan di Discord, panduan dan terjemahan, percuma untuk setiap pengguna.")}
     </div>
   </div>
@@ -986,6 +986,55 @@ donate = f"""<section class="page-head donate-hero">
   </div>
 </section>"""
 page(OUT, "donate.html", "Donate", "Derma", "Support Choutes Project on Patreon or Sociabuzz. It is free and stays free for everyone.", donate)
+
+# ================================================================================================
+# Services: what Choutes Project and its websites run on (with the real logos of the services)
+# ================================================================================================
+_LOGO = _json.loads((HERE / "services" / "logos.json").read_text(encoding="utf-8"))
+
+
+def _svc(key, name, color, url, en, ms):
+    if key in _LOGO:
+        mark = f'<svg viewBox="0 0 24 24" role="img" aria-label="{name}"><path d="{_LOGO[key]}" fill="{color}"/></svg>'
+    else:
+        mark = f'<span class="svc-letter" style="background:{color}" aria-hidden="true">{name[0]}</span>'
+    return (f'<a class="svc reveal" href="{url}" target="_blank" rel="noopener"><span class="svc-logo">{mark}</span>'
+            f'<span class="svc-body"><strong>{name}</strong>' + b("span", en, ms, 'class="svc-what"') + '</span></a>')
+
+
+SERVICES = [
+    ("Websites and downloads", "Laman web dan muat turun", [
+        ("cloudflare", "Cloudflare", "#F38020", "https://www.cloudflare.com/", "Pages for choutes.com, wiki.choutes.com, and packages.choutes.com; R2 for repo.choutes.com and the pictures of the news; DNS and protection.", "Pages untuk choutes.com, wiki.choutes.com dan packages.choutes.com; R2 untuk repo.choutes.com dan gambar berita; DNS dan perlindungan."),
+        ("cloudflareworkers", "Cloudflare Workers", "#F38020", "https://workers.cloudflare.com/", "blog.choutes.com with D1, Turnstile against robots, and Workers AI for the translation of comments.", "blog.choutes.com dengan D1, Turnstile terhadap robot, dan Workers AI untuk terjemahan komen."),
+        ("github", "GitHub", "currentColor", "https://github.com/Choutes-Project", "The source code, the releases, bug reports, and the fallback of the package repository.", "Kod sumber, keluaran, laporan pepijat, dan sandaran repositori pakej."),
+        ("sourceforge", "SourceForge", "#FF6600", "https://sourceforge.net/projects/choutes-project/", "The main download server of the installation image.", "Pelayan muat turun utama imej pemasangan."),
+        ("mediafire", "MediaFire", "#1299F3", "https://www.mediafire.com/", "A download server of the installation image.", "Pelayan muat turun imej pemasangan."),
+        ("googledrive", "Google Drive", "#4285F4", "https://drive.google.com/", "A download server of the installation image.", "Pelayan muat turun imej pemasangan."),
+        ("gofile", "Gofile", "#2563EB", "https://gofile.io/", "A download server of the installation image.", "Pelayan muat turun imej pemasangan."),
+        ("haveibeenpwned", "Have I Been Pwned", "currentColor", "https://haveibeenpwned.com/Passwords", "Pwned Passwords: new passwords of the news are checked against leaked ones (only 5 characters of a hash leave the website).", "Pwned Passwords: kata laluan baharu berita disemak dengan kata laluan yang bocor (hanya 5 aksara hash meninggalkan laman web)."),
+    ]),
+    ("The system", "Sistem", [
+        ("archlinux", "Arch Linux", "#1793D1", "https://archlinux.org/", "The base of Choutes Project and most of its packages, from one tested date (with the Arch Linux Archive).", "Asas Choutes Project dan kebanyakan pakejnya, dari satu tarikh yang diuji (dengan Arch Linux Archive)."),
+        ("kde", "KDE Plasma", "#1D99F3", "https://kde.org/plasma-desktop/", "The desktop, version 6.8.2, with the look and tools of Choutes Project.", "Desktop, versi 6.8.2, dengan rupa dan alat Choutes Project."),
+        ("flathub", "Flathub", "currentColor", "https://flathub.org/", "Most applications in Software.", "Kebanyakan aplikasi dalam Software."),
+        ("archlinux", "AUR", "#1793D1", "https://aur.archlinux.org/", "Packages of the community, built on your computer by Software.", "Pakej komuniti, dibina pada komputer anda oleh Software."),
+        ("odrs", "Open Desktop Ratings Service", "#6B7280", "https://odrs.gnome.org/", "Ratings and reviews of applications in Software (no data about your computer).", "Penilaian dan ulasan aplikasi dalam Software (tiada data tentang komputer anda)."),
+    ]),
+    ("Community and donations", "Komuniti dan derma", [
+        ("discord", "Discord", "#5865F2", DISCORD, "The Choutes Project server: help, bug reports, and news.", "Pelayan Choutes Project: bantuan, laporan pepijat dan berita."),
+        ("patreon", "Patreon", "currentColor", PATREON, "Monthly donations.", "Derma bulanan."),
+        ("sociabuzz", "Sociabuzz", "#16A34A", DONATE_EXT, "One-time donations.", "Derma sekali."),
+    ]),
+]
+_svc_html = "".join(f'<section class="svc-group">{b("h2", en, ms)}<div class="svc-grid">{"".join(_svc(*x) for x in items)}</div></section>'
+                    for en, ms, items in SERVICES)
+services = page_head(("Services", "Perkhidmatan"), ("What Choutes Project runs on", "Apa yang digunakan oleh Choutes Project"),
+                     ("The services behind the system, the websites, the downloads, and the community. Choutes Project is not affiliated with them; the names and logos are trademarks of their owners.",
+                      "Perkhidmatan di sebalik sistem, laman web, muat turun dan komuniti. Choutes Project tidak bergabung dengan mereka; nama dan logo ialah tanda dagangan pemiliknya.")) + f"""
+<section class="section"><div class="wrap svc-wrap">{_svc_html}
+{b("p", 'No telemetry and no advertising: none of these services gets data about your computer from Choutes Project. Details are in the <a href="privacy.html">Privacy Policy</a>.', 'Tiada telemetri dan tiada iklan: tiada perkhidmatan ini mendapat data tentang komputer anda daripada Choutes Project. Butiran ada dalam <a href="privacy.html">Dasar Privasi</a>.', 'class="svc-note"')}
+</div></section>"""
+page(OUT, "services.html", "Services", "Perkhidmatan", "The services that Choutes Project and its websites run on: Cloudflare, GitHub, SourceForge, Arch Linux, KDE, Flathub, Discord, and more.", services)
 
 # ================================================================================================
 # Press kit
@@ -1141,6 +1190,7 @@ for name, title_en, title_ms, desc, lead_en, lead_ms, sections in LEGAL:
 <section class="section">
   <div class="wrap">
     <article class="doc">
+      <p class="notice-zh" lang="zh">本页面的法律文本提供英文和马来文版本，以英文版本为准。下方显示的是英文版本。</p>
       <nav class="toc" aria-label="Contents">{b("h2", "Contents", "Kandungan")}<ol>{toc}</ol></nav>
       {body}
     </article>
@@ -1157,13 +1207,13 @@ nf = f"""<section class="page-head center" style="min-height: 80svh; display:fle
     <img class="wave-in" src="assets/img/mascot-stand.svg" alt="" width="80" height="120" style="margin: 0 auto 18px">
     {b("h1", "This page does not exist", "Halaman ini tidak wujud")}
     {b("p", "It may have moved, or the address has a typo.", "Ia mungkin telah dipindahkan, atau alamatnya salah ejaan.", 'class="lead"')}
-    <div class="btn-row" style="justify-content:center"><a class="btn btn-light" href="/">{t("Go to the home page", "Pergi ke laman utama")}</a><a class="btn btn-glass" href="{HELP}">{t("Help Center", "Pusat Bantuan")}</a></div>
+    <div class="btn-row" style="justify-content:center"><a class="btn btn-light" href="/">{t("Go to the home page", "Pergi ke laman utama")}</a><a class="btn btn-glass" href="{HELP}">{t("Wiki", "Wiki")}</a></div>
   </div>
 </section>"""
 page(OUT, "404.html", "Page not found", "Halaman tidak ditemui", "This page does not exist.", nf, noindex=True)
 
 # ---- files for search engines and Cloudflare ----
-pages = ["", "features.html", "download.html", "community.html", "about.html", "donate.html", "press.html", "terms.html", "privacy.html", "cookies.html"]
+pages = ["", "features.html", "download.html", "community.html", "about.html", "donate.html", "press.html", "services.html", "terms.html", "privacy.html", "cookies.html"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                  + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{'2026-11-28' if p in ('', 'features.html', 'download.html', 'whats-new.html', 'press.html') else '2026-11-14'}</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
@@ -1291,6 +1341,12 @@ export default {
     // The frame of blog.choutes.com is a template, not a page of its own.
     if (url.pathname === "/blog-shell.html" || url.pathname === "/blog-shell") out.headers.set("x-robots-tag", "noindex");
     else if (url.pathname.startsWith("/assets/")) out.headers.set("cache-control", "public, max-age=604800");
+    // The country of the visitor (the two letters Cloudflare gives every request; nothing is kept):
+    // the page uses it to choose English, Malay, or Chinese until the visitor chooses a language.
+    if (type.startsWith("text/html") && url.pathname !== "/blog-shell.html" && url.pathname !== "/blog-shell") {
+      const cc = String((request.cf && request.cf.country) || "").replace(/[^A-Z]/g, "").slice(0, 2);
+      out = new HTMLRewriter().on("html", { element(e) { e.setAttribute("data-cc", cc); } }).transform(out);
+    }
     return out;
   },
 };

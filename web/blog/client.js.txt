@@ -3,7 +3,14 @@
   "use strict";
   var root = document.documentElement;
   function ms() { return root.getAttribute("lang") === "ms"; }
-  function both(en, m) { return '<span lang="en">' + en + '</span><span lang="ms">' + m + "</span>"; }
+  function lang3() { var l = root.getAttribute("lang"); return l === "ms" || l === "zh" ? l : "en"; }
+  var ZH = /*ZH*/{};
+  function both3(en, m, z) { return '<span lang="en" data-hz>' + en + '</span><span lang="ms">' + m + '</span><span lang="zh">' + z + "</span>"; }
+  function both(en, m) {
+    var z = ZH[en];
+    if (z) return '<span lang="en" data-hz>' + en + '</span><span lang="ms">' + m + '</span><span lang="zh">' + z + "</span>";
+    return '<span lang="en">' + en + '</span><span lang="ms">' + m + "</span>";
+  }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function handle(r) {
     return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.error || r.status); e.data = d; throw e; } return d; });
@@ -18,14 +25,15 @@
   // "Just now", "5 minutes ago", "2 hours ago", "3 days ago", "2 weeks ago"; after 30 days the date.
   function when(sec) {
     var s = Math.max(0, Math.floor(Date.now() / 1000 - sec));
-    var n = function (v, one, many, m) { return both(v + " " + (v === 1 ? one : many) + " ago", v + " " + m + " lalu"); };
+    var ZHU = { minit: "分钟", jam: "小时", hari: "天", minggu: "周" };
+    var n = function (v, one, many, m) { return both3(v + " " + (v === 1 ? one : many) + " ago", v + " " + m + " lalu", v + " " + ZHU[m] + "前"); };
     if (s < 60) return both("Just now", "Baru sahaja");
     if (s < 3600) return n(Math.floor(s / 60), "minute", "minutes", "minit");
     if (s < 86400) return n(Math.floor(s / 3600), "hour", "hours", "jam");
     if (s < 7 * 86400) return n(Math.floor(s / 86400), "day", "days", "hari");
     if (s < 30 * 86400) return n(Math.floor(s / 604800), "week", "weeks", "minggu");
     var d = new Date(sec * 1000), o = { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" };
-    return both(esc(d.toLocaleDateString("en-GB", o)), esc(d.toLocaleDateString("ms-MY", o)));
+    return both3(esc(d.toLocaleDateString("en-GB", o)), esc(d.toLocaleDateString("ms-MY", o)), esc(d.toLocaleDateString("zh-CN", o)));
   }
   function tick() {
     document.querySelectorAll("time[data-ts]").forEach(function (el) { el.innerHTML = when(parseInt(el.getAttribute("data-ts"), 10)); });
@@ -47,7 +55,7 @@
   function country(cc) {
     if (!/^[A-Z]{2}$/.test(cc || "")) return "";
     var flag = String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65), name = cc;
-    try { name = new Intl.DisplayNames([ms() ? "ms" : "en"], { type: "region" }).of(cc); } catch (e) {}
+    try { name = new Intl.DisplayNames([lang3() === "zh" ? "zh-Hans" : lang3()], { type: "region" }).of(cc); } catch (e) {}
     return '<span class="bl-cc" title="' + esc(name) + '"><span class="bl-flag-e" aria-hidden="true">' + flag + '</span><span class="bl-cc-n">' + esc(name) + "</span></span>";
   }
   var UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 012 2v4h5.5a2 2 0 012 2.3l-1.2 7A2 2 0 0117.3 20H7"/></svg>';
@@ -185,7 +193,7 @@
           var name = c.official ? '<span class="bl-c-name">Choutes Project</span><span class="bl-badge" title="' + (ms() ? "Penyelenggara" : "Maintainer") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' + both("Official", "Rasmi") + "</span>"
             : gone ? both("Deleted account", "Akaun dipadam") : '<a class="bl-c-name" href="' + prof + '">' + esc(c.display_name) + "</a>";
           var pic = avatar(c.official ? "official" : gone ? null : c.avatar, gone ? null : c.avatar_url, reply ? 32 : 40, c.hue);
-          var mine = ms() ? "ms" : "en";
+          var mine = lang3();
           return '<article class="bl-c' + (gone ? " bl-c-gone" : "") + (c.official ? " bl-c-official" : "") + (reply ? " bl-c-reply" : "") + '" id="c' + c.id + '" data-lang="' + esc(c.lang || "en") + '">' +
             (gone || c.official ? pic : '<a href="' + prof + '" tabindex="-1" aria-hidden="true">' + pic + "</a>") + '<div class="bl-c-main"><header><strong>' + name + "</strong>" +
             (!gone && !c.official && c.display_name !== c.username ? ' <span class="bl-muted">@' + esc(c.username) + "</span>" : "") +
@@ -216,7 +224,7 @@
           return;
         }
         tr.disabled = true;
-        api("comments/" + tr.getAttribute("data-id") + "/translate?to=" + (ms() ? "ms" : "en")).then(function (d) {
+        api("comments/" + tr.getAttribute("data-id") + "/translate?to=" + lang3()).then(function (d) {
           tr.setAttribute("data-orig", txt.innerHTML);
           txt.innerHTML = esc(d.text).replace(/\n/g, "<br>");
           tr.innerHTML = TRANSLATE + both("Translated by Workers AI · Show the original", "Diterjemah oleh Workers AI · Tunjuk asal");
@@ -376,7 +384,7 @@
           if (!window.turnstile && ++tries < 50) return;
           clearInterval(wait);
           if (window.turnstile && widget === null && f.isConnected)
-            widget = window.turnstile.render(f.querySelector(".bl-ts"), { sitekey: site, theme: root.getAttribute("data-theme") === "light" ? "light" : "dark", language: ms() ? "ms" : "en", size: "flexible", action: mode, "refresh-expired": "auto" });
+            widget = window.turnstile.render(f.querySelector(".bl-ts"), { sitekey: site, theme: root.getAttribute("data-theme") === "light" ? "light" : "dark", language: lang3() === "zh" ? "zh-cn" : lang3(), size: "flexible", action: mode, "refresh-expired": "auto" });
         }, 200);
       }
       var busy = function (on) { var b = f.querySelector("button[type=submit]"); b.disabled = on; b.classList.toggle("is-busy", on); };

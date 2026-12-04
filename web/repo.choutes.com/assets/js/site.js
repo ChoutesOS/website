@@ -1,4 +1,4 @@
-/* choutes.com, help.choutes.com, packages.choutes.com: language (English or Malay), theme (the
+/* choutes.com, wiki.choutes.com, packages.choutes.com: language (English, Malay, or Chinese), theme (the
    device's, light, or dark), the menu, the header on scroll, sections that appear on scroll, the
    3D logo, and the download (a quick check, then a countdown, then SourceForge in a new tab). */
 (function () {
@@ -6,7 +6,7 @@
   var root = document.documentElement;
   root.classList.remove("no-js");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Settings live in a cookie of choutes.com (shared by choutes.com, help.choutes.com, and
+  // Settings live in a cookie of choutes.com (shared by choutes.com, wiki.choutes.com, and
   // packages.choutes.com, so all three follow the same choice) and in local storage.
   var SHARED = /(^|\.)choutes\.com$/.test(location.hostname) ? "; Domain=choutes.com" : "";
   function cookie(key, value) {
@@ -28,29 +28,34 @@
 
   // ---- language ----
   function setLang(lang, remember) {
-    lang = lang === "ms" ? "ms" : "en";
+    lang = lang === "ms" || lang === "zh" ? lang : "en";
     root.setAttribute("lang", lang);
-    var title = root.getAttribute("data-title-" + lang);
+    var title = root.getAttribute("data-title-" + lang) || root.getAttribute("data-title-en");
     if (title) document.title = title;
     document.querySelectorAll("[data-set-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false");
     });
-    document.querySelectorAll("[data-placeholder-" + lang + "]").forEach(function (el) {
-      el.setAttribute("placeholder", el.getAttribute("data-placeholder-" + lang));
+    document.querySelectorAll("[data-placeholder-en]").forEach(function (el) {
+      el.setAttribute("placeholder", el.getAttribute("data-placeholder-" + lang) || el.getAttribute("data-placeholder-en"));
     });
     // Texts that cannot hold two languages (such as the choices of a list): swapped here.
-    document.querySelectorAll("[data-text-" + lang + "]").forEach(function (el) {
-      el.textContent = el.getAttribute("data-text-" + lang);
+    document.querySelectorAll("[data-text-en]").forEach(function (el) {
+      el.textContent = el.getAttribute("data-text-" + lang) || el.getAttribute("data-text-en");
     });
-    if (remember) store("choutes-lang", lang);
+    if (remember) {
+      store("choutes-lang", lang);
+      root.removeAttribute("data-lang-auto");
+      var n = document.getElementById("lang-notice");
+      if (n) n.remove();
+    }
     labelTables();
   }
   // On phones a table is shown as cards: every cell gets the heading of its column.
   function labelTables() {
     document.querySelectorAll("table.req").forEach(function (table) {
-      var lang = root.getAttribute("lang") === "ms" ? "ms" : "en";
+      var lang = root.getAttribute("lang") || "en";
       var heads = [].map.call(table.querySelectorAll("thead th"), function (th) {
-        var own = th.querySelector('[lang="' + lang + '"]');
+        var own = th.querySelector('[lang="' + lang + '"]') || th.querySelector('[lang="en"]');
         return (own || th).textContent.trim();
       });
       table.querySelectorAll("tbody tr").forEach(function (tr) {
@@ -65,13 +70,58 @@
       for (var i = 0; i < list.length; i++) if (list[i].target.closest && list[i].target.closest("table.req")) { labelTables(); return; }
     }).observe(document.documentElement, { childList: true, subtree: true });
   }
-  var asked = (location.search.match(/[?&]lang=(en|ms)\b/) || [])[1];
+  var asked = (location.search.match(/[?&]lang=(en|ms|zh)\b/) || [])[1];
   // Settings saved before the shared cookie existed: copied into it once.
   ["choutes-lang", "choutes-theme", "choutes-cookie-notice"].forEach(function (k) {
     if (document.cookie.indexOf(k + "=") >= 0) return;
     try { var v = localStorage.getItem(k); if (v) cookie(k, v); } catch (e) {}
   });
-  setLang(asked || stored("choutes-lang") || "en", !!asked);
+  // Without a chosen language, the country of the visitor decides (see the script in <head>), and a
+  // small notice says so once per visit, with the other two languages one tap away.
+  function countryLang() {
+    var cc = root.getAttribute("data-cc") || "";
+    return /^(MY|BN)$/.test(cc) ? "ms" : /^(CN|TW|HK|MO)$/.test(cc) ? "zh" : "en";
+  }
+  var chosen = stored("choutes-lang");
+  if (chosen !== "en" && chosen !== "ms" && chosen !== "zh") chosen = null;
+  setLang(asked || chosen || countryLang(), !!asked);
+  if (!asked && !chosen) langNotice();
+  function langNotice() {
+    try { if (sessionStorage.getItem("choutes-lang-notice")) return; sessionStorage.setItem("choutes-lang-notice", "1"); } catch (e) { return; }
+    var cur = root.getAttribute("lang");
+    var NAMES = { en: "English", ms: "Bahasa Melayu", zh: "中文" };
+    var SAY = {
+      en: ["This website is in English.", "Also in"],
+      ms: ["Laman web ini dalam Bahasa Melayu mengikut negara anda.", "Juga dalam"],
+      zh: ["根据您所在的地区，本网站以中文显示。", "其他语言"],
+    };
+    var box = document.createElement("div");
+    box.id = "lang-notice";
+    box.className = "lang-notice";
+    box.setAttribute("role", "status");
+    box.setAttribute("lang", cur === "zh" ? "zh-Hans" : cur);
+    var p = document.createElement("p");
+    p.textContent = SAY[cur][0] + (cur === "zh" ? SAY[cur][1] + "：" : " " + SAY[cur][1] + ": ");
+    ["en", "ms", "zh"].forEach(function (l) {
+      if (l === cur) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("data-set-lang", l);
+      b.textContent = NAMES[l];
+      p.appendChild(b);
+    });
+    var x = document.createElement("button");
+    x.type = "button";
+    x.className = "lang-notice-x";
+    x.setAttribute("aria-label", cur === "ms" ? "Tutup" : cur === "zh" ? "关闭" : "Close");
+    x.textContent = "\u00d7";
+    x.addEventListener("click", function () { box.remove(); });
+    box.appendChild(p);
+    box.appendChild(x);
+    document.body.appendChild(box);
+    setTimeout(function () { box.classList.add("show"); }, 600);
+    setTimeout(function () { if (box.parentNode) { box.classList.remove("show"); setTimeout(function () { box.remove(); }, 400); } }, 12000);
+  }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-set-lang]");
     if (b) setLang(b.getAttribute("data-set-lang"), true);
@@ -145,7 +195,13 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
+    // Cards of one row appear one after another (a short delay each).
+    items.forEach(function (el) {
+      var sib = el.parentElement ? [].filter.call(el.parentElement.children, function (x) { return x.classList.contains("reveal"); }) : [];
+      var i = sib.indexOf(el);
+      if (i > 0 && !root.classList.contains("lite")) el.style.transitionDelay = Math.min(i, 6) * 70 + "ms";
+      io.observe(el);
+    });
   } else {
     items.forEach(function (el) { el.classList.add("in"); });
   }
@@ -154,7 +210,7 @@
   document.querySelectorAll(".logo3d").forEach(function (logo) {
     var layer = logo.querySelector(".l3"), area = logo.closest(".hero") || logo;
     var tx = 0, ty = 0, cx = 0, cy = 0, lastMove = 0, MAX = 18;
-    if (reduce || !layer) return;
+    if (reduce || !layer || root.classList.contains("lite")) return;
     area.addEventListener("pointermove", function (e) {
       var r = logo.getBoundingClientRect();
       var dx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
@@ -273,10 +329,10 @@
     bar.setAttribute("aria-label", "Cookies");
     bar.innerHTML =
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5A9 9 0 1111.5 3a3 3 0 003.5 3.5 3 3 0 003.5 3.5 3 3 0 002.5 2.5z"/><path d="M8.5 9h.01M15.5 14.5h.01M9 15h.01M12 12h.01"/></svg>' +
-      '<p><span lang="en">This website uses only the cookies and browser storage it needs to work: your language and theme, your sign-in and your likes on the news, and the protection of Cloudflare. No tracking, no ads. </span>' +
-      '<span lang="ms">Laman web ini hanya menggunakan kuki dan storan pelayar yang diperlukan untuk berfungsi: bahasa dan tema anda, log masuk dan suka anda di berita, serta perlindungan Cloudflare. Tiada penjejakan, tiada iklan. </span>' +
-      '<a href="' + main + 'cookies.html"><span lang="en">Cookie Policy</span><span lang="ms">Dasar Kuki</span></a></p>' +
-      '<button type="button" class="btn btn-light btn-small"><span lang="en">Got it</span><span lang="ms">Faham</span></button>';
+      '<p><span lang="en" data-hz>This website uses only the cookies and browser storage it needs to work: your language and theme, your sign-in and your likes on the news, and the protection of Cloudflare. No tracking, no ads. </span>' +
+      '<span lang="ms">Laman web ini hanya menggunakan kuki dan storan pelayar yang diperlukan untuk berfungsi: bahasa dan tema anda, log masuk dan suka anda di berita, serta perlindungan Cloudflare. Tiada penjejakan, tiada iklan. </span><span lang="zh">本网站只使用运行所需的 Cookie 和浏览器存储：您的语言和主题、您在新闻网站的登录和点赞，以及 Cloudflare 的防护。没有跟踪，没有广告。</span>' +
+      '<a href="' + main + 'cookies.html"><span lang="en" data-hz>Cookie Policy</span><span lang="ms">Dasar Kuki</span><span lang="zh">Cookie 政策</span></a></p>' +
+      '<button type="button" class="btn btn-light btn-small"><span lang="en" data-hz>Got it</span><span lang="ms">Faham</span><span lang="zh">知道了</span></button>';
     document.body.appendChild(bar);
     setTimeout(function () { bar.classList.add("show"); }, 900);
     bar.querySelector("button").addEventListener("click", function () {

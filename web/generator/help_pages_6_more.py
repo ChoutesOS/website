@@ -1,4 +1,4 @@
-# Choutes Project Help Center, part 6: more pages for every part, and additions to the pages of
+# Choutes Project Wiki, part 6: more pages for every part, and additions to the pages of
 # parts 1 to 4 (extra). Executed by help6.py.
 
 # --- Using Choutes Project ---------------------------------------------------------------------
@@ -142,8 +142,8 @@ page("laptops", "system", "Laptops", "Komputer riba",
      + H2("sleep", "Sleep", "Tidur")
      + P("Sleep is at the bottom of the application menu and in " + KBD("Ctrl", "Alt", "Del") + ". While an update is installed, Sleep, Restart, and Shut Down wait until it is done.",
          "Tidur ada di bahagian bawah menu aplikasi dan dalam " + KBD("Ctrl", "Alt", "Del") + ". Semasa kemas kini dipasang, Sleep, Restart dan Shut Down menunggu sehingga ia selesai.")
-     + NOTE("tip", "Laptop does not wake up from sleep? Try the LTS kernel in " + A("kernel-manager.html", "Kernel Manager") + ", and tell us the model on the Discord server.",
-            "Komputer riba tidak bangun dari tidur? Cuba kernel LTS dalam " + A("kernel-manager.html", "Kernel Manager") + ", dan beritahu kami modelnya di pelayan Discord."),
+     + NOTE("tip", "Laptop does not wake up from sleep? Try the LTS kernel in " + A("kernel-manager.html", "Kernel Manager") + ", and tell me the model on the Discord server.",
+            "Komputer riba tidak bangun dari tidur? Cuba kernel LTS dalam " + A("kernel-manager.html", "Kernel Manager") + ", dan beritahu saya modelnya di pelayan Discord."),
      "laptop notebook battery health power profile power save balanced performance lid sleep suspend touchpad gestures two graphics hybrid prime dedicated nvidia")
 
 page("accessibility", "system", "Accessibility", "Kebolehcapaian",
@@ -186,8 +186,8 @@ page("logs-and-reports", "help", "Logs and reports", "Log dan laporan",
          [("A failed installation", "Pemasangan yang gagal"), ("<code>installation.log</code> in the home folder of the live system (copy it to another USB drive).", "<code>installation.log</code> dalam folder home sistem langsung (salin ke pemacu USB lain).")],
      ])
      + H2("crash", "After a crash", "Selepas ranap")
-     + P("When the computer stopped because of a system error and restarted by itself, a notification tells you after you log in: <strong>Choutes Project restarted after a problem</strong>. <strong>Save the Report</strong> saves the report of the error as a text file in your home folder, to attach to a question; <strong>Get Help</strong> opens this Help Center.",
-         "Apabila komputer berhenti kerana ralat sistem dan dimulakan semula dengan sendiri, pemberitahuan memberitahu anda selepas anda log masuk: <strong>Choutes Project restarted after a problem</strong>. <strong>Save the Report</strong> menyimpan laporan ralat sebagai fail teks dalam folder home anda, untuk dilampirkan pada soalan; <strong>Get Help</strong> membuka Pusat Bantuan ini.")
+     + P("When the computer stopped because of a system error and restarted by itself, a notification tells you after you log in: <strong>Choutes Project restarted after a problem</strong>. <strong>Save the Report</strong> saves the report of the error as a text file in your home folder, to attach to a question; <strong>Get Help</strong> opens this Wiki.",
+         "Apabila komputer berhenti kerana ralat sistem dan dimulakan semula dengan sendiri, pemberitahuan memberitahu anda selepas anda log masuk: <strong>Choutes Project restarted after a problem</strong>. <strong>Save the Report</strong> menyimpan laporan ralat sebagai fail teks dalam folder home anda, untuk dilampirkan pada soalan; <strong>Get Help</strong> membuka Wiki ini.")
      + P("Programs that stopped in the last 7 days are listed in System Health, with <strong>Copy details</strong>.",
          "Program yang berhenti dalam 7 hari lalu disenaraikan dalam System Health, dengan <strong>Copy details</strong>.")
      + H2("journal", "The system log", "Log sistem")
@@ -265,27 +265,33 @@ page("news-site", "more", "News & Updates and your account", "Berita & Kemas Kin
      P(A("https://blog.choutes.com", "blog.choutes.com") + " has the news of Choutes Project: new versions, fixes, and plans. The newest posts are also on the home page of choutes.com.",
        A("https://blog.choutes.com", "blog.choutes.com") + " mempunyai berita Choutes Project: versi baharu, pembaikan dan rancangan. Siaran terbaharu juga ada di halaman utama choutes.com.")
      + H2("without", "Without an account", "Tanpa akaun")
-     + P("Everyone can read the posts and the comments, and like or dislike a post. No account is needed for that.",
-         "Semua orang boleh membaca siaran dan komen, serta suka atau tidak suka sesuatu siaran. Tiada akaun diperlukan untuk itu.")
+     + P("Everyone can read the posts and the comments, translate a comment, and like or dislike a post or a comment. One connection likes or dislikes once: clearing the cookies does not give a second like.",
+         "Semua orang boleh membaca siaran dan komen, menterjemah komen, serta suka atau tidak suka siaran atau komen. Satu sambungan hanya boleh suka atau tidak suka sekali: memadam kuki tidak memberi suka kedua.")
      + H2("account", "With an account", "Dengan akaun")
-     + STEPS(("Create the account", "Cipta akaun", "Choose a username and a password of at least 10 characters. Passwords that are known from leaks are refused. Tick that you agree to the " + A("https://choutes.com/terms.html#news", "Terms of Use") + " and the " + A("https://choutes.com/privacy.html#news", "Privacy Policy") + ", and that you are at least 13 years old. A short check (captcha) keeps robots out.",
-              "Pilih nama pengguna dan kata laluan sekurang-kurangnya 10 aksara. Kata laluan yang diketahui daripada kebocoran ditolak. Tandakan bahawa anda bersetuju dengan " + A("https://choutes.com/terms.html#news", "Terma Penggunaan") + " dan " + A("https://choutes.com/privacy.html#news", "Dasar Privasi") + ", dan bahawa anda berumur sekurang-kurangnya 13 tahun. Semakan ringkas (captcha) menghalang robot."),
-             ("Keep the recovery key", "Simpan kunci pemulihan", "After you sign up, a recovery key is shown once. Save it: with it you can set a new password when you forget yours. There is no email, so there is no other way.",
-              "Selepas anda mendaftar, kunci pemulihan ditunjukkan sekali. Simpannya: dengannya anda boleh menetapkan kata laluan baharu apabila terlupa. Tiada e-mel, jadi tiada cara lain."),
-             ("Make it yours", "Jadikannya milik anda", "Add a name, a picture (at most 500 KB), a short bio, and, if you like, your gender. Others see them on your profile.",
-              "Tambah nama, gambar (paling besar 500 KB), bio ringkas dan, jika mahu, jantina anda. Orang lain melihatnya pada profil anda."))
+     + STEPS(("Create the account", "Cipta akaun", "Choose a username and a password of at least 10 characters; an e-mail address is optional. Passwords that are known from leaks are refused. Tick that you agree to the " + A("https://choutes.com/terms.html#news", "Terms of Use") + " and the " + A("https://choutes.com/privacy.html#news", "Privacy Policy") + ", and that you are at least 13 years old. A short check (captcha) keeps robots out. One connection can make one account in 3 weeks.",
+              "Pilih nama pengguna dan kata laluan sekurang-kurangnya 10 aksara; alamat e-mel adalah pilihan. Kata laluan yang diketahui daripada kebocoran ditolak. Tandakan bahawa anda bersetuju dengan " + A("https://choutes.com/terms.html#news", "Terma Penggunaan") + " dan " + A("https://choutes.com/privacy.html#news", "Dasar Privasi") + ", dan bahawa anda berumur sekurang-kurangnya 13 tahun. Semakan ringkas (captcha) menghalang robot. Satu sambungan boleh membuat satu akaun dalam 3 minggu."),
+             ("Keep the recovery key", "Simpan kunci pemulihan", "After you sign up, a recovery key is shown once. Save it: with it you can set a new password when you forget yours. No mail is ever sent, also not to your e-mail address, so the key is the only way.",
+              "Selepas anda mendaftar, kunci pemulihan ditunjukkan sekali. Simpannya: dengannya anda boleh menetapkan kata laluan baharu apabila terlupa. Tiada mel dihantar, termasuk ke alamat e-mel anda, jadi kunci itu satu-satunya cara."),
+             ("Sign in", "Log masuk", "Sign in with your username or with your e-mail address, if you gave one.",
+              "Log masuk dengan nama pengguna atau alamat e-mel anda, jika anda memberikannya."),
+             ("Make it yours", "Jadikannya milik anda", "Add a name, a picture (PNG, JPEG, or WebP, at most 500 KB), a short bio, and, if you like, your gender. Without a picture, your account has a colour of its own. Others see them on your profile.",
+              "Tambah nama, gambar (PNG, JPEG atau WebP, paling besar 500 KB), bio ringkas dan, jika mahu, jantina anda. Tanpa gambar, akaun anda mempunyai warnanya sendiri. Orang lain melihatnya pada profil anda."))
      + H2("comments", "Comments", "Komen")
-     + UL(("Comment on a post, and sort the comments by Newest or Top.", "Komen pada siaran, dan susun komen mengikut Newest atau Top."),
+     + UL(("Comment on a post, or reply to a comment. Replies of the maintainer are marked as Choutes Project.", "Komen pada siaran, atau balas komen. Balasan penyelenggara ditandakan sebagai Choutes Project."),
+          ("Sort the comments by Newest or Top. Every comment shows the flag of the country it was written from.", "Susun komen mengikut Newest atau Top. Setiap komen menunjukkan bendera negara tempat ia ditulis."),
+          ("<strong>Translate</strong> under a comment shows it in your language (English, Malay, or Chinese).", "<strong>Translate</strong> di bawah komen menunjukkannya dalam bahasa anda (Inggeris, Melayu atau Cina)."),
           ("Click a name to see that person's profile.", "Klik nama untuk melihat profil orang itu."),
           ("<strong>Report</strong> a comment that is rude, spam, or harmful; it is looked at by the maintainer.", "<strong>Report</strong> komen yang kasar, spam atau berbahaya; ia akan diperiksa oleh penyelenggara."),
-          ("Rude words are refused, and accounts that keep using them cannot comment for a while. The full rules are in the " + A("https://choutes.com/terms.html#news", "Terms of Use") + ".", "Perkataan kasar ditolak, dan akaun yang terus menggunakannya tidak boleh mengulas untuk satu tempoh. Peraturan penuh ada dalam " + A("https://choutes.com/terms.html#news", "Terma Penggunaan") + "."))
+          ("Not allowed: rude words, links (except to Choutes Project, GitHub, Arch Linux, KDE, and Flathub), phone numbers, promotion, gambling, scams, adult content, nonsense, and the same comment again and again. Accounts that keep trying cannot comment for a while. The full rules are in the " + A("https://choutes.com/terms.html#news", "Terms of Use") + ".",
+           "Tidak dibenarkan: perkataan kasar, pautan (kecuali ke Choutes Project, GitHub, Arch Linux, KDE dan Flathub), nombor telefon, promosi, perjudian, penipuan, kandungan lucah, ulasan mengarut, dan ulasan yang sama berulang kali. Akaun yang terus mencuba tidak boleh mengulas untuk satu tempoh. Peraturan penuh ada dalam " + A("https://choutes.com/terms.html#news", "Terma Penggunaan") + "."))
      + H2("kept", "What is kept", "Apa yang disimpan")
      + UL(("An account that is not used for <strong>30 days</strong> is deleted by itself, with its picture. Its comments stay, shown as from a deleted account.", "Akaun yang tidak digunakan selama <strong>30 hari</strong> dipadam dengan sendiri, bersama gambarnya. Komennya kekal, ditunjukkan sebagai daripada akaun yang dipadam."),
-          ("No email address and no IP address are kept. Passwords are stored only as a salted hash.", "Tiada alamat e-mel dan tiada alamat IP disimpan. Kata laluan hanya disimpan sebagai hash bergaram."),
+          ("Your e-mail address only if you gave one; it is never shown and no mail is sent to it. The IP address and country of the connection are kept with the account; only the maintainer sees the IP address, to stop spam and misuse. Passwords are stored only as a salted hash.",
+           "Alamat e-mel anda hanya jika anda memberikannya; ia tidak pernah ditunjukkan dan tiada mel dihantar kepadanya. Alamat IP dan negara sambungan disimpan bersama akaun; hanya penyelenggara melihat alamat IP, untuk menghalang spam dan salah guna. Kata laluan hanya disimpan sebagai hash bergaram."),
           ("Cookies only keep you signed in and remember your likes and dislikes; there are no advertising or tracking cookies.", "Kuki hanya memastikan anda kekal log masuk dan mengingati suka dan tidak suka anda; tiada kuki pengiklanan atau penjejakan."))
      + P("All details are in the " + A("https://choutes.com/privacy.html", "Privacy Policy", "Dasar Privasi") + " and the " + A("https://choutes.com/cookies.html", "Cookie Policy", "Dasar Kuki") + ".",
          "Semua butiran ada dalam " + A("https://choutes.com/privacy.html", "Privacy Policy", "Dasar Privasi") + " dan " + A("https://choutes.com/cookies.html", "Cookie Policy", "Dasar Kuki") + "."),
-     "blog news updates account sign up register login password recovery key profile bio gender picture avatar comments report like dislike 30 days deleted privacy cookie captcha")
+     "blog news updates account sign up register login e-mail email password recovery key profile bio gender picture avatar comments reply translate country flag report like dislike 30 days deleted privacy cookie captcha")
 
 page("glossary", "more", "Glossary", "Glosari",
      "The words of Linux and Choutes Project, in plain words.",

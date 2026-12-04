@@ -41,8 +41,8 @@ body = f"""<section class="section">
       {MASCOT("stand", "pk-mascot")}
       <div>
         {b("h2", "The choutes repository", "Repositori choutes")}
-        {b("p", "The Choutes Project packages: the desktop theme, the applications (Welcome, Software, Drivers, Cleaner, Reset System), settings, artwork, and the keyring. Every package is signed with the Choutes Project key, and pacman checks the signature before it installs anything.",
-               "Pakej Choutes Project: tema desktop, aplikasi (Welcome, Software, Drivers, Cleaner, Reset System), tetapan, karya seni dan keyring. Setiap pakej ditandatangani dengan kunci Choutes Project, dan pacman menyemak tandatangan sebelum memasang apa-apa.")}
+        {b("p", "The Choutes Project packages: the desktop theme, the applications (Welcome, Software, Drivers, Cleaner, and more), settings, artwork, and the keyring. Every package is signed with the Choutes Project key, and pacman checks the signature before it installs anything.",
+               "Pakej Choutes Project: tema desktop, aplikasi (Welcome, Software, Drivers, Cleaner dan lain-lain), tetapan, karya seni dan keyring. Setiap pakej ditandatangani dengan kunci Choutes Project, dan pacman menyemak tandatangan sebelum memasang apa-apa.")}
         <ul class="pk-facts">
           <li><span>{t("Repository", "Repositori")}</span><code>choutes</code></li>
           <li><span>{t("Architecture", "Seni bina")}</span><code>x86_64</code></li>
@@ -107,8 +107,8 @@ Include = /etc/pacman.d/choutes-mirrorlist</code></pre>
       {b("p", "The packages and the repository database are signed with this key. It comes with the package <code>choutes-keyring</code>, which is installed on every Choutes Project computer.",
              "Pakej dan pangkalan data repositori ditandatangani dengan kunci ini. Ia disertakan dalam pakej <code>choutes-keyring</code>, yang dipasang pada setiap komputer Choutes Project.")}
       <pre><code>{FPR}</code></pre>
-      {b("p", f'Found something wrong with a package? Tell us on <a href="{DISCORD}">Discord</a> or in the <a href="{HUB}/issues">issues on GitHub</a>.',
-             f'Menjumpai masalah pada pakej? Beritahu kami di <a href="{DISCORD}">Discord</a> atau dalam <a href="{HUB}/issues">isu di GitHub</a>.')}
+      {b("p", f'Found something wrong with a package? Tell me on <a href="{DISCORD}">Discord</a> or in the <a href="{HUB}/issues">issues on GitHub</a>.',
+             f'Menjumpai masalah pada pakej? Beritahu saya di <a href="{DISCORD}">Discord</a> atau dalam <a href="{HUB}/issues">isu di GitHub</a>.')}
     </div>
   </div>
 </section>

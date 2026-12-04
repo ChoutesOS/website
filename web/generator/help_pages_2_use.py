@@ -51,13 +51,18 @@ page("software", "use", "Software", "Software",
      + P("Discover shows chosen and popular applications. The categories Games, Create, Work, Internet, Develop, Learn, and Utilities list more. Search at the top looks through Flathub and the AUR together. An application page shows its developer, screenshots, size, and source.",
          "Discover menunjukkan aplikasi pilihan dan popular. Kategori Games, Create, Work, Internet, Develop, Learn dan Utilities menyenaraikan lebih banyak. Carian di bahagian atas mencari dalam Flathub dan AUR sekali gus. Halaman aplikasi menunjukkan pembangun, tangkapan skrin, saiz dan sumbernya.")
      + H2("install", "Install, open, and remove", "Pasang, buka dan buang")
-     + STEPS(("Install", "Install", "Choose Install and give your password when it is asked.", "Pilih Install dan berikan kata laluan anda apabila diminta."),
+     + STEPS(("Install", "Install", "Choose Install. An administrator of the computer needs no password for this; another account is asked for the password of an administrator.", "Pilih Install. Pentadbir komputer tidak memerlukan kata laluan untuk ini; akaun lain diminta kata laluan pentadbir."),
              ("Open", "Open", "Open starts the application; it is also in the application menu.", "Open memulakan aplikasi; ia juga ada dalam menu aplikasi."),
              ("Remove", "Remove", "Installed lists the applications you installed; choose Remove. The parts of Choutes Project itself are not offered for removal.",
               "Installed menyenaraikan aplikasi yang anda pasang; pilih Remove. Bahagian Choutes Project sendiri tidak ditawarkan untuk dibuang."))
-     + H2("password", "One password for 20 minutes", "Satu kata laluan selama 20 minit")
-     + P("The administrator password is asked once. For the next 20 minutes, updates, applications, drivers, and AUR packages need no password again, in Software and in Drivers together, also after you close and open them again. After 20 minutes without a task, the password is asked again.",
-         "Kata laluan pentadbir diminta sekali. Untuk 20 minit seterusnya, kemas kini, aplikasi, pemacu dan pakej AUR tidak memerlukan kata laluan lagi, dalam Software dan Drivers sekali gus, walaupun selepas anda menutup dan membukanya semula. Selepas 20 minit tanpa tugas, kata laluan diminta semula.")
+     + H2("password", "When the password is asked", "Bila kata laluan diminta")
+     + TABLE([("Task", "Tugas"), ("Administrator of the computer", "Pentadbir komputer")], [
+         [("Installing and removing applications", "Memasang dan membuang aplikasi"), ("No password", "Tiada kata laluan")],
+         [("Drivers, and Cleaner", "Drivers, dan Cleaner"), ("No password", "Tiada kata laluan")],
+         [("A system update, and AUR packages", "Kemas kini sistem, dan pakej AUR"), ("The password once; then no password again for 20 minutes, in Software and in Drivers together, also after you close and open them", "Kata laluan sekali; kemudian tiada kata laluan lagi selama 20 minit, dalam Software dan Drivers sekali gus, walaupun selepas anda menutup dan membukanya")],
+       ])
+     + P("This is for the administrators of the computer who sit at it (the account made at the first start is one). Other accounts, and connections from another computer, are always asked for the password of an administrator.",
+         "Ini untuk pentadbir komputer yang duduk di hadapannya (akaun yang dibuat pada permulaan pertama ialah pentadbir). Akaun lain, dan sambungan dari komputer lain, sentiasa diminta kata laluan pentadbir.")
      + H2("background", "In the background", "Di latar belakang")
      + P("Software starts in the background at every login (System Settings &gt; Autostart). It checks the Choutes Project packages and the Flatpak applications at every start and every 6 hours, and the system packages and the AUR once a week. A notification tells you about waiting updates and new versions, with Update Now.",
          "Software dimulakan di latar belakang pada setiap log masuk (System Settings &gt; Autostart). Ia menyemak pakej Choutes Project dan aplikasi Flatpak pada setiap permulaan dan setiap 6 jam, dan pakej sistem serta AUR seminggu sekali. Pemberitahuan memaklumkan anda tentang kemas kini yang menunggu dan versi baharu, dengan Update Now.")
@@ -186,8 +191,8 @@ page("snapshots", "use", "Snapshots", "Snapshot",
               "Dalam bahagian Snapper, pilih Browse/Restore, kemudian snapshot sejurus sebelum kemas kini yang menyebabkan masalah: snapshot pre yang keterangannya menamakan kemas kini itu, atau snapshot garis masa sebelumnya."),
              ("Restore and restart", "Pulihkan dan mulakan semula", "Choose Restore, confirm, then restart the computer. The system is as it was at that moment.",
               "Pilih Restore, sahkan, kemudian mulakan semula komputer. Sistem kembali seperti pada saat itu."))
-     + NOTE("tip", "After restoring, tell us on the Discord server which update caused the problem, so that it can be fixed for everyone. The same update is offered again by Software until a fix arrives.",
-            "Selepas memulihkan, beritahu kami di pelayan Discord kemas kini mana yang menyebabkan masalah, supaya ia dapat dibaiki untuk semua orang. Kemas kini yang sama akan ditawarkan semula oleh Software sehingga pembaikan tiba.")
+     + NOTE("tip", "After restoring, tell me on the Discord server which update caused the problem, so that it can be fixed for everyone. The same update is offered again by Software until a fix arrives.",
+            "Selepas memulihkan, beritahu saya di pelayan Discord kemas kini mana yang menyebabkan masalah, supaya ia dapat dibaiki untuk semua orang. Kemas kini yang sama akan ditawarkan semula oleh Software sehingga pembaikan tiba.")
      + H2("terminal", "Snapper in the terminal", "Snapper dalam terminal")
      + CODE("sudo snapper -c root list                      # all snapshots\nsudo snapper -c root create -d \"before my change\"   # a snapshot of your own")
      + H2("space", "Disk space", "Ruang cakera")
@@ -218,7 +223,7 @@ page("cleaner", "use", "Cleaner", "Cleaner",
      + H2("now", "Clean now", "Bersihkan sekarang")
      + STEPS(("Open", "Buka", "Open Cleaner. It shows how much space each item takes.", "Buka Cleaner. Ia menunjukkan berapa banyak ruang yang diambil oleh setiap perkara."),
              ("Choose", "Pilih", "Tick what to clean. Packages no longer needed and the Trash are not ticked at first.", "Tandakan apa yang hendak dibersihkan. Pakej yang tidak diperlukan lagi dan Tong sampah tidak ditanda pada mulanya."),
-             ("Clean", "Bersihkan", "Choose Clean Now and enter your password for the parts of the system. The result shows how much space was freed.", "Pilih Clean Now dan masukkan kata laluan anda untuk bahagian sistem. Hasilnya menunjukkan berapa banyak ruang yang dikosongkan."))
+             ("Clean", "Bersihkan", "Choose Clean Now; an administrator of the computer needs no password for it. The result shows how much space was freed.", "Pilih Clean Now; pentadbir komputer tidak memerlukan kata laluan untuknya. Hasilnya menunjukkan berapa banyak ruang yang dikosongkan."))
      + NOTE("info", "Snapshots are not removed by Cleaner; old snapshots are removed by themselves (see " + A("snapshots.html", "Snapshots", "Snapshot") + ").",
             "Snapshot tidak dibuang oleh Cleaner; snapshot lama dibuang sendiri (lihat " + A("snapshots.html", "Snapshots", "Snapshot") + ")."),
      "cleaner clean cleaning storage disk space free full cache paccache orphans unused flatpak runtimes logs journal thumbnails trash weekly")

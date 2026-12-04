@@ -26,7 +26,7 @@ const SITE = "https://choutes.com";
 const HOST = "https://blog.choutes.com";
 const TEAM = "red-feather-63c2.cloudflareaccess.com";
 const DISCORD = "https://discord.gg/nYdsKv7Fra";
-const V = "12";                      // version of the client files and of the edge cache keys
+const V = "13";                      // version of the client files and of the edge cache keys
 const TERMS_DATE = "4 December 2026";    // the Terms of Use and the Privacy Policy that a new account accepts
 const DAY = 86400;
 const AVATAR_POSES = ["stand", "wave", "celebrate", "explorer"];
@@ -48,7 +48,15 @@ const now = () => Math.floor(Date.now() / 1000);
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-function t(en, ms) { return `<span lang="en">${en}</span><span lang="ms">${ms}</span>`; }
+// Chinese (Simplified) of the texts of the pages; a text without one is shown in English.
+const ZH = /*ZH*/{};
+const ZH_UNESC = (x) => String(x).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+function t3(en, ms, zh) { return `<span lang="en" data-hz>${en}</span><span lang="ms">${ms}</span><span lang="zh">${zh}</span>`; }
+function t(en, ms) {
+  const z = ZH[en] || ZH[ZH_UNESC(en)];
+  if (z) return `<span lang="en" data-hz>${en}</span><span lang="ms">${ms}</span><span lang="zh">${z}</span>`;
+  return `<span lang="en">${en}</span><span lang="ms">${ms}</span>`;
+}
 function json(body, status, extra) {
   return new Response(JSON.stringify(body), { status: status || 200, headers: {
     "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...SECURITY, ...(extra || {}) } });
@@ -72,13 +80,15 @@ function dateText(sec) {
   const d = new Date(sec * 1000);
   const en = d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
   const ms = d.toLocaleDateString("ms-MY", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
-  return t(esc(en), esc(ms));
+  const zh = d.toLocaleDateString("zh-CN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
+  return t3(esc(en), esc(ms), esc(zh));
 }
 // When a post was written, the way search engines show it: "2 hours ago", "3 days ago", "2 weeks ago";
 // after 30 days the date. The page updates it every minute (data-ts).
 function ago(sec) {
   const s = Math.max(0, now() - sec);
-  const n = (v, one, many, ms) => t(`${v} ${v === 1 ? one : many} ago`, `${v} ${ms} lalu`);
+  const ZHU = { minit: "分钟", jam: "小时", hari: "天", minggu: "周" };
+  const n = (v, one, many, ms) => t3(`${v} ${v === 1 ? one : many} ago`, `${v} ${ms} lalu`, `${v} ${ZHU[ms]}前`);
   let text;
   if (s < 60) text = t("Just now", "Baru sahaja");
   else if (s < 3600) text = n(Math.floor(s / 60), "minute", "minutes", "minit");
@@ -327,7 +337,7 @@ function head(eyebrowEn, eyebrowMs, h1, lead) {
 function today() {
   const d = new Date();
   const o = { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" };
-  return t(esc(d.toLocaleDateString("en-GB", o)), esc(d.toLocaleDateString("ms-MY", o)));
+  return t3(esc(d.toLocaleDateString("en-GB", o)), esc(d.toLocaleDateString("ms-MY", o)), esc(d.toLocaleDateString("zh-CN", o)));
 }
 function masthead(q, small) {
   return `<section class="bl-mast${small ? " small" : ""}"><div class="wrap">
@@ -348,7 +358,7 @@ const SIDE = `<aside class="bl-side">
     <p>${t("Tried it? A review on SourceForge takes a minute and helps other people find Choutes Project.", "Sudah mencuba? Ulasan di SourceForge hanya seminit dan membantu orang lain menemui Choutes Project.")}</p>
     <a class="btn btn-light btn-small" href="https://sourceforge.net/projects/choutes-project/reviews/" target="_blank" rel="noopener">${t("Write a review", "Tulis ulasan")}</a></div>
   <div class="bl-box"><h2>${t("Your account", "Akaun anda")}</h2>
-    <p>${t("Sign in to comment and to have your own profile. Liking and disliking works without an account. Only a username and a password: no e-mail.", "Log masuk untuk mengulas dan mempunyai profil sendiri. Suka dan tidak suka boleh tanpa akaun. Hanya nama pengguna dan kata laluan: tiada e-mel.")}</p>
+    <p>${t("Sign in to comment and to have your own profile. Liking and disliking works without an account. A username and a password are enough; an e-mail address is optional.", "Log masuk untuk mengulas dan mempunyai profil sendiri. Suka dan tidak suka boleh tanpa akaun. Nama pengguna dan kata laluan sudah cukup; alamat e-mel adalah pilihan.")}</p>
     <a class="btn btn-glass btn-small" href="/account" data-bl-account>${t("Sign in or create an account", "Log masuk atau buat akaun")}</a></div>
   <div class="bl-box"><h2>${t("Download", "Muat turun")}</h2>
     <p>${t("The newest version of Choutes Project.", "Versi terbaharu Choutes Project.")}</p>
@@ -419,7 +429,7 @@ async function listPage(request, env, ctx) {
 function readingTime(html) {
   const words = String(html || "").replace(/<span lang="ms">[\s\S]*?<\/span>|<div lang="ms">[\s\S]*?<\/div>/g, "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   const m = Math.max(1, Math.round(words / 200));
-  return t(`${m} min read`, `${m} min bacaan`);
+  return t3(`${m} min read`, `${m} min bacaan`, `阅读约 ${m} 分钟`);
 }
 
 async function postPage(env, ctx, slug) {
@@ -474,15 +484,15 @@ async function accountPage(ctx, turnstileSite) {
       <ul class="bl-feats">
         ${item("chat", "Comment on the posts", "Ulas hantaran", "Ask about an update, or tell what you see on your computer.", "Tanya tentang kemas kini, atau ceritakan apa yang anda lihat pada komputer anda.")}
         ${item("thumb", "Like or dislike", "Suka atau tidak suka", "Posts and comments, so the useful ones stand out.", "Hantaran dan ulasan, supaya yang berguna menonjol.")}
-        ${item("user", "Your own name and picture", "Nama dan gambar anda sendiri", "A picture of the website, or your own (at most 500 KB).", "Gambar laman web, atau gambar anda sendiri (paling besar 500 KB).")}
+        ${item("user", "Your own name and picture", "Nama dan gambar anda sendiri", "Your own picture (at most 500 KB), or a colour that is only your account's.", "Gambar anda sendiri (paling besar 500 KB), atau warna yang hanya milik akaun anda.")}
       </ul>
       <h3>${t("Good to know", "Perlu tahu")}</h3>
       <ul class="bl-feats small">
-        ${item("mail", "No e-mail", "Tiada e-mel", "A username and a password are all. Keep the recovery key: it is the only way back when you forget the password.", "Nama pengguna dan kata laluan sahaja. Simpan kunci pemulihan: itu satu-satunya cara masuk semula jika anda lupa kata laluan.")}
+        ${item("mail", "E-mail is optional", "E-mel adalah pilihan", "A username and a password are enough; with an e-mail address you can also sign in with it. No mail is ever sent: keep the recovery key, it is the only way back when you forget the password.", "Nama pengguna dan kata laluan sudah cukup; dengan alamat e-mel anda juga boleh log masuk dengannya. Tiada mel dihantar: simpan kunci pemulihan, itu satu-satunya cara masuk semula jika anda lupa kata laluan.")}
         ${item("clock", "30 days", "30 hari", "An account not used for 30 days is deleted by itself; its comments stay, as “Deleted account”.", "Akaun yang tidak digunakan selama 30 hari dipadam dengan sendirinya; ulasannya kekal, sebagai “Akaun dipadam”.")}
         ${item("heart", "Be kind", "Bersopan", "A rude comment is not posted and blocks comments for 7 days; again within a year, for a year.", "Ulasan kasar tidak dihantar dan menyekat ulasan selama 7 hari; berulang dalam setahun, selama setahun.")}
         ${item("bug", "Found a problem?", "Jumpa masalah?", `Reports are solved fastest in #bug-reports on <a href="${DISCORD}" target="_blank" rel="noopener">Discord</a>.`, `Laporan diselesaikan paling pantas di #bug-reports di <a href="${DISCORD}" target="_blank" rel="noopener">Discord</a>.`)}
-        ${item("shield", "Your data", "Data anda", 'What is kept is in the <a href="https://choutes.com/privacy.html">Privacy Policy</a>. No IP address, no tracking.', 'Apa yang disimpan ada dalam <a href="https://choutes.com/privacy.html">Dasar Privasi</a>. Tiada alamat IP, tiada penjejakan.')}
+        ${item("shield", "Your data", "Data anda", 'What is kept is in the <a href="https://choutes.com/privacy.html">Privacy Policy</a>. The IP address is seen only by the maintainer, against spam; no tracking, no advertising.', 'Apa yang disimpan ada dalam <a href="https://choutes.com/privacy.html">Dasar Privasi</a>. Alamat IP hanya dilihat oleh penyelenggara, untuk menghalang spam; tiada penjejakan, tiada iklan.')}
       </ul>
     </aside>
   </div></div></section>
@@ -538,7 +548,7 @@ async function profilePage(env, ctx, username) {
       ${u.gender ? `<span class="bl-gender bl-gender-${u.gender}">${t(...GENDER[u.gender])}</span>` : ""}
       ${u.bio ? `<p class="bl-bio">${esc(u.bio).replace(/\n/g, "<br>")}</p>` : ""}
       <div class="bl-pstats"><div><b>${u.comments}</b><span>${t("comments", "ulasan")}</span></div><div><b>${u.likes}</b><span>${t("likes received", "suka diterima")}</span></div>
-        <div><b>${(() => { const d = new Date(u.created_at * 1000), o = { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }; return t(esc(d.toLocaleDateString("en-GB", o)), esc(d.toLocaleDateString("ms-MY", o))); })()}</b><span>${t("member since", "ahli sejak")}</span></div></div>
+        <div><b>${(() => { const d = new Date(u.created_at * 1000), o = { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }; return t3(esc(d.toLocaleDateString("en-GB", o)), esc(d.toLocaleDateString("ms-MY", o)), esc(d.toLocaleDateString("zh-CN", o))); })()}</b><span>${t("member since", "ahli sejak")}</span></div></div>
       <a class="btn btn-glass btn-small bl-own-only" href="/account" hidden>${t("Edit my profile", "Sunting profil saya")}</a>
     </div>
     <div class="bl-profile-main"><h2 class="bl-section-title">${t("Latest comments", "Ulasan terkini")}</h2><div class="bl-pcs">${list}</div></div>
@@ -1322,6 +1332,20 @@ async function r2File(env, key, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
+    const res = await handle(request, env, ctx);
+    // The country of the visitor (two letters from Cloudflare; nothing is kept): the page chooses
+    // English, Malay, or Chinese with it until the visitor chooses a language.
+    if (!(res.headers.get("content-type") || "").startsWith("text/html")) return res;
+    const cc = countryOf(request);
+    return new HTMLRewriter().on("html", { element(e) { e.setAttribute("data-cc", cc || ""); } }).transform(res);
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(daily(env));
+  },
+};
+
+async function handle(request, env, ctx) {
+  {
     const url = new URL(request.url);
     const path = url.pathname;
     if (url.hostname !== "blog.choutes.com" && !url.hostname.endsWith(".workers.dev")) return Response.redirect(HOST + path + url.search, 301);
@@ -1348,8 +1372,5 @@ export default {
     } catch (e) {
       return new Response("The news cannot be shown right now. Try again in a moment.\n", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
     }
-  },
-  async scheduled(event, env, ctx) {
-    ctx.waitUntil(daily(env));
-  },
-};
+  }
+}

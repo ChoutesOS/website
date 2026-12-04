@@ -20,8 +20,8 @@ page("drivers", "system", "Drivers", "Drivers",
               "Drivers menyemak dan memuat turun pemacu hanya apabila komputer dalam talian; jika luar talian ia akan memberitahu."),
              ("Choose the driver", "Pilih pemacu", "Open a device and choose its driver. The recommended one is marked Recommended; the one in use is marked In use. Fix All chooses the recommended driver for every device.",
               "Buka peranti dan pilih pemacunya. Yang disyorkan ditandakan Recommended; yang sedang digunakan ditandakan In use. Fix All memilih pemacu yang disyorkan untuk setiap peranti."),
-             ("Apply Changes", "Apply Changes", "Give your password. The drivers are installed together with the newest updates (Arch Linux needs a complete update), with snapshots before and after. Revert undoes your choices before you apply them.",
-              "Berikan kata laluan anda. Pemacu dipasang bersama kemas kini terbaharu (Arch Linux memerlukan kemas kini lengkap), dengan snapshot sebelum dan selepas. Revert membatalkan pilihan anda sebelum anda menggunakannya."),
+             ("Apply Changes", "Apply Changes", "Choose Apply Changes (an administrator of the computer needs no password for it). The drivers are installed together with the newest updates (Arch Linux needs a complete update), with snapshots before and after. Revert undoes your choices before you apply them.",
+              "Pilih Apply Changes (pentadbir komputer tidak memerlukan kata laluan untuknya). Pemacu dipasang bersama kemas kini terbaharu (Arch Linux memerlukan kemas kini lengkap), dengan snapshot sebelum dan selepas. Revert membatalkan pilihan anda sebelum anda menggunakannya."),
              ("Restart", "Mulakan semula", "Restart the computer to use the new driver.", "Mulakan semula komputer untuk menggunakan pemacu baharu."))
      + H2("check", "Check the graphics driver", "Semak pemacu grafik")
      + CODE("lspci -k | grep -A3 -E 'VGA|3D'      # 'Kernel driver in use' shows the driver\ncat /sys/class/drm/card*/device/vendor # 0x1002 is AMD, 0x8086 is Intel")

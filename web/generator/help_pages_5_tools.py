@@ -1,4 +1,4 @@
-# Choutes Project Help Center, part 5: the Choutes Project tools. Executed by help6.py.
+# Choutes Project Wiki, part 5: the Choutes Project tools. Executed by help6.py.
 
 page("welcome", "tools", "Welcome to Choutes Project", "Welcome to Choutes Project",
      "The home of your computer: its state at a glance, every Choutes Project tool, and the settings people look for first.",
@@ -111,7 +111,7 @@ page("restore-points", "tools", "Restore Points", "Restore Points",
      + H2("limits", "Good to know", "Perlu tahu")
      + UL(("Restore points need the Btrfs file system. Every installation of Choutes Project uses it.", "Titik pemulihan memerlukan sistem fail Btrfs. Setiap pemasangan Choutes Project menggunakannya."),
           ("They are not a backup: they are on the same disk. Keep copies of important files on another drive.", "Ia bukan sandaran: ia berada pada cakera yang sama. Simpan salinan fail penting pada pemacu lain."),
-          ("The same update is offered again by Software after you go back; tell us on Discord which update caused the problem.", "Kemas kini yang sama akan ditawarkan semula oleh Software selepas anda kembali; beritahu kami di Discord kemas kini mana yang menyebabkan masalah."),
+          ("The same update is offered again by Software after you go back; tell me on Discord which update caused the problem.", "Kemas kini yang sama akan ditawarkan semula oleh Software selepas anda kembali; beritahu saya di Discord kemas kini mana yang menyebabkan masalah."),
           ("When the system does not start at all, choose a snapshot in the boot menu (GRUB). See " + A("snapshots.html", "Snapshots") + ".", "Apabila sistem langsung tidak bermula, pilih snapshot dalam menu but (GRUB). Lihat " + A("snapshots.html", "Snapshots", "Snapshot") + ".")),
      "restore points snapshot go back undo snapper btrfs before update password restart")
 

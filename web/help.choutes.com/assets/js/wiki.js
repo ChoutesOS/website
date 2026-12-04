@@ -7,7 +7,7 @@
     if (!isNaN(until) && Date.now() >= until) nodes[i].hidden = true;
   }
 })();
-/* help.choutes.com: search in the pages of the Help Center (English and Malay). */
+/* wiki.choutes.com: search in the pages of the Wiki (English and Malay). */
 (function () {
   "use strict";
   var input = document.getElementById("wiki-search");
@@ -17,11 +17,10 @@
   var root = document.documentElement;
   var active = -1;
 
-  function lang() { return root.getAttribute("lang") === "ms" ? "ms" : "en"; }
+  function lang() { var l = root.getAttribute("lang"); return l === "ms" || l === "zh" ? l : "en"; }
   function placeholder() {
-    var ms = input.getAttribute("data-placeholder-ms");
     if (!input.getAttribute("data-placeholder-en")) input.setAttribute("data-placeholder-en", input.placeholder);
-    input.placeholder = lang() === "ms" ? ms : input.getAttribute("data-placeholder-en");
+    input.placeholder = input.getAttribute("data-placeholder-" + lang()) || input.getAttribute("data-placeholder-en");
     input.setAttribute("aria-label", input.placeholder);
   }
   placeholder();
@@ -34,7 +33,7 @@
 
   function score(page, words) {
     var total = 0;
-    var title = (page.en + " " + page.ms).toLowerCase();
+    var title = (page.en + " " + page.ms + " " + (page.zh || "")).toLowerCase();
     for (var i = 0; i < words.length; i++) {
       var w = words[i];
       if (title.indexOf(w) >= 0) total += 10;
@@ -58,16 +57,16 @@
     if (!found.length) {
       var none = document.createElement("li");
       none.className = "none";
-      none.textContent = l === "ms" ? "Tiada halaman ditemui." : "No page found.";
+      none.textContent = l === "ms" ? "Tiada halaman ditemui." : l === "zh" ? "没有找到页面。" : "No page found.";
       list.appendChild(none);
     }
     found.forEach(function (r) {
       var li = document.createElement("li");
       var a = document.createElement("a");
       a.href = r.p.u;
-      a.textContent = l === "ms" ? r.p.ms : r.p.en;
+      a.textContent = l === "ms" ? r.p.ms : l === "zh" ? (r.p.zh || r.p.en) : r.p.en;
       var small = document.createElement("small");
-      small.textContent = l === "ms" ? r.p.sm : r.p.se;
+      small.textContent = l === "ms" ? r.p.sm : l === "zh" ? (r.p.sz || r.p.se) : r.p.se;
       a.appendChild(small);
       li.appendChild(a);
       list.appendChild(li);
@@ -95,5 +94,14 @@
   });
   document.addEventListener("click", function (event) {
     if (!event.target.closest(".wiki-search")) list.hidden = true;
+  });
+  // Ctrl+K (or Cmd+K, or /) goes to the search from anywhere on the page.
+  document.addEventListener("keydown", function (event) {
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test((event.target.tagName || "")) || event.target.isContentEditable;
+    if (((event.ctrlKey || event.metaKey) && (event.key === "k" || event.key === "K")) || (event.key === "/" && !typing)) {
+      event.preventDefault();
+      input.focus();
+      input.select();
+    }
   });
 })();

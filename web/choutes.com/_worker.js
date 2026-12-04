@@ -119,6 +119,12 @@ export default {
     // The frame of blog.choutes.com is a template, not a page of its own.
     if (url.pathname === "/blog-shell.html" || url.pathname === "/blog-shell") out.headers.set("x-robots-tag", "noindex");
     else if (url.pathname.startsWith("/assets/")) out.headers.set("cache-control", "public, max-age=604800");
+    // The country of the visitor (the two letters Cloudflare gives every request; nothing is kept):
+    // the page uses it to choose English, Malay, or Chinese until the visitor chooses a language.
+    if (type.startsWith("text/html") && url.pathname !== "/blog-shell.html" && url.pathname !== "/blog-shell") {
+      const cc = String((request.cf && request.cf.country) || "").replace(/[^A-Z]/g, "").slice(0, 2);
+      out = new HTMLRewriter().on("html", { element(e) { e.setAttribute("data-cc", cc); } }).transform(out);
+    }
     return out;
   },
 };

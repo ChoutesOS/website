@@ -93,6 +93,11 @@ export default {
     if (url.pathname === "/api/packages.json") return cached(url.pathname, ctx, packages);
     const f = url.pathname.match(/^\/api\/files\/([a-z0-9@._+-]+)\.json$/);
     if (f) return cached(url.pathname, ctx, () => files(f[1]));
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    // The country of the visitor (two letters from Cloudflare; nothing is kept) chooses the language
+    // of the page until the visitor chooses one.
+    if (!(res.headers.get("content-type") || "").startsWith("text/html")) return res;
+    const cc = String((request.cf && request.cf.country) || "").replace(/[^A-Z]/g, "").slice(0, 2);
+    return new HTMLRewriter().on("html", { element(e) { e.setAttribute("data-cc", cc); } }).transform(res);
   },
 };

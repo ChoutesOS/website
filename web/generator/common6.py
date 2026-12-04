@@ -1,4 +1,4 @@
-"""Shared parts of choutes.com, help.choutes.com, and packages.choutes.com (design of 2026.11.14,
+"""Shared parts of choutes.com, wiki.choutes.com, and packages.choutes.com (design of 2026.11.14,
 second edition; content of 2026.11.28): constants, the two languages, icons, the header, the footer, the loading screen,
 and the page frame. Every page is written in English and Malay; the visitor switches between them
 (site.js), and the choice is kept in the browser (localStorage "choutes-lang").
@@ -14,7 +14,7 @@ HERE6 = _pl.Path(__file__).resolve().parent if "__file__" in globals() else _pl.
 
 # ---- addresses --------------------------------------------------------------------------------
 SITE = "https://choutes.com/"
-HELP = "https://help.choutes.com/"
+HELP = "https://wiki.choutes.com/"
 PKGS = "https://repo.choutes.com/"
 BLOG = "https://blog.choutes.com/"
 SF_REVIEWS = "https://sourceforge.net/projects/choutes-project/reviews/"
@@ -32,21 +32,61 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.28-11"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.28-12"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "4 December 2026"
 LEGAL_DATE_MS = "4 Disember 2026"
 
 
-# ---- two languages ----------------------------------------------------------------------------
+# ---- three languages: English, Malay, and Chinese -----------------------------------------------
+# Chinese (Simplified) comes from zh.json: {"English text": "中文"}. A text without a Chinese
+# translation is shown in English on the Chinese pages (the English one has no data-hz).
+_ZH_FILE = HERE6 / "zh.json"
+ZH = _json.loads(_ZH_FILE.read_text(encoding="utf-8")) if _ZH_FILE.exists() else {}
+
+
+import atexit as _atexit, os as _os
+import re as _re
+if _os.environ.get("CHOUTES_ZH_LIST"):
+    _atexit.register(lambda: open(_os.environ["CHOUTES_ZH_LIST"], "a", encoding="utf-8").write("\n".join(_json.dumps(zh_key(x), ensure_ascii=False) for x in dict.fromkeys(ZH_SEEN)) + "\n"))
+_ZH_INNER = _re.compile(r'<span lang="zh">(?:(?!</span>).)*</span>|<(\w+) lang="zh"[^>]*>.*?</\1>', _re.S)
+
+
+def zh_key(en):
+    """The key of a text in zh.json: without the Chinese of texts inside it, which change as zh.json grows."""
+    return _ZH_INNER.sub("", en).replace(" data-hz", "") if "lang=\"zh\"" in en or " data-hz" in en else en
+
+
+def zh(en):
+    """The Chinese of an English text, or None."""
+    return ZH.get(zh_key(en)) or None
+
+
+ZH_SEEN = []   # every English text that asked for its Chinese (the list of texts to translate)
+
+
 def t(en, ms):
-    """Inline text in both languages."""
+    """Inline text in the three languages."""
+    ZH_SEEN.append(en)
+    z = zh(en)
+    if z:
+        return f'<span lang="en" data-hz>{en}</span><span lang="ms">{ms}</span><span lang="zh">{z}</span>'
     return f'<span lang="en">{en}</span><span lang="ms">{ms}</span>'
 
 
 def b(tag, en, ms, attrs=""):
-    """A block in both languages."""
+    """A block in the three languages."""
     a = f" {attrs}" if attrs else ""
+    ZH_SEEN.append(en)
+    z = zh(en)
+    if z:
+        return f'<{tag} lang="en" data-hz{a}>{en}</{tag}><{tag} lang="ms"{a}>{ms}</{tag}><{tag} lang="zh"{a}>{z}</{tag}>'
     return f'<{tag} lang="en"{a}>{en}</{tag}><{tag} lang="ms"{a}>{ms}</{tag}>'
+
+
+def title_zh(en):
+    """data-title-zh="..." for the <html> of a page whose English title has a Chinese one."""
+    z = zh(en)
+    return f' data-title-zh="{z}"' if z else ""
 
 
 # ---- icons (24 x 24, line) --------------------------------------------------------------------
@@ -113,7 +153,7 @@ TIKTOK_MARK = ("M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.
                ".19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z")
 ICON_MENU = svg("M4 7h16M4 12h16M4 17h16")
 ICON_CLOSE = svg("M6 6l12 12M18 6L6 18")
-CURVE = ""   # the earlier design drew a curve under the page head; kept for the Help Center generator
+CURVE = ""   # the earlier design drew a curve under the page head; kept for the Wiki generator
 
 
 # ---- links between the three sites -------------------------------------------------------------
@@ -145,9 +185,10 @@ def theme_picker():
       </div>"""
 
 
-LANG_SWITCH = """<div class="lang" role="group" aria-label="Language / Bahasa">
+LANG_SWITCH = """<div class="lang" role="group" aria-label="Language / Bahasa / 语言">
         <button type="button" data-set-lang="en" aria-pressed="true" title="English">EN</button>
         <button type="button" data-set-lang="ms" aria-pressed="false" title="Bahasa Melayu">BM</button>
+        <button type="button" data-set-lang="zh" aria-pressed="false" title="中文" lang="zh-Hans">中文</button>
       </div>"""
 
 
@@ -170,7 +211,7 @@ def header(current):
         nav(link("main", "download.html"), "Download", "Muat turun", "download.html"),
         nav(link("blog", ""), "News", "Berita", "news"),
         nav(link("main", "community.html"), "Community", "Komuniti", "community.html"),
-        nav(link("help", ""), "Help Center", "Pusat Bantuan", "help"),
+        nav(link("help", ""), "Wiki", "Wiki", "help"),
         nav(link("main", "about.html"), "About", "Perihal", "about.html"),
         nav(link("main", "donate.html"), "Donate", "Derma", "donate.html", "nav-link nav-only-mobile"),
     ])
@@ -211,7 +252,7 @@ def footer():
             (link("pkgs", ""), "Package mirror", "Cermin pakej"),
         ]),
         col("Help", "Bantuan", [
-            (link("help", ""), "Help Center", "Pusat Bantuan"),
+            (link("help", ""), "Wiki", "Wiki"),
             (link("help", "installation.html"), "How to install", "Cara memasang"),
             (link("help", "system-requirements.html"), "System requirements", "Keperluan sistem"),
             (DISCORD, "Report a problem (Discord)", "Laporkan masalah (Discord)"),
@@ -221,13 +262,14 @@ def footer():
             (DISCORD, "Discord", "Discord"),
             (TIKTOK, "TikTok", "TikTok"),
             (GITHUB, "GitHub", "GitHub"),
-            (link("main", "community.html"), "Get involved", "Sertai kami"),
+            (link("main", "community.html"), "Get involved", "Sertai komuniti"),
             (SF_REVIEWS, "Write a review", "Tulis ulasan"),
             (link("main", "donate.html"), "Donate", "Derma"),
         ]),
         col("Project", "Projek", [
             (link("main", "about.html"), "About", "Perihal"),
             (link("main", "press.html"), "Press kit", "Kit media"),
+            (link("main", "services.html"), "Services", "Perkhidmatan"),
             (link("main", "terms.html"), "Terms of Use", "Terma Penggunaan"),
             (link("main", "privacy.html"), "Privacy Policy", "Dasar Privasi"),
             (link("main", "cookies.html"), "Cookie Policy", "Dasar Kuki"),
@@ -250,7 +292,7 @@ def footer():
       </div>
       <div class="foot-cta">
         {b("p", "Questions, ideas, or just want to say hello? The community is on Discord.",
-               "Ada soalan, idea, atau sekadar mahu menegur? Komuniti kami ada di Discord.")}
+               "Ada soalan, idea, atau sekadar mahu menegur? Komuniti ada di Discord.")}
         <a class="btn btn-violet" href="{DISCORD}">{svg(DISCORD_MARK, fill=True)}{t("Join the Discord server", "Sertai pelayan Discord")}</a>
       </div>
     </div>
@@ -260,8 +302,8 @@ def footer():
              "&copy; 2026 Choutes Project. Nama Choutes Project, logonya dan watak orang lidinya ialah tanda dagangan Choutes Project.")}
       {b("p", "Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. Choutes Project is built on Arch Linux and is not affiliated with or endorsed by the Arch Linux project. KDE&reg; is a registered trademark of KDE e.V. Other names and logos belong to their owners.",
              "Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. Choutes Project dibina di atas Arch Linux dan tidak bergabung dengan atau disokong oleh projek Arch Linux. KDE&reg; ialah tanda dagangan berdaftar KDE e.V. Nama dan logo lain milik pemiliknya masing-masing.")}
-      {b("p", f'Choutes Project costs nothing and shows no advertising; it is supported by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">Choutes Project package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to us</a>.',
-             f'Choutes Project tidak dikenakan bayaran dan tidak memaparkan iklan; ia disokong oleh <a href="{link("main", "donate.html")}">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">cermin pakej Choutes Project</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada kami</a>.')}
+      {b("p", f'Choutes Project costs nothing and shows no advertising; it is supported by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">Choutes Project package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to me</a>.',
+             f'Choutes Project tidak dikenakan bayaran dan tidak memaparkan iklan; ia disokong oleh <a href="{link("main", "donate.html")}">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">cermin pakej Choutes Project</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada saya</a>.')}
     </div>
   </div>
 </footer>"""
@@ -275,7 +317,7 @@ SPLASH_HEAD = """<script>
       var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
       var type = nav ? nav.type : "navigate", inside = false;
       try { inside = !!document.referrer && /(^|[.])choutes[.]com$/.test(new URL(document.referrer).hostname); } catch (e) {}
-      if (type === "back_forward" || (type === "navigate" && inside)) return;
+      if (type === "back_forward" || (type === "navigate" && inside) || document.documentElement.classList.contains("lite")) return;
       document.documentElement.classList.add("splash-on");
       setTimeout(function () { document.documentElement.classList.remove("splash-on"); }, 9000);
     } catch (e) {}
@@ -294,9 +336,23 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
     // The cookie of choutes.com is shared by the three websites; local storage is the fallback.
     function ck(n) { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? m[1] : null; }
     try { l = ck("choutes-lang") || localStorage.getItem("choutes-lang"); p = ck("choutes-theme") || localStorage.getItem("choutes-theme"); } catch (e) {}
-    var q = location.search.match(/[?&]lang=(en|ms)\\b/);
+    var q = location.search.match(/[?&]lang=(en|ms|zh)\\b/);
     if (q) l = q[1];
-    if (l === "ms") d.lang = "ms";
+    // No language chosen yet: the country of the visitor decides (Malaysia and Brunei: Malay;
+    // China, Taiwan, Hong Kong, and Macau: Chinese; everywhere else: English).
+    if (l !== "en" && l !== "ms" && l !== "zh") {
+      var cc = d.getAttribute("data-cc") || "";
+      l = /^(MY|BN)$/.test(cc) ? "ms" : /^(CN|TW|HK|MO)$/.test(cc) ? "zh" : "en";
+      d.setAttribute("data-lang-auto", "");
+    }
+    if (l === "ms" || l === "zh") d.lang = l;
+    // A weak device (few processor cores, little memory, data saver, or reduced motion asked):
+    // the pages leave out the heavy effects (blur, glass, moving light, the loading screen).
+    try {
+      var n = navigator, c = n.connection || {};
+      if ((n.hardwareConcurrency && n.hardwareConcurrency <= 4) || (n.deviceMemory && n.deviceMemory <= 4) || c.saveData ||
+          /(^|-)2g$/.test(c.effectiveType || "") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("lite");
+    } catch (e) {}
     if (p !== "light" && p !== "dark") p = "system";
     var light = p === "light" || (p === "system" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
     d.setAttribute("data-theme", light ? "light" : "dark");
@@ -329,7 +385,7 @@ NOTICE_BOX = _notice(True)
 NOTICE_BOX_PLAIN = _notice(False)
 
 NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini?")}</strong>'
-               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. Download it from SourceForge, MediaFire, Google Drive, or Gofile. Join our Discord to hear about new versions and what is happening.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turunnya dari SourceForge, MediaFire, Google Drive atau Gofile. Sertai Discord kami untuk tahu tentang versi baharu dan perkembangan terkini.")}</p></div>'
+               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. Download it from SourceForge, MediaFire, Google Drive, or Gofile. Join the Discord to hear about new versions and what is happening.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turunnya dari SourceForge, MediaFire, Google Drive atau Gofile. Sertai Discord untuk tahu tentang versi baharu dan perkembangan terkini.")}</p></div>'
                f'<a class="btn btn-light" href="{DISCORD}" target="_blank" rel="noopener">{t("Join the Discord", "Sertai Discord")}</a></div>')
 
 # ---- the page frame ----------------------------------------------------------------------------
@@ -338,6 +394,8 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
     """bare: no header, footer, or loading screen (the page that starts the download)."""
     full_en = f"{title_en} — Choutes Project" if title_en != "Choutes Project" else "Choutes Project — Linux for gaming and everyday computing"
     full_ms = f"{title_ms} — Choutes Project" if title_ms != "Choutes Project" else "Choutes Project — Linux untuk permainan dan kegunaan harian"
+    _z = zh(title_en)
+    full_zh = (f"{_z} — Choutes Project" if _z else "") if title_en != "Choutes Project" else "Choutes Project — 为游戏和日常使用打造的 Linux"
     base = {"main": SITE, "help": HELP, "pkgs": PKGS, "blog": BLOG}[CURRENT_SITE]
     canon = canonical if canonical is not None else base + ("" if name == "index.html" else name)
     base_tag = '<base href="/">\n' if name == "404.html" else ""
@@ -345,7 +403,7 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
     js = "".join(f'<script src="assets/js/{s}?v={ASSET_V}" defer></script>\n' for s in scripts)
     bc = f' class="{body_class}"' if body_class else ""
     html = f"""<!doctype html>
-<html lang="en" data-theme="dark" data-theme-pref="system" data-title-en="{full_en}" data-title-ms="{full_ms}">
+<html lang="en" data-theme="dark" data-theme-pref="system" data-title-en="{full_en}" data-title-ms="{full_ms}"{f' data-title-zh="{full_zh}"' if full_zh else ""}>
 <head>
 <meta charset="utf-8">
 {base_tag}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
