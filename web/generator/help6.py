@@ -217,7 +217,6 @@ def write(filename, title_en, title_ms, description, eyebrow, h1_en, h1_ms, lead
 {article if hero else LAYOUT.format(search=search_box(), contents=t("Contents", "Kandungan"), nav=nav(current), article=article)}
 </main>
 {FOOTER}
-<script src="assets/js/splash.js?v={WIKI_V}" defer></script>
 <script src="assets/js/wiki-index.js?v={WIKI_V}"></script>
 <script src="assets/js/site.js?v={WIKI_V}" defer></script>
 <script src="assets/js/wiki.js?v={WIKI_V}" defer></script>

@@ -373,10 +373,6 @@ a.chip:hover { border-color: var(--accent); color: var(--text); }
 shutil.copy(HERE_DIR / "repo-page.js", OUT / "assets/js/packages.js")
 shutil.copy(HERE_DIR / "repo-browse.js", OUT / "assets/js/browse.js")
 shutil.copy(HERE_DIR / "repo-worker.js", OUT / "_worker.js")
-_sp = OUT / "assets/js/splash.js"
-_sp.write_text(_sp.read_text(encoding="utf-8").replace('"assets/img/splash/', '"/assets/img/splash/').replace("'assets/img/splash/", "'/assets/img/splash/"), encoding="utf-8")
-if "/assets/img/splash/" not in _sp.read_text(encoding="utf-8") and "../img/splash/" not in _sp.read_text(encoding="utf-8"):
-    sys.exit("reposite6: the pictures of the loading screen in splash.js were not found")
 (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
 for h in OUT.glob("*.html"):
     absolute(h)

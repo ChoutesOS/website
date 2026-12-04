@@ -618,21 +618,6 @@ html.no-js .reveal { opacity: 1; transform: none; }
 .site-footer .legal a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 860px) { .foot-top { flex-direction: column; } .foot-cta { max-width: none; width: 100%; } .foot-cols { grid-template-columns: 1fr 1fr; } }
 
-/* ---- loading screen: the boot screen v10, black or white as the boot screen in Dark or Light ---- */
-#splash { display: none; }
-html.splash-on #splash { display: grid; }
-html.splash-on body { overflow: hidden; }
-#splash {
-  position: fixed; inset: 0; z-index: 9999; cursor: var(--cur-progress); place-items: center;
-  background: #000;
-  transition: opacity .55s ease, visibility 0s linear .55s;
-}
-#splash.light { background: #FFF; }
-/* the recording is 680 x 360 of a 1920 x 1080 screen: the same size as the boot screen of this screen */
-#splash video { display: block; width: min(92vw, 63vh); height: auto; mix-blend-mode: screen; pointer-events: none; }
-#splash.light video { mix-blend-mode: multiply; }
-#splash.out { opacity: 0; visibility: hidden; }
-
 /* the page that starts the download (new tab) */
 .start-page { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 32px 16px; position: relative; isolation: isolate; overflow: hidden; }
 .start-card { width: min(520px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-l);
@@ -697,7 +682,6 @@ html.splash-on body { overflow: hidden; }
   .wave-in, .help-mascot, .pk-mascot { animation: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .ring .digits span.enter, .ring .digits span.leave { animation-duration: .01s; }
-  #splash { transition: none; }
 }
 
 /* a download link that does not work */

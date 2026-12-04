@@ -32,7 +32,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.12.05-1"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.12.05-2"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "4 December 2026"
 LEGAL_DATE_MS = "4 Disember 2026"
 
@@ -309,22 +309,9 @@ def footer():
 </footer>"""
 
 
-# ---- loading screen (the boot screen v10 of Choutes Project, Dark or Light as the website) ------
-SPLASH_HEAD = """<script>
-  // Loading screen: when a visitor arrives from outside the Choutes Project websites or loads the page again.
-  (function () {
-    try {
-      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-      var type = nav ? nav.type : "navigate", inside = false;
-      try { inside = !!document.referrer && /(^|[.])choutes[.]com$/.test(new URL(document.referrer).hostname); } catch (e) {}
-      if (type === "back_forward" || (type === "navigate" && inside) || document.documentElement.classList.contains("lite")) return;
-      document.documentElement.classList.add("splash-on");
-      setTimeout(function () { document.documentElement.classList.remove("splash-on"); }, 9000);
-    } catch (e) {}
-  })();
-</script>
-"""
-SPLASH_BODY = '<div id="splash" aria-hidden="true"></div>\n'
+# ---- no loading screen (pack 269b: the websites open at once) ----------------------------------
+SPLASH_HEAD = ""
+SPLASH_BODY = ""
 
 
 # ---- before the page is drawn: language and theme ----------------------------------------------
@@ -434,7 +421,6 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 {body}
 </main>
 {"" if bare else footer()}
-{"" if bare else f'<script src="assets/js/splash.js?v={ASSET_V}" defer></script>'}
 {js}</body>
 </html>
 """
@@ -446,17 +432,16 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 
 
 def copy_assets(out, img_names=None):
-    """Copies the shared assets (CSS, JavaScript, fonts, logo, splash) into another site."""
+    """Copies the shared assets (CSS, JavaScript, fonts, logo) into another site."""
     import shutil
     src = (HERE6.parent / "choutes.com" if (HERE6.parent / "choutes.com").is_dir() else HERE6.parent / "site6") / "assets"
     out = _pl.Path(out) / "assets"
-    for d in ("fonts", "img/splash"):
+    for d in ("fonts",):
         shutil.copytree(src / d, out / d, dirs_exist_ok=True)
     (out / "css").mkdir(parents=True, exist_ok=True)
     shutil.copy(HERE6 / "site7.css", out / "css" / "site.css")
     (out / "js").mkdir(parents=True, exist_ok=True)
     shutil.copy(HERE6 / "site7.js", out / "js" / "site.js")
-    shutil.copy(src / "js" / "splash.js", out / "js" / "splash.js")
     (out / "img").mkdir(parents=True, exist_ok=True)
     for n in ["logo-white.png", "logo-dark.png", "icon.svg", "favicon-32.png", "apple-touch-icon.png",
               "mascot-stand.svg", "mascot-wave.svg", "mascot-celebrate.svg", "mascot-explorer.svg"] + list(img_names or []):
