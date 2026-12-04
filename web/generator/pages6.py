@@ -846,24 +846,37 @@ page(OUT, "community.html", "Community", "Komuniti", "Discord, the Wiki, problem
 # ================================================================================================
 # About
 # ================================================================================================
-about = page_head(("About", "Perihal"), ("Why Choutes Project exists", "Mengapa Choutes Project wujud"),
-                  ("So that anyone can play their games and do their daily work on Linux, without spending an evening setting the system up.",
-                   "Supaya sesiapa sahaja boleh bermain permainan dan membuat kerja harian di Linux, tanpa menghabiskan masa semalaman menyediakan sistem.")) + f"""
-<section class="section white">
+about = page_head(("About", "Perihal"), ("About Choutes Project", "Perihal Choutes Project"),
+                  ("Choutes Project is a free Linux system for PCs, built on Arch Linux with the KDE Plasma desktop, for games and for everyday work.",
+                   "Choutes Project ialah sistem Linux percuma untuk PC, dibina di atas Arch Linux dengan desktop KDE Plasma, untuk permainan dan kerja harian.")) + f"""
+<section class="section white" id="purpose">
   <div class="wrap">
     <div class="split">
       <div class="split-text reveal">
-        {b("h2", "Arch Linux, made ready", "Arch Linux, dijadikan sedia")}
-        {b("p", "Arch Linux is fast, current, and flexible, but it starts as a blank page. Choutes Project keeps those strengths and adds what most people want from day one: an installer, the drivers, the gaming tools, the everyday apps, and the KDE Plasma desktop, ready to use.",
-               "Arch Linux pantas, terkini dan fleksibel, tetapi bermula sebagai halaman kosong. Choutes Project mengekalkan kekuatan itu dan menambah apa yang kebanyakan orang mahukan dari hari pertama: pemasang, pemacu, alat permainan, aplikasi harian dan desktop KDE Plasma yang sedia digunakan.")}
-        {b("p", "It stays free to download and use, with no advertising.",
-               "Ia kekal percuma untuk dimuat turun dan digunakan, tanpa iklan.")}
+        {b("h2", "Purpose", "Tujuan")}
+        {b("p", "The purpose of Choutes Project is to give everyone a modern, fast, and good-looking system that is easy to use, so that you can play your games and do your daily work on Linux without spending an evening setting it up.", "Tujuan Choutes Project ialah memberi semua orang sistem yang moden, pantas dan cantik serta mudah digunakan, supaya anda boleh bermain permainan dan membuat kerja harian di Linux tanpa menghabiskan masa semalaman menyediakannya.")}
+        {b("p", "What it gives you:", "Apa yang ia berikan kepada anda:")}
+        {tick_list([("It works from the first start: the drivers for AMD and Intel graphics, the multimedia codecs, Steam and the gaming tools, and the everyday applications are already there.", "Ia berfungsi dari permulaan pertama: pemacu grafik AMD dan Intel, codec multimedia, Steam dan alat permainan, serta aplikasi harian sudah tersedia."), ("It is free: free to download and to use, with no advertising and no telemetry.", "Ia percuma: percuma untuk dimuat turun dan digunakan, tanpa iklan dan tanpa telemetri."), ("It listens: the ideas and reports of its users on Discord and GitHub shape every new version.", "Ia mendengar: idea dan laporan penggunanya di Discord dan GitHub membentuk setiap versi baharu."), ("It is built on Arch Linux: thousands of packages, the AUR, and the applications of Flathub, all in one place in Software.", "Ia dibina di atas Arch Linux: ribuan pakej, AUR dan aplikasi Flathub, semuanya di satu tempat dalam Software."), ("It is stable: the Arch Linux packages come from a fixed date that is tested first, updates come through Software, and Restore Points can take the system back.", "Ia stabil: pakej Arch Linux datang daripada tarikh tetap yang diuji dahulu, kemas kini datang melalui Software, dan Restore Points boleh mengembalikan sistem."), ("It needs little care: Cleaner frees space once a week, and Drivers finds what your computer needs.", "Ia memerlukan sedikit penjagaan: Cleaner mengosongkan ruang seminggu sekali, dan Drivers mencari apa yang diperlukan oleh komputer anda.")])}
       </div>
       <div class="reveal">{shot("fastfetch", "Fastfetch on Choutes Project")}</div>
     </div>
   </div>
 </section>
-<section class="section" id="honest">
+<section class="section" id="history">
+  <div class="wrap">
+    <div class="section-head reveal">{b("h2", "History", "Sejarah")}
+      {b("p", "Choutes Project is young. This is how it came to be, version by version.", "Choutes Project masih baharu. Beginilah ia terjadi, versi demi versi.")}</div>
+    <ol class="timeline">
+        <li class="reveal">{b("span", "October 2026", "Oktober 2026", 'class="when"')}{b("h3", "The beginning", "Permulaan")}{b("p", "I started the project under the name ChoutesOS: Arch Linux with a KDE Plasma desktop of its own, made for games and for every day.", "Saya memulakan projek ini dengan nama ChoutesOS: Arch Linux dengan desktop KDE Plasma tersendiri, dibuat untuk permainan dan kegunaan harian.")}</li>
+        <li class="reveal">{b("span", "7 November 2026", "7 November 2026", 'class="when"')}{b("h3", "The first stable version", "Versi stabil pertama")}{b("p", "ChoutesOS 2026.11.07: the installer, its own store for applications and updates, Driver Manager, and Welcome.", "ChoutesOS 2026.11.07: pemasang, kedai sendiri untuk aplikasi dan kemas kini, Driver Manager dan Welcome.")}</li>
+        <li class="reveal">{b("span", "14 November 2026", "14 November 2026", 'class="when"')}{b("h3", "A new name: Choutes Project", "Nama baharu: Choutes Project")}{b("p", "Choutes Project 2026.11.14, with the new logo and the stick figure, and the applications Software, Drivers, Welcome, and Cleaner.", "Choutes Project 2026.11.14, dengan logo baharu dan orang lidi, serta aplikasi Software, Drivers, Welcome dan Cleaner.")}</li>
+        <li class="reveal">{b("span", "21 November 2026", "21 November 2026", 'class="when"')}{b("h3", "Its own kernels and one tested date", "Kernel sendiri dan satu tarikh yang diuji")}{b("p", "2026.11.21: the Choutes Project kernels with Kernel Manager, Game Center, Restore Points, System Health, Windows App Support, and the Arch Linux packages of one tested date.", "2026.11.21: kernel Choutes Project dengan Kernel Manager, Game Center, Restore Points, System Health, Windows App Support, dan pakej Arch Linux daripada satu tarikh yang diuji.")}</li>
+        <li class="reveal">{b("span", "28 November 2026", "28 November 2026", 'class="when"')}{b("h3", "Its own mirror", "Mirror sendiri")}{b("p", "2026.11.28: the main applications on the installation image, a Kernel page in the installer, the mirror repo.choutes.com, and a redesigned Software.", "2026.11.28: aplikasi utama pada imej pemasangan, halaman Kernel dalam pemasang, mirror repo.choutes.com, dan Software yang direka semula.")}</li>
+        <li class="reveal">{b("span", "December 2026", "Disember 2026", 'class="when"')}{b("h3", "The Wiki and three languages", "Wiki dan tiga bahasa")}{b("p", "The Wiki moves to wiki.choutes.com, and the websites speak English, Malay, and Chinese.", "Wiki berpindah ke wiki.choutes.com, dan laman web kini dalam bahasa Inggeris, Melayu dan Cina.")}</li>
+    </ol>
+  </div>
+</section>
+<section class="section white" id="honest">
   <div class="wrap">
     <div class="section-head reveal">{b("h2", "Before you install: honest answers", "Sebelum anda memasang: jawapan jujur")}
       {b("p", "A new Linux system should earn your trust. These are the questions people rightly ask about a new one, answered plainly.", "Sistem Linux baharu perlu meraih kepercayaan anda. Inilah soalan yang wajar ditanya tentang sistem baharu, dijawab dengan terus terang.")}</div>
@@ -899,7 +912,7 @@ about = page_head(("About", "Perihal"), ("Why Choutes Project exists", "Mengapa 
       <div class="card reveal">
         <div class="tile">{svg(I["globe"])}</div>
         {b("h3", "Made in Malaysia", "Dibuat di Malaysia")}
-        {b("p", "Choutes Project is created and maintained in Malaysia, with ideas from its community around the world.", "Choutes Project dicipta dan diselenggara di Malaysia, dengan idea daripada komunitinya di seluruh dunia.")}
+        {b("p", "Choutes Project is created and maintained in Malaysia by one person, Wafiq, with ideas from its community around the world.", "Choutes Project dicipta dan diselenggara di Malaysia oleh seorang, Wafiq, dengan idea daripada komunitinya di seluruh dunia.")}
       </div>
       <div class="card reveal">
         <div class="tile">{svg(I["mail"])}</div>
@@ -920,7 +933,7 @@ about = page_head(("About", "Perihal"), ("Why Choutes Project exists", "Mengapa 
     </div>
   </div>
 </section>"""
-page(OUT, "about.html", "About", "Perihal", "Why Choutes Project exists, how it is built, and who it thanks.", about)
+page(OUT, "about.html", "About", "Perihal", "What Choutes Project is, why it exists, its history, who makes it, and who it thanks.", about)
 
 # ================================================================================================
 # Donate
