@@ -32,7 +32,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.28-18"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.12.05-1"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "4 December 2026"
 LEGAL_DATE_MS = "4 Disember 2026"
 
@@ -309,7 +309,7 @@ def footer():
 </footer>"""
 
 
-# ---- loading screen (the boot splash of Choutes Project, on glass) -----------------------------
+# ---- loading screen (the boot screen v10 of Choutes Project, Dark or Light as the website) ------
 SPLASH_HEAD = """<script>
   // Loading screen: when a visitor arrives from outside the Choutes Project websites or loads the page again.
   (function () {
@@ -324,7 +324,7 @@ SPLASH_HEAD = """<script>
   })();
 </script>
 """
-SPLASH_BODY = '<div id="splash" aria-hidden="true"><canvas></canvas></div>\n'
+SPLASH_BODY = '<div id="splash" aria-hidden="true"></div>\n'
 
 
 # ---- before the page is drawn: language and theme ----------------------------------------------
@@ -434,7 +434,7 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 {body}
 </main>
 {"" if bare else footer()}
-{"" if bare else f'<script src="assets/js/splash.js?v=2026.11.28-5" defer></script>'}
+{"" if bare else f'<script src="assets/js/splash.js?v={ASSET_V}" defer></script>'}
 {js}</body>
 </html>
 """
