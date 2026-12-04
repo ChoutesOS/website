@@ -1,17 +1,23 @@
 // blog.choutes.com: News & Updates of Choutes Project (Worker choutes-blog).
 //   Posts: written by the maintainer on /admin (Cloudflare Access: only the maintainer can open it),
 //   with pictures (R2 bucket choutes-blog), in English and Malay.
-//   Readers: an account is a username and a password (no e-mail). A recovery key is shown once when the
+//   Readers: an account is a username and a password, with an optional e-mail address that can be used
+//   instead of the username to sign in (no mail is ever sent). A recovery key is shown once when the
 //   account is made; it is the only way to set a new password. Signed-in readers can comment, like or
 //   dislike posts and comments, and upload their own picture (PNG, JPEG, or WebP, at most 500 KB).
 //   A rude comment is not posted and blocks comments for 7 days; doing it again within a year blocks
 //   comments for a year. An account not used for 30 days is deleted every day by the cron trigger; its
-//   comments stay, shown as "Deleted account". What accounts do is kept for 90 days (no IP address), for
-//   the maintainer on /admin.
+//   comments stay, shown as "Deleted account". What accounts do is kept for 90 days, for the maintainer on
+//   /admin, with the IP address and the country of the account (comments show the country to everyone).
+//   Likes without an account: one per post or comment per connection (a keyed hash of the IP address) or
+//   per browser. Sign-ups: one account per connection in 3 weeks; deleting an account frees it, but two
+//   deletions in 3 weeks block sign-ups from that connection for a week. Comments: replies (also by the
+//   maintainer, as Choutes Project), translation by Workers AI, no links except a few, no promotion,
+//   gambling, scams, adult content, contact numbers, or nonsense; at most 5 comments in 10 minutes.
 //   The design (header, footer, styles) is the one of choutes.com: /blog-shell.html of choutes.com,
 //   and /assets/* from choutes.com through this Worker.
 // Bindings: DB (D1 choutes-blog), IMG (R2 choutes-blog), PEPPER (secret), TURNSTILE_SECRET (secret),
-// TURNSTILE_SITE, ACCESS_AUD.
+// TURNSTILE_SITE, ACCESS_AUD, AI (Workers AI, for translations).
 import CLIENT_JS from "./client.js.txt";
 import ADMIN_JS from "./admin.js.txt";
 import BLOG_CSS from "./blog.css.txt";
@@ -20,7 +26,8 @@ const SITE = "https://choutes.com";
 const HOST = "https://blog.choutes.com";
 const TEAM = "red-feather-63c2.cloudflareaccess.com";
 const DISCORD = "https://discord.gg/nYdsKv7Fra";
-const V = "9";                       // version of the client files and of the edge cache keys
+const V = "12";                      // version of the client files and of the edge cache keys
+const TERMS_DATE = "4 December 2026";    // the Terms of Use and the Privacy Policy that a new account accepts
 const DAY = 86400;
 const AVATAR_POSES = ["stand", "wave", "celebrate", "explorer"];
 const AVATAR_COLOURS = ["violet", "blue", "teal", "green", "orange", "pink"];
@@ -117,6 +124,83 @@ function rude(text) {
     }
   }
   return false;
+}
+
+// ---- spam, promotion, gambling, and nonsense -------------------------------------------------------
+// Texts are normalised first: NFKC turns "fancy" letters (𝐒𝐋𝐎𝐓, ｓｌｏｔ) into plain ones, accents go, leet digits
+// become letters, and letters spread out with spaces or dots (s l o t, s.l.o.t) are joined.
+function flat(text) {
+  const low = String(text || "").normalize("NFKC").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+  return low.replace(/\b([a-z])[\s.\-_*]+(?=[a-z]\b)/g, "$1");
+}
+// Words that are always promotion of gambling, betting, scams, adult content, drugs, or other haram things.
+const BANNED = [
+  // gambling and betting (English, Malay, Indonesian)
+  "judi", "judol", "berjudi", "perjudian", "situs gacor", "gacor hari ini", "link gacor", "maxwin", "max win", "slot online", "slot gacor", "situs slot", "judi slot", "agen slot", "bandar slot",
+  "slot88", "slot 88", "slot777", "scatter hitam", "mahjong ways", "gates of olympus", "sweet bonanza", "pragmatic play", "rtp live", "rtp slot", "bocoran rtp",
+  "togel", "toto 4d", "toto4d", "4d result", "keputusan 4d", "nombor ekor", "magnum 4d", "damacai", "sportstoto", "sbobet", "taruhan", "bandar bola", "agen bola",
+  "judi bola", "parlay", "casino", "kasino", "online casino", "live casino", "baccarat", "roulette", "poker online", "sabung ayam", "bet365", "1xbet", "online betting", "betting site", "sports betting",
+  "freebet", "free bet", "free credit", "kredit percuma", "mega888", "918kiss", "pussy888", "xe88", "joker123", "live22", "evo888", "rollex11", "ace333",
+  "deposit pulsa", "depo 10k", "wd lancar", "withdraw lancar", "jackpot", "link alternatif", "daftar sekarang", "gampang menang", "pasti menang", "anti rungkad",
+  // money scams and selling
+  "pinjaman peribadi", "pinjaman segera", "pinjol", "ah long", "along loan", "loan approve", "fast loan", "forex signal", "crypto signal", "investment plan",
+  "double your money", "gandakan wang", "skim cepat kaya", "binary option", "airdrop claim", "claim your reward", "work from home and earn", "earn money fast",
+  "jana pendapatan", "buy followers", "beli followers", "jual akaun", "jual followers", "promo code", "kod promo", "use my code", "referral code", "kod rujukan",
+  // adult content, drugs, alcohol and other haram things
+  "onlyfans", "porn", "porno", "xxx", "bokep", "lucah", "video lucah", "sex video", "escort", "pelacur", "open bo", "sugar daddy", "sugar baby", "hookup",
+  "ganja", "dadah", "syabu", "sabu sabu", "methamphetamine", "cocaine", "heroin", "pil khayal", "weed for sale", "jual arak", "beli arak", "jual vape",
+  // Chinese
+  "赌博", "博彩", "赌场", "娱乐城", "彩票", "百家乐", "老虎机", "下注", "色情", "约炮", "裸聊", "援交", "贷款", "代购", "刷单", "加微信", "加我微信", "威信", "微信号", "加群",
+];
+const BANNED_FLAT = BANNED.map((w) => flat(w));
+// The same, written without spaces or with letters spread out (s l o t g a c o r, slot-gacor).
+const COMPACT = ["slotgacor", "situsslot", "judislot", "judionline", "judibola", "agenslot", "mega888", "918kiss", "pussy888", "joker123", "linkalternatif",
+  "rtpslot", "rtplive", "slot88", "slot777", "togel", "sbobet", "freecredit", "kreditpercuma", "onlyfans", "situsjudi", "bandarjudi", "scatterhitam", "gatesofolympus"];
+const LINK = /(https?:\/\/|www\.|\b[a-z0-9-]{2,}\.(com|net|org|xyz|io|me|ly|gg|co|my|id|top|vip|bet|win|club|site|online|shop|store|link|app|tk|ru|cn|info|biz|live|pro|asia|cc|ws|to|in)\b|t\.me\/|wa\.me\/|bit\.ly|tinyurl|linktr\.ee|s\.id\/)/i;
+const ALLOWED_LINK = /^(https?:\/\/)?([a-z0-9-]+\.)*(choutes\.com|github\.com\/choutes-project|discord\.gg\/nydskv7fra|archlinux\.org|kde\.org|flathub\.org)(\/\S*)?$/i;
+const CONTACT = /(whats\s*app|telegram|wechat|line\s*id|\bwa\s*:|\bdm\s+me\b|pm\s+me|contact\s+me|hubungi\s+(saya|kami)|call\s+me|wasap)/i;
+const PHONE = /(\+\d[\d\s-]{8,}\d|\b0\d{1,2}[\s-]?\d{3,4}[\s-]?\d{4}\b)/;
+
+// A reason why a text cannot be posted, or null. [English, Malay]
+function moderate(text) {
+  const f = flat(text);
+  const words = f.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  // promotion, gambling, scams, adult content, drugs
+  for (const w of BANNED_FLAT) {
+    if (/^[\x00-\x7f]+$/.test(w) ? new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(f) : f.includes(w))
+      return ["Promotion, gambling, betting, scams, adult content, and other forbidden content are not allowed.", "Promosi, perjudian, pertaruhan, penipuan, kandungan lucah dan kandungan terlarang lain tidak dibenarkan.", "promo"];
+  }
+  const compact = f.replace(/[^a-z0-9]/g, "");
+  if (COMPACT.some((w) => compact.includes(w)))
+    return ["Promotion, gambling, betting, scams, adult content, and other forbidden content are not allowed.", "Promosi, perjudian, pertaruhan, penipuan, kandungan lucah dan kandungan terlarang lain tidak dibenarkan.", "promo"];
+  // links: only to Choutes Project, GitHub of Choutes Project, Arch Linux, KDE, and Flathub
+  const links = String(text).match(/\S*(https?:\/\/|www\.)\S+|\S+\.[a-z]{2,6}\/\S*|\S+\.(com|net|org|xyz|io|me|ly|gg|co|my|id|top|vip|bet|win|club|site|online|shop|store|link|app|tk|ru|cn|info|biz|live|pro|asia|cc|ws|to|in)\b\S*/gi) || [];
+  if (links.some((l) => !ALLOWED_LINK.test(l.replace(/[).,!?]+$/, "")))) return ["Links are not allowed in comments, except to Choutes Project, GitHub, Arch Linux, KDE, and Flathub.", "Pautan tidak dibenarkan dalam ulasan, kecuali ke Choutes Project, GitHub, Arch Linux, KDE dan Flathub.", "link"];
+  if (CONTACT.test(f) || PHONE.test(String(text)))
+    return ["Phone numbers and requests to contact someone outside the news are not allowed.", "Nombor telefon dan ajakan untuk dihubungi di luar laman berita tidak dibenarkan.", "contact"];
+  // nonsense: long repeats, keyboard mashing, the same word again and again, only symbols
+  const letters = (String(text).match(/\p{L}/gu) || []).length;
+  if (letters < 2) return ["Write a comment with words, not only symbols or numbers.", "Tulis ulasan dengan perkataan, bukan simbol atau nombor sahaja.", "nonsense"];
+  if (/(.)\1{7,}/u.test(String(text).replace(/\s/g, ""))) return ["This comment looks like nonsense (one character repeated many times).", "Ulasan ini kelihatan mengarut (satu aksara diulang berkali-kali).", "nonsense"];
+  const latin = words.filter((w) => /^[a-z]+$/.test(w));
+  const mash = latin.filter((w) => w.length >= 6 && (!/[aeiouy]/.test(w) || /[bcdfghjklmnpqrstvwxz]{6,}/.test(w)));
+  if (latin.length && mash.length / latin.length > 0.34) return ["This comment looks like nonsense. Write words that other readers can understand.", "Ulasan ini kelihatan mengarut. Tulis perkataan yang boleh difahami pembaca lain.", "nonsense"];
+  for (let i = 0; i + 3 < words.length; i++) if (words[i] === words[i + 1] && words[i] === words[i + 2] && words[i] === words[i + 3])
+    return ["This comment repeats the same word again and again.", "Ulasan ini mengulang perkataan yang sama berkali-kali.", "nonsense"];
+  const upper = (String(text).match(/[A-Z]/g) || []).length;
+  if (letters > 30 && upper / letters > 0.8) return ["Please do not write the whole comment in capital letters.", "Tolong jangan tulis seluruh ulasan dengan huruf besar.", "nonsense"];
+  return null;
+}
+// The language of a text, for the translation: zh (Chinese characters), ms (Malay words), else en.
+const MS_WORDS = new Set(["yang", "dan", "tak", "tidak", "saya", "aku", "ini", "itu", "untuk", "dengan", "boleh", "sudah", "dah", "nak", "mahu", "akan", "ada", "kenapa",
+  "macam", "mana", "bila", "juga", "lagi", "sangat", "terima", "kasih", "bagus", "cantik", "kami", "kita", "awak", "anda", "dia", "pun", "jadi", "kalau", "tapi", "tetapi",
+  "sebab", "kerana", "pada", "dalam", "dari", "daripada", "ke", "di", "ni", "tu", "lah", "kan", "betul", "baru", "baharu", "lama", "semua", "apa", "siapa", "selepas"]);
+function langOf(text) {
+  const s = String(text || "");
+  if ((s.match(/[㐀-鿿]/g) || []).length >= 2) return "zh";
+  const w = s.toLowerCase().split(/[^a-z]+/).filter(Boolean);
+  const m = w.filter((x) => MS_WORDS.has(x)).length;
+  return w.length && m / w.length >= 0.2 ? "ms" : "en";
 }
 
 // ---- Markdown (posts written on /admin) ------------------------------------------------------------
@@ -409,7 +493,7 @@ async function accountPage(ctx, turnstileSite) {
 
 // The public profile of an account: name, picture, bio, gender (when given), and its latest comments.
 async function profileData(env, username) {
-  const u = await env.DB.prepare(`SELECT id, username, display_name, avatar, avatar_key, bio, gender, created_at,
+  const u = await env.DB.prepare(`SELECT id, username, display_name, avatar, avatar_key, hue, bio, gender, created_at, country,
       (SELECT COUNT(*) FROM comments c WHERE c.user_id=users.id AND c.deleted=0) AS comments,
       (SELECT COUNT(*) FROM reactions r JOIN comments c ON r.kind='comment' AND r.target_id=c.id WHERE c.user_id=users.id AND c.deleted=0 AND r.value=1)
       + (SELECT COUNT(*) FROM anon_reactions a JOIN comments c ON a.kind='comment' AND a.target_id=c.id WHERE c.user_id=users.id AND c.deleted=0 AND a.value=1) AS likes
@@ -417,19 +501,33 @@ async function profileData(env, username) {
   if (!u) return null;
   const recent = (await env.DB.prepare(`SELECT c.id, c.body, c.created_at, p.slug, p.title_en, p.title_ms FROM comments c JOIN posts p ON p.id=c.post_id
     WHERE c.user_id=?1 AND c.deleted=0 AND p.published=1 ORDER BY c.created_at DESC LIMIT 20`).bind(u.id).all()).results;
-  return { user: { username: u.username, display_name: u.display_name || u.username, avatar: u.avatar, avatar_url: avatarURL(u), bio: u.bio || "",
+  return { user: { username: u.username, display_name: u.display_name || u.username, avatar: u.avatar, avatar_url: avatarURL(u), hue: u.hue == null ? hueOf(u.id) : u.hue, country: u.country || null, bio: u.bio || "",
     gender: u.gender || "", created_at: u.created_at, comments: u.comments, likes: u.likes }, comments: recent };
 }
+// No own picture: the mascot on a gradient of its own (the hue follows the golden angle of the account
+// number, so accounts next to each other never get the same colour).
+function hueOf(id) { return Math.round((id * 137.508) % 360); }
 function avatarHTML(u, size) {
   const st = `width:${size}px;height:${size}px`;
   if (u.avatar_url) return `<span class="bl-av bl-av-own" style="${st}"><img src="${esc(u.avatar_url)}" alt=""></span>`;
-  const [pose, colour] = String(u.avatar || "stand-violet").split("-");
-  return `<span class="bl-av bl-av-${esc(colour || "violet")}" style="${st}"><img src="/assets/img/mascot-${esc(pose || "stand")}.svg" alt=""></span>`;
+  const pose = AVATAR_POSES.includes(String(u.avatar || "").split("-")[0]) ? String(u.avatar).split("-")[0] : "stand";
+  return `<span class="bl-av bl-av-h" style="${st};--h:${parseInt(u.hue, 10) || 0}"><img src="/assets/img/mascot-${pose}.svg" alt=""></span>`;
 }
 const GENDER = { male: ["Male", "Lelaki"], female: ["Female", "Perempuan"] };
+async function noUser(ctx, username) {
+  return page(ctx, { title: "No such user", titleMs: "Pengguna tiada", desc: "This user does not exist.", path: `u/${username}`, status: 404, noindex: true,
+    body: masthead("", true) + `<section class="section bl-section"><div class="wrap"><div class="bl-card bl-nouser">
+      <span class="bl-av bl-av-gone" style="width:96px;height:96px"></span>
+      <h1>${t("This user does not exist", "Pengguna ini tidak wujud")}</h1>
+      <p class="bl-muted"><strong>@${esc(username)}</strong> ${t("was never made, or the account was deleted: by its owner, by the system after 30 days without use, or by the maintainer.",
+        "tidak pernah dibuat, atau akaunnya telah dipadam: oleh pemiliknya, oleh sistem selepas 30 hari tidak digunakan, atau oleh penyelenggara.")}</p>
+      <p class="bl-muted small">${t("Comments of deleted accounts stay, shown as “Deleted account”.", "Ulasan akaun yang dipadam kekal, ditunjukkan sebagai “Akaun dipadam”.")}</p>
+      <div class="btn-row"><a class="btn btn-light btn-small" href="/">${t("See all news", "Lihat semua berita")}</a><a class="btn btn-glass btn-small" href="/account?mode=register">${t("Create an account", "Buat akaun")}</a></div>
+    </div></div></section>` });
+}
 async function profilePage(env, ctx, username) {
   const d = await profileData(env, username);
-  if (!d) return notFound(ctx);
+  if (!d) return noUser(ctx, username);
   const u = d.user;
   const list = d.comments.length ? d.comments.map((c) => `<article class="bl-pc"><a class="bl-pc-post" href="/p/${esc(c.slug)}#c${c.id}">${both(c.title_en, c.title_ms)}</a>
       <p>${esc(c.body).replace(/\n/g, "<br>")}</p><span class="bl-muted">${ago(c.created_at)}</span></article>`).join("")
@@ -550,9 +648,10 @@ async function currentUser(request, env) {
   const raw = cookieValue(request, SESSION) || cookieValue(request, "cb_session");
   if (!raw) return null;
   const u = await env.DB.prepare("SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.hash=?1 AND s.expires>?2").bind(await sha256(raw), now()).first();
-  if (u && now() - (u.last_seen || 0) > 3600) {
-    await env.DB.prepare("UPDATE users SET last_seen=?1 WHERE id=?2").bind(now(), u.id).run();
-    u.last_seen = now();
+  const ip = ipOf(request), cc = countryOf(request);
+  if (u && (now() - (u.last_seen || 0) > 3600 || (ip && ip !== u.ip))) {
+    await env.DB.prepare("UPDATE users SET last_seen=?1, ip=COALESCE(?2, ip), country=COALESCE(?3, country) WHERE id=?4").bind(now(), ip, cc, u.id).run();
+    u.last_seen = now(); if (ip) u.ip = ip; if (cc) u.country = cc;
   }
   return u || null;
 }
@@ -560,7 +659,7 @@ function avatarURL(u) { return u && u.avatar_key ? `/${u.avatar_key}` : null; }
 function publicUser(u) {
   if (!u) return null;
   return { id: u.id, username: u.username, display_name: u.display_name || u.username, avatar: u.avatar, avatar_url: avatarURL(u),
-           bio: u.bio || "", gender: u.gender || "",
+           hue: u.hue == null ? hueOf(u.id) : u.hue, email: u.email || "", bio: u.bio || "", gender: u.gender || "",
            has_password: !!u.pass_hash, blocked_until: u.blocked_until > now() ? u.blocked_until : 0, created_at: u.created_at };
 }
 async function startSession(env, userId) {
@@ -639,6 +738,13 @@ async function anonId(request, env) {
   return raw && /^[A-Za-z0-9_-]{32}$/.test(raw) ? sha256(`${env.PEPPER}:anon:${raw}`) : null;
 }
 function signedIn(u) { return u ? null : fail(401, "Sign in first.", "Log masuk dahulu."); }
+function ipOf(request) { return (request.headers.get("cf-connecting-ip") || "").slice(0, 45) || null; }
+function countryOf(request) { const c = request.cf && request.cf.country; return /^[A-Z]{2}$/.test(c || "") && c !== "XX" && c !== "T1" ? c : null; }
+// A keyed hash of the IP address (the address itself is not kept for likes and sign-up limits).
+async function ipKey(env, request) { const ip = ipOf(request); return ip ? sha256(`${env.PEPPER}:ip:${ip}`) : null; }
+const EMAIL = /^[^\s@<>()",;:]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,24}$/;
+function emailOf(v) { const e = String(v || "").trim().toLowerCase(); return e.length <= 120 && EMAIL.test(e) ? e : null; }
+const SIGNUP_GAP = 21 * DAY;
 
 async function api(request, env, ctx, path) {
   const method = request.method;
@@ -668,24 +774,48 @@ async function api(request, env, ctx, path) {
     if (RESERVED.has(username) || rude(username)) return fail(400, "This username cannot be used.", "Nama pengguna ini tidak boleh digunakan.");
     const bad = await passwordProblem(username, body.password);
     if (bad) return fail(400, ...bad);
+    if (body.agree !== true || body.age !== true)
+      return fail(400, "To create an account, agree to the Terms of Use and the Privacy Policy, and confirm that you are at least 13 years old.",
+        "Untuk membuat akaun, bersetuju dengan Terma Penggunaan dan Dasar Privasi, dan sahkan bahawa anda berumur sekurang-kurangnya 13 tahun.");
+    const email = body.email ? emailOf(body.email) : null;
+    if (body.email && String(body.email).trim() && !email) return fail(400, "This e-mail address is not valid. It is optional: leave it empty if you like.", "Alamat e-mel ini tidak sah. Ia pilihan: biarkan kosong jika mahu.");
+    // One account per connection in 3 weeks. Deleting an account frees the connection again, but two
+    // deletions in 3 weeks block sign-ups from it for a week after the last one.
     if (!(await turnstileOK(env, body.turnstile, request, "register"))) return fail(400, "The check that you are a person did not pass. Try again.", "Semakan bahawa anda manusia tidak lulus. Cuba lagi.");
     const exists = await env.DB.prepare("SELECT id FROM users WHERE username=?1").bind(username).first();
     if (exists) return fail(409, "This username is taken.", "Nama pengguna ini sudah diambil.");
+    if (email && await env.DB.prepare("SELECT id FROM users WHERE email=?1").bind(email).first()) return fail(409, "This e-mail address is used by another account.", "Alamat e-mel ini digunakan oleh akaun lain.");
+    const ik = await ipKey(env, request), t0 = now();
+    if (ik) {
+      const sg = await env.DB.prepare("SELECT SUM(kind='register') AS r, SUM(kind='delete') AS d, MAX(CASE WHEN kind='delete' THEN at END) AS last_del, MIN(CASE WHEN kind='register' THEN at END) AS first_reg FROM signups WHERE ip_hash=?1 AND at>?2").bind(ik, t0 - SIGNUP_GAP).first();
+      if ((sg.d || 0) >= 2 && t0 - sg.last_del < 7 * DAY) {
+        const d = new Date((sg.last_del + 7 * DAY) * 1000).toISOString().slice(0, 10);
+        return fail(429, `Accounts were made and deleted again and again from this connection. New accounts can be made from it again on ${d}.`, `Akaun dibuat dan dipadam berulang kali dari sambungan ini. Akaun baharu boleh dibuat darinya semula pada ${d}.`);
+      }
+      if ((sg.r || 0) - (sg.d || 0) >= 1) {
+        const d = new Date(((sg.first_reg || t0) + SIGNUP_GAP) * 1000).toISOString().slice(0, 10);
+        return fail(429, `An account was already made from this connection in the last 3 weeks. One account per person: sign in to it, or try again on ${d}.`, `Akaun sudah dibuat dari sambungan ini dalam 3 minggu lalu. Satu akaun seorang: log masuk ke akaun itu, atau cuba lagi pada ${d}.`);
+      }
+    }
     const key = newToken(), salt = hex(randomBytes(16));
-    const avatar = `${AVATAR_POSES[Math.floor(Math.random() * AVATAR_POSES.length)]}-${AVATAR_COLOURS[Math.floor(Math.random() * AVATAR_COLOURS.length)]}`;
-    const r = await env.DB.prepare("INSERT INTO users (username, token_hash, pass_hash, pass_salt, display_name, avatar, created_at, last_seen) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7)")
-      .bind(username, await tokenHash(env, username, key), await passwordHash(env, body.password, salt), salt, username, avatar, now()).run();
+    const avatar = `${AVATAR_POSES[Math.floor(Math.random() * AVATAR_POSES.length)]}-violet`;
+    const ip = ipOf(request), cc = countryOf(request);
+    const r = await env.DB.prepare("INSERT INTO users (username, token_hash, pass_hash, pass_salt, display_name, avatar, created_at, last_seen, terms_at, email, ip, country, reg_ip, reg_country) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7, ?7, ?8, ?9, ?10, ?9, ?10)")
+      .bind(username, await tokenHash(env, username, key), await passwordHash(env, body.password, salt), salt, username, avatar, t0, email, ip, cc).run();
     const id = r.meta.last_row_id;
-    await log(env, id, "register", null);
+    await env.DB.prepare("UPDATE users SET hue=?1 WHERE id=?2").bind(hueOf(id), id).run();
+    if (ik) await env.DB.prepare("INSERT INTO signups (ip_hash, kind, at) VALUES (?1, 'register', ?2)").bind(ik, t0).run();
+    await log(env, id, "register", `accepted the Terms of Use and the Privacy Policy of ${TERMS_DATE}; 13 or older${email ? "; with e-mail" : ""}; ${cc || "?"} ${ip || ""}`);
     const s = await startSession(env, id);
     return json({ username, recovery_key: key }, 200, { "set-cookie": s.cookie });
   }
 
   if (path === "login" && method === "POST") {
-    const username = String(body.username || "").trim().toLowerCase().slice(0, 40);
-    const bad = () => fail(401, "The username or the password is not right. After 5 wrong tries, wait 15 minutes.", "Nama pengguna atau kata laluan tidak betul. Selepas 5 cubaan salah, tunggu 15 minit.");
+    const ident = String(body.username || "").trim().toLowerCase().slice(0, 120);
+    const bad = () => fail(401, "The username, the e-mail address, or the password is not right. After 5 wrong tries, wait 15 minutes.", "Nama pengguna, alamat e-mel atau kata laluan tidak betul. Selepas 5 cubaan salah, tunggu 15 minit.");
     if (!(await turnstileOK(env, body.turnstile, request, "login"))) return fail(400, "The check that you are a person did not pass. Try again.", "Semakan bahawa anda manusia tidak lulus. Cuba lagi.");
-    const u = await env.DB.prepare("SELECT * FROM users WHERE username=?1").bind(username).first();
+    const u = await env.DB.prepare(ident.includes("@") ? "SELECT * FROM users WHERE email=?1" : "SELECT * FROM users WHERE username=?1").bind(ident).first();
+    const username = u ? u.username : ident;
     // The same work when the account does not exist, so the answer time tells nothing.
     if (!u) { await passwordHash(env, body.password, "00000000000000000000000000000000"); return bad(); }
     const locked = u.fails >= 5 && now() - (u.last_fail || 0) < 900;
@@ -705,10 +835,11 @@ async function api(request, env, ctx, path) {
   if (path === "recover" && method === "POST") {
     // The recovery key has 160 random bits: it cannot be guessed, so the waiting time of the sign-in does not
     // apply here (someone who knows only the username cannot lock its owner out of the recovery).
-    const username = String(body.username || "").trim().toLowerCase().slice(0, 40);
-    const bad = () => fail(401, "The username or the recovery key is not right.", "Nama pengguna atau kunci pemulihan tidak betul.");
+    const ident = String(body.username || "").trim().toLowerCase().slice(0, 120);
+    const bad = () => fail(401, "The username, the e-mail address, or the recovery key is not right.", "Nama pengguna, alamat e-mel atau kunci pemulihan tidak betul.");
     if (!(await turnstileOK(env, body.turnstile, request, "recover"))) return fail(400, "The check that you are a person did not pass. Try again.", "Semakan bahawa anda manusia tidak lulus. Cuba lagi.");
-    const u = await env.DB.prepare("SELECT * FROM users WHERE username=?1").bind(username).first();
+    const u = await env.DB.prepare(ident.includes("@") ? "SELECT * FROM users WHERE email=?1" : "SELECT * FROM users WHERE username=?1").bind(ident).first();
+    const username = u ? u.username : ident;
     const keyOK = same(await tokenHash(env, username, body.key), u ? u.token_hash : "-");
     if (!u || !keyOK) {
       if (u) await log(env, u.id, "recover_failed", null);
@@ -767,8 +898,13 @@ async function api(request, env, ctx, path) {
     const u = await currentUser(request, env);
     if (!u) return signedIn(u);
     const name = clean(body.display_name).replace(/\s+/g, " ").trim().slice(0, 32) || u.username;
-    const [pose, colour] = String(body.avatar || "").split("-");
-    if (!AVATAR_POSES.includes(pose) || !AVATAR_COLOURS.includes(colour)) return fail(400, "Choose one of the pictures.", "Pilih salah satu gambar.");
+    const [pose, colour] = String(u.avatar || "stand-violet").split("-");
+    let email = u.email || null;
+    if (body.email !== undefined) {
+      email = String(body.email || "").trim() ? emailOf(body.email) : null;
+      if (String(body.email || "").trim() && !email) return fail(400, "This e-mail address is not valid.", "Alamat e-mel ini tidak sah.");
+      if (email && email !== u.email && await env.DB.prepare("SELECT id FROM users WHERE email=?1 AND id<>?2").bind(email, u.id).first()) return fail(409, "This e-mail address is used by another account.", "Alamat e-mel ini digunakan oleh akaun lain.");
+    }
     if (rude(name)) {
       const until = await strike(env, u, `display name: ${name}`);
       return fail(400, `This name is rude, so you cannot comment until ${new Date(until * 1000).toISOString().slice(0, 10)}.`,
@@ -784,16 +920,17 @@ async function api(request, env, ctx, path) {
     }
     if (/https?:\/\/|www\.|discord\.gg/i.test(bio)) return fail(400, "A bio cannot have links.", "Bio tidak boleh mempunyai pautan.");
     const gender = body.gender === undefined ? (u.gender || "") : ["male", "female"].includes(body.gender) ? body.gender : "";
-    const usePreset = !!body.use_preset;
-    await env.DB.prepare("UPDATE users SET display_name=?1, avatar=?2, bio=?3, gender=?4 WHERE id=?5").bind(name, `${pose}-${colour}`, bio || null, gender || null, u.id).run();
+    const usePreset = !!body.remove_picture;
+    await env.DB.prepare("UPDATE users SET display_name=?1, bio=?2, gender=?3, email=?4 WHERE id=?5").bind(name, bio || null, gender || null, email, u.id).run();
+    if (email !== (u.email || null)) await log(env, u.id, "email", email ? "e-mail address set" : "e-mail address removed");
     if (usePreset && u.avatar_key) {
       await env.IMG.delete(u.avatar_key).catch(() => {});
       await env.DB.prepare("UPDATE users SET avatar_key=NULL WHERE id=?1").bind(u.id).run();
       u.avatar_key = null;
     }
-    if (name !== (u.display_name || u.username) || `${pose}-${colour}` !== u.avatar || bio !== (u.bio || "") || gender !== (u.gender || ""))
-      await log(env, u.id, "profile", `name: ${name}; picture: ${usePreset ? pose + "-" + colour : "own"}; gender: ${gender || "-"}; bio: ${bio.slice(0, 80)}`);
-    return json({ user: publicUser({ ...u, display_name: name, avatar: `${pose}-${colour}`, bio, gender }) });
+    if (name !== (u.display_name || u.username) || usePreset || bio !== (u.bio || "") || gender !== (u.gender || ""))
+      await log(env, u.id, "profile", `name: ${name}; picture: ${usePreset ? "removed" : "kept"}; gender: ${gender || "-"}; bio: ${bio.slice(0, 80)}`);
+    return json({ user: publicUser({ ...u, display_name: name, bio, gender, email }) });
   }
 
   if (path === "account/delete" && method === "POST") {
@@ -801,6 +938,8 @@ async function api(request, env, ctx, path) {
     if (!u) return signedIn(u);
     const ok = u.pass_hash ? same(await passwordHash(env, body.password, u.pass_salt), u.pass_hash) : same(await tokenHash(env, u.username, body.password), u.token_hash);
     if (!ok) return fail(401, "The password is not right.", "Kata laluan tidak betul.");
+    const ik = await ipKey(env, request);
+    if (ik) await env.DB.prepare("INSERT INTO signups (ip_hash, kind, at) VALUES (?1, 'delete', ?2)").bind(ik, now()).run();
     await deleteUser(env, u.id, !!body.remove_comments);
     return json({ ok: true }, 200, { "set-cookie": NO_COOKIE });
   }
@@ -811,19 +950,19 @@ async function api(request, env, ctx, path) {
     if (!post) return fail(404, "No such post.", "Tiada hantaran ini.");
     const u = await currentUser(request, env);
     if (method === "GET") {
-      const anon = u ? null : await anonId(request, env);
-      const rows = (await env.DB.prepare(`SELECT c.id, c.body, c.created_at, c.user_id, u.username, u.display_name, u.avatar, u.avatar_key,
+      const anon = u ? null : await anonId(request, env), ik = u ? null : await ipKey(env, request);
+      const mineAnon = (k, id) => `(SELECT value FROM anon_reactions a WHERE a.kind='${k}' AND a.target_id=${id} AND (a.anon=?3 OR a.ip_hash=?4) ORDER BY a.at DESC LIMIT 1)`;
+      const rows = (await env.DB.prepare(`SELECT c.id, c.body, c.created_at, c.user_id, c.parent_id, c.country, c.lang, c.is_admin, u.username, u.display_name, u.avatar, u.avatar_key, u.hue,
           ${RX("comment", "c.id", 1)} AS likes, ${RX("comment", "c.id", -1)} AS dislikes,
-          COALESCE((SELECT value FROM reactions r WHERE r.kind='comment' AND r.target_id=c.id AND r.user_id=?2),
-                   (SELECT value FROM anon_reactions a WHERE a.kind='comment' AND a.target_id=c.id AND a.anon=?3)) AS mine
-        FROM comments c LEFT JOIN users u ON u.id=c.user_id WHERE c.post_id=?1 AND c.deleted=0 ORDER BY c.created_at DESC LIMIT 300`).bind(postId, u ? u.id : 0, anon || "-").all()).results;
+          COALESCE((SELECT value FROM reactions r WHERE r.kind='comment' AND r.target_id=c.id AND r.user_id=?2), ${mineAnon("comment", "c.id")}) AS mine
+        FROM comments c LEFT JOIN users u ON u.id=c.user_id WHERE c.post_id=?1 AND c.deleted=0 ORDER BY c.created_at DESC LIMIT 500`).bind(postId, u ? u.id : 0, anon || "-", ik || "-").all()).results;
       const pr = await env.DB.prepare(`SELECT ${RX("post", "?1", 1)} AS likes, ${RX("post", "?1", -1)} AS dislikes,
-          COALESCE((SELECT value FROM reactions WHERE kind='post' AND target_id=?1 AND user_id=?2),
-                   (SELECT value FROM anon_reactions WHERE kind='post' AND target_id=?1 AND anon=?3)) AS mine`).bind(postId, u ? u.id : 0, anon || "-").first();
+          COALESCE((SELECT value FROM reactions WHERE kind='post' AND target_id=?1 AND user_id=?2), ${mineAnon("post", "?1")}) AS mine`).bind(postId, u ? u.id : 0, anon || "-", ik || "-").first();
       return json({ user: publicUser(u), post: pr, comments: rows.map((c) => ({
-        id: c.id, body: c.body, created_at: c.created_at, likes: c.likes, dislikes: c.dislikes, mine: c.mine,
-        deleted_account: !c.username, username: c.username || null, display_name: c.username ? (c.display_name || c.username) : null,
-        avatar: c.avatar || null, avatar_url: c.avatar_key ? `/${c.avatar_key}` : null, own: !!u && c.user_id === u.id })) });
+        id: c.id, parent_id: c.parent_id || 0, body: c.body, created_at: c.created_at, likes: c.likes, dislikes: c.dislikes, mine: c.mine,
+        country: c.country || null, lang: c.lang || langOf(c.body), official: !!c.is_admin,
+        deleted_account: !c.is_admin && !c.username, username: c.username || null, display_name: c.is_admin ? "Choutes Project" : c.username ? (c.display_name || c.username) : null,
+        avatar: c.avatar || null, hue: c.username ? (c.hue == null ? hueOf(c.user_id) : c.hue) : null, avatar_url: c.avatar_key ? `/${c.avatar_key}` : null, own: !!u && !c.is_admin && c.user_id === u.id })) });
     }
     if (method === "POST") {
       if (!u) return fail(401, "Sign in to comment.", "Log masuk untuk mengulas.");
@@ -833,11 +972,50 @@ async function api(request, env, ctx, path) {
       if (text.length > 1000) return fail(400, "A comment has at most 1000 characters.", "Ulasan mempunyai paling banyak 1000 aksara.");
       if (now() - u.last_comment < 20) return fail(429, "Wait a few seconds before the next comment.", "Tunggu beberapa saat sebelum ulasan seterusnya.");
       if (rude(text)) return blockedFail(await strike(env, u, `comment on /p/${post.slug}: ${text.slice(0, 120)}`));
-      const r = await env.DB.prepare("INSERT INTO comments (post_id, user_id, body, created_at) VALUES (?1, ?2, ?3, ?4)").bind(postId, u.id, text, now()).run();
+      const why = moderate(text);
+      if (why) {
+        await log(env, u.id, "refused", `${why[2]} on /p/${post.slug}: ${text.slice(0, 140)}`);
+        if (why[2] === "promo") return blockedFail(await strike(env, u, `promotion on /p/${post.slug}: ${text.slice(0, 120)}`));
+        return fail(400, why[0], why[1]);
+      }
+      const t0 = now();
+      const recent = await env.DB.prepare("SELECT COUNT(*) AS n, SUM(created_at>?2) AS ten, SUM(body=?3) AS same FROM comments WHERE user_id=?1 AND created_at>?4").bind(u.id, t0 - 600, text, t0 - DAY).first();
+      if ((recent.ten || 0) >= 5) return fail(429, "You wrote 5 comments in the last 10 minutes. Wait a little before the next one.", "Anda menulis 5 ulasan dalam 10 minit lalu. Tunggu sebentar sebelum ulasan seterusnya.");
+      if ((recent.n || 0) >= 40) return fail(429, "You wrote many comments today. Thank you; write more tomorrow.", "Anda menulis banyak ulasan hari ini. Terima kasih; tulis lagi esok.");
+      if ((recent.same || 0) > 0 || await env.DB.prepare("SELECT id FROM comments WHERE post_id=?1 AND body=?2 AND created_at>?3 AND deleted=0").bind(postId, text, t0 - 3600).first())
+        return fail(409, "The same comment was already posted.", "Ulasan yang sama sudah disiarkan.");
+      let parent = 0;
+      if (body.parent_id) {
+        const pc = await env.DB.prepare("SELECT id, parent_id FROM comments WHERE id=?1 AND post_id=?2 AND deleted=0").bind(parseInt(body.parent_id, 10) || 0, postId).first();
+        if (!pc) return fail(404, "The comment you answer does not exist any more.", "Ulasan yang anda balas tidak wujud lagi.");
+        parent = pc.parent_id || pc.id;
+      }
+      const r = await env.DB.prepare("INSERT INTO comments (post_id, user_id, body, created_at, parent_id, country, lang) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)").bind(postId, u.id, text, t0, parent, countryOf(request) || u.country || null, langOf(text)).run();
       await env.DB.prepare("UPDATE users SET last_comment=?1 WHERE id=?2").bind(now(), u.id).run();
       await log(env, u.id, "comment", `/p/${post.slug}#c${r.meta.last_row_id}: ${text.slice(0, 160)}`);
       return json({ id: r.meta.last_row_id });
     }
+  }
+
+  // The translation of a comment into English, Malay, or Chinese (Workers AI; kept, so each is made once).
+  if ((m = path.match(/^comments\/(\d+)\/translate$/)) && method === "GET") {
+    const to = new URL(request.url).searchParams.get("to");
+    if (!["en", "ms", "zh"].includes(to)) return fail(400, "Not a language.", "Bukan bahasa.");
+    const c = await env.DB.prepare("SELECT id, body, lang FROM comments WHERE id=?1 AND deleted=0").bind(parseInt(m[1], 10)).first();
+    if (!c) return fail(404, "This comment does not exist any more.", "Ulasan ini tidak wujud lagi.");
+    const from = c.lang || langOf(c.body);
+    if (from === to) return json({ text: c.body, from, to });
+    const kept = await env.DB.prepare("SELECT body FROM translations WHERE comment_id=?1 AND lang=?2").bind(c.id, to).first();
+    if (kept) return json({ text: kept.body, from, to });
+    if (!env.AI) return fail(503, "Translation is not available right now.", "Terjemahan tidak tersedia sekarang.");
+    if (await limited(env, request, "translate")) return fail(429, "Too many translations from this connection. Wait a minute.", "Terlalu banyak terjemahan dari sambungan ini. Tunggu seminit.");
+    try {
+      const out = await env.AI.run("@cf/meta/m2m100-1.2b", { text: c.body, source_lang: from, target_lang: to });
+      const text = clean(out && out.translated_text || "").trim().slice(0, 2000);
+      if (!text) throw new Error("empty");
+      await env.DB.prepare("INSERT OR REPLACE INTO translations (comment_id, lang, body, at) VALUES (?1, ?2, ?3, ?4)").bind(c.id, to, text, now()).run();
+      return json({ text, from, to });
+    } catch (e) { return fail(503, "Translation is not available right now. Try again later.", "Terjemahan tidak tersedia sekarang. Cuba lagi nanti."); }
   }
 
   // Report a comment to the maintainer: signed in, once per comment, not the own one.
@@ -859,7 +1037,7 @@ async function api(request, env, ctx, path) {
 
   if ((m = path.match(/^users\/([a-z0-9_]{3,20})$/)) && method === "GET") {
     const p = await profileData(env, m[1]);
-    return p ? json(p) : fail(404, "This account does not exist.", "Akaun ini tidak wujud.");
+    return p ? json(p) : fail(404, "This user does not exist or was deleted.", "Pengguna ini tidak wujud atau telah dipadam.");
   }
 
   if ((m = path.match(/^comments\/(\d+)\/delete$/)) && method === "POST") {
@@ -893,12 +1071,17 @@ async function api(request, env, ctx, path) {
         raw = b64url(randomBytes(24));
         headers["set-cookie"] = `${ANON}=${raw}; Path=/; Max-Age=${365 * DAY}; HttpOnly; Secure; SameSite=Strict`;
       }
-      const anon = await sha256(`${env.PEPPER}:anon:${raw}`);
-      if (value === 0) await env.DB.prepare("DELETE FROM anon_reactions WHERE kind=?1 AND target_id=?2 AND anon=?3").bind(kind, id, anon).run();
-      else await env.DB.prepare("INSERT INTO anon_reactions (kind, target_id, anon, value, at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(kind, target_id, anon) DO UPDATE SET value=excluded.value, at=excluded.at").bind(kind, id, anon, value, now()).run();
+      const anon = await sha256(`${env.PEPPER}:anon:${raw}`), ik = await ipKey(env, request);
+      // The like of this browser, or else of this connection (a new browser, or cleared cookies, changes the
+      // same like instead of adding one).
+      const had = await env.DB.prepare("SELECT anon FROM anon_reactions WHERE kind=?1 AND target_id=?2 AND (anon=?3 OR ip_hash=?4) ORDER BY anon=?3 DESC, at DESC LIMIT 1").bind(kind, id, anon, ik || "-").first();
+      const key = had ? had.anon : anon;
+      if (value === 0) await env.DB.prepare("DELETE FROM anon_reactions WHERE kind=?1 AND target_id=?2 AND (anon=?3 OR (ip_hash=?4 AND ?4<>'-'))").bind(kind, id, key, ik || "-").run();
+      else await env.DB.prepare("INSERT INTO anon_reactions (kind, target_id, anon, value, at, ip_hash) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(kind, target_id, anon) DO UPDATE SET value=excluded.value, at=excluded.at, ip_hash=COALESCE(excluded.ip_hash, ip_hash)").bind(kind, id, key, value, now(), ik).run();
+      if (had && value !== 0 && had.anon !== anon) headers["x-already"] = "1";
     }
     const c = await env.DB.prepare(`SELECT ${RX(kind, "?1", 1)} AS likes, ${RX(kind, "?1", -1)} AS dislikes`).bind(id).first();
-    return json({ likes: c.likes || 0, dislikes: c.dislikes || 0, mine: value || null }, 200, headers);
+    return json({ likes: c.likes || 0, dislikes: c.dislikes || 0, mine: value || null, already: headers["x-already"] === "1" }, 200, headers);
   }
 
   if (path.startsWith("admin/")) return adminApi(request, env, path.slice(6), body);
@@ -956,6 +1139,7 @@ function slugify(s) {
   return String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9.]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
 }
 async function adminApi(request, env, path, body) {
+  let m2;
   const who = await accessEmail(request, env);
   if (!who) return fail(403, "Only the maintainer can do this.", "Hanya penyelenggara boleh melakukan ini.");
   const method = request.method;
@@ -978,7 +1162,9 @@ async function adminApi(request, env, path, body) {
     if (!title) return fail(400, "The post needs a title.", "Hantaran perlukan tajuk.");
     if (!String(p.body_en || "").trim()) return fail(400, "The post needs a text.", "Hantaran perlukan teks.");
     const slug = slugify(p.slug || title) || `post-${now()}`;
-    const created = p.created_at ? Math.floor(new Date(p.created_at).getTime() / 1000) || now() : now();
+    // The date and time of the post: a number (seconds), as sent by the editor; empty: now.
+    const created = typeof p.created_at === "number" && p.created_at > 1e9 ? Math.floor(p.created_at)
+      : p.created_at && /T\d\d:\d\d/.test(String(p.created_at)) ? Math.floor(new Date(p.created_at).getTime() / 1000) || now() : now();
     const f = ["title_en", "title_ms", "summary_en", "summary_ms", "body_en", "body_ms", "cover"].map((k) => (p[k] == null || p[k] === "" ? null : String(p[k])));
     const format = p.format === "html" ? "html" : "md";
     if (p.id) {
@@ -1005,8 +1191,17 @@ async function adminApi(request, env, path, body) {
     return json({ ok: true });
   }
   if (path === "preview" && method === "POST") return json({ html: bodyHTML({ format: body.format === "html" ? "html" : "md", body_en: body.text || "" }) });
+  if ((m2 = path.match(/^comments\/(\d+)\/reply$/)) && method === "POST") {
+    const c = await env.DB.prepare("SELECT id, parent_id, post_id FROM comments WHERE id=?1 AND deleted=0").bind(parseInt(m2[1], 10)).first();
+    if (!c) return fail(404, "This comment does not exist any more.", "Ulasan ini tidak wujud lagi.");
+    const text = clean(body.body).replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    if (text.length < 2 || text.length > 2000) return fail(400, "A reply has 2 to 2000 characters.", "Balasan mempunyai 2 hingga 2000 aksara.");
+    const r = await env.DB.prepare("INSERT INTO comments (post_id, user_id, body, created_at, parent_id, country, lang, is_admin) VALUES (?1, 0, ?2, ?3, ?4, NULL, ?5, 1)")
+      .bind(c.post_id, text, now(), c.parent_id || c.id, langOf(text)).run();
+    return json({ id: r.meta.last_row_id });
+  }
   if (path === "comments" && method === "GET") {
-    const rows = (await env.DB.prepare(`SELECT c.id, c.body, c.created_at, c.deleted, c.post_id, p.slug, u.id AS user_id, u.username, u.display_name
+    const rows = (await env.DB.prepare(`SELECT c.id, c.body, c.created_at, c.deleted, c.post_id, c.parent_id, c.is_admin, c.country, p.slug, u.id AS user_id, u.username, u.display_name, u.ip
         FROM comments c LEFT JOIN users u ON u.id=c.user_id JOIN posts p ON p.id=c.post_id ORDER BY c.created_at DESC LIMIT 300`).all()).results;
     return json({ comments: rows, now: now() });
   }
@@ -1032,17 +1227,17 @@ async function adminApi(request, env, path, body) {
   }
   if (path === "users" && method === "GET") {
     const q = (url.searchParams.get("q") || "").trim().toLowerCase().slice(0, 40);
-    const rows = (await env.DB.prepare(`SELECT u.id, u.username, u.display_name, u.avatar, u.avatar_key, u.created_at, u.last_seen, u.blocked_until, u.strikes,
+    const rows = (await env.DB.prepare(`SELECT u.id, u.username, u.display_name, u.avatar, u.avatar_key, u.hue, u.email, u.ip, u.country, u.created_at, u.last_seen, u.blocked_until, u.strikes,
         (u.pass_hash IS NOT NULL) AS has_password,
         (SELECT COUNT(*) FROM comments c WHERE c.user_id=u.id AND c.deleted=0) AS comments,
         (SELECT COUNT(*) FROM reactions r WHERE r.user_id=u.id) AS reactions,
         (SELECT COUNT(*) FROM sessions s WHERE s.user_id=u.id AND s.expires>?2) AS sessions
-      FROM users u WHERE (?1='' OR u.username LIKE '%' || ?1 || '%' OR lower(u.display_name) LIKE '%' || ?1 || '%') ORDER BY u.last_seen DESC LIMIT 500`).bind(q, now()).all()).results;
+      FROM users u WHERE (?1='' OR u.username LIKE '%' || ?1 || '%' OR lower(u.display_name) LIKE '%' || ?1 || '%' OR u.email LIKE '%' || ?1 || '%' OR u.ip LIKE ?1 || '%') ORDER BY u.last_seen DESC LIMIT 500`).bind(q, now()).all()).results;
     return json({ users: rows, now: now() });
   }
   if ((m = path.match(/^users\/(\d+)$/)) && method === "GET") {
     const id = parseInt(m[1], 10);
-    const u = await env.DB.prepare(`SELECT id, username, display_name, avatar, avatar_key, bio, gender, created_at, last_seen, blocked_until, strikes, last_strike,
+    const u = await env.DB.prepare(`SELECT id, username, display_name, avatar, avatar_key, hue, email, ip, country, reg_ip, reg_country, bio, gender, created_at, last_seen, blocked_until, strikes, last_strike, terms_at,
         (pass_hash IS NOT NULL) AS has_password, fails, last_fail FROM users WHERE id=?1`).bind(id).first();
     if (!u) return fail(404, "No such account.", "Tiada akaun ini.");
     const events = (await env.DB.prepare("SELECT kind, detail, at FROM events WHERE user_id=?1 ORDER BY id DESC LIMIT 300").bind(id).all()).results;
@@ -1098,6 +1293,8 @@ async function daily(env) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM sessions WHERE expires<?1").bind(t0),
     env.DB.prepare("DELETE FROM events WHERE at<?1").bind(t0 - 90 * DAY),
+    env.DB.prepare("DELETE FROM signups WHERE at<?1").bind(t0 - 60 * DAY),
+    env.DB.prepare("DELETE FROM translations WHERE comment_id IN (SELECT id FROM comments WHERE deleted=1)"),
   ]);
   return old.length;
 }

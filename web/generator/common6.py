@@ -22,7 +22,8 @@ DISCORD = "https://discord.gg/nYdsKv7Fra"
 TIKTOK = "https://www.tiktok.com/@choutes"
 GITHUB = "https://github.com/Choutes-Project"
 HUB = "https://github.com/Choutes-Project/Choutes-Project"
-DONATE_EXT = "https://sociabuzz.com/choutesproject/tribe"
+DONATE_EXT = "https://sociabuzz.com/choutes_project/donate"
+PATREON = "https://www.patreon.com/join/choutes_project"
 EMAIL = "admin@choutes.com"
 SECURITY = "https://github.com/Choutes-Project/.github/blob/main/SECURITY.md"
 CONDUCT = "https://github.com/Choutes-Project/.github/blob/main/CODE_OF_CONDUCT.md"
@@ -31,9 +32,9 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.28-10"   # raise after every change of CSS, JavaScript, or pictures
-LEGAL_DATE_EN = "28 November 2026"
-LEGAL_DATE_MS = "28 November 2026"
+ASSET_V = "2026.11.28-11"   # raise after every change of CSS, JavaScript, or pictures
+LEGAL_DATE_EN = "4 December 2026"
+LEGAL_DATE_MS = "4 Disember 2026"
 
 
 # ---- two languages ----------------------------------------------------------------------------
@@ -221,7 +222,6 @@ def footer():
             (TIKTOK, "TikTok", "TikTok"),
             (GITHUB, "GitHub", "GitHub"),
             (link("main", "community.html"), "Get involved", "Sertai kami"),
-            (link("main", "community.html#partners"), "Partners", "Rakan kongsi"),
             (SF_REVIEWS, "Write a review", "Tulis ulasan"),
             (link("main", "donate.html"), "Donate", "Derma"),
         ]),

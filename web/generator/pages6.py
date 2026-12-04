@@ -238,9 +238,9 @@ home = f"""<section class="hero">
       {card("lock", "Signed packages", "Pakej bertandatangan",
             "Every Choutes Project package is signed, and the system checks the signature before it installs anything.",
             "Setiap pakej Choutes Project ditandatangani, dan sistem menyemak tandatangan sebelum memasang apa-apa.")}
-      {card("shield", "Tested desktop updates", "Kemas kini desktop yang diuji",
-            "A new KDE Plasma version reaches your computer only after it has been tested with the Choutes Project look.",
-            "Versi KDE Plasma baharu hanya sampai ke komputer anda selepas diuji dengan rupa Choutes Project.")}
+      {card("shield", "A desktop that stays", "Desktop yang kekal",
+            "The desktop stays on KDE Plasma 6.8.2, the version every part of Choutes Project is made for: updates never break it.",
+            "Desktop kekal pada KDE Plasma 6.8.2, versi yang setiap bahagian Choutes Project dibuat untuknya: kemas kini tidak pernah merosakkannya.")}
       {card("refresh", "Updates at restart", "Kemas kini semasa mula semula",
             "System updates are installed while the computer restarts, so nothing changes under the apps you have open.",
             "Kemas kini sistem dipasang semasa komputer dimulakan semula, jadi tiada apa berubah di bawah aplikasi yang sedang dibuka.")}
@@ -318,23 +318,6 @@ home = f"""<section class="hero">
       <details class="faq-item reveal"><summary>{t("What does my computer need?", "Apa yang komputer saya perlukan?")}{svg(I["chev"])}</summary>
         {b("p", "At least a 64-bit PC with 2 cores, 4 GB of memory, 40 GB of storage, AMD or Intel graphics, and an internet connection for the installation. For games, 8 GB of memory or more, graphics with Vulkan 1.3, and an SSD of 250 GB or more are recommended." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>", "Sekurang-kurangnya PC 64-bit dengan 2 teras, memori 4 GB, storan 40 GB, grafik AMD atau Intel, dan sambungan internet untuk pemasangan. Untuk permainan, memori 8 GB atau lebih, grafik dengan Vulkan 1.3 dan SSD 250 GB atau lebih disyorkan." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
     </div>
-  </div>
-</section>
-
-<section class="section home-partners" id="partners">
-  <div class="wrap">
-    <div class="section-head reveal">
-      {b("span", "Partners", "Rakan kongsi", 'class="eyebrow"')}
-      {b("h2", "Partners and sponsors", "Rakan kongsi dan penaja")}
-      {b("p", "Projects that work with Choutes Project.", "Projek yang bekerjasama dengan Choutes Project.")}
-    </div>
-    <div class="partners">
-      <a class="partner reveal" href="https://tokyomc.xyz/" target="_blank" rel="noopener">
-        <span class="logo"><img src="assets/img/partners/tokyomc.webp" width="80" height="78" alt="TokyoMC" loading="lazy"></span>
-        <span class="info">{b("h3", "TokyoMC", "TokyoMC")}{b("p", "A Minecraft server with its own hub of plugins and mods for Paper, Spigot, Fabric, Forge, and more.", "Pelayan Minecraft dengan hab plugin dan mod sendiri untuk Paper, Spigot, Fabric, Forge dan banyak lagi.")}<span class="more">tokyomc.xyz{svg(I["arrow"])}</span></span>
-      </a>
-    </div>
-    {b("p", f'Partners are independent projects; their own terms and privacy policies apply on their websites. <a href="community.html#partners">More about the community</a>.', f'Rakan kongsi ialah projek bebas; terma dan dasar privasi mereka sendiri terpakai di laman web mereka. <a href="community.html#partners">Lagi tentang komuniti</a>.', 'class="muted" style="margin-top:16px;font-size:.9rem;text-align:center"')}
   </div>
 </section>
 
@@ -447,7 +430,7 @@ features = page_head(("Features", "Ciri"), ("Everything in Choutes Project", "Se
     <div class="cards">
       {card("undo", "Restore Points", "Restore Points", "A Btrfs snapshot before every system update, to go back in a few clicks.", "Snapshot Btrfs sebelum setiap kemas kini sistem, untuk kembali dalam beberapa klik.")}
       {card("lock", "Signed repository", "Repositori bertandatangan", "Choutes Project packages are signed and checked by pacman.", "Pakej Choutes Project ditandatangani dan disemak oleh pacman.", PKGS, ("Package server", "Pelayan pakej"))}
-      {card("shield", "Tested Plasma", "Plasma yang diuji", "A new KDE Plasma version is released to Choutes Project after testing.", "Versi KDE Plasma baharu dilepaskan kepada Choutes Project selepas diuji.")}
+      {card("shield", "Plasma that stays", "Plasma yang kekal", "KDE Plasma stays on 6.8.2, the version the desktop is made for.", "KDE Plasma kekal pada 6.8.2, versi yang desktop dibuat untuknya.")}
       {card("bolt", "zram", "zram", "Compressed memory instead of a swap partition by default.", "Memori termampat sebagai ganti partisyen swap secara lalai.")}
       {card("broom", "Cleaner", "Cleaner", "Clears old packages, unused runtimes, logs, and caches once a week.", "Membersihkan pakej lama, runtime yang tidak digunakan, log dan cache seminggu sekali.")}
       {card("monitor", "Task Manager", "Pengurus Tugas", "Mission Center shows the programs, the processor, memory, disks, and graphics. Open it with Ctrl+Shift+Esc.", "Mission Center menunjukkan program, pemproses, memori, cakera dan grafik. Buka dengan Ctrl+Shift+Esc.")}
@@ -546,8 +529,6 @@ download = f"""<section class="page-head">
         <div class="dl-start">
           {b("span", "Download", "Muat turun", 'class="eyebrow"')}
           <h1><small>{t("Stable version", "Versi stabil")} &middot; {VERSION}</small>Choutes Project</h1>
-          {NOTICE_BOX}
-    {NEWHERE_BOX}
           {b("p", "One installation image for desktop and laptop computers with AMD or Intel graphics. Free to download and use. The installation needs an internet connection.",
                  "Satu imej pemasangan untuk komputer meja dan riba dengan grafik AMD atau Intel. Percuma untuk dimuat turun dan digunakan. Pemasangan memerlukan sambungan internet.", 'class="lead"')}
           <div class="dl-meta">
@@ -844,27 +825,12 @@ community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih
     <div class="cards" style="margin-top:16px">
       {card(svg(GITHUB_MARK, fill=True), "Source code", "Kod sumber", "The packages, settings, and applications of Choutes Project, open on GitHub.", "Pakej, tetapan dan aplikasi Choutes Project, terbuka di GitHub.", GITHUB, ("Open GitHub", "Buka GitHub"))}
       {card("guide", "Help Center", "Pusat Bantuan", "Guides for installing, gaming, updating, and fixing common problems.", "Panduan untuk memasang, bermain, mengemas kini dan membaiki masalah biasa.", HELP, ("Open the Help Center", "Buka Pusat Bantuan"))}
-      {card("bug", "Report a problem", "Laporkan masalah", "The #bug-reports channel on Discord is the fastest way, with the report of choutes-diag. GitHub issues work too.", "Saluran #bug-reports di Discord ialah cara paling pantas, bersama laporan choutes-diag. Isu GitHub juga boleh digunakan.", DISCORD, ("Report on Discord", "Lapor di Discord"))}
+      {card("bug", "Report a problem", "Laporkan masalah", "On Discord (#bug-reports, the fastest way) or as a GitHub issue, with the report of choutes-diag.", "Di Discord (#bug-reports, cara paling pantas) atau sebagai isu GitHub, bersama laporan choutes-diag.", DISCORD, ("Report on Discord", "Lapor di Discord"))}
       {card("sparkle", "Write a review", "Tulis ulasan", "Tried Choutes Project? A review on SourceForge helps other people find it.", "Sudah mencuba Choutes Project? Ulasan di SourceForge membantu orang lain menemuinya.", SF_REVIEWS, ("Write a review", "Tulis ulasan"))}
-      {card("chat", "Suggest an idea", "Cadangkan idea", "A feature you miss, or something that could work better.", "Ciri yang anda perlukan, atau sesuatu yang boleh berfungsi lebih baik.", f"{HUB}/issues/new?template=suggestion.yml", ("Share your idea", "Kongsi idea anda"))}
+      {card("chat", "Suggest an idea", "Cadangkan idea", "A feature you miss, or something that could work better: on GitHub, or in the suggestions channel on Discord.", "Ciri yang anda perlukan, atau sesuatu yang boleh berfungsi lebih baik: di GitHub, atau dalam saluran cadangan di Discord.", f"{HUB}/issues/new?template=suggestion.yml", ("Share your idea", "Kongsi idea anda"))}
       {card("shield", "Security", "Keselamatan", "Report security problems privately, never in a public issue.", "Laporkan masalah keselamatan secara peribadi, bukan dalam isu awam.", SECURITY, ("Security policy", "Dasar keselamatan"))}
       {card("heart", "Support the project", "Sokong projek", "A donation gives me more time for Choutes Project and helps test more hardware.", "Derma memberi saya lebih masa untuk Choutes Project dan membantu menguji lebih banyak perkakasan.", "donate.html", ("Donate", "Derma"))}
     </div>
-  </div>
-</section>
-<section class="section" id="partners" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head reveal">
-      {b("span", "Partners", "Rakan kongsi", 'class="eyebrow"')}
-      {b("h2", "Our partners", "Rakan kongsi kami")}
-    </div>
-    <div class="partners">
-      <a class="partner reveal" href="https://tokyomc.xyz/" target="_blank" rel="noopener">
-        <span class="logo"><img src="assets/img/partners/tokyomc.webp" width="80" height="78" alt="TokyoMC" loading="lazy"></span>
-        <span class="info">{b("h3", "TokyoMC", "TokyoMC")}{b("p", "A Minecraft server with its own hub of plugins and mods for Paper, Spigot, Fabric, Forge, and more.", "Pelayan Minecraft dengan hab plugin dan mod sendiri untuk Paper, Spigot, Fabric, Forge dan banyak lagi.")}<span class="more">tokyomc.xyz{svg(I["arrow"])}</span></span>
-      </a>
-    </div>
-    {b("p", "Partners are independent projects; their own terms and privacy policies apply on their websites.", "Rakan kongsi ialah projek bebas; terma dan dasar privasi mereka sendiri terpakai di laman web mereka.", 'class="muted" style="margin-top:16px;font-size:.9rem;text-align:center"')}
   </div>
 </section>
 <section class="section white">
@@ -875,10 +841,7 @@ community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih
     <div class="btn-row" style="justify-content:center"><a class="btn btn-outline" href="{CONDUCT}">{t("Code of Conduct", "Kod Etika")}{svg(I["arrow"])}</a></div>
   </div>
 </section>"""
-page(OUT, "community.html", "Community", "Komuniti", "Discord, the Help Center, problem reports, partners, and ways to help Choutes Project.", community)
-(OUT / "assets/img/partners").mkdir(parents=True, exist_ok=True)
-for _p in (HERE / "partners").glob("*.webp"):
-    _sh0.copy(_p, OUT / "assets/img/partners" / _p.name)
+page(OUT, "community.html", "Community", "Komuniti", "Discord, the Help Center, problem reports, and ways to help Choutes Project.", community)
 
 # ================================================================================================
 # About
@@ -948,31 +911,81 @@ page(OUT, "about.html", "About", "Perihal", "Why Choutes Project exists, how it 
 # ================================================================================================
 # Donate
 # ================================================================================================
-donate = page_head(("Donate", "Derma"), ("Support Choutes Project", "Sokong Choutes Project"),
-                   ("Choutes Project is free and stays free: no advertising, no data sold, no fee. A donation is a way to say thank you, and it gives me more time to work on it.",
-                    "Choutes Project percuma dan kekal percuma: tiada iklan, tiada data dijual, tiada bayaran. Derma ialah cara untuk berterima kasih, dan ia memberi saya lebih masa untuk mengusahakannya."),
-                   f'<div class="btn-row"><a class="btn btn-light btn-big" href="{DONATE_EXT}">{svg(I["heart"])}{t("Donate through Sociabuzz", "Derma melalui Sociabuzz")}</a></div>') + f"""
+import json as _json, html as _html
+esc = lambda v: _html.escape(str(v), quote=True)
+_sup_file = HERE / "supporters.json"
+SUPPORTERS = _json.loads(_sup_file.read_text(encoding="utf-8")) if _sup_file.exists() else []
+def _supporter(x):
+    plat = {"patreon": "Patreon", "sociabuzz": "Sociabuzz", "github": "GitHub Sponsors"}.get(x.get("via", ""), "")
+    ini = "".join(w[0] for w in str(x.get("name", "?")).split()[:2]).upper() or "?"
+    hue = sum(map(ord, x.get("name", ""))) * 47 % 360
+    return (f'<div class="sup reveal"><span class="sup-av" style="--h:{hue}">{esc(ini)}</span><div><strong>{esc(x.get("name", ""))}</strong>'
+            f'<span class="muted">{esc(plat)}{" · " + esc(x["since"]) if x.get("since") else ""}</span></div></div>')
+_sups = "".join(_supporter(x) for x in SUPPORTERS)
+PATREON_MARK = "M15.4 3.5a5.6 5.6 0 100 11.2 5.6 5.6 0 000-11.2zM3.5 3.5h3.3v17H3.5z"
+donate = f"""<section class="page-head donate-hero">
+  {mesh()}<div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap donate-hero-in">
+    <div>
+      {b("span", "Donate", "Derma", 'class="eyebrow"')}
+      {b("h1", "Keep Choutes Project going", "Teruskan Choutes Project")}
+      {b("p", "Choutes Project is free and stays free: no advertising, no data sold, no fee. It is made by one person, in the time that donations make possible. Every gift, large or small, goes into new versions, fixes, and testing on more computers.",
+             "Choutes Project percuma dan kekal percuma: tiada iklan, tiada data dijual, tiada bayaran. Ia dibuat oleh seorang, dalam masa yang dimungkinkan oleh derma. Setiap pemberian, besar atau kecil, digunakan untuk versi baharu, pembaikan dan ujian pada lebih banyak komputer.", 'class="lead"')}
+      <div class="btn-row"><a class="btn btn-light btn-big" href="{PATREON}" target="_blank" rel="noopener">{svg(I["heart"])}{t("Monthly on Patreon", "Bulanan di Patreon")}</a>
+        <a class="btn btn-glass btn-big" href="{DONATE_EXT}" target="_blank" rel="noopener">{svg(I["sparkle"])}{t("Once on Sociabuzz", "Sekali di Sociabuzz")}</a></div>
+    </div>
+    <div class="donate-art" aria-hidden="true"><img src="assets/img/mascot-celebrate.svg" alt="" width="240" height="240"><span class="d-heart h1">{svg(I["heart"])}</span><span class="d-heart h2">{svg(I["heart"])}</span><span class="d-heart h3">{svg(I["heart"])}</span></div>
+  </div>
+</section>
 <section class="section">
   <div class="wrap">
-    <div class="cards">
-      {card("bolt", "More time for development", "Lebih masa untuk pembangunan", "New features, fixes, and faster answers to problem reports.", "Ciri baharu, pembaikan dan jawapan lebih pantas kepada laporan masalah.")}
-      {card("chip", "Testing on more hardware", "Ujian pada lebih banyak perkakasan", "Graphics cards, laptops, and controllers that I cannot test today.", "Kad grafik, komputer riba dan pengawal yang belum dapat saya uji hari ini.")}
-      {card("globe", "The domain and the websites", "Domain dan laman web", "choutes.com and its websites, the Help Center and the news.", "choutes.com dan laman webnya, Pusat Bantuan dan berita.")}
-    </div>
-    <div class="note-box reveal" style="margin-top: 32px">
-      {b("p", "Donations are voluntary gifts. They do not buy a product, a service, or priority support, and Choutes Project stays the same for everyone whether they donate or not. The payment is handled by Sociabuzz under its own terms.",
-             "Derma ialah pemberian sukarela. Ia tidak membeli produk, perkhidmatan atau sokongan keutamaan, dan Choutes Project kekal sama untuk semua sama ada mereka menderma atau tidak. Bayaran dikendalikan oleh Sociabuzz di bawah termanya sendiri.")}
+    <div class="section-head reveal">{b("h2", "Two ways to give", "Dua cara untuk memberi")}{b("p", "Choose what suits you. Both are safe payment websites; Choutes Project never sees your card.", "Pilih yang sesuai untuk anda. Kedua-duanya laman pembayaran yang selamat; Choutes Project tidak pernah melihat kad anda.")}</div>
+    <div class="give">
+      <a class="give-card patreon reveal" href="{PATREON}" target="_blank" rel="noopener">
+        <span class="give-top"><span class="give-ico">{svg(I["heart"])}</span><span class="give-tag">{t("Every month", "Setiap bulan")}</span></span>
+        {b("h3", "Patreon", "Patreon")}
+        {b("p", "Become a member and give the same amount every month. The steadiest help: it lets me plan the next versions. You can stop at any time on Patreon.", "Jadi ahli dan beri jumlah yang sama setiap bulan. Bantuan paling stabil: ia membolehkan saya merancang versi seterusnya. Anda boleh berhenti bila-bila masa di Patreon.")}
+        <span class="give-go">{t("Join on Patreon", "Sertai di Patreon")}{svg(I["arrow"])}</span>
+      </a>
+      <a class="give-card sociabuzz reveal" href="{DONATE_EXT}" target="_blank" rel="noopener">
+        <span class="give-top"><span class="give-ico">{svg(I["sparkle"])}</span><span class="give-tag">{t("Once", "Sekali")}</span></span>
+        {b("h3", "Sociabuzz", "Sociabuzz")}
+        {b("p", "Give once, any amount, with a message if you like. The payment methods depend on your country and are shown by Sociabuzz.", "Beri sekali, berapa sahaja, dengan mesej jika mahu. Kaedah pembayaran bergantung pada negara anda dan ditunjukkan oleh Sociabuzz.")}
+        <span class="give-go">{t("Donate on Sociabuzz", "Derma di Sociabuzz")}{svg(I["arrow"])}</span>
+      </a>
     </div>
   </div>
 </section>
 <section class="section white">
-  <div class="wrap narrow center">
-    {b("h2", "Other ways to help", "Cara lain untuk membantu")}
-    {b("p", f'Tell your friends about Choutes Project, help other users on the <a href="{DISCORD}">Discord server</a>, and report problems so they can be fixed.',
-           f'Beritahu rakan anda tentang Choutes Project, bantu pengguna lain di <a href="{DISCORD}">pelayan Discord</a>, dan laporkan masalah supaya ia boleh dibaiki.', 'class="lead"')}
+  <div class="wrap">
+    <div class="section-head reveal">{b("h2", "What your gift does", "Apa yang dilakukan oleh pemberian anda")}</div>
+    <div class="cards four">
+      {card("bolt", "More time for development", "Lebih masa untuk pembangunan", "New features, fixes, and faster answers to problem reports.", "Ciri baharu, pembaikan dan jawapan lebih pantas kepada laporan masalah.")}
+      {card("chip", "Testing on more hardware", "Ujian pada lebih banyak perkakasan", "Graphics cards, laptops, and controllers that I cannot test today.", "Kad grafik, komputer riba dan pengawal yang belum dapat saya uji hari ini.")}
+      {card("globe", "The domain and the websites", "Domain dan laman web", "choutes.com, the Help Center, the news, and the mirror of the packages.", "choutes.com, Pusat Bantuan, berita dan cermin pakej.")}
+      {card("users", "Help for everyone", "Bantuan untuk semua", "Answers on Discord, guides, and translations, free for every user.", "Jawapan di Discord, panduan dan terjemahan, percuma untuk setiap pengguna.")}
+    </div>
+  </div>
+</section>
+<section class="section" id="supporters">
+  <div class="wrap">
+    <div class="section-head reveal">{b("span", "Thank you", "Terima kasih", 'class="eyebrow"')}{b("h2", "Supporters", "Penyokong")}
+      {b("p", "People who support Choutes Project and agreed to be named here. Want your name here, or want it removed? Say so in the message of your donation or on Discord.", "Orang yang menyokong Choutes Project dan bersetuju untuk dinamakan di sini. Mahu nama anda di sini, atau mahu ia dibuang? Beritahu dalam mesej derma anda atau di Discord.")}</div>
+    {f'<div class="sups">{_sups}</div>' if _sups else '<div class="sups-empty reveal"><img src="assets/img/mascot-wave.svg" alt="" width="96" height="96">' + b("h3", "Your name could be the first one here", "Nama anda boleh menjadi yang pertama di sini") + b("p", "Every supporter who agrees is thanked by name on this page.", "Setiap penyokong yang bersetuju akan diucapkan terima kasih dengan namanya di halaman ini.") + '</div>'}
+  </div>
+</section>
+<section class="section white">
+  <div class="wrap narrow">
+    <div class="section-head reveal">{b("h2", "Questions", "Soalan")}</div>
+    <div class="faq">
+      <details class="faq-item reveal"><summary>{t("Do donors get anything extra?", "Adakah penderma mendapat sesuatu yang lebih?")}{svg(I["chev"])}</summary>{b("p", "No. Donations are voluntary gifts: they do not buy a product, a service, or priority support, and Choutes Project stays the same for everyone.", "Tidak. Derma ialah pemberian sukarela: ia tidak membeli produk, perkhidmatan atau sokongan keutamaan, dan Choutes Project kekal sama untuk semua.")}</details>
+      <details class="faq-item reveal"><summary>{t("Who handles the payment?", "Siapa yang mengendalikan pembayaran?")}{svg(I["chev"])}</summary>{b("p", "Patreon and Sociabuzz, under their own terms and privacy policies. Choutes Project only receives the gift and, if you write one, your message.", "Patreon dan Sociabuzz, di bawah terma dan dasar privasi mereka sendiri. Choutes Project hanya menerima pemberian dan, jika anda menulisnya, mesej anda.")}</details>
+      <details class="faq-item reveal"><summary>{t("Can I stop a monthly donation?", "Bolehkah saya menghentikan derma bulanan?")}{svg(I["chev"])}</summary>{b("p", "Yes, at any time in your Patreon account.", "Ya, bila-bila masa dalam akaun Patreon anda.")}</details>
+      <details class="faq-item reveal"><summary>{t("I cannot donate. How else can I help?", "Saya tidak boleh menderma. Bagaimana lagi saya boleh membantu?")}{svg(I["chev"])}</summary>{b("p", f'Tell your friends about Choutes Project, help other users on the <a href="{DISCORD}">Discord server</a>, report problems so they can be fixed, and <a href="{SF_REVIEWS}">write a review on SourceForge</a>.', f'Beritahu rakan anda tentang Choutes Project, bantu pengguna lain di <a href="{DISCORD}">pelayan Discord</a>, laporkan masalah supaya ia boleh dibaiki, dan <a href="{SF_REVIEWS}">tulis ulasan di SourceForge</a>.')}</details>
+    </div>
   </div>
 </section>"""
-page(OUT, "donate.html", "Donate", "Derma", "Support Choutes Project with a donation. It is free and stays free for everyone.", donate)
+page(OUT, "donate.html", "Donate", "Derma", "Support Choutes Project on Patreon or Sociabuzz. It is free and stays free for everyone.", donate)
 
 # ================================================================================================
 # Press kit
@@ -987,39 +1000,69 @@ _pdir.mkdir(parents=True, exist_ok=True)
 for _f in sorted((HERE / "press").iterdir()):
     _sh.copy(_f, _pdir / _f.name)
 MARKS = [
-    ("choutes-logomark", "Logomark", "Logomark", "On light or dark backgrounds", "Untuk latar cerah atau gelap", "light"),
+    ("choutes-logomark", "Logomark", "Logomark", "The full-colour mark, on light or dark backgrounds", "Tanda berwarna penuh, untuk latar cerah atau gelap", "light"),
     ("choutes-logomark-white", "Logomark White", "Logomark Putih", "On dark or coloured backgrounds", "Untuk latar gelap atau berwarna", "dark"),
-    ("choutes-logomark-black", "Logomark Black", "Logomark Hitam", "On light backgrounds, one colour", "Untuk latar cerah, satu warna", "light"),
-    ("choutes-logotype-dark", "Logotype Dark", "Logotype Gelap", "On light backgrounds", "Untuk latar cerah", "light"),
-    ("choutes-logotype-white", "Logotype White", "Logotype Putih", "On dark backgrounds", "Untuk latar gelap", "dark"),
+    ("choutes-logomark-black", "Logomark Black", "Logomark Hitam", "One colour, on light backgrounds and in print", "Satu warna, untuk latar cerah dan cetakan", "light"),
+    ("choutes-app-icon", "App icon", "Ikon aplikasi", "The white mark on the violet tile", "Tanda putih pada jubin ungu", "light"),
+    ("choutes-avatar", "Avatar", "Avatar", "Round, for profile pictures on social media", "Bulat, untuk gambar profil di media sosial", "light"),
+    ("choutes-logomark-night", "Logomark on Night", "Logomark pada Malam", "The mark on the Night tile", "Tanda pada jubin Malam", "light"),
+    ("choutes-logomark-light-tile", "Logomark on white", "Logomark pada putih", "The mark on a white tile", "Tanda pada jubin putih", "dark"),
+    ("choutes-avatar-night", "Avatar on Night", "Avatar pada Malam", "Round, on Night", "Bulat, pada Malam", "light"),
+    ("choutes-logotype-dark", "Logotype Dark", "Logotype Gelap", "The mark and the name, on light backgrounds", "Tanda dan nama, untuk latar cerah", "light"),
+    ("choutes-logotype-white", "Logotype White", "Logotype Putih", "The mark and the name, on dark backgrounds", "Tanda dan nama, untuk latar gelap", "dark"),
+    ("choutes-logotype-violet", "Logotype on Violet", "Logotype pada Ungu", "Ready-made, on the violet of the logo", "Siap sedia, pada ungu logo", "light"),
+    ("choutes-logotype-night", "Logotype on Night", "Logotype pada Malam", "Ready-made, on Night", "Siap sedia, pada Malam", "light"),
+    ("choutes-social-banner", "Social banner", "Sepanduk sosial", "1500 × 500, for the header of a profile", "1500 × 500, untuk pengepala profil", "light"),
+    ("choutes-social-banner-light", "Social banner, light", "Sepanduk sosial, cerah", "1500 × 500, on a light background", "1500 × 500, pada latar cerah", "dark"),
 ]
-SHOTS = [("desktop", "Desktop, dark", "Desktop, gelap"), ("desktop-light", "Desktop, light", "Desktop, cerah"),
-         ("welcome", "Welcome", "Welcome"), ("software", "Software", "Software"), ("game-center", "Game Center", "Game Center"),
-         ("drivers", "Drivers", "Drivers"), ("health", "System Health", "System Health"), ("kernel", "Kernel Manager", "Kernel Manager"),
-         ("installer-kernel", "The installer", "Pemasang"), ("boot-menu", "The boot menu", "Menu but"), ("login", "The login screen", "Skrin log masuk"),
-         ]
+MASCOTS = [
+    ("mascot-stand", "svg", "Standing", "Berdiri"), ("mascot-wave", "svg", "Hello", "Helo"), ("mascot-celebrate", "svg", "Celebrating", "Meraikan"),
+    ("mascot-explorer", "svg", "Exploring", "Meneroka"), ("mascot-hello", "png", "Waving", "Melambai"), ("mascot-coder", "png", "Coding", "Mengekod"),
+    ("mascot-gamer", "png", "Gaming", "Bermain"), ("mascot-reader", "png", "Reading", "Membaca"), ("mascot-party", "png", "Party", "Parti"),
+    ("mascot-presents", "png", "Presenting", "Membentang"), ("mascot-guide", "png", "Showing the way", "Menunjuk jalan"), ("mascot-guard", "png", "Keeping safe", "Menjaga keselamatan"),
+    ("mascot-repair", "png", "Repairing", "Membaiki"), ("mascot-delivery", "png", "Delivering", "Menghantar"), ("mascot-explorer", "png", "Searching", "Mencari"),
+    ("mascot-oops", "png", "Oops", "Alamak"), ("mascot-sleepy", "png", "Resting", "Berehat"),
+]
+PATTERNS = [("choutes-pattern-dots", "Dots", "Titik", "Violet dots on Night"), ("choutes-pattern-rings", "Rings", "Cincin", "The dots of the C, in rings"),
+            ("choutes-pattern-mesh", "Glow", "Cahaya", "The colours of the logo, blended")]
+_mdir = OUT / "assets" / "press" / "mascots"
+_mdir.mkdir(parents=True, exist_ok=True)
+for _f in sorted((HERE / "mascots").iterdir()):
+    _sh.copy(_f, _mdir / _f.name)
+for _n in ("mascot-stand", "mascot-wave", "mascot-celebrate", "mascot-explorer"):
+    _sh.copy(OUT / "assets" / "img" / f"{_n}.svg", _mdir / f"{_n}.svg")
 with _zf.ZipFile(_pdir / "choutes-project-press-kit.zip", "w", _zf.ZIP_DEFLATED) as _z:
     for _n, *_ in MARKS:
         _z.write(_pdir / f"{_n}.svg", f"logos/{_n}.svg")
         _z.write(_pdir / f"{_n}.png", f"logos/{_n}.png")
-    # The press kit holds only the logo; the screenshots are on the press page.
+    for _n, *_ in PATTERNS:
+        _z.write(_pdir / f"{_n}.svg", f"patterns/{_n}.svg")
+        _z.write(_pdir / f"{_n}.png", f"patterns/{_n}.png")
+    for _n, _k, *_ in MASCOTS:
+        _z.write(_mdir / f"{_n}.{_k}", f"mascots/{_n}{'-scene' if _k == 'png' and _n == 'mascot-explorer' else ''}.{_k}")
     _z.writestr("README.txt", """Choutes Project press kit
 
-logos/        the logomark (the C with its dots) and the logotype, in SVG (vector) and PNG
-Screenshots:  https://choutes.com/press.html
+logos/      the logomark (the C with its dots) and the logotype, in SVG (vector) and PNG
+mascots/    the stick figure of Choutes Project (SVG and PNG)
+patterns/   backgrounds in the colours of Choutes Project (SVG and PNG)
 
 Colours: Violet #6A2DEB, Indigo #4A2AD8, Orchid #B05AEA, Lilac #CDB0FF, Night #120B45
-Typefaces: Poppins Bold (headings), Inter (text)
 
-Please keep the logo as it is: do not change its colours or proportions, do not remove the dots
-of the C, and leave space around it. The name is written Choutes Project.
-Use the logo to refer to Choutes Project; do not use it in a way that suggests that Choutes
-Project made, endorses, or sponsors your product. Questions: admin@choutes.com
-Terms of Use: https://choutes.com/terms.html
+The rules for using the name, the logo, and the stick figure are in the Terms of Use:
+https://choutes.com/terms.html#trademarks   Questions: admin@choutes.com
 """)
+# Fixed times in the ZIP: the same files make the same ZIP (no new commit when nothing changed).
+import os as _os
+_zp = _pdir / "choutes-project-press-kit.zip"
+_tmp = _pdir / "choutes-project-press-kit.tmp"
+with _zf.ZipFile(_zp) as _src, _zf.ZipFile(_tmp, "w", _zf.ZIP_DEFLATED) as _dst:
+    for _i in _src.infolist():
+        _j = _zf.ZipInfo(_i.filename, (2026, 1, 1, 0, 0, 0)); _j.compress_type = _zf.ZIP_DEFLATED; _j.external_attr = 0o644 << 16
+        _dst.writestr(_j, _src.read(_i.filename))
+_os.replace(_tmp, _zp)
 
 def _mark(n, en, ms, uen, ums, bg):
-    return f"""<article class="mark reveal{' wide' if 'logotype' in n else ''}">
+    return f"""<article class="mark reveal{' wide' if ('logotype' in n or 'banner' in n) else ''}">
   <div class="mark-art {bg}"><img src="assets/press/{n}.svg" alt="{en}" loading="lazy"></div>
   <div class="mark-body">{b("h3", en, ms)}{b("p", uen, ums)}
     <div class="mark-dl"><a class="btn btn-small btn-glass" href="assets/press/{n}.svg" download>{svg(I["download"])}SVG</a><a class="btn btn-small btn-glass" href="assets/press/{n}.png" download>{svg(I["download"])}PNG</a></div>
@@ -1027,81 +1070,64 @@ def _mark(n, en, ms, uen, ums, bg):
 </article>"""
 
 
-def use_tile(kind, how, n, en, ms, bg):
-    extra = '<span class="mini-mark"><img src="assets/press/choutes-logomark.svg" alt=""><b>MyApp</b></span>' if bg == "mix" else ""
-    art = "" if bg == "mix" else f'<img class="u-{how or "plain"}" src="assets/press/{n}.svg" alt="" loading="lazy">'
-    badge = svg(I["check"]) if kind == "ok" else svg("M6 6l12 12M18 6L6 18")
-    return f"""<figure class="use {kind} reveal"><div class="use-art {bg}">{'<span class="clear-box">' + art + '</span>' if how == "clear" else art}{extra}</div>
-  <figcaption><span class="use-badge">{badge}</span>{t(en, ms)}</figcaption></figure>"""
+def _mascot(n, kind, en, ms):
+    src = f"assets/press/mascots/{n}.svg" if kind == "svg" else f"assets/press/mascots/{n}-480.webp"
+    dl = f"assets/press/mascots/{n}.{kind}"
+    return f"""<figure class="mascot-card reveal"><div class="mascot-art"><img src="{src}" alt="{en}" loading="lazy" width="240" height="240"></div>
+  <figcaption>{t(en, ms)}<a class="btn btn-small btn-glass" href="{dl}" download>{svg(I["download"])}{kind.upper()}</a></figcaption></figure>"""
 
 COLOURS = [("Violet", "#6A2DEB"), ("Indigo", "#4A2AD8"), ("Orchid", "#B05AEA"), ("Lilac", "#CDB0FF"), ("Night", "#120B45")]
+SUPPORT = [("Lavender", "#C4B5FD"), ("Gold", "#FBBF24"), ("Mint", "#10B981"), ("Sky", "#3B82F6"), ("Ink", "#0C0C14"), ("Paper", "#F7F7FA")]
+_sw = lambda nm, hx: f'<button type="button" class="swatch reveal" data-copy="{hx}" title="Copy {hx}"><span class="chip" style="background:{hx}"></span><strong>{nm}</strong><code>{hx}</code></button>'
 press = page_head(("Press kit", "Kit media"), ("Brand assets", "Aset jenama"),
-                  ("Logos, colours, and screenshots of Choutes Project for articles, videos, and community posts.",
-                   "Logo, warna dan tangkapan skrin Choutes Project untuk artikel, video dan hantaran komuniti."),
+                  ("The logos, colours, mascots, and patterns of Choutes Project, for articles, videos, and community posts.",
+                   "Logo, warna, maskot dan corak Choutes Project, untuk artikel, video dan hantaran komuniti."),
                   f'<div class="btn-row"><a class="btn btn-light btn-big" href="assets/press/choutes-project-press-kit.zip" download>{svg(I["download"])}{t("Download everything (ZIP)", "Muat turun semua (ZIP)")}</a>'
-                  f'<a class="btn btn-glass btn-big" href="#guidelines">{t("Brand guidelines", "Garis panduan jenama")}</a></div>') + f"""
-<section class="section">
+                  f'<a class="btn btn-glass btn-big" href="#mascots">{t("The mascots", "Maskot")}</a></div>') + f"""
+<section class="section" id="marks">
   <div class="wrap">
     <div class="section-head reveal">
       {b("h2", "Brand marks", "Tanda jenama")}
-      {b("p", "Available in vector (SVG) and raster (PNG) formats.", "Tersedia dalam format vektor (SVG) dan raster (PNG).")}
+      {b("p", "Every mark in vector (SVG) and raster (PNG) formats.", "Setiap tanda dalam format vektor (SVG) dan raster (PNG).")}
     </div>
     <div class="marks">{"".join(_mark(*m) for m in MARKS)}</div>
   </div>
 </section>
-<section class="section white">
+<section class="section white" id="colours">
   <div class="wrap">
     <div class="section-head reveal">
       {b("h2", "Colours", "Warna")}
-      {b("p", "The violet of the logo, with the colours around it.", "Ungu logo, bersama warna-warna di sekelilingnya.")}
+      {b("p", "The violet of the logo, with the colours around it. Click a colour to copy it.", "Ungu logo, bersama warna-warna di sekelilingnya. Klik warna untuk menyalinnya.")}
     </div>
-    <div class="swatches">{"".join(f'<button type="button" class="swatch reveal" data-copy="{hx}" title="Copy {hx}"><span class="chip" style="background:{hx}"></span><strong>{nm}</strong><code>{hx}</code></button>' for nm, hx in COLOURS)}</div>
-    <div class="cards two" style="margin-top:28px">
-      <div class="card reveal"><div class="type-sample" style="font-family:var(--font-display);font-weight:700">Aa</div>{b("h3", "Poppins Bold", "Poppins Bold")}{b("p", 'Headings and the logotype. <a href="https://fonts.google.com/specimen/Poppins">Google Fonts</a>, SIL Open Font License.', 'Tajuk dan logotype. <a href="https://fonts.google.com/specimen/Poppins">Google Fonts</a>, SIL Open Font License.')}</div>
-      <div class="card reveal"><div class="type-sample" style="font-family:var(--font-text);font-weight:500">Aa</div>{b("h3", "Inter", "Inter")}{b("p", 'Text and the apps of Choutes Project. <a href="https://fonts.google.com/specimen/Inter">Google Fonts</a>, SIL Open Font License.', 'Teks dan aplikasi Choutes Project. <a href="https://fonts.google.com/specimen/Inter">Google Fonts</a>, SIL Open Font License.')}</div>
-    </div>
+    <div class="brand-gradient reveal"><span>{t("The gradient of the logo", "Gradien logo")}</span><code>#4A2AD8 → #6A2DEB → #B05AEA</code></div>
+    {b("h3", "Core colours", "Warna teras", 'class="swatch-title reveal"')}
+    <div class="swatches">{"".join(_sw(nm, hx) for nm, hx in COLOURS)}</div>
+    {b("h3", "Supporting colours", "Warna sokongan", 'class="swatch-title reveal"')}
+    <div class="swatches six">{"".join(_sw(nm, hx) for nm, hx in SUPPORT)}</div>
   </div>
 </section>
-<section class="section">
-  <div class="wrap">
-    <div class="section-head reveal">{b("h2", "Screenshots", "Tangkapan skrin")}</div>
-    <div class="gallery">
-      {"".join(f'<figure class="reveal">{shot(n, en)}<figcaption>{t(en, ms)} &middot; <a href="assets/img/{n}.webp" download>{t("Download", "Muat turun")}</a></figcaption></figure>' for n, en, ms in SHOTS)}
-    </div>
-  </div>
-</section>
-<section class="section white" id="guidelines">
+<section class="section" id="mascots">
   <div class="wrap">
     <div class="section-head reveal">
-      {b("h2", "Using the logo", "Menggunakan logo")}
-      {b("p", "A few simple rules keep the logo recognisable wherever it appears.", "Beberapa peraturan mudah memastikan logo mudah dikenali di mana sahaja ia muncul.")}
+      {b("h2", "Mascots", "Maskot")}
+      {b("p", "The stick figure of Choutes Project, for every moment.", "Watak orang lidi Choutes Project, untuk setiap saat.")}
     </div>
-    <h3 class="use-title ok reveal">{svg(I["check"])}{t("Do", "Lakukan")}</h3>
-    <div class="use-grid do">
-      {use_tile("ok", "clear", "choutes-logomark", "Leave space around it", "Biarkan ruang di sekelilingnya", "light")}
-      {use_tile("ok", "", "choutes-logotype-dark", "Dark logo on light backgrounds", "Logo gelap pada latar cerah", "light")}
-      {use_tile("ok", "", "choutes-logotype-white", "White logo on dark backgrounds", "Logo putih pada latar gelap", "dark")}
-      {use_tile("ok", "", "choutes-logomark-white", "White logomark on colour", "Logomark putih pada warna", "violet")}
+    <div class="mascots">{"".join(_mascot(*m) for m in MASCOTS)}</div>
+  </div>
+</section>
+<section class="section white" id="patterns">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("h2", "Patterns", "Corak")}
+      {b("p", "Backgrounds in the colours of Choutes Project, for thumbnails, slides, and banners.", "Latar dalam warna Choutes Project, untuk gambar kecil, slaid dan sepanduk.")}
     </div>
-    <h3 class="use-title bad reveal">{svg("M6 6l12 12M18 6L6 18")}{t("Don't", "Jangan")}</h3>
-    <div class="use-grid dont">
-      {use_tile("bad", "stretch", "choutes-logomark", "Stretch or squeeze it", "Meregang atau memampatkannya", "light")}
-      {use_tile("bad", "recolour", "choutes-logomark", "Change its colours", "Menukar warnanya", "light")}
-      {use_tile("bad", "rotate", "choutes-logotype-dark", "Rotate or tilt it", "Memutar atau mencondongkannya", "light")}
-      {use_tile("bad", "effects", "choutes-logomark", "Add shadows or effects", "Menambah bayang atau kesan", "light")}
-      {use_tile("bad", "contrast", "choutes-logotype-dark", "Put it on a background it disappears in", "Meletakkannya pada latar yang menenggelamkannya", "dark")}
-      {use_tile("bad", "", "choutes-logomark", "Use it in the name or logo of your product", "Menggunakannya dalam nama atau logo produk anda", "mix")}
-    </div>
-    <div class="name-rule reveal">
-      <div>{b("h3", "The name", "Nama")}{b("p", "Write <strong>Choutes Project</strong>: two words, with a capital C and P. Do not suggest that Choutes Project made, endorses, or sponsors your product.", "Tulis <strong>Choutes Project</strong>: dua perkataan, dengan huruf besar C dan P. Jangan membayangkan bahawa Choutes Project membuat, menyokong atau menaja produk anda.")}</div>
-      <div class="name-sample">Choutes Project</div>
-    </div>
-    {b("p", f'The Choutes Project name, its logo, and its stick figure are trademarks of Choutes Project; see the <a href="terms.html#trademarks">Terms of Use</a>. For any other use, write to <a href="mailto:{EMAIL}">{EMAIL}</a>.',
-           f'Nama Choutes Project, logonya dan watak orang lidinya ialah tanda dagangan Choutes Project; lihat <a href="terms.html#trademarks">Terma Penggunaan</a>. Untuk kegunaan lain, tulis kepada <a href="mailto:{EMAIL}">{EMAIL}</a>.', 'class="muted center" style="margin-top:28px;font-size:.92rem"')}
+    <div class="patterns">{"".join(f'<figure class="pattern reveal"><img src="assets/press/{n}.svg" alt="{en}" loading="lazy"><figcaption><strong>{t(en, ms)}</strong><span class="muted">{d}</span><span class="mark-dl"><a class="btn btn-small btn-glass" href="assets/press/{n}.svg" download>{svg(I["download"])}SVG</a><a class="btn btn-small btn-glass" href="assets/press/{n}.png" download>{svg(I["download"])}PNG</a></span></figcaption></figure>' for n, en, ms, d in PATTERNS)}</div>
+    {b("p", 'The name, the logo, and the stick figure are trademarks of Choutes Project: the rules for using them are in the <a href="terms.html#trademarks">Terms of Use</a>.',
+           'Nama, logo dan watak orang lidi ialah tanda dagangan Choutes Project: peraturan penggunaannya ada dalam <a href="terms.html#trademarks">Terma Penggunaan</a>.', 'class="muted center" style="margin-top:28px"')}
   </div>
 </section>"""
 page(OUT, "press.html", "Press Kit", "Kit Media",
-     "Logos, colours, typefaces, and screenshots of Choutes Project for articles, videos, and community posts.", press)
+     "The logos, colours, mascots, and patterns of Choutes Project.", press)
 
 # ================================================================================================
 # Legal pages (texts in legal6.py)

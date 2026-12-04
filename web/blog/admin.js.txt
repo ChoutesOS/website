@@ -25,9 +25,17 @@
   function av(u, size) {
     var st = ' style="width:' + size + "px;height:" + size + 'px"';
     if (u.avatar_key) return '<span class="bl-av bl-av-own"' + st + '><img src="/' + esc(u.avatar_key) + '" alt=""></span>';
-    var p = String(u.avatar || "stand-violet").split("-");
-    return '<span class="bl-av bl-av-' + esc(p[1] || "violet") + '"' + st + '><img src="/assets/img/mascot-' + esc(p[0] || "stand") + '.svg" alt=""></span>';
+    var p = String(u.avatar || "stand").split("-")[0], h = u.hue == null ? Math.round((u.id * 137.508) % 360) : u.hue;
+    if (["stand", "wave", "celebrate", "explorer"].indexOf(p) < 0) p = "stand";
+    return '<span class="bl-av bl-av-h" style="width:' + size + "px;height:" + size + "px;--h:" + h + '"><img src="/assets/img/mascot-' + p + '.svg" alt=""></span>';
   }
+  function cc(code) {
+    if (!/^[A-Z]{2}$/.test(code || "")) return '<span class="bl-muted">–</span>';
+    var name = code; try { name = new Intl.DisplayNames(["en"], { type: "region" }).of(code); } catch (e) {}
+    return '<span title="' + esc(name) + '">' + String.fromCodePoint(0x1F1E6 + code.charCodeAt(0) - 65, 0x1F1E6 + code.charCodeAt(1) - 65) + " " + esc(name) + "</span>";
+  }
+  // Local date and time for the editor (datetime-local), and back to seconds.
+  function localInput(sec) { var d = new Date((sec || Date.now() / 1000) * 1000); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); }
   var KINDS = {
     register: "Made the account", login: "Signed in", login_failed: "Wrong password", logout: "Signed out", recover_failed: "Wrong recovery key",
     password_recovered: "New password with the recovery key", password_set: "Set a password", password_changed: "Changed the password",
@@ -98,7 +106,7 @@
       '<h2>' + (p.id ? "Edit: " + esc(p.title_en) : "New post") + "</h2>" +
       '<div class="bl-grid2">' + field("title_en", "Title (English)", p.title_en) + field("title_ms", "Title (Malay, optional)", p.title_ms) +
       field("summary_en", "Summary (English)", p.summary_en, { help: "One or two sentences for the list of posts." }) + field("summary_ms", "Summary (Malay, optional)", p.summary_ms) +
-      field("slug", "Address (/p/…)", p.slug, { help: "Made from the title when empty." }) + field("created_at", "Date", p.created_at ? day(p.created_at) : new Date().toISOString().slice(0, 10), { type: "date" }) + "</div>" +
+      field("slug", "Address (/p/…)", p.slug, { help: "Made from the title when empty." }) + field("created_at", "Date and time", p.id ? localInput(p.created_at) : "", { type: "datetime-local", help: p.id ? "Your local time." : "Empty: the moment you publish." }) + "</div>" +
       field("cover", "Cover picture (optional)", p.cover, { wide: true, help: "Upload a picture below and press Use as cover, or paste an address." }) +
       '<div class="bl-upload"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" id="bl-file"><button type="button" class="btn btn-glass btn-small" id="bl-up">Upload picture</button>' +
       '<span class="bl-muted" id="bl-up-msg"></span></div>' +
@@ -139,7 +147,8 @@
       e.preventDefault();
       msg.textContent = "Saving…";
       var data = { id: p.id, format: p.format };
-      ["title_en", "title_ms", "summary_en", "summary_ms", "slug", "created_at", "cover", "body_en", "body_ms"].forEach(function (k) { data[k] = f[k].value; });
+      ["title_en", "title_ms", "summary_en", "summary_ms", "slug", "cover", "body_en", "body_ms"].forEach(function (k) { data[k] = f[k].value; });
+      data.created_at = f.created_at.value ? Math.floor(new Date(f.created_at.value).getTime() / 1000) : (p.id ? p.created_at : 0);
       data.published = f.published.checked;
       api("posts", data).then(function (d) { msg.innerHTML = 'Saved: <a href="/p/' + esc(d.slug) + '" target="_blank" rel="noopener">/p/' + esc(d.slug) + "</a>"; p.id = d.id; p.slug = d.slug; })
         .catch(function (err) { msg.textContent = err.message; });
@@ -150,11 +159,17 @@
     app.innerHTML = tabs("comments") + '<p class="bl-muted">Loading…</p>';
     api("comments").then(function (d) {
       app.innerHTML = tabs("comments") + "<h2>Latest comments</h2>" + (d.comments.length ? '<div class="bl-mod">' + d.comments.map(function (c) {
-        return '<div class="bl-mod-row' + (c.deleted ? " gone" : "") + '"><div><strong>' + (c.user_id ? esc(c.display_name || c.username) : "Deleted account") + '</strong> <span class="bl-muted">' +
-          (c.user_id ? userLink(c.user_id, c.username) + " · " : "") + day(c.created_at) +
-          ' · <a href="/p/' + esc(c.slug) + "#c" + c.id + '" target="_blank" rel="noopener">/p/' + esc(c.slug) + "</a>" + (c.deleted ? " · deleted" : "") + "</span><p>" + esc(c.body) + "</p></div>" +
-          (c.deleted ? "" : '<button type="button" class="btn btn-ghost btn-small" data-del="' + c.id + '">Delete</button>') + "</div>";
+        return '<div class="bl-mod-row' + (c.deleted ? " gone" : "") + (c.is_admin ? " official" : "") + '"><div><strong>' + (c.is_admin ? "Choutes Project (you)" : c.user_id ? esc(c.display_name || c.username) : "Deleted account") + '</strong> <span class="bl-muted">' +
+          (c.user_id ? userLink(c.user_id, c.username) + " · " : "") + (c.parent_id ? "reply · " : "") + (c.country ? cc(c.country) + " · " : "") + (c.ip ? esc(c.ip) + " · " : "") + stamp(c.created_at) +
+          ' · <a href="/p/' + esc(c.slug) + "#c" + c.id + '" target="_blank" rel="noopener">/p/' + esc(c.slug) + "</a>" + (c.deleted ? " · deleted" : "") + "</span><p>" + esc(c.body) + "</p>" +
+          '<div class="bl-admin-reply" hidden><textarea rows="3" maxlength="2000" placeholder="Reply as Choutes Project"></textarea><div class="btn-row"><button type="button" class="btn btn-light btn-small" data-send="' + c.id + '">Send the reply</button></div><p class="bl-msg"></p></div></div>' +
+          (c.deleted ? "" : '<div class="btn-row"><button type="button" class="btn btn-glass btn-small" data-reply>Reply</button><button type="button" class="btn btn-ghost btn-small" data-del="' + c.id + '">Delete</button></div>') + "</div>";
       }).join("") + "</div>" : '<p class="bl-muted">No comments yet.</p>');
+      app.querySelectorAll("[data-reply]").forEach(function (b) { b.addEventListener("click", function () { var r = b.closest(".bl-mod-row").querySelector(".bl-admin-reply"); r.hidden = !r.hidden; if (!r.hidden) r.querySelector("textarea").focus(); }); });
+      app.querySelectorAll("[data-send]").forEach(function (b) { b.addEventListener("click", function () {
+        var box = b.closest(".bl-admin-reply");
+        api("comments/" + b.getAttribute("data-send") + "/reply", { body: box.querySelector("textarea").value }).then(showComments).catch(function (e) { box.querySelector(".bl-msg").textContent = e.message; });
+      }); });
       app.querySelectorAll("[data-del]").forEach(function (b) { b.addEventListener("click", function () { api("comments/" + b.getAttribute("data-del") + "/delete", {}).then(showComments); }); });
     }).catch(fail("comments"));
   }
@@ -186,10 +201,10 @@
       var t0 = d.now;
       app.innerHTML = tabs("users") + '<form class="bl-user-search"><input type="search" name="q" value="' + esc(q || "") + '" placeholder="Search a username or a name"><button class="btn btn-glass btn-small" type="submit">Search</button>' +
         '<span class="bl-muted">' + d.users.length + " account" + (d.users.length === 1 ? "" : "s") + "</span></form>" +
-        (d.users.length ? '<div class="table-scroll"><table class="req bl-users"><thead><tr><th></th><th>Account</th><th>Since</th><th>Last used</th><th>Deleted on</th><th>Comments</th><th>Rude</th><th>State</th></tr></thead><tbody>' +
+        (d.users.length ? '<div class="table-scroll"><table class="req bl-users"><thead><tr><th></th><th>Account</th><th>Country · IP</th><th>Since</th><th>Last used</th><th>Deleted on</th><th>Comments</th><th>Rude</th><th>State</th></tr></thead><tbody>' +
         d.users.map(function (u) {
           var seen = u.last_seen || u.created_at;
-          return '<tr><td>' + av(u, 32) + '</td><td><a href="#" data-user="' + u.id + '"><strong>' + esc(u.display_name || u.username) + "</strong></a><br><span class=\"bl-muted\">@" + esc(u.username) + (u.has_password ? "" : " · no password yet") + "</span></td>" +
+          return '<tr><td>' + av(u, 32) + '</td><td><a href="#" data-user="' + u.id + '"><strong>' + esc(u.display_name || u.username) + "</strong></a><br><span class=\"bl-muted\">@" + esc(u.username) + (u.has_password ? "" : " · no password yet") + (u.email ? "<br>" + esc(u.email) : "") + "</span></td><td>" + cc(u.country) + '<br><span class="bl-muted">' + esc(u.ip || "–") + "</span></td>" +
             "<td>" + day(u.created_at) + '</td><td title="' + stamp(seen) + '">' + ago(seen, t0) + "</td><td>" + day(seen + 30 * 86400) + "</td><td>" + u.comments + "</td><td>" + u.strikes + "</td><td>" +
             (u.blocked_until > t0 ? '<span class="bl-ev bl-ev-rude">Blocked until ' + day(u.blocked_until) + "</span>" : "Can comment") + (u.sessions ? " · signed in" : "") + "</td></tr>";
         }).join("") + "</tbody></table></div>" : '<p class="bl-muted">No account.</p>');
@@ -209,7 +224,8 @@
         row("Gender", u.gender === "male" ? "Male" : u.gender === "female" ? "Female" : "not said") +
         row("Bio", u.bio ? esc(u.bio) : '<span class="bl-muted">none</span>') +
         row("Profile", '<a href="/u/' + esc(u.username) + '" target="_blank" rel="noopener">/u/' + esc(u.username) + "</a>") +
-        row("Made", stamp(u.created_at)) + row("Last used", stamp(seen) + " (" + ago(seen, t0) + ")") +
+        row("Country", cc(u.country)) + row("IP address", esc(u.ip || "–")) + row("Made from", cc(u.reg_country) + " · " + esc(u.reg_ip || "–")) + row("E-mail", u.email ? esc(u.email) : "–") +
+        row("Made", stamp(u.created_at)) + row("Accepted the terms", u.terms_at ? stamp(u.terms_at) + " (Terms of Use, Privacy Policy, 13 or older)" : "before the checkboxes came (made before 29 November 2026)") + row("Last used", stamp(seen) + " (" + ago(seen, t0) + ")") +
         row("Deleted by itself on", day(seen + 30 * 86400) + " if not used again") +
         row("Password", u.has_password ? "set" : "not yet (signs in with the old token)") +
         row("Signed in on", d.sessions + " device" + (d.sessions === 1 ? "" : "s")) +

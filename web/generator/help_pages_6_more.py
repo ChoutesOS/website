@@ -220,7 +220,7 @@ page("privacy-and-security", "more", "Privacy and security", "Privasi dan kesela
      + H2("protection", "What protects the computer", "Apa yang melindungi komputer")
      + TABLE([("Protection", "Perlindungan"), ("What it does", "Apa yang dilakukannya")], [
          [("Signed packages", "Pakej bertandatangan"), ("pacman checks the signature of every package before it is installed.", "pacman menyemak tandatangan setiap pakej sebelum ia dipasang.")],
-         [("Updates", "Kemas kini"), ("Security fixes arrive with the system updates. A new KDE Plasma version waits at most 14 days, so fixes are not held back.", "Pembaikan keselamatan tiba bersama kemas kini sistem. Versi KDE Plasma baharu menunggu paling lama 14 hari, jadi pembaikan tidak tertahan.")],
+         [("Updates", "Kemas kini"), ("Security fixes of the kernel and the system packages arrive with the updates of Choutes Project.", "Pembaikan keselamatan kernel dan pakej sistem tiba bersama kemas kini Choutes Project.")],
          [("Firewall", "Tembok api"), ("firewalld blocks connections from outside that nothing asked for. See " + A("hardware.html", "Network", "Rangkaian") + ".", "firewalld menyekat sambungan dari luar yang tidak diminta. Lihat " + A("hardware.html", "Network", "Rangkaian") + ".")],
          [("Administrator password", "Kata laluan pentadbir"), ("The root account is locked; system changes ask for the password of an administrator (sudo).", "Akaun root dikunci; perubahan sistem meminta kata laluan pentadbir (sudo).")],
          [("Flatpak permissions", "Kebenaran Flatpak"), ("Flatpak applications see only what they are allowed to; Flatseal shows and changes it.", "Aplikasi Flatpak hanya melihat apa yang dibenarkan; Flatseal menunjukkan dan mengubahnya.")],
@@ -268,8 +268,8 @@ page("news-site", "more", "News & Updates and your account", "Berita & Kemas Kin
      + P("Everyone can read the posts and the comments, and like or dislike a post. No account is needed for that.",
          "Semua orang boleh membaca siaran dan komen, serta suka atau tidak suka sesuatu siaran. Tiada akaun diperlukan untuk itu.")
      + H2("account", "With an account", "Dengan akaun")
-     + STEPS(("Create the account", "Cipta akaun", "Choose a username and a password of at least 10 characters. Passwords that are known from leaks are refused. A short check (captcha) keeps robots out.",
-              "Pilih nama pengguna dan kata laluan sekurang-kurangnya 10 aksara. Kata laluan yang diketahui daripada kebocoran ditolak. Semakan ringkas (captcha) menghalang robot."),
+     + STEPS(("Create the account", "Cipta akaun", "Choose a username and a password of at least 10 characters. Passwords that are known from leaks are refused. Tick that you agree to the " + A("https://choutes.com/terms.html#news", "Terms of Use") + " and the " + A("https://choutes.com/privacy.html#news", "Privacy Policy") + ", and that you are at least 13 years old. A short check (captcha) keeps robots out.",
+              "Pilih nama pengguna dan kata laluan sekurang-kurangnya 10 aksara. Kata laluan yang diketahui daripada kebocoran ditolak. Tandakan bahawa anda bersetuju dengan " + A("https://choutes.com/terms.html#news", "Terma Penggunaan") + " dan " + A("https://choutes.com/privacy.html#news", "Dasar Privasi") + ", dan bahawa anda berumur sekurang-kurangnya 13 tahun. Semakan ringkas (captcha) menghalang robot."),
              ("Keep the recovery key", "Simpan kunci pemulihan", "After you sign up, a recovery key is shown once. Save it: with it you can set a new password when you forget yours. There is no email, so there is no other way.",
               "Selepas anda mendaftar, kunci pemulihan ditunjukkan sekali. Simpannya: dengannya anda boleh menetapkan kata laluan baharu apabila terlupa. Tiada e-mel, jadi tiada cara lain."),
              ("Make it yours", "Jadikannya milik anda", "Add a name, a picture (at most 500 KB), a short bio, and, if you like, your gender. Others see them on your profile.",
@@ -278,7 +278,7 @@ page("news-site", "more", "News & Updates and your account", "Berita & Kemas Kin
      + UL(("Comment on a post, and sort the comments by Newest or Top.", "Komen pada siaran, dan susun komen mengikut Newest atau Top."),
           ("Click a name to see that person's profile.", "Klik nama untuk melihat profil orang itu."),
           ("<strong>Report</strong> a comment that is rude, spam, or harmful; it is looked at by the maintainer.", "<strong>Report</strong> komen yang kasar, spam atau berbahaya; ia akan diperiksa oleh penyelenggara."),
-          ("Rude words are refused, and accounts that keep using them cannot comment for a while.", "Perkataan kasar ditolak, dan akaun yang terus menggunakannya tidak boleh mengulas untuk satu tempoh."))
+          ("Rude words are refused, and accounts that keep using them cannot comment for a while. The full rules are in the " + A("https://choutes.com/terms.html#news", "Terms of Use") + ".", "Perkataan kasar ditolak, dan akaun yang terus menggunakannya tidak boleh mengulas untuk satu tempoh. Peraturan penuh ada dalam " + A("https://choutes.com/terms.html#news", "Terma Penggunaan") + "."))
      + H2("kept", "What is kept", "Apa yang disimpan")
      + UL(("An account that is not used for <strong>30 days</strong> is deleted by itself, with its picture. Its comments stay, shown as from a deleted account.", "Akaun yang tidak digunakan selama <strong>30 hari</strong> dipadam dengan sendiri, bersama gambarnya. Komennya kekal, ditunjukkan sebagai daripada akaun yang dipadam."),
           ("No email address and no IP address are kept. Passwords are stored only as a salted hash.", "Tiada alamat e-mel dan tiada alamat IP disimpan. Kata laluan hanya disimpan sebagai hash bergaram."),
