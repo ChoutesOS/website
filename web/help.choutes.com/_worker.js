@@ -1,4 +1,4 @@
-// help.choutes.com (Cloudflare Pages): the pages of the Wiki.
+// help.choutes.com (Cloudflare Pages): the pages of the Help Center.
 const OLD = { "/choutesos-store.html": "/software.html", "/choutesos-store": "/software",
   "/driver-manager.html": "/drivers.html", "/driver-manager": "/drivers" };
 const SECURITY = {

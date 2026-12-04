@@ -32,7 +32,7 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.11.28-17"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.11.28-18"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "4 December 2026"
 LEGAL_DATE_MS = "4 Disember 2026"
 
@@ -153,7 +153,7 @@ TIKTOK_MARK = ("M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.
                ".19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z")
 ICON_MENU = svg("M4 7h16M4 12h16M4 17h16")
 ICON_CLOSE = svg("M6 6l12 12M18 6L6 18")
-CURVE = ""   # the earlier design drew a curve under the page head; kept for the Wiki generator
+CURVE = ""   # the earlier design drew a curve under the page head; kept for the Help Center generator
 
 
 # ---- links between the three sites -------------------------------------------------------------
@@ -211,7 +211,7 @@ def header(current):
         nav(link("main", "download.html"), "Download", "Muat turun", "download.html"),
         nav(link("blog", ""), "News", "Berita", "news"),
         nav(link("main", "community.html"), "Community", "Komuniti", "community.html"),
-        nav(link("help", ""), "Wiki", "Wiki", "help"),
+        nav(link("help", ""), "Help Center", "Pusat Bantuan", "help"),
         nav(link("main", "about.html"), "About", "Perihal", "about.html"),
         nav(link("main", "donate.html"), "Donate", "Derma", "donate.html", "nav-link nav-only-mobile"),
     ])
@@ -252,7 +252,7 @@ def footer():
             (link("pkgs", ""), "Package mirror", "Cermin pakej"),
         ]),
         col("Help", "Bantuan", [
-            (link("help", ""), "Wiki", "Wiki"),
+            (link("help", ""), "Help Center", "Pusat Bantuan"),
             (link("help", "installation.html"), "How to install", "Cara memasang"),
             (link("help", "system-requirements.html"), "System requirements", "Keperluan sistem"),
             (DISCORD, "Report a problem (Discord)", "Laporkan masalah (Discord)"),
@@ -385,7 +385,7 @@ NOTICE_BOX = _notice(True)
 NOTICE_BOX_PLAIN = _notice(False)
 
 NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini?")}</strong>'
-               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. Download it from SourceForge, MediaFire, Google Drive, or Gofile. Join the Discord to hear about new versions and what is happening.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turunnya dari SourceForge, MediaFire, Google Drive atau Gofile. Sertai Discord untuk tahu tentang versi baharu dan perkembangan terkini.")}</p></div>'
+               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. Download it from SourceForge, MediaFire, Google Drive, Gofile, or MEGA. Join the Discord to hear about new versions and what is happening.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turunnya dari SourceForge, MediaFire, Google Drive, Gofile atau MEGA. Sertai Discord untuk tahu tentang versi baharu dan perkembangan terkini.")}</p></div>'
                f'<a class="btn btn-light" href="{DISCORD}" target="_blank" rel="noopener">{t("Join the Discord", "Sertai Discord")}</a></div>')
 
 # ---- the page frame ----------------------------------------------------------------------------

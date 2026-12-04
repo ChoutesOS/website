@@ -1,4 +1,4 @@
-# Choutes Project Wiki, part 6: more pages for every part, and additions to the pages of
+# Choutes Project Help Center, part 6: more pages for every part, and additions to the pages of
 # parts 1 to 4 (extra). Executed by help6.py.
 
 # --- Using Choutes Project ---------------------------------------------------------------------
@@ -186,8 +186,8 @@ page("logs-and-reports", "help", "Logs and reports", "Log dan laporan",
          [("A failed installation", "Pemasangan yang gagal"), ("<code>installation.log</code> in the home folder of the live system (copy it to another USB drive).", "<code>installation.log</code> dalam folder home sistem langsung (salin ke pemacu USB lain).")],
      ])
      + H2("crash", "After a crash", "Selepas ranap")
-     + P("When the computer stopped because of a system error and restarted by itself, a notification tells you after you log in: <strong>Choutes Project restarted after a problem</strong>. <strong>Save the Report</strong> saves the report of the error as a text file in your home folder, to attach to a question; <strong>Get Help</strong> opens this Wiki.",
-         "Apabila komputer berhenti kerana ralat sistem dan dimulakan semula dengan sendiri, pemberitahuan memberitahu anda selepas anda log masuk: <strong>Choutes Project restarted after a problem</strong>. <strong>Save the Report</strong> menyimpan laporan ralat sebagai fail teks dalam folder home anda, untuk dilampirkan pada soalan; <strong>Get Help</strong> membuka Wiki ini.")
+     + P("When the computer stopped because of a system error and restarted by itself, a notification tells you after you log in: <strong>Choutes Project restarted after a problem</strong>. <strong>Save the Report</strong> saves the report of the error as a text file in your home folder, to attach to a question; <strong>Get Help</strong> opens this Help Center.",
+         "Apabila komputer berhenti kerana ralat sistem dan dimulakan semula dengan sendiri, pemberitahuan memberitahu anda selepas anda log masuk: <strong>Choutes Project restarted after a problem</strong>. <strong>Save the Report</strong> menyimpan laporan ralat sebagai fail teks dalam folder home anda, untuk dilampirkan pada soalan; <strong>Get Help</strong> membuka Pusat Bantuan ini.")
      + P("Programs that stopped in the last 7 days are listed in System Health, with <strong>Copy details</strong>.",
          "Program yang berhenti dalam 7 hari lalu disenaraikan dalam System Health, dengan <strong>Copy details</strong>.")
      + H2("journal", "The system log", "Log sistem")

@@ -303,7 +303,7 @@ home = f"""<section class="hero">
     <div class="section-head left reveal">
       {b("span", "Questions", "Soalan", 'class="eyebrow"')}
       {b("h2", "Good to know", "Perlu tahu")}
-      {b("p", f'More answers are in the <a href="{HELP}faq.html">Wiki</a>.', f'Lebih banyak jawapan dalam <a href="{HELP}faq.html">Wiki</a>.')}
+      {b("p", f'More answers are in the <a href="{HELP}faq.html">Help Center</a>.', f'Lebih banyak jawapan dalam <a href="{HELP}faq.html">Pusat Bantuan</a>.')}
     </div>
     <div class="faq">
       <details class="faq-item reveal"><summary>{t("Is Choutes Project really free?", "Adakah Choutes Project benar-benar percuma?")}{svg(I["chev"])}</summary>
@@ -610,7 +610,7 @@ download = f"""<section class="page-head">
 
 """
 page(OUT, "download.html", "Download", "Muat turun",
-     f"Download Choutes Project {VERSION}: one installation image of {SIZE} for 64-bit PCs, from SourceForge, MediaFire, Google Drive, or Gofile.", download)
+     f"Download Choutes Project {VERSION}: one installation image of {SIZE} for 64-bit PCs, from SourceForge, MediaFire, Google Drive, Gofile, or MEGA.", download)
 
 
 # ================================================================================================
@@ -823,7 +823,7 @@ community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih
     </div>
     <div class="cards" style="margin-top:16px">
       {card(svg(GITHUB_MARK, fill=True), "Source code", "Kod sumber", "The packages, settings, and applications of Choutes Project, open on GitHub.", "Pakej, tetapan dan aplikasi Choutes Project, terbuka di GitHub.", GITHUB, ("Open GitHub", "Buka GitHub"))}
-      {card("guide", "Wiki", "Wiki", "Guides for installing, gaming, updating, and fixing common problems.", "Panduan untuk memasang, bermain, mengemas kini dan membaiki masalah biasa.", HELP, ("Open the Wiki", "Buka Wiki"))}
+      {card("guide", "Help Center", "Pusat Bantuan", "Guides for installing, gaming, updating, and fixing common problems.", "Panduan untuk memasang, bermain, mengemas kini dan membaiki masalah biasa.", HELP, ("Open the Help Center", "Buka Pusat Bantuan"))}
       {card("bug", "Report a problem", "Laporkan masalah", "On Discord (#bug-reports, the fastest way) or as a GitHub issue, with the report of choutes-diag.", "Di Discord (#bug-reports, cara paling pantas) atau sebagai isu GitHub, bersama laporan choutes-diag.", DISCORD, ("Report on Discord", "Lapor di Discord"))}
       {card("sparkle", "Write a review", "Tulis ulasan", "Tried Choutes Project? A review on SourceForge helps other people find it.", "Sudah mencuba Choutes Project? Ulasan di SourceForge membantu orang lain menemuinya.", SF_REVIEWS, ("Write a review", "Tulis ulasan"))}
       {card("chat", "Suggest an idea", "Cadangkan idea", "A feature you miss, or something that could work better: on GitHub, or in the suggestions channel on Discord.", "Ciri yang anda perlukan, atau sesuatu yang boleh berfungsi lebih baik: di GitHub, atau dalam saluran cadangan di Discord.", f"{HUB}/issues/new?template=suggestion.yml", ("Share your idea", "Kongsi idea anda"))}
@@ -840,7 +840,7 @@ community = page_head(("Community", "Komuniti"), ("Made better together", "Lebih
     <div class="btn-row" style="justify-content:center"><a class="btn btn-outline" href="{CONDUCT}">{t("Code of Conduct", "Kod Etika")}{svg(I["arrow"])}</a></div>
   </div>
 </section>"""
-page(OUT, "community.html", "Community", "Komuniti", "Discord, the Wiki, problem reports, and ways to help Choutes Project.", community)
+page(OUT, "community.html", "Community", "Komuniti", "Discord, the Help Center, problem reports, and ways to help Choutes Project.", community)
 
 # ================================================================================================
 # About
@@ -871,7 +871,7 @@ about = page_head(("About", "Perihal"), ("About Choutes Project", "Perihal Chout
         <li class="reveal">{b("span", "14 November 2026", "14 November 2026", 'class="when"')}{b("h3", "A new name: Choutes Project", "Nama baharu: Choutes Project")}{b("p", "Choutes Project 2026.11.14, with the new logo and the stick figure, and the applications Software, Drivers, Welcome, and Cleaner.", "Choutes Project 2026.11.14, dengan logo baharu dan orang lidi, serta aplikasi Software, Drivers, Welcome dan Cleaner.")}</li>
         <li class="reveal">{b("span", "21 November 2026", "21 November 2026", 'class="when"')}{b("h3", "Its own kernels and one tested date", "Kernel sendiri dan satu tarikh yang diuji")}{b("p", "2026.11.21: the Choutes Project kernels with Kernel Manager, Game Center, Restore Points, System Health, Windows App Support, and the Arch Linux packages of one tested date.", "2026.11.21: kernel Choutes Project dengan Kernel Manager, Game Center, Restore Points, System Health, Windows App Support, dan pakej Arch Linux daripada satu tarikh yang diuji.")}</li>
         <li class="reveal">{b("span", "28 November 2026", "28 November 2026", 'class="when"')}{b("h3", "Its own mirror", "Mirror sendiri")}{b("p", "2026.11.28: the main applications on the installation image, a Kernel page in the installer, the mirror repo.choutes.com, and a redesigned Software.", "2026.11.28: aplikasi utama pada imej pemasangan, halaman Kernel dalam pemasang, mirror repo.choutes.com, dan Software yang direka semula.")}</li>
-        <li class="reveal">{b("span", "December 2026", "Disember 2026", 'class="when"')}{b("h3", "The Wiki and three languages", "Wiki dan tiga bahasa")}{b("p", "The Wiki at help.choutes.com gets a new home page, and the websites speak English, Malay, and Chinese.", "Wiki di help.choutes.com mendapat halaman utama baharu, dan laman web kini dalam bahasa Inggeris, Melayu dan Cina.")}</li>
+        <li class="reveal">{b("span", "December 2026", "Disember 2026", 'class="when"')}{b("h3", "The Help Center and three languages", "Pusat Bantuan dan tiga bahasa")}{b("p", "The Help Center at help.choutes.com gets a new home page, and the websites speak English, Malay, and Chinese.", "Pusat Bantuan di help.choutes.com mendapat halaman utama baharu, dan laman web kini dalam bahasa Inggeris, Melayu dan Cina.")}</li>
     </ol>
   </div>
 </section>
@@ -883,7 +883,7 @@ about = page_head(("About", "Perihal"), ("About Choutes Project", "Perihal Chout
       {card("users", "Who makes it", "Siapa yang membuatnya", "One person: me, Wafiq, in Malaysia. I design, build, and test Choutes Project myself. There is no company and no team behind it. People in the community help with ideas, tests, and reports.", "Seorang sahaja: saya, Wafiq, di Malaysia. Saya mereka bentuk, membina dan menguji Choutes Project sendiri. Tiada syarikat dan tiada pasukan di belakangnya. Komuniti membantu dengan idea, ujian dan laporan.")}
       {card("shield", "Where the updates come from", "Dari mana kemas kini datang", "Almost every package is the one of Arch Linux, signed by the Arch Linux developers. I take them from a fixed date that I have tested first, so they arrive a little later than on Arch Linux itself. Only the Choutes Project packages (the look, the applications, the settings, and the kernel) are built by me, and each one is signed with the key on this page; pacman checks every signature before it installs anything.", "Hampir setiap pakej ialah pakej Arch Linux, ditandatangani oleh pembangun Arch Linux. Saya mengambilnya daripada tarikh tetap yang sudah saya uji dahulu, jadi ia tiba sedikit lewat berbanding Arch Linux sendiri. Hanya pakej Choutes Project (rupa, aplikasi, tetapan dan kernel) dibina oleh saya, dan setiap satu ditandatangani dengan kunci di halaman ini; pacman menyemak setiap tandatangan sebelum memasang apa-apa.")}
       {card("refresh", "Will it still be here later?", "Adakah ia masih ada nanti?", "I plan to keep working on it, but nobody can promise the future, and a project of one person carries that risk. What protects you: under Choutes Project is Arch Linux. If Choutes Project ever stops, your computer keeps working and can be switched to the package servers of Arch Linux itself, and your files stay yours.", "Saya bercadang untuk terus mengusahakannya, tetapi tiada sesiapa boleh menjanjikan masa depan, dan projek seorang diri membawa risiko itu. Apa yang melindungi anda: di bawah Choutes Project ialah Arch Linux. Jika Choutes Project berhenti suatu hari nanti, komputer anda terus berfungsi dan boleh ditukar kepada pelayan pakej Arch Linux sendiri, dan fail anda kekal milik anda.")}
-      {card("help", "Where to get help", "Di mana mendapatkan bantuan", "The <a href=\"https://help.choutes.com/\">Wiki</a> explains the installation, everyday use, and the fixes of common problems. On <a href=\"https://discord.gg/nYdsKv7Fra\">Discord</a> you reach me and other users, and problems can also be reported on <a href=\"https://github.com/Choutes-Project/Choutes-Project/issues\">GitHub</a>. Because Arch Linux is underneath, most answers of the Arch Wiki apply too.", "<a href=\"https://help.choutes.com/\">Wiki</a> menerangkan pemasangan, penggunaan harian dan cara membaiki masalah biasa. Di <a href=\"https://discord.gg/nYdsKv7Fra\">Discord</a> anda boleh menghubungi saya dan pengguna lain, dan masalah juga boleh dilaporkan di <a href=\"https://github.com/Choutes-Project/Choutes-Project/issues\">GitHub</a>. Oleh kerana Arch Linux berada di bawahnya, kebanyakan jawapan Arch Wiki juga terpakai.")}
+      {card("help", "Where to get help", "Di mana mendapatkan bantuan", "The <a href=\"https://help.choutes.com/\">Help Center</a> explains the installation, everyday use, and the fixes of common problems. On <a href=\"https://discord.gg/nYdsKv7Fra\">Discord</a> you reach me and other users, and problems can also be reported on <a href=\"https://github.com/Choutes-Project/Choutes-Project/issues\">GitHub</a>. Because Arch Linux is underneath, most answers of the Arch Wiki apply too.", "<a href=\"https://help.choutes.com/\">Pusat Bantuan</a> menerangkan pemasangan, penggunaan harian dan cara membaiki masalah biasa. Di <a href=\"https://discord.gg/nYdsKv7Fra\">Discord</a> anda boleh menghubungi saya dan pengguna lain, dan masalah juga boleh dilaporkan di <a href=\"https://github.com/Choutes-Project/Choutes-Project/issues\">GitHub</a>. Oleh kerana Arch Linux berada di bawahnya, kebanyakan jawapan Arch Wiki juga terpakai.")}
       {card("usb", "Try it before you trust it", "Cuba dahulu sebelum mempercayainya", "Choutes Project is young. Try it first in a virtual machine or on a computer that you can spare, and keep a backup of everything important before you install it, or any other system, on your main computer.", "Choutes Project masih baharu. Cuba dahulu dalam mesin maya atau pada komputer yang boleh anda gunakan untuk mencuba, dan simpan sandaran semua yang penting sebelum memasangnya, atau sistem lain, pada komputer utama anda.")}
       {card("info", "What it is not", "Apa yang bukan", "It is not a company product with years of history, and it does not pretend to be. If you want a system that has been around for a long time, Linux Mint, Fedora, or Arch Linux itself are good choices, and I would rather you pick one of those than be disappointed.", "Ia bukan produk syarikat dengan sejarah bertahun-tahun, dan ia tidak berpura-pura begitu. Jika anda mahukan sistem yang sudah lama wujud, Linux Mint, Fedora atau Arch Linux sendiri ialah pilihan yang baik, dan saya lebih suka anda memilih salah satu daripadanya daripada kecewa.")}
     </div>
@@ -988,7 +988,7 @@ donate = f"""<section class="page-head donate-hero">
     <div class="cards four">
       {card("bolt", "More time for development", "Lebih masa untuk pembangunan", "New features, fixes, and faster answers to problem reports.", "Ciri baharu, pembaikan dan jawapan lebih pantas kepada laporan masalah.")}
       {card("chip", "Testing on more hardware", "Ujian pada lebih banyak perkakasan", "Graphics cards, laptops, and controllers that I cannot test today.", "Kad grafik, komputer riba dan pengawal yang belum dapat saya uji hari ini.")}
-      {card("globe", "The domain and the websites", "Domain dan laman web", "choutes.com, the Wiki, the news, and the mirror of the packages.", "choutes.com, Wiki, berita dan cermin pakej.")}
+      {card("globe", "The domain and the websites", "Domain dan laman web", "choutes.com, the Help Center, the news, and the mirror of the packages.", "choutes.com, Pusat Bantuan, berita dan cermin pakej.")}
       {card("users", "Help for everyone", "Bantuan untuk semua", "Answers on Discord, guides, and translations, free for every user.", "Jawapan di Discord, panduan dan terjemahan, percuma untuk setiap pengguna.")}
     </div>
   </div>
@@ -1025,8 +1025,11 @@ _LOGO = _json.loads((HERE / "services" / "logos.json").read_text(encoding="utf-8
 _LOGO["gnome"] = "M19.703 0c-4.99 0-5.927 7.111-3.12 7.111 2.81 0 8.113-7.111 3.12-7.111M11.99.872q-.119-.001-.25.016c-2.811.364-1.82 5.25-.324 5.34 1.449.09 3.032-5.347.574-5.356M7.123 2.803a1.4 1.4 0 0 0-.488.114c-2.259.933-.344 4.776.921 4.519 1.168-.24 1.319-4.671-.433-4.632Zm-3.6 3.016a1.05 1.05 0 0 0-.634.215c-1.807 1.248.607 4.269 1.671 3.799.93-.41.338-3.967-1.037-4.014m10.032 2.309c-3.835.033-8.716 1.978-9.567 5.784C3.044 18.14 7.875 24 12.915 24c2.48 0 5.34-2.24 5.875-5.077.409-2.163-4.81-1.295-4.623.137.225 1.715-1.258 2.561-2.711 1.454-4.623-3.52 7.658-5.276 6.847-10.086-.263-1.56-2.29-2.322-4.748-2.301Z"
 
 
+_LOGO["mega"] = "M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm6.23 16.244a.371.371 0 0 1-.373.372H16.29a.371.371 0 0 1-.372-.372v-4.828c0-.04-.046-.06-.08-.033l-3.32 3.32a.742.742 0 0 1-1.043 0l-3.32-3.32c-.027-.027-.08-.007-.08.033v4.828a.371.371 0 0 1-.372.372H6.136a.371.371 0 0 1-.372-.372V7.757c0-.206.166-.372.372-.372h1.076a.75.75 0 0 1 .525.22l4.13 4.13a.18.18 0 0 0 .26 0l4.13-4.13c.14-.14.325-.22.525-.22h1.075c.206 0 .372.166.372.372z"
+
+
 def _svc_file(key):
-    for ext in ("svg", "png"):
+    for ext in ("svg", "png", "webp"):
         f = HERE / "services" / f"{key}.{ext}"
         if f.is_file():
             d = OUT / "assets" / "img" / "services"
@@ -1057,6 +1060,7 @@ SERVICES = [
         ("mediafire", "MediaFire", "#1299F3", "https://www.mediafire.com/", "A download server of the installation image.", "Pelayan muat turun imej pemasangan."),
         ("googledrive", "Google Drive", "#4285F4", "https://drive.google.com/", "A download server of the installation image.", "Pelayan muat turun imej pemasangan."),
         ("gofile", "Gofile", "#2563EB", "https://gofile.io/", "A download server of the installation image.", "Pelayan muat turun imej pemasangan."),
+        ("mega", "MEGA", "#D9272E", "https://mega.io/", "A download server of the installation image.", "Pelayan muat turun imej pemasangan."),
         ("haveibeenpwned", "Have I Been Pwned", "currentColor", "https://haveibeenpwned.com/Passwords", "Pwned Passwords: new passwords of the news are checked against leaked ones (only 5 characters of a hash leave the website).", "Pwned Passwords: kata laluan baharu berita disemak dengan kata laluan yang bocor (hanya 5 aksara hash meninggalkan laman web)."),
     ]),
     ("The system", "Sistem", [
@@ -1253,7 +1257,7 @@ nf = f"""<section class="page-head center" style="min-height: 80svh; display:fle
     <img class="wave-in" src="assets/img/mascot-stand.svg" alt="" width="80" height="120" style="margin: 0 auto 18px">
     {b("h1", "This page does not exist", "Halaman ini tidak wujud")}
     {b("p", "It may have moved, or the address has a typo.", "Ia mungkin telah dipindahkan, atau alamatnya salah ejaan.", 'class="lead"')}
-    <div class="btn-row" style="justify-content:center"><a class="btn btn-light" href="/">{t("Go to the home page", "Pergi ke laman utama")}</a><a class="btn btn-glass" href="{HELP}">{t("Wiki", "Wiki")}</a></div>
+    <div class="btn-row" style="justify-content:center"><a class="btn btn-light" href="/">{t("Go to the home page", "Pergi ke laman utama")}</a><a class="btn btn-glass" href="{HELP}">{t("Help Center", "Pusat Bantuan")}</a></div>
   </div>
 </section>"""
 page(OUT, "404.html", "Page not found", "Halaman tidak ditemui", "This page does not exist.", nf, noindex=True)

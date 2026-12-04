@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds help.choutes.com, the Choutes Project Wiki (English first, Malay second), with the
+"""Builds help.choutes.com, the Choutes Project Help Center (English first, Malay second), with the
 header, footer, fonts, and language switch of choutes.com: help5.py [OUT]."""
 import html
 import json
@@ -136,7 +136,7 @@ SEARCH_ICON = svg("M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4.2-4.2")
 
 
 def nav(current):
-    out = [f'<a class="wiki-home" href="index.html"{" aria-current=\"page\"" if current == "index" else ""}>{t("Wiki home", "Laman utama Wiki")}</a>']
+    out = [f'<a class="wiki-home" href="index.html"{" aria-current=\"page\"" if current == "index" else ""}>{t("Help Center home", "Laman utama Pusat Bantuan")}</a>']
     for key, en, ms in SECTIONS:
         links = "".join(
             f'<li><a href="{p["slug"]}.html"{" aria-current=\"page\"" if p["slug"] == current else ""}>{t(p["en"], p["ms"])}</a></li>'
@@ -150,7 +150,7 @@ def search_box(big=False):
     return f"""<div class="{cls}" role="search">
       {SEARCH_ICON}
       <input type="search" id="wiki-search" autocomplete="off" spellcheck="false"
-             placeholder="Search the Wiki" data-placeholder-ms="Cari dalam Wiki" data-placeholder-en="Search the Wiki" data-placeholder-zh="搜索 Wiki" aria-label="Search the Wiki" aria-keyshortcuts="Control+K">
+             placeholder="Search the Help Center" data-placeholder-ms="Cari dalam Pusat Bantuan" data-placeholder-en="Search the Help Center" data-placeholder-zh="搜索帮助中心" aria-label="Search the Help Center" aria-keyshortcuts="Control+K">
       <span class="wiki-kbd" aria-hidden="true"><kbd>Ctrl</kbd><kbd>K</kbd></span>
       <ul class="wiki-results" id="wiki-results" hidden></ul>
     </div>"""
@@ -170,7 +170,7 @@ LAYOUT = """<div class="wrap wiki-layout">
     {search}
     <details class="wiki-nav" open>
       <summary>{contents}</summary>
-      <nav aria-label="Wiki">{nav}</nav>
+      <nav aria-label="Help Center">{nav}</nav>
     </details>
   </aside>
   <article class="wiki-article">
@@ -180,11 +180,11 @@ LAYOUT = """<div class="wrap wiki-layout">
 
 
 def write(filename, title_en, title_ms, description, eyebrow, h1_en, h1_ms, lead_en, lead_ms, current, article, hero=None):
-    full_en = f"{title_en} — Choutes Project Wiki"
-    full_ms = f"{title_ms} — Wiki Choutes Project"
-    full_zh = f"{zh(title_en)} — Choutes Project Wiki" if zh(title_en) else ""
+    full_en = f"{title_en} — Choutes Project Help Center"
+    full_ms = f"{title_ms} — Pusat Bantuan Choutes Project"
+    full_zh = f"{zh(title_en)} — Choutes Project 帮助中心" if zh(title_en) else ""
     if filename == "index.html":
-        full_en, full_ms, full_zh = "Choutes Project Wiki", "Wiki Choutes Project", "Choutes Project Wiki"
+        full_en, full_ms, full_zh = "Choutes Project Help Center", "Pusat Bantuan Choutes Project", "Choutes Project 帮助中心"
     url = WIKI_URL + ("" if filename == "index.html" else filename)
     eb = b("p", eyebrow[0], eyebrow[1], 'class="hero-eyebrow"') if eyebrow else ""
     doc = f"""<!doctype html>
@@ -196,7 +196,7 @@ def write(filename, title_en, title_ms, description, eyebrow, h1_en, h1_ms, lead
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Choutes Project Wiki">
+<meta property="og:site_name" content="Choutes Project Help Center">
 <meta property="og:title" content="{full_en}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{url}">
@@ -269,8 +269,8 @@ ABOUT = {
                "Pemacu, perkakasan, komputer riba, kebolehcapaian, prestasi dan memulakan komputer."),
     "help": ("help", "When something does not work: fixes, logs and reports, questions, and where to ask.",
              "Apabila sesuatu tidak berfungsi: pembaikan, log dan laporan, soalan, dan tempat untuk bertanya."),
-    "more": ("shield", "Privacy and security, the mirror, the news site, and the words used in this Wiki.",
-             "Privasi dan keselamatan, cermin, laman berita dan istilah yang digunakan dalam Wiki ini."),
+    "more": ("shield", "Privacy and security, the mirror, the news site, and the words used in this Help Center.",
+             "Privasi dan keselamatan, cermin, laman berita dan istilah yang digunakan dalam Pusat Bantuan ini."),
 }
 cards = ""
 for key, en, ms in SECTIONS:
@@ -288,7 +288,7 @@ HERO = f"""<section class="wiki-hero">
   <div class="wrap wiki-hero-in">
     <img class="wiki-hero-logo" src="assets/img/icon.svg" width="88" height="88" alt="">
     {b("p", "Documentation", "Dokumentasi", 'class="hero-eyebrow"')}
-    <h1>Choutes Project <span class="grad">Wiki</span></h1>
+    <h1>Choutes Project <span class="grad">Help Center</span></h1>
     {b("p", "Everything about installing and using Choutes Project " + VERSION + ": guides, tools, and fixes, in one place.", "Segala-galanya tentang memasang dan menggunakan Choutes Project " + VERSION + ": panduan, alat dan pembaikan, di satu tempat.", 'class="lead"')}
     {search_box(big=True)}
     <div class="wiki-hero-btns">
@@ -304,18 +304,18 @@ home = (f'<div class="wrap wiki-home-body"><div class="wiki-cards">{cards}</div>
                f'Baru di sini? Mulakan dengan {A("system-requirements.html", "System requirements", "Keperluan sistem")}, kemudian {A("installation.html", "Install Choutes Project", "Pasang Choutes Project")}.')
         + '</div></div>')
 MASCOT = lambda pose, cls: f'<img class="mascot {cls}" src="assets/img/mascot-{pose}.svg" width="200" height="300" alt="">'
-write("index.html", "Home", "Utama", "The Choutes Project Wiki: install, use, and get help with Choutes Project.",
-      None, "Choutes Project Wiki", "Wiki Choutes Project", "", "", "index", home, hero=HERO)
-write("404.html", "Page not found", "Halaman tidak ditemui", "This page of the Choutes Project Wiki does not exist.",
+write("index.html", "Home", "Utama", "The Choutes Project Help Center: install, use, and get help with Choutes Project.",
+      None, "Choutes Project Help Center", "Pusat Bantuan Choutes Project", "", "", "index", home, hero=HERO)
+write("404.html", "Page not found", "Halaman tidak ditemui", "This page of the Choutes Project Help Center does not exist.",
       None, "Page not found", "Halaman tidak ditemui",
-      "This page does not exist. Search the Wiki or choose a topic.",
-      "Halaman ini tidak wujud. Cari dalam Wiki atau pilih topik.", "",
+      "This page does not exist. Search the Help Center or choose a topic.",
+      "Halaman ini tidak wujud. Cari dalam Pusat Bantuan atau pilih topik.", "",
       f'<div class="help-hello">{MASCOT("explorer", "help-mascot")}'
-      + P(f'{A("index.html", "Go to the Wiki home", "Pergi ke laman utama Wiki")}.', f'{A("index.html", "Go to the Wiki home", "Pergi ke laman utama Wiki")}.')
+      + P(f'{A("index.html", "Go to the Help Center home", "Pergi ke laman utama Pusat Bantuan")}.', f'{A("index.html", "Go to the Help Center home", "Pergi ke laman utama Pusat Bantuan")}.')
       + '</div>')
 
 (OUT / "assets/js/wiki-index.js").write_text(
-    "/* Search index of the Choutes Project Wiki (made by the generator). */\nwindow.CHOUTES_HELP = "
+    "/* Search index of the Choutes Project Help Center (made by the generator). */\nwindow.CHOUTES_HELP = "
     + json.dumps(index, ensure_ascii=False) + ";\n", encoding="utf-8")
 (OUT / "_headers").write_text(
     "# Cloudflare Pages: browsers always ask for the newest pages.\n/*.html\n  Cache-Control: no-cache\n/\n  Cache-Control: no-cache\n",
@@ -330,10 +330,10 @@ urls = [""] + [f'{p["slug"]}.html' for p in PAGES]
     "# Addresses of pages that were renamed in 2026.11.14 (links in older versions keep working).\n"
     "/choutesos-store.html /software.html 301\n/choutesos-store /software 301\n"
     "/driver-manager.html /drivers.html 301\n/driver-manager /drivers 301\n", encoding="utf-8")
-# The Wiki is at help.choutes.com (pack 264g, the maintainer's choice): every address of
+# The Help Center is at help.choutes.com (pack 264g, the maintainer's choice): every address of
 # wiki.choutes.com, used for a few days in December 2026, goes to the same page of help.choutes.com. The worker also tells the page the country of the visitor (only the two letters
 # that Cloudflare gives every request; nothing is kept), so the page can choose the language.
-(OUT / "_worker.js").write_text("""// help.choutes.com (Cloudflare Pages): the pages of the Wiki.
+(OUT / "_worker.js").write_text("""// help.choutes.com (Cloudflare Pages): the pages of the Help Center.
 const OLD = { "/choutesos-store.html": "/software.html", "/choutesos-store": "/software",
   "/driver-manager.html": "/drivers.html", "/driver-manager": "/drivers" };
 const SECURITY = {
@@ -363,4 +363,4 @@ export default {
 };
 """, encoding="utf-8")
 (OUT / "CNAME").write_text("help.choutes.com\n", encoding="utf-8")
-print(f"Wiki written to {OUT}: {len(PAGES) + 2} pages")
+print(f"Help Center written to {OUT}: {len(PAGES) + 2} pages")

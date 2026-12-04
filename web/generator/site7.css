@@ -173,6 +173,8 @@ pre code { background: none; padding: 0; }
   color: var(--muted); text-decoration: none; font-weight: 500; font-size: .94rem; transition: color .15s, background-color .15s;
 }
 .nav-link:hover { color: var(--text); background: var(--tint); }
+@media (min-width: 981px) { .nav-link { white-space: nowrap; } }
+@media (min-width: 981px) and (max-width: 1140px) { .nav { gap: 0; } .nav-link { padding: 0 9px; font-size: .9rem; } }
 .nav-link[aria-current="page"] { color: var(--text); }
 .nav-link svg { display: none; }
 .nav-only-mobile, .nav-foot { display: none !important; }

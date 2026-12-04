@@ -1,4 +1,4 @@
-# Choutes Project Wiki, part 5: the Choutes Project tools. Executed by help6.py.
+# Choutes Project Help Center, part 5: the Choutes Project tools. Executed by help6.py.
 
 page("welcome", "tools", "Welcome to Choutes Project", "Welcome to Choutes Project",
      "The home of your computer: its state at a glance, every Choutes Project tool, and the settings people look for first.",

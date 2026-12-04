@@ -133,7 +133,7 @@ page("faq", "help", "Frequently asked questions", "Soalan lazim",
 page("get-help", "help", "Get help", "Dapatkan bantuan",
      "Where to ask, and what to send so that a problem is solved quickly.",
      "Di mana untuk bertanya, dan apa yang perlu dihantar supaya masalah diselesaikan dengan cepat.",
-     P("Search the Wiki first: many answers are here.", "Cari dalam Wiki dahulu: banyak jawapan ada di sini.")
+     P("Search the Help Center first: many answers are here.", "Cari dalam Pusat Bantuan dahulu: banyak jawapan ada di sini.")
      + UL((f'<strong>Fastest:</strong> the #bug-reports channel of the {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")}, for problems, and for questions in the other channels.',
            f'<strong>Paling pantas:</strong> saluran #bug-reports di {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")}, untuk masalah, dan saluran lain untuk soalan.'),
           (f'<strong>Also possible:</strong> {A("https://github.com/Choutes-Project/Choutes-Project/issues/new?template=bug_report.yml", "a bug report on GitHub", "laporan pepijat di GitHub")}, and {A("https://github.com/Choutes-Project/Choutes-Project/issues/new?template=suggestion.yml", "ideas", "idea")} there too.',

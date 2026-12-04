@@ -1,4 +1,4 @@
-/* help.choutes.com: the Wiki layout on top of the styles of choutes.com */
+/* help.choutes.com: the Help Center layout on top of the styles of choutes.com */
 .wiki-head { padding-bottom: clamp(64px, 8vw, 110px); }
 .wiki-head h1 { font-size: clamp(2rem, 4vw, 3rem); }
 
@@ -103,7 +103,7 @@ details.faq p { padding: 0 18px 14px; margin: 0; color: var(--muted); }
   .wiki-pager .next { text-align: left; }
 }
 
-/* Wiki: the stick figure next to the greeting. */
+/* Help Center: the stick figure next to the greeting. */
 .help-hello { display: flex; align-items: center; gap: 18px; }
 .help-hello .help-mascot { width: 64px; flex: none; transform-origin: 50% 100%; }
 .help-hello p { margin: 0; }
@@ -111,7 +111,7 @@ details.faq p { padding: 0 18px 14px; margin: 0; color: var(--muted); }
 .wiki-article, .wiki-side { min-width: 0; }
 .wiki-article { overflow-wrap: break-word; }
 
-/* The Wiki home: a hero with the search, and a card for every part. */
+/* The Help Center home: a hero with the search, and a card for every part. */
 .wiki-hero { position: relative; overflow: hidden; padding: clamp(48px, 7vw, 96px) 0 clamp(48px, 6vw, 88px); text-align: center; }
 .wiki-hero-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
 .wiki-hero-logo { width: clamp(64px, 8vw, 88px); height: auto; margin-bottom: 18px; filter: drop-shadow(0 12px 28px rgba(124, 58, 237, .35)); }
