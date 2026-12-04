@@ -1153,6 +1153,7 @@ input[type="checkbox"]:disabled, input[type="radio"]:disabled { opacity: .45; cu
 .svc:hover { border-color: var(--accent); transform: translateY(-2px); }
 .svc-logo { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--tint); }
 .svc-logo svg { width: 28px; height: 28px; }
+.svc-logo img { width: 30px; height: 30px; object-fit: contain; }
 .svc-letter { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: #fff; font: 700 1rem/1 var(--font-display); }
 .svc-body { display: grid; gap: 4px; min-width: 0; }
 .svc-body strong { font-size: 1.02rem; }
