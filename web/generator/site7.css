@@ -1171,3 +1171,5 @@ html.lite .card:hover, html.lite .svc:hover, html.lite .wiki-home-body .wiki-car
 /* ---- home: the screenshot of the desktop as a plain picture, no window frame (pack 264f) ---- */
 .hero-shot .window { border-radius: 14px; border-bottom: 1px solid var(--line-strong); transition: none; will-change: auto; }
 @media (max-width: 560px) { .hero-shot .window { border-radius: 10px; } }
+/* Pack 282: the note on the version of the updates (download page). */
+.dl-latest { margin: 4px 0 18px; max-width: 70ch; }

@@ -1,4 +1,4 @@
-/* repo.choutes.com: on top of the styles of choutes.com */
+/* packages.choutes.com: on top of the styles of choutes.com */
 .pk-status { display: flex; gap: clamp(20px, 4vw, 40px); align-items: center; }
 .pk-status .pk-mascot { width: clamp(64px, 10vw, 110px); flex: none; transform-origin: 50% 100%; }
 .pk-status p { color: var(--muted); max-width: 42em; }

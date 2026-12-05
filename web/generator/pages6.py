@@ -58,7 +58,7 @@ DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["downloa
 home = f"""<section class="hero">
   {mesh()}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="pill" href="{BLOG}">{t(f"New: Choutes Project {VERSION}", f"Baharu: Choutes Project {VERSION}")}<b>{t("News", "Berita")}{svg(I["chev"])}</b></a>
+    <a class="pill" href="{LATEST_POST}">{t(f"New: Choutes Project {LATEST}", f"Baharu: Choutes Project {LATEST}")}<b>{t("News", "Berita")}{svg(I["chev"])}</b></a>
     <div class="logo3d" aria-hidden="true">
       <div class="glow"></div>
       <div class="l3">
@@ -76,7 +76,7 @@ home = f"""<section class="hero">
       {DL_BTN}
       <a class="btn btn-glass btn-big" href="features.html">{t("Explore the features", "Terokai ciri-cirinya")}{svg(I["arrow"])}</a>
     </div>
-    {b("p", f"Version {VERSION} &middot; {SIZE} &middot; 64-bit PCs with AMD or Intel graphics", f"Versi {VERSION} &middot; {SIZE} &middot; PC 64-bit dengan grafik AMD atau Intel", 'class="hero-note"')}
+    {b("p", f"Version {LATEST} (installation image {VERSION}) &middot; {SIZE} &middot; 64-bit PCs with AMD or Intel graphics", f"Versi {LATEST} (imej pemasangan {VERSION}) &middot; {SIZE} &middot; PC 64-bit dengan grafik AMD atau Intel", 'class="hero-note"')}
     <div class="hero-shot">
       <div class="window">
         <img src="assets/img/desktop.webp" srcset="assets/img/desktop-800.webp 800w, assets/img/desktop.webp 1600w" sizes="(max-width: 1140px) 100vw, 1100px" width="1600" height="818" alt="The Choutes Project desktop">
@@ -250,8 +250,8 @@ home = f"""<section class="hero">
             "Checks the disks, updates, services, memory, and more, and says in plain words what helps.",
             "Menyemak cakera, kemas kini, perkhidmatan, memori dan lain-lain, dan menerangkan dengan mudah apa yang membantu.")}
       {card("server", "Its own mirror", "Cermin sendiri",
-            "Updates come from repo.choutes.com: the Choutes Project packages and the Arch Linux packages of the tested date, with the official servers as the fallback.",
-            "Kemas kini datang dari repo.choutes.com: pakej Choutes Project dan pakej Arch Linux pada tarikh yang diuji, dengan pelayan rasmi sebagai sandaran.")}
+            "Updates come from packages.choutes.com: the Choutes Project packages and the Arch Linux packages of the tested date, with the official servers as the fallback.",
+            "Kemas kini datang dari packages.choutes.com: pakej Choutes Project dan pakej Arch Linux pada tarikh yang diuji, dengan pelayan rasmi sebagai sandaran.")}
     </div>
   </div>
 </section>
@@ -269,7 +269,7 @@ home = f"""<section class="hero">
       <li class="app reveal"><span class="ico"><img src="assets/img/apps/onlyoffice.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>ONLYOFFICE</strong>{t("Documents, sheets, slides", "Dokumen, hamparan, slaid")}</span></li>
       <li class="app reveal"><span class="ico"><img src="assets/img/apps/spotify.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Spotify</strong>{t("Music", "Muzik")}</span></li>
       <li class="app reveal"><span class="ico"><img src="assets/img/apps/discord.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Discord</strong>{t("Chat and voice", "Sembang dan suara")}</span></li>
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/zapzap.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>ZapZap</strong>{t("WhatsApp", "WhatsApp")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/zaptide.svg" width="48" height="48" alt="" loading="lazy"></span><span><strong>ZapTide</strong>{t("WhatsApp", "WhatsApp")}</span></li>
       <li class="app reveal"><span class="ico"><img src="assets/img/apps/steam.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Steam</strong>{t("Games", "Permainan")}</span></li>
       <li class="app reveal"><span class="ico"><img src="assets/img/apps/dolphin.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Dolphin</strong>{t("Files", "Fail")}</span></li>
       <li class="app reveal"><span class="ico"><img src="assets/img/apps/konsole.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Konsole</strong>{t("Terminal", "Terminal")}</span></li>
@@ -316,6 +316,22 @@ home = f"""<section class="hero">
         {b("p", "Software checks for updates in the background. System updates are installed while the computer restarts." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>", "Software menyemak kemas kini di latar belakang. Kemas kini sistem dipasang semasa komputer dimulakan semula," + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
       <details class="faq-item reveal"><summary>{t("What does my computer need?", "Apa yang komputer saya perlukan?")}{svg(I["chev"])}</summary>
         {b("p", "At least a 64-bit PC with 2 cores, 4 GB of memory, 40 GB of storage, AMD or Intel graphics, and an internet connection for the installation. For games, 8 GB of memory or more, graphics with Vulkan 1.3, and an SSD of 250 GB or more are recommended." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>", "Sekurang-kurangnya PC 64-bit dengan 2 teras, memori 4 GB, storan 40 GB, grafik AMD atau Intel, dan sambungan internet untuk pemasangan. Untuk permainan, memori 8 GB atau lebih, grafik dengan Vulkan 1.3 dan SSD 250 GB atau lebih disyorkan." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
+    </div>
+  </div>
+</section>
+
+<section class="section home-partners" id="partners">
+  <div class="wrap">
+    <div class="section-head reveal">
+      {b("span", "Partnership", "Perkongsian", 'class="eyebrow"')}
+      {b("h2", "Friends of Choutes Project", "Rakan Choutes Project")}
+      {b("p", "Projects that help each other to be found. A partnership is a friendship between independent projects: no payment, and no data about you is shared.", "Projek yang saling membantu untuk dikenali. Perkongsian ialah persahabatan antara projek bebas: tiada bayaran, dan tiada data tentang anda dikongsi.")}
+    </div>
+    <div class="partners">
+      <a class="partner reveal" href="https://tokyomc.xyz/" target="_blank" rel="noopener">
+        <span class="logo"><img src="assets/img/partners/tokyomc.png?v={ASSET_V}" alt="TOKYOMC" height="78" loading="lazy"></span>
+        <span class="info"><h3>TOKYOMC</h3>{b("p", "Minecraft plugins and mods for PaperMC, Purpur, Velocity, Fabric, and more, with tools for servers such as a status checker and an MOTD editor.", "Plugin dan mod Minecraft untuk PaperMC, Purpur, Velocity, Fabric dan lain-lain, dengan alat untuk pelayan seperti penyemak status dan editor MOTD.")}<span class="more">{t("Visit TOKYOMC", "Lawati TOKYOMC")}{svg(I["arrow"])}</span></span>
+      </a>
     </div>
   </div>
 </section>
@@ -370,7 +386,7 @@ feat_sections = [
      "Choutes Dark and Choutes Light, eight accent colours, the Choutes cursors, and wallpapers that change by themselves. The login screen, the boot screen, and the Choutes Project apps follow your choice.",
      "Choutes Dark dan Choutes Light, lapan warna aksen, kursor Choutes, dan kertas dinding yang bertukar sendiri. Skrin log masuk, skrin but dan aplikasi Choutes Project mengikut pilihan anda.",
      "desktop", [("Wayland with smooth animations, KDE Plasma 6.8", "Wayland dengan animasi yang lancar, KDE Plasma 6.8"),
-                       ("Helium, ONLYOFFICE, Spotify, Discord, ZapZap, Files, Konsole, GNOME Boxes", "Helium, ONLYOFFICE, Spotify, Discord, ZapZap, Files, Konsole, GNOME Boxes")]),
+                       ("Helium, ONLYOFFICE, Spotify, Discord, ZapTide, Files, Konsole, GNOME Boxes", "Helium, ONLYOFFICE, Spotify, Discord, ZapTide, Files, Konsole, GNOME Boxes")]),
     ("tools", "Tools", "Alatan", "Looked after, without you thinking about it", "Dijaga, tanpa anda perlu memikirkannya",
      "System Health checks the computer and says in plain words what helps. Restore Points takes the system back to how it was before a change. Cleaner clears old packages, caches, and logs once a week, and Kernel Manager puts the Choutes Project kernel first and adds other kernels next to it.",
      "System Health menyemak komputer dan menerangkan dengan mudah apa yang membantu. Restore Points mengembalikan sistem seperti sebelum sesuatu perubahan. Cleaner membersihkan pakej lama, cache dan log seminggu sekali, dan Kernel Manager meletakkan kernel Choutes Project di tempat pertama dan menambah kernel lain di sebelahnya.",
@@ -423,8 +439,8 @@ features = page_head(("Features", "Ciri"), ("Everything in Choutes Project", "Se
     <div class="section-head reveal">
       {b("span", "Under the hood", "Di sebalik tabir", 'class="eyebrow"')}
       {b("h2", "Built on Arch Linux", "Dibina di atas Arch Linux")}
-      {b("p", "Choutes Project uses the packages of Arch Linux from one tested date and adds its own from a signed repository, both from its own mirror, repo.choutes.com. New versions arrive as normal updates in Software.",
-             "Choutes Project menggunakan pakej Arch Linux daripada satu tarikh yang telah diuji dan menambah pakejnya sendiri dari repositori bertandatangan, kedua-duanya dari cermin sendiri, repo.choutes.com. Versi baharu tiba sebagai kemas kini biasa dalam Software.")}
+      {b("p", "Choutes Project uses the packages of Arch Linux from one tested date and adds its own from a signed repository, both from its own mirror, packages.choutes.com. New versions arrive as normal updates in Software.",
+             "Choutes Project menggunakan pakej Arch Linux daripada satu tarikh yang telah diuji dan menambah pakejnya sendiri dari repositori bertandatangan, kedua-duanya dari cermin sendiri, packages.choutes.com. Versi baharu tiba sebagai kemas kini biasa dalam Software.")}
     </div>
     <div class="cards">
       {card("undo", "Restore Points", "Restore Points", "A Btrfs snapshot before every system update, to go back in a few clicks.", "Snapshot Btrfs sebelum setiap kemas kini sistem, untuk kembali dalam beberapa klik.")}
@@ -530,6 +546,7 @@ download = f"""<section class="page-head">
           <h1><small>{t("Stable version", "Versi stabil")} &middot; {VERSION}</small>Choutes Project</h1>
           {b("p", "One installation image for desktop and laptop computers with AMD or Intel graphics. Free to download and use. The installation needs an internet connection.",
                  "Satu imej pemasangan untuk komputer meja dan riba dengan grafik AMD atau Intel. Percuma untuk dimuat turun dan digunakan. Pemasangan memerlukan sambungan internet.", 'class="lead"')}
+          {b("p", f"The installation image is {VERSION}. During an installation with the internet, the installer also installs the newest updates, so the new computer runs Choutes Project {LATEST}. If they cannot be installed then (for example without the internet), Software offers them after the installation.", f"Imej pemasangan ialah {VERSION}. Semasa pemasangan dengan internet, pemasang turut memasang kemas kini terbaharu, jadi komputer baharu menjalankan Choutes Project {LATEST}. Jika kemas kini itu tidak dapat dipasang ketika itu (contohnya tanpa internet), Software menawarkannya selepas pemasangan.", 'class="hero-note dl-latest"')}
           <div class="dl-meta">
             <span>{svg(I["disk"])}{SIZE}</span>
             <span>{svg(I["chip"])}{t("64-bit PCs, 4 GB of memory", "PC 64-bit, memori 4 GB")}</span>
@@ -537,7 +554,7 @@ download = f"""<section class="page-head">
           </div>
           <div class="btn-row">
             <a class="btn btn-light btn-big" href="{REL['download']}" target="_blank" rel="noopener">{svg(I["download"])}{t("Download", "Muat turun")}</a>
-            <a class="btn btn-glass btn-big" href="{BLOG}">{t("What's new", "Apa yang baharu")}</a>
+            <a class="btn btn-glass btn-big" href="{LATEST_POST}">{t("What's new", "Apa yang baharu")}</a>
           </div>
           {b("p", 'The Download button starts the download from SourceForge. The same files are on the other servers below.', 'Butang Muat turun memulakan muat turun dari SourceForge. Fail yang sama ada di pelayan lain di bawah.', 'class="hero-note"')}
           <div class="servers show glass" id="servers">
@@ -643,8 +660,8 @@ news = f"""<section class="page-head">
   <article class="news-post" id="{VERSION}">
     <span class="news-date">{t(RELEASED_EN, RELEASED_MS)}</span>
     {b("h2", f"Choutes Project {VERSION} is here", f"Choutes Project {VERSION} kini tersedia")}
-    {b("p", f"Choutes Project {VERSION} is the new version for every new installation: the main applications on the installation image, the Choutes Project kernel set up by the installer, updates from the own mirror repo.choutes.com, a redesigned Software, and the official logo everywhere. Computers that already run Choutes Project receive the updates of this version through Software; there is no need to install again.",
-           f"Choutes Project {VERSION} ialah versi baharu untuk setiap pemasangan baharu: aplikasi utama dalam imej pemasangan, kernel Choutes Project disediakan oleh pemasang, kemas kini dari cermin sendiri repo.choutes.com, Software yang direka semula, dan logo rasmi di mana-mana. Komputer yang sudah menggunakan Choutes Project menerima kemas kini versi ini melalui Software; tidak perlu memasang semula.")}
+    {b("p", f"Choutes Project {VERSION} is the new version for every new installation: the main applications on the installation image, the Choutes Project kernel set up by the installer, updates from the own mirror packages.choutes.com, a redesigned Software, and the official logo everywhere. Computers that already run Choutes Project receive the updates of this version through Software; there is no need to install again.",
+           f"Choutes Project {VERSION} ialah versi baharu untuk setiap pemasangan baharu: aplikasi utama dalam imej pemasangan, kernel Choutes Project disediakan oleh pemasang, kemas kini dari cermin sendiri packages.choutes.com, Software yang direka semula, dan logo rasmi di mana-mana. Komputer yang sudah menggunakan Choutes Project menerima kemas kini versi ini melalui Software; tidak perlu memasang semula.")}
     {news_shot("desktop", "The Choutes Project desktop")}
     {b("p", f'<a href="download.html">Download Choutes Project {VERSION}</a> ({SIZE}).', f'<a href="download.html">Muat turun Choutes Project {VERSION}</a> ({SIZE}).')}
 
@@ -870,7 +887,7 @@ about = page_head(("About", "Perihal"), ("About Choutes Project", "Perihal Chout
         <li class="reveal">{b("span", "7 November 2026", "7 November 2026", 'class="when"')}{b("h3", "The first stable version", "Versi stabil pertama")}{b("p", "ChoutesOS 2026.11.07: the installer, its own store for applications and updates, Driver Manager, and Welcome.", "ChoutesOS 2026.11.07: pemasang, kedai sendiri untuk aplikasi dan kemas kini, Driver Manager dan Welcome.")}</li>
         <li class="reveal">{b("span", "14 November 2026", "14 November 2026", 'class="when"')}{b("h3", "A new name: Choutes Project", "Nama baharu: Choutes Project")}{b("p", "Choutes Project 2026.11.14, with the new logo and the stick figure, and the applications Software, Drivers, Welcome, and Cleaner.", "Choutes Project 2026.11.14, dengan logo baharu dan orang lidi, serta aplikasi Software, Drivers, Welcome dan Cleaner.")}</li>
         <li class="reveal">{b("span", "21 November 2026", "21 November 2026", 'class="when"')}{b("h3", "Its own kernels and one tested date", "Kernel sendiri dan satu tarikh yang diuji")}{b("p", "2026.11.21: the Choutes Project kernels with Kernel Manager, Game Center, Restore Points, System Health, Windows App Support, and the Arch Linux packages of one tested date.", "2026.11.21: kernel Choutes Project dengan Kernel Manager, Game Center, Restore Points, System Health, Windows App Support, dan pakej Arch Linux daripada satu tarikh yang diuji.")}</li>
-        <li class="reveal">{b("span", "28 November 2026", "28 November 2026", 'class="when"')}{b("h3", "Its own mirror", "Mirror sendiri")}{b("p", "2026.11.28: the main applications on the installation image, a Kernel page in the installer, the mirror repo.choutes.com, and a redesigned Software.", "2026.11.28: aplikasi utama pada imej pemasangan, halaman Kernel dalam pemasang, mirror repo.choutes.com, dan Software yang direka semula.")}</li>
+        <li class="reveal">{b("span", "28 November 2026", "28 November 2026", 'class="when"')}{b("h3", "Its own mirror", "Mirror sendiri")}{b("p", "2026.11.28: the main applications on the installation image, a Kernel page in the installer, the mirror packages.choutes.com, and a redesigned Software.", "2026.11.28: aplikasi utama pada imej pemasangan, halaman Kernel dalam pemasang, mirror packages.choutes.com, dan Software yang direka semula.")}</li>
         <li class="reveal">{b("span", "December 2026", "Disember 2026", 'class="when"')}{b("h3", "The Help Center and three languages", "Pusat Bantuan dan tiga bahasa")}{b("p", "The Help Center at help.choutes.com gets a new home page, and the websites speak English, Malay, and Chinese.", "Pusat Bantuan di help.choutes.com mendapat halaman utama baharu, dan laman web kini dalam bahasa Inggeris, Melayu dan Cina.")}</li>
     </ol>
   </div>
@@ -1054,7 +1071,7 @@ def _svc(key, name, color, url, en, ms):
 
 SERVICES = [
     ("Websites and downloads", "Laman web dan muat turun", [
-        ("cloudflare", "Cloudflare", "#F38020", "https://www.cloudflare.com/", "Pages for choutes.com, help.choutes.com, and packages.choutes.com; R2 for repo.choutes.com and the pictures of the news; DNS and protection.", "Pages untuk choutes.com, help.choutes.com dan packages.choutes.com; R2 untuk repo.choutes.com dan gambar berita; DNS dan perlindungan."),
+        ("cloudflare", "Cloudflare", "#F38020", "https://www.cloudflare.com/", "Pages for choutes.com and help.choutes.com; Workers and R2 for packages.choutes.com, the package mirror, and for the pictures of the news; DNS and protection.", "Pages untuk choutes.com dan help.choutes.com; Workers dan R2 untuk packages.choutes.com, cermin pakej, dan untuk gambar berita; DNS dan perlindungan."),
         ("cloudflareworkers", "Cloudflare Workers", "#F38020", "https://workers.cloudflare.com/", "blog.choutes.com with D1, Turnstile against robots, and Workers AI for the translation of comments.", "blog.choutes.com dengan D1, Turnstile terhadap robot, dan Workers AI untuk terjemahan komen."),
         ("github", "GitHub", "currentColor", "https://github.com/Choutes-Project", "The source code, the releases, bug reports, and the fallback of the package repository.", "Kod sumber, keluaran, laporan pepijat, dan sandaran repositori pakej."),
         ("sourceforge", "SourceForge", "#FF6600", "https://sourceforge.net/projects/choutes-project/", "The main download server of the installation image.", "Pelayan muat turun utama imej pemasangan."),
@@ -1068,6 +1085,7 @@ SERVICES = [
         ("archlinux", "Arch Linux", "#1793D1", "https://archlinux.org/", "The base of Choutes Project and most of its packages, from one tested date (with the Arch Linux Archive).", "Asas Choutes Project dan kebanyakan pakejnya, dari satu tarikh yang diuji (dengan Arch Linux Archive)."),
         ("kde", "KDE Plasma", "#1D99F3", "https://kde.org/plasma-desktop/", "The desktop, version 6.8.2, with the look and tools of Choutes Project.", "Desktop, versi 6.8.2, dengan rupa dan alat Choutes Project."),
         ("flathub", "Flathub", "currentColor", "https://flathub.org/", "Most applications in Software.", "Kebanyakan aplikasi dalam Software."),
+        ("flatpark", "FlatPark", "#3584E4", "https://flatpark.org/", "More applications in Software, next to Flathub; it can be turned off in the settings of Software.", "Lebih banyak aplikasi dalam Software, di sebelah Flathub; ia boleh dimatikan dalam tetapan Software."),
         ("archlinux", "AUR", "#1793D1", "https://aur.archlinux.org/", "Packages of the community, built on your computer by Software.", "Pakej komuniti, dibina pada komputer anda oleh Software."),
         ("gnome", "Open Desktop Ratings Service", "currentColor", "https://odrs.gnome.org/", "Ratings and reviews of applications in Software (no data about your computer).", "Penilaian dan ulasan aplikasi dalam Software (tiada data tentang komputer anda)."),
     ]),

@@ -1,4 +1,4 @@
-// Choutes Project mirror repo.choutes.com (Worker choutes-repo, R2 bucket choutes-repo, binding REPO).
+// Choutes Project mirror packages.choutes.com (Worker choutes-repo, R2 bucket choutes-repo, binding REPO).
 //   Files: every file of the bucket, as pacman asks for it (Range, If-Modified-Since, HEAD). A file
 //   that the mirror does not hold is redirected to its source (the Arch Linux Archive for
 //   archive/repos/DATE/..., the GitHub release for x86_64/...), so pacman always gets it; pacman gets a
@@ -8,13 +8,17 @@
 //   lists its files, with search and download.
 //   API: /api/packages.json and /api/files/NAME.json (from x86_64/choutes-index.json and
 //   choutes-files.json), /api/list?path=FOLDER/, /api/search?q=TEXT.
-//   packages.choutes.com, the earlier address, sends everything here.
-const HOST = "https://repo.choutes.com";
+//   Addresses: packages.choutes.com is the address of the mirror. repo.choutes.com, the earlier one,
+//   still gives every file to pacman (the mirror lists of installed computers name it), and sends a
+//   browser to packages.choutes.com. The pages of the website name packages.choutes.com only.
+const HOST = "https://packages.choutes.com";
+const NAME = "packages.choutes.com";
+const OLD_NAME = "repo.choutes.com";
 const ARCHIVE = "https://archive.archlinux.org/";
 const GITHUB = "https://github.com/Choutes-Project/packages/releases/download/repo-x86_64/";
 const SITE = "_site/";
 const HIDDEN = /^(_site\/|\.choutes-test\/)/;
-const V = "1";   // in the keys of the edge cache: an answer of an earlier worker is never used
+const V = "2";   // in the keys of the edge cache: an answer of an earlier worker is never used
 const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8",
   json: "application/json; charset=utf-8", svg: "image/svg+xml", png: "image/png", webp: "image/webp", jpg: "image/jpeg",
   woff: "font/woff", woff2: "font/woff2", txt: "text/plain; charset=utf-8", ico: "image/x-icon" };
@@ -78,14 +82,28 @@ async function serve(request, env, key, site) {
   return new Response(obj.body, { status: 200, headers });
 }
 
+// A page of the website names packages.choutes.com, even one made before the change of address.
+async function relink(res) {
+  if (!res || !res.body) return res;
+  const type = res.headers.get("content-type") || "";
+  if (!/^(text\/(html|css|javascript)|application\/json)/.test(type)) return res;
+  const body = (await res.text()).split(OLD_NAME).join(NAME);
+  const headers = new Headers(res.headers);
+  headers.delete("content-length");
+  return new Response(body, { status: res.status, headers });
+}
+
 async function sitePage(request, env, name, status) {
   const res = await serve(request.method === "HEAD" ? request : new Request(request.url, { method: "GET" }), env, SITE + name, true);
   if (!res) return text("Choutes Project mirror\n", status || 200);
-  return status && status !== 200 ? new Response(res.body, { status, headers: res.headers }) : res;
+  return relink(status && status !== 200 ? new Response(res.body, { status, headers: res.headers }) : res);
 }
 
-async function notFound(request, env) {
-  if ((request.headers.get("accept") || "").includes("text/html")) return sitePage(request, env, "404.html", 404);
+async function notFound(request, env, url, old) {
+  if ((request.headers.get("accept") || "").includes("text/html")) {
+    if (old) return Response.redirect(HOST + url.pathname + url.search, 301);
+    return sitePage(request, env, "404.html", 404);
+  }
   return text("404 Not Found\n", 404);
 }
 
@@ -132,7 +150,7 @@ async function everything(env) {
 async function indexJSON(env, name) {
   const obj = await env.REPO.get("x86_64/" + name);
   if (obj) return obj.json();
-  const r = await fetch(GITHUB + name, { headers: { "user-agent": "repo.choutes.com" } });
+  const r = await fetch(GITHUB + name, { headers: { "user-agent": NAME } });
   if (!r.ok) throw new Error(String(r.status));
   return r.json();
 }
@@ -162,30 +180,32 @@ async function packageFiles(env, name) {
   }
 }
 
-// ---- packages.choutes.com -----------------------------------------------------------------------
-function moved(url) {
-  let path = url.pathname;
-  const m = path.match(/^\/(choutes|choutesos)\/x86_64\/(.+)$/);
-  if (m) return Response.redirect(`${HOST}/x86_64/${m[2]}`, 301);
-  if (/^\/(choutes|choutesos)(\/|$)/.test(path)) path = "/x86_64/";
-  if (path === "/index.html") path = "/";
-  return Response.redirect(HOST + path + url.search + url.hash, 301);
-}
-
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.hostname === "packages.choutes.com" || url.hostname === "www.packages.choutes.com") return moved(url);
+    if (url.hostname === "www." + NAME) return Response.redirect(HOST + url.pathname + url.search, 301);
+    const old = url.hostname !== NAME;      // repo.choutes.com
+    if (!old) {
+      // The addresses of the first mirror lists: /choutes/x86_64/FILE and /choutesos/x86_64/FILE.
+      const m = url.pathname.match(/^\/(choutes|choutesos)\/x86_64\/(.+)$/);
+      if (m) return Response.redirect(`${HOST}/x86_64/${m[2]}`, 301);
+      if (/^\/(choutes|choutesos)\/?$/.test(url.pathname)) return Response.redirect(`${HOST}/x86_64/`, 301);
+    }
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response("405 Method Not Allowed\n", { status: 405, headers: { allow: "GET, HEAD" } });
     }
     let key;
     try { key = decodeURIComponent(url.pathname.slice(1)); } catch { return text("400 Bad Request\n", 400); }
 
-    // The website of the mirror.
+    // The website of the mirror (at repo.choutes.com: sent to packages.choutes.com).
+    const page = key === "" || key === "index.html" || key === "package.html" || key.endsWith("/");
+    if (old && page) return Response.redirect(HOST + url.pathname + url.search, 301);
     if (key === "" || key === "index.html") return sitePage(request, env, "index.html");
     if (key === "package.html" || key === "robots.txt") return sitePage(request, env, key);
-    if (key.startsWith("assets/")) return (await serve(request, env, SITE + key, true)) || notFound(request, env);
+    if (key.startsWith("assets/")) {
+      const asset = await serve(request, env, SITE + key, true);
+      return asset ? relink(asset) : notFound(request, env, url, old);
+    }
     if (key.startsWith("api/")) {
       if (key === "api/packages.json") return cached(ctx, "packages", 60, () => packages(env));
       let m = key.match(/^api\/files\/([a-z0-9@._+-]+)\.json$/);
@@ -221,7 +241,7 @@ export default {
     // A folder: the file list.
     if (key.endsWith("/")) {
       if (await isFolder(env, key.slice(0, -1))) return sitePage(request, env, "browse.html");
-      return notFound(request, env);
+      return notFound(request, env, url, old);
     }
 
     // A file.
@@ -232,6 +252,6 @@ export default {
     m = key.match(/^x86_64\/([^/]+)$/);
     if (m) return Response.redirect(GITHUB + encodeURIComponent(m[1]), 302);
     if (await isFolder(env, key)) return Response.redirect(`${url.origin}/${key.split("/").map(encodeURIComponent).join("/")}/`, 301);
-    return notFound(request, env);
+    return notFound(request, env, url, old);
   },
 };

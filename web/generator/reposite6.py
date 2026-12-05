@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds repo.choutes.com, the Choutes Project mirror (English first, Malay second): the pages that the
+"""Builds packages.choutes.com, the Choutes Project mirror (English first, Malay second): the pages that the
 Worker choutes-repo serves from the R2 bucket choutes-repo (under _site/), next to the files of the
 mirror. index.html (the repository and its packages), package.html (one package), browse.html (every
 folder of the mirror: its files, with search and download), 404.html. Every address is absolute,
@@ -129,11 +129,11 @@ body = f"""<section class="section">
       {b("p", "Choutes Project reads the mirror through two lists. The Choutes Project repository comes before the Arch Linux repositories, so its packages take the place of packages with the same name.",
              "Choutes Project membaca cermin melalui dua senarai. Repositori Choutes Project diletakkan sebelum repositori Arch Linux, jadi pakejnya menggantikan pakej yang sama nama.")}
       <pre><code># /etc/pacman.d/choutes-mirrorlist
-Server = https://repo.choutes.com/$arch
+Server = https://packages.choutes.com/$arch
 Server = https://github.com/Choutes-Project/packages/releases/download/repo-$arch
 
 # /etc/pacman.d/choutes-snapshot
-Server = https://repo.choutes.com/archive/repos/{SNAP}/$repo/os/$arch
+Server = https://packages.choutes.com/archive/repos/{SNAP}/$repo/os/$arch
 Server = https://archive.archlinux.org/repos/{SNAP}/$repo/os/$arch</code></pre>
       {b("p", f'The same packages are also on <a href="{GITHUB}">GitHub</a>.', f'Pakej yang sama juga ada di <a href="{GITHUB}">GitHub</a>.')}
     </div>
@@ -159,7 +159,7 @@ write("package.html", "Package", "Pakej",
 </section>""")
 
 write("browse.html", "Files", "Fail",
-      "Every file of the Choutes Project mirror repo.choutes.com, with search and download.",
+      "Every file of the Choutes Project mirror packages.choutes.com, with search and download.",
       "Files", "Fail",
       "Every file of the mirror. Open a folder, search, and download.",
       "Setiap fail cermin. Buka folder, cari dan muat turun.",
@@ -196,8 +196,8 @@ write("browse.html", "Files", "Fail",
 write("index.html", "Package mirror", "Cermin pakej",
       "The Choutes Project mirror: the signed choutes repository and the Arch Linux packages of the tested date, with every file to browse and download.",
       "Package mirror", "Cermin pakej",
-      "repo.choutes.com: the signed packages that keep every Choutes Project computer up to date.",
-      "repo.choutes.com: pakej bertandatangan yang memastikan setiap komputer Choutes Project sentiasa terkini.", body)
+      "packages.choutes.com: the signed packages that keep every Choutes Project computer up to date.",
+      "packages.choutes.com: pakej bertandatangan yang memastikan setiap komputer Choutes Project sentiasa terkini.", body)
 write("404.html", "Page not found", "Halaman tidak ditemui", "This page does not exist.",
       "Page not found", "Halaman tidak ditemui",
       "This page or file does not exist.", "Halaman atau fail ini tidak wujud.",
@@ -205,7 +205,7 @@ write("404.html", "Page not found", "Halaman tidak ditemui", "This page does not
       + b("p", '<a href="/">Go to the package mirror</a> or <a href="/x86_64/">browse the files</a>.', '<a href="/">Pergi ke cermin pakej</a> atau <a href="/x86_64/">semak imbas fail</a>.') + "</div></section>",
       scripts=("site.js",))
 
-(OUT / "assets/css/packages.css").write_text("""/* repo.choutes.com: on top of the styles of choutes.com */
+(OUT / "assets/css/packages.css").write_text("""/* packages.choutes.com: on top of the styles of choutes.com */
 .pk-status { display: flex; gap: clamp(20px, 4vw, 40px); align-items: center; }
 .pk-status .pk-mascot { width: clamp(64px, 10vw, 110px); flex: none; transform-origin: 50% 100%; }
 .pk-status p { color: var(--muted); max-width: 42em; }
@@ -376,4 +376,4 @@ shutil.copy(HERE_DIR / "repo-worker.js", OUT / "_worker.js")
 (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
 for h in OUT.glob("*.html"):
     absolute(h)
-print(f"repo.choutes.com written to {OUT}")
+print(f"packages.choutes.com written to {OUT}")

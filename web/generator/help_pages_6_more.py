@@ -113,8 +113,8 @@ page("older-versions", "use", "Update from an earlier version", "Kemas kini dari
           ("Keep at least a few GB free on the system disk; " + A("cleaner.html", "Cleaner") + " frees space.", "Pastikan sekurang-kurangnya beberapa GB kosong pada cakera sistem; " + A("cleaner.html", "Cleaner") + " mengosongkan ruang."),
           ("A restore point is made by itself before the update, so you can go back with " + A("restore-points.html", "Restore Points") + ".", "Titik pemulihan dibuat sendiri sebelum kemas kini, jadi anda boleh kembali dengan " + A("restore-points.html", "Restore Points") + "."))
      + H2("after", "After the update", "Selepas kemas kini")
-     + P("The new kernel is installed while the computer restarts. Afterwards the computer has everything of the new version: the new Software, Kernel Manager with other kernels, the Choutes Project boot menu, and the updates from repo.choutes.com. What is new is listed in the release notes on GitHub and on the " + A("https://blog.choutes.com", "News &amp; Updates", "Berita &amp; Kemas Kini") + " site.",
-         "Kernel baharu dipasang semasa komputer dimulakan semula. Selepas itu komputer mempunyai segala-galanya daripada versi baharu: Software baharu, Kernel Manager dengan kernel lain, menu but Choutes Project, dan kemas kini dari repo.choutes.com. Apa yang baharu disenaraikan dalam nota keluaran di GitHub dan di laman " + A("https://blog.choutes.com", "News &amp; Updates", "Berita &amp; Kemas Kini") + ".")
+     + P("The new kernel is installed while the computer restarts. Afterwards the computer has everything of the new version: the new Software, Kernel Manager with other kernels, the Choutes Project boot menu, and the updates from packages.choutes.com. What is new is listed in the release notes on GitHub and on the " + A("https://blog.choutes.com", "News &amp; Updates", "Berita &amp; Kemas Kini") + " site.",
+         "Kernel baharu dipasang semasa komputer dimulakan semula. Selepas itu komputer mempunyai segala-galanya daripada versi baharu: Software baharu, Kernel Manager dengan kernel lain, menu but Choutes Project, dan kemas kini dari packages.choutes.com. Apa yang baharu disenaraikan dalam nota keluaran di GitHub dan di laman " + A("https://blog.choutes.com", "News &amp; Updates", "Berita &amp; Kemas Kini") + ".")
      + NOTE("info", "When the update stops with a message, choose Copy Log in Software and paste it on the Choutes Project Discord server. An update that fails before it starts changes nothing.",
             "Apabila kemas kini berhenti dengan mesej, pilih Copy Log dalam Software dan tampalkannya di pelayan Discord Choutes Project. Kemas kini yang gagal sebelum ia bermula tidak mengubah apa-apa."),
      "update upgrade earlier older version 2026.11.14 2026.11.21 2026.11.28 new version release choutes-release system-update")
@@ -213,7 +213,7 @@ page("privacy-and-security", "more", "Privacy and security", "Privasi dan kesela
      H2("privacy", "No telemetry", "Tiada telemetri")
      + P("Choutes Project collects no data about you and has no telemetry. The connections it makes are only the ones needed for its work:",
          "Choutes Project tidak mengumpul data tentang anda dan tidak mempunyai telemetri. Sambungan yang dibuatnya hanyalah yang diperlukan untuk kerjanya:")
-     + UL(("<strong>Software</strong>: the package servers (repo.choutes.com, with the Arch Linux Archive and GitHub as the fallback), Flathub, and the AUR, to find applications and updates.", "<strong>Software</strong>: pelayan pakej (repo.choutes.com, dengan Arch Linux Archive dan GitHub sebagai sandaran), Flathub dan AUR, untuk mencari aplikasi dan kemas kini."),
+     + UL(("<strong>Software</strong>: the package servers (packages.choutes.com, with the Arch Linux Archive and GitHub as the fallback), Flathub, and the AUR, to find applications and updates.", "<strong>Software</strong>: pelayan pakej (packages.choutes.com, dengan Arch Linux Archive dan GitHub sebagai sandaran), Flathub dan AUR, untuk mencari aplikasi dan kemas kini."),
           ("<strong>Ratings and reviews</strong> of Flatpak applications come from the Open Desktop Ratings Service, the service of GNOME Software and KDE Discover. Nothing about your computer is sent: a new random number is used for every request.", "<strong>Penilaian dan ulasan</strong> aplikasi Flatpak datang dari Open Desktop Ratings Service, perkhidmatan GNOME Software dan KDE Discover. Tiada apa-apa tentang komputer anda dihantar: nombor rawak baharu digunakan untuk setiap permintaan."),
           ("<strong>System Health, crash reports, and logs</strong> stay on your computer. You decide what you copy and share.", "<strong>System Health, laporan ranap dan log</strong> kekal pada komputer anda. Anda yang menentukan apa yang disalin dan dikongsi."),
           ("<strong>Game Center and Discord</strong> talk only on your computer.", "<strong>Game Center dan Discord</strong> berhubung hanya pada komputer anda."))
@@ -239,10 +239,10 @@ page("privacy-and-security", "more", "Privacy and security", "Privasi dan kesela
      "privacy telemetry data tracking security firewall firewalld signature signed packages sudo root flatpak permissions aur warning encryption luks secure boot backup reviews odrs")
 
 page("repo-mirror", "more", "Where the packages come from", "Dari mana pakej datang",
-     "repo.choutes.com, the tested date of the Arch Linux packages, and the fallbacks that keep updates working.",
-     "repo.choutes.com, tarikh pakej Arch Linux yang telah diuji, dan sandaran yang memastikan kemas kini berfungsi.",
-     P("Every installation and every update of Choutes Project gets its packages from one place: <strong>" + A("https://repo.choutes.com", "repo.choutes.com") + "</strong>, the mirror of Choutes Project.",
-       "Setiap pemasangan dan setiap kemas kini Choutes Project mendapatkan pakejnya dari satu tempat: <strong>" + A("https://repo.choutes.com", "repo.choutes.com") + "</strong>, cermin Choutes Project.")
+     "packages.choutes.com, the tested date of the Arch Linux packages, and the fallbacks that keep updates working.",
+     "packages.choutes.com, tarikh pakej Arch Linux yang telah diuji, dan sandaran yang memastikan kemas kini berfungsi.",
+     P("Every installation and every update of Choutes Project gets its packages from one place: <strong>" + A("https://packages.choutes.com", "packages.choutes.com") + "</strong>, the mirror of Choutes Project.",
+       "Setiap pemasangan dan setiap kemas kini Choutes Project mendapatkan pakejnya dari satu tempat: <strong>" + A("https://packages.choutes.com", "packages.choutes.com") + "</strong>, cermin Choutes Project.")
      + H2("what", "What is on it", "Apa yang ada di dalamnya")
      + UL(("The Choutes Project packages (themes, tools, settings, kernels), signed with the key of the project.", "Pakej Choutes Project (tema, alat, tetapan, kernel), ditandatangani dengan kunci projek."),
           ("The Arch Linux packages (core, extra, multilib) of the tested date.", "Pakej Arch Linux (core, extra, multilib) bagi tarikh yang telah diuji."))
@@ -253,11 +253,11 @@ page("repo-mirror", "more", "Where the packages come from", "Dari mana pakej dat
      + P("GitHub (for the Choutes Project packages) and the Arch Linux Archive (for the Arch Linux packages) stay as the fallback, so an update always finds its files. You do not choose a server: this is set up by the installer.",
          "GitHub (untuk pakej Choutes Project) dan Arch Linux Archive (untuk pakej Arch Linux) kekal sebagai sandaran, jadi kemas kini sentiasa menemui failnya. Anda tidak perlu memilih pelayan: ini disediakan oleh pemasang.")
      + H2("browse", "Browse the packages", "Lihat pakej")
-     + P(A("https://repo.choutes.com", "repo.choutes.com") + " lists every package and every file in a web browser, with search and download. packages.choutes.com leads there too.",
-         A("https://repo.choutes.com", "repo.choutes.com") + " menyenaraikan setiap pakej dan setiap fail dalam pelayar web, dengan carian dan muat turun. packages.choutes.com juga membawa ke sana.")
+     + P(A("https://packages.choutes.com", "packages.choutes.com") + " lists every package and every file in a web browser, with search and download. The earlier address repo.choutes.com leads there too.",
+         A("https://packages.choutes.com", "packages.choutes.com") + " menyenaraikan setiap pakej dan setiap fail dalam pelayar web, dengan carian dan muat turun. Alamat lama repo.choutes.com juga membawa ke sana.")
      + NOTE("info", "Applications from Flathub and AUR packages do not come from the mirror: Flathub delivers its applications itself, and AUR packages are built on your computer.",
             "Aplikasi dari Flathub dan pakej AUR tidak datang dari cermin: Flathub menghantar aplikasinya sendiri, dan pakej AUR dibina pada komputer anda."),
-     "repo.choutes.com mirror repository packages server arch linux archive github fallback tested date snapshot stable packages.choutes.com signed")
+     "packages.choutes.com mirror repository packages server arch linux archive github fallback tested date snapshot stable repo.choutes.com signed")
 
 page("news-site", "more", "News & Updates and your account", "Berita & Kemas Kini dan akaun anda",
      "blog.choutes.com: the news of Choutes Project, comments, accounts, and what is kept about you.",

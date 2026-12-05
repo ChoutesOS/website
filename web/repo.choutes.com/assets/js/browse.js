@@ -1,4 +1,4 @@
-/* repo.choutes.com: the file browser. The same page is served for every folder (an address that ends
+/* packages.choutes.com: the file browser. The same page is served for every folder (an address that ends
    with /); it lists the folder from /api/list, searches the folder or every folder (/api/search), and
    links every file for download. */
 (function () {
@@ -41,7 +41,7 @@
 
   // The folder path as links.
   var parts = path.split("/").filter(Boolean), acc = "";
-  var c = '<a href="/">repo.choutes.com</a>';
+  var c = '<a href="/">packages.choutes.com</a>';
   parts.forEach(function (p, i) {
     acc += p + "/";
     c += "<span>/</span>" + (i === parts.length - 1 ? "<b>" + esc(p) + "</b>" : '<a href="' + href(acc) + '">' + esc(p) + "</a>");

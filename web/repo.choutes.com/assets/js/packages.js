@@ -1,4 +1,4 @@
-/* repo.choutes.com: the list of packages (search, pages) and the page of one package, from
+/* packages.choutes.com: the list of packages (search, pages) and the page of one package, from
    /api/packages.json and /api/files/<name>.json (made by _worker.js). */
 (function () {
   "use strict";

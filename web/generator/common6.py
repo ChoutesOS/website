@@ -15,7 +15,7 @@ HERE6 = _pl.Path(__file__).resolve().parent if "__file__" in globals() else _pl.
 # ---- addresses --------------------------------------------------------------------------------
 SITE = "https://choutes.com/"
 HELP = "https://help.choutes.com/"
-PKGS = "https://repo.choutes.com/"
+PKGS = "https://packages.choutes.com/"   # packages.choutes.com is the address of the package mirror (pack 282)
 BLOG = "https://blog.choutes.com/"
 SF_REVIEWS = "https://sourceforge.net/projects/choutes-project/reviews/"
 DISCORD = "https://discord.gg/nYdsKv7Fra"
@@ -32,9 +32,13 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-ASSET_V = "2026.12.05-2"   # raise after every change of CSS, JavaScript, or pictures
-LEGAL_DATE_EN = "4 December 2026"
-LEGAL_DATE_MS = "4 Disember 2026"
+# The newest version of Choutes Project: the updates in Software (the installation image stays VERSION;
+# an installation with the internet installs these updates, pack 282).
+LATEST = "2026.12.05"
+LATEST_POST = BLOG + f"p/choutes-project-{LATEST}"
+ASSET_V = "2026.12.05-3"   # raise after every change of CSS, JavaScript, or pictures
+LEGAL_DATE_EN = "5 December 2026"
+LEGAL_DATE_MS = "5 Disember 2026"
 
 
 # ---- three languages: English, Malay, and Chinese -----------------------------------------------
@@ -270,6 +274,7 @@ def footer():
             (link("main", "about.html"), "About", "Perihal"),
             (link("main", "press.html"), "Press kit", "Kit media"),
             (link("main", "services.html"), "Services", "Perkhidmatan"),
+            (link("main", "index.html#partners"), "Partners", "Rakan kongsi"),
             (link("main", "terms.html"), "Terms of Use", "Terma Penggunaan"),
             (link("main", "privacy.html"), "Privacy Policy", "Dasar Privasi"),
             (link("main", "cookies.html"), "Cookie Policy", "Dasar Kuki"),
@@ -354,11 +359,11 @@ RELEASED_EN = "28 November 2026"
 RELEASED_MS = "28 November 2026"
 NOTICE_EN = ("The main applications are on the installation image, and the installer sets up the Choutes Project kernel "
              "for your processor, with GRUB or systemd-boot. Updates now come from the Choutes Project mirror, "
-             "repo.choutes.com, and Software is redesigned. Computers that already run Choutes Project receive "
+             "packages.choutes.com, and Software is redesigned. Computers that already run Choutes Project receive "
              "the updates through Software; there is no need to install again.")
 NOTICE_MS = ("Aplikasi utama kini ada dalam imej pemasangan, dan pemasang menyediakan kernel Choutes Project "
              "untuk pemproses anda, dengan GRUB atau systemd-boot. Kemas kini kini datang dari cermin Choutes Project, "
-             "repo.choutes.com, dan Software direka semula. Komputer yang sudah menggunakan Choutes Project menerima "
+             "packages.choutes.com, dan Software direka semula. Komputer yang sudah menggunakan Choutes Project menerima "
              "kemas kini melalui Software; tidak perlu memasang semula.")
 
 
