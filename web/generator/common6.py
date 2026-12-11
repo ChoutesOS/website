@@ -36,7 +36,7 @@ RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
 # an installation with the internet installs these updates, pack 282).
 LATEST = "2026.12.05"
 LATEST_POST = BLOG + f"p/choutes-project-{LATEST}"
-ASSET_V = "2026.12.11-1"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.12.11-2"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "11 December 2026"
 LEGAL_DATE_MS = "11 Disember 2026"
 
@@ -323,7 +323,7 @@ SPLASH_BODY = ""
 
 
 # ---- before the page is drawn: language and theme ----------------------------------------------
-HEAD_SCRIPT = """<meta name="theme-color" content="#0B0916" media="(prefers-color-scheme: dark)">
+HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <script>
   (function () {

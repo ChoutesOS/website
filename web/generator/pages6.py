@@ -100,9 +100,9 @@ home = f"""<section class="hero">
       {b("h2", "One system, made by one developer", "Satu sistem, dibuat oleh satu pembangun")}
     </div>
     <div class="duo">
-      <div class="duo-card reveal"><img src="assets/img/choutesos-icon.svg" width="56" height="56" alt="" loading="lazy">
+      <div class="card duo-card reveal"><img src="assets/img/choutesos-icon.svg" width="56" height="56" alt="" loading="lazy">
         {b("h3", "ChoutesOS is the system", "ChoutesOS ialah sistemnya")}{b("p", "What you download, install, and use every day: the desktop, the applications, the kernels, and the updates in Software.", "Apa yang anda muat turun, pasang dan gunakan setiap hari: desktop, aplikasi, kernel dan kemas kini dalam Software.")}</div>
-      <div class="duo-card reveal"><div class="tile">{svg(I["users"])}</div>
+      <div class="card duo-card reveal"><div class="tile">{svg(I["users"])}</div>
         {b("h3", "Choutes Project is the developer", "Choutes Project ialah pembangunnya")}{b("p", "The name under which ChoutesOS is made, maintained, and supported: the websites, the package mirror, GitHub, and the Discord community.", "Nama di mana ChoutesOS dibuat, diselenggara dan disokong: laman web, cermin pakej, GitHub dan komuniti Discord.")}</div>
     </div>
     <div class="btn-row" style="justify-content:center;margin-top:28px"><a class="btn btn-outline" href="about.html">{t("About ChoutesOS", "Perihal ChoutesOS")}{svg(I["arrow"])}</a></div>
@@ -1164,20 +1164,18 @@ _pdir.mkdir(parents=True, exist_ok=True)
 for _f in sorted((HERE / "press").iterdir()):
     _sh.copy(_f, _pdir / _f.name)
 MARKS = [
-    ("choutes-logomark", "Logomark", "Logomark", "The full-colour mark, on light or dark backgrounds", "Tanda berwarna penuh, untuk latar cerah atau gelap", "light"),
-    ("choutes-logomark-white", "Logomark White", "Logomark Putih", "On dark or coloured backgrounds", "Untuk latar gelap atau berwarna", "dark"),
-    ("choutes-logomark-black", "Logomark Black", "Logomark Hitam", "One colour, on light backgrounds and in print", "Satu warna, untuk latar cerah dan cetakan", "light"),
-    ("choutes-app-icon", "App icon", "Ikon aplikasi", "The white mark on the violet tile", "Tanda putih pada jubin ungu", "light"),
-    ("choutes-avatar", "Avatar", "Avatar", "Round, for profile pictures on social media", "Bulat, untuk gambar profil di media sosial", "light"),
-    ("choutes-logomark-night", "Logomark on Night", "Logomark pada Malam", "The mark on the Night tile", "Tanda pada jubin Malam", "light"),
-    ("choutes-logomark-light-tile", "Logomark on white", "Logomark pada putih", "The mark on a white tile", "Tanda pada jubin putih", "dark"),
-    ("choutes-avatar-night", "Avatar on Night", "Avatar pada Malam", "Round, on Night", "Bulat, pada Malam", "light"),
-    ("choutes-logotype-dark", "Logotype Dark", "Logotype Gelap", "The mark and the name, on light backgrounds", "Tanda dan nama, untuk latar cerah", "light"),
-    ("choutes-logotype-white", "Logotype White", "Logotype Putih", "The mark and the name, on dark backgrounds", "Tanda dan nama, untuk latar gelap", "dark"),
-    ("choutes-logotype-violet", "Logotype on Violet", "Logotype pada Ungu", "Ready-made, on the violet of the logo", "Siap sedia, pada ungu logo", "light"),
-    ("choutes-logotype-night", "Logotype on Night", "Logotype pada Malam", "Ready-made, on Night", "Siap sedia, pada Malam", "light"),
-    ("choutes-social-banner", "Social banner", "Sepanduk sosial", "1500 × 500, for the header of a profile", "1500 × 500, untuk pengepala profil", "light"),
-    ("choutes-social-banner-light", "Social banner, light", "Sepanduk sosial, cerah", "1500 × 500, on a light background", "1500 × 500, pada latar cerah", "dark"),
+    ("choutesos-icon", "Icon", "Ikon", "The full-colour icon, on light or dark backgrounds", "Ikon berwarna penuh, untuk latar cerah atau gelap", "light"),
+    ("choutesos-avatar", "Round logo", "Logo bulat", "For profile pictures on social media", "Untuk gambar profil di media sosial", "light"),
+    ("choutesos-avatar-square", "Profile picture", "Gambar profil", "Square, for profiles that crop to a circle", "Segi empat, untuk profil yang dipotong bulat", "light"),
+    ("choutesos-icon-white", "Icon White", "Ikon Putih", "One colour, on dark or coloured backgrounds", "Satu warna, untuk latar gelap atau berwarna", "dark"),
+    ("choutesos-icon-black", "Icon Black", "Ikon Hitam", "One colour, on light backgrounds and in print", "Satu warna, untuk latar cerah dan cetakan", "light"),
+    ("choutesos-mark-white", "Mark White", "Tanda Putih", "The mark alone, one colour, on dark backgrounds", "Tanda sahaja, satu warna, untuk latar gelap", "dark"),
+    ("choutesos-mark-black", "Mark Black", "Tanda Hitam", "The mark alone, one colour, on light backgrounds", "Tanda sahaja, satu warna, untuk latar cerah", "light"),
+    ("choutesos-lockup-dark", "Logo Dark", "Logo Gelap", "The icon and the name, on light backgrounds", "Ikon dan nama, untuk latar cerah", "light"),
+    ("choutesos-lockup-white", "Logo White", "Logo Putih", "The icon and the name, on dark backgrounds", "Ikon dan nama, untuk latar gelap", "dark"),
+    ("choutesos-lockup-black", "Logo Black", "Logo Hitam", "One colour, on light backgrounds and in print", "Satu warna, untuk latar cerah dan cetakan", "light"),
+    ("choutesos-lockup-mono-white", "Logo one colour, white", "Logo satu warna, putih", "One colour, on dark backgrounds", "Satu warna, untuk latar gelap", "dark"),
+    ("choutesos-banner", "Banner", "Sepanduk", "1260 × 500, for the header of a profile", "1260 × 500, untuk pengepala profil", "light"),
 ]
 MASCOTS = [
     ("mascot-stand", "svg", "Standing", "Berdiri"), ("mascot-wave", "svg", "Hello", "Helo"), ("mascot-celebrate", "svg", "Celebrating", "Meraikan"),
@@ -1195,7 +1193,7 @@ for _f in sorted((HERE / "mascots").iterdir()):
     _sh.copy(_f, _mdir / _f.name)
 for _n in ("mascot-stand", "mascot-wave", "mascot-celebrate", "mascot-explorer"):
     _sh.copy(OUT / "assets" / "img" / f"{_n}.svg", _mdir / f"{_n}.svg")
-with _zf.ZipFile(_pdir / "choutes-project-press-kit.zip", "w", _zf.ZIP_DEFLATED) as _z:
+with _zf.ZipFile(_pdir / "choutesos-press-kit.zip", "w", _zf.ZIP_DEFLATED) as _z:
     for _n, *_ in MARKS:
         _z.write(_pdir / f"{_n}.svg", f"logos/{_n}.svg")
         _z.write(_pdir / f"{_n}.png", f"logos/{_n}.png")
@@ -1206,19 +1204,19 @@ with _zf.ZipFile(_pdir / "choutes-project-press-kit.zip", "w", _zf.ZIP_DEFLATED)
         _z.write(_mdir / f"{_n}.{_k}", f"mascots/{_n}{'-scene' if _k == 'png' and _n == 'mascot-explorer' else ''}.{_k}")
     _z.writestr("README.txt", """ChoutesOS press kit
 
-logos/      the logomark (the C with its dots) and the logotype, in SVG (vector) and PNG
+logos/      the ChoutesOS logo (logo v9 and the round logo), in SVG (vector) and PNG
 mascots/    the stick figure of ChoutesOS (SVG and PNG)
 patterns/   backgrounds in the colours of ChoutesOS (SVG and PNG)
 
-Colours: Violet #6A2DEB, Indigo #4A2AD8, Orchid #B05AEA, Lilac #CDB0FF, Night #120B45
+Colours: Indigo #4A2AD8, Violet #6A2DEB, Orchid #B05AEA, Lilac #CDB0FF, Night #120B45
 
-The rules for using the name, the logo, and the stick figure are in the Terms of Use:
-https://choutes.com/terms.html#trademarks   Questions: admin@choutes.com
+ChoutesOS is developed and maintained by Choutes Project. The rules for using the name, the logo,
+and the stick figure are in the Terms of Use: https://choutes.com/terms.html#trademarks
 """)
 # Fixed times in the ZIP: the same files make the same ZIP (no new commit when nothing changed).
 import os as _os
-_zp = _pdir / "choutes-project-press-kit.zip"
-_tmp = _pdir / "choutes-project-press-kit.tmp"
+_zp = _pdir / "choutesos-press-kit.zip"
+_tmp = _pdir / "choutesos-press-kit.tmp"
 with _zf.ZipFile(_zp) as _src, _zf.ZipFile(_tmp, "w", _zf.ZIP_DEFLATED) as _dst:
     for _i in _src.infolist():
         _j = _zf.ZipInfo(_i.filename, (2026, 1, 1, 0, 0, 0)); _j.compress_type = _zf.ZIP_DEFLATED; _j.external_attr = 0o644 << 16
@@ -1226,7 +1224,7 @@ with _zf.ZipFile(_zp) as _src, _zf.ZipFile(_tmp, "w", _zf.ZIP_DEFLATED) as _dst:
 _os.replace(_tmp, _zp)
 
 def _mark(n, en, ms, uen, ums, bg):
-    return f"""<article class="mark reveal{' wide' if ('logotype' in n or 'banner' in n) else ''}">
+    return f"""<article class="mark reveal{' wide' if ('lockup' in n or 'banner' in n) else ''}">
   <div class="mark-art {bg}"><img src="assets/press/{n}.svg" alt="{en}" loading="lazy"></div>
   <div class="mark-body">{b("h3", en, ms)}{b("p", uen, ums)}
     <div class="mark-dl"><a class="btn btn-small btn-glass" href="assets/press/{n}.svg" download>{svg(I["download"])}SVG</a><a class="btn btn-small btn-glass" href="assets/press/{n}.png" download>{svg(I["download"])}PNG</a></div>
@@ -1246,7 +1244,7 @@ _sw = lambda nm, hx: f'<button type="button" class="swatch reveal" data-copy="{h
 press = page_head(("Press kit", "Kit media"), ("Brand assets", "Aset jenama"),
                   ("The logos, colours, mascots, and patterns of ChoutesOS, for articles, videos, and community posts.",
                    "Logo, warna, maskot dan corak ChoutesOS, untuk artikel, video dan hantaran komuniti."),
-                  f'<div class="btn-row"><a class="btn btn-light btn-big" href="assets/press/choutes-project-press-kit.zip" download>{svg(I["download"])}{t("Download everything (ZIP)", "Muat turun semua (ZIP)")}</a>'
+                  f'<div class="btn-row"><a class="btn btn-light btn-big" href="assets/press/choutesos-press-kit.zip" download>{svg(I["download"])}{t("Download everything (ZIP)", "Muat turun semua (ZIP)")}</a>'
                   f'<a class="btn btn-glass btn-big" href="#mascots">{t("The mascots", "Maskot")}</a></div>') + f"""
 <section class="section" id="marks">
   <div class="wrap">
