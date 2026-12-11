@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds packages.choutes.com, the Choutes Project mirror (English first, Malay second): the pages that the
+"""Builds packages.choutes.com, the ChoutesOS mirror (English first, Malay second): the pages that the
 Worker choutes-repo serves from the R2 bucket choutes-repo (under _site/), next to the files of the
 mirror. index.html (the repository and its packages), package.html (one package), browse.html (every
 folder of the mirror: its files, with search and download), 404.html. Every address is absolute,
@@ -14,7 +14,7 @@ OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE_DIR.parent / "rep
 exec(compile((HERE_DIR / "common6.py").read_text(encoding="utf-8"), str(HERE_DIR / "common6.py"), "exec"))
 set_site("pkgs")
 V = ASSET_V
-GITHUB = "https://github.com/Choutes-Project/packages/releases/tag/repo-x86_64"
+GITHUB = "https://github.com/ChoutesOS/packages/releases/tag/repo-x86_64"
 FPR = "45EE 66CD 70D6 F24F 3188  C04B 9E96 425D 7F3A 3F8A"
 SNAP = "2026/11/15"
 MASCOT = lambda pose, cls: f'<img class="mascot {cls}" src="assets/img/mascot-{pose}.svg" width="200" height="300" alt="">'
@@ -25,7 +25,7 @@ def write(name, title_en, title_ms, desc, h1_en, h1_ms, lead_en, lead_ms, body, 
     head = f"""<section class="page-head">
   {MESH}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    {b("span", "Choutes Project", "Choutes Project", 'class="eyebrow"')}
+    {b("span", "ChoutesOS", "ChoutesOS", 'class="eyebrow"')}
     {b("h1", h1_en, h1_ms)}
     {b("p", lead_en, lead_ms, 'class="lead"')}
   </div>
@@ -50,7 +50,7 @@ def absolute(path):
 if OUT.exists():
     shutil.rmtree(OUT)
 copy_assets(OUT, ["contour.webp", "logo-icon.webp"])
-FOLDERS = [("x86_64/", "The Choutes Project repository", "Repositori Choutes Project", "choutes: the signed packages, the database, and the lists of packages and files.",
+FOLDERS = [("x86_64/", "The ChoutesOS repository", "Repositori ChoutesOS", "choutes: the signed packages, the database, and the lists of packages and files.",
             "choutes: pakej bertandatangan, pangkalan data, dan senarai pakej dan fail."),
            (f"archive/repos/{SNAP}/core/os/x86_64/", "Arch Linux core", "Arch Linux core", f"The base system, from {SNAP}.", f"Sistem asas, dari {SNAP}."),
            (f"archive/repos/{SNAP}/extra/os/x86_64/", "Arch Linux extra", "Arch Linux extra", f"The desktop, drivers, and programs, from {SNAP}.", f"Desktop, pemacu dan program, dari {SNAP}."),
@@ -62,9 +62,9 @@ body = f"""<section class="section">
     <div class="pk-status">
       {MASCOT("stand", "pk-mascot")}
       <div>
-        {b("h2", "The Choutes Project mirror", "Cermin Choutes Project")}
-        {b("p", "Every Choutes Project computer gets its updates from here: the signed Choutes Project packages (desktop, applications, settings, kernels, and the keyring), and the Arch Linux packages of the tested date. A file that the mirror does not hold is sent on to GitHub or to the Arch Linux Archive, so an update always finds it.",
-               "Setiap komputer Choutes Project mendapat kemas kini dari sini: pakej Choutes Project bertandatangan (desktop, aplikasi, tetapan, kernel dan keyring), dan pakej Arch Linux pada tarikh yang diuji. Fail yang tiada dalam cermin dihantar ke GitHub atau Arch Linux Archive, jadi kemas kini sentiasa menjumpainya.")}
+        {b("h2", "The ChoutesOS mirror", "Cermin ChoutesOS")}
+        {b("p", "Every ChoutesOS computer gets its updates from here: the signed ChoutesOS packages (desktop, applications, settings, kernels, and the keyring), and the Arch Linux packages of the tested date. A file that the mirror does not hold is sent on to GitHub or to the Arch Linux Archive, so an update always finds it.",
+               "Setiap komputer ChoutesOS mendapat kemas kini dari sini: pakej ChoutesOS bertandatangan (desktop, aplikasi, tetapan, kernel dan keyring), dan pakej Arch Linux pada tarikh yang diuji. Fail yang tiada dalam cermin dihantar ke GitHub atau Arch Linux Archive, jadi kemas kini sentiasa menjumpainya.")}
         <ul class="pk-facts">
           <li><span>{t("Repository", "Repositori")}</span><code>choutes</code></li>
           <li><span>{t("Architecture", "Seni bina")}</span><code>x86_64</code></li>
@@ -80,8 +80,8 @@ body = f"""<section class="section">
   <div class="wrap">
     <div class="section-head">
       {b("h2", "Packages", "Pakej")}
-      {b("p", "The Choutes Project packages that are published now. Computers with Choutes Project get them as updates in Software; nothing needs to be downloaded by hand.",
-             "Pakej Choutes Project yang diterbitkan sekarang. Komputer dengan Choutes Project mendapatnya sebagai kemas kini dalam Software; tiada apa yang perlu dimuat turun secara manual.")}
+      {b("p", "The ChoutesOS packages that are published now. Computers with ChoutesOS get them as updates in Software; nothing needs to be downloaded by hand.",
+             "Pakej ChoutesOS yang diterbitkan sekarang. Komputer dengan ChoutesOS mendapatnya sebagai kemas kini dalam Software; tiada apa yang perlu dimuat turun secara manual.")}
     </div>
     <form class="pk-tools" id="pk-search" role="search">
       <label class="pk-field pk-q">{t("Package name or description", "Nama atau keterangan pakej")}
@@ -126,11 +126,11 @@ body = f"""<section class="section">
   <div class="wrap pk-grid">
     <div>
       {b("h2", "How computers use it", "Cara komputer menggunakannya")}
-      {b("p", "Choutes Project reads the mirror through two lists. The Choutes Project repository comes before the Arch Linux repositories, so its packages take the place of packages with the same name.",
-             "Choutes Project membaca cermin melalui dua senarai. Repositori Choutes Project diletakkan sebelum repositori Arch Linux, jadi pakejnya menggantikan pakej yang sama nama.")}
+      {b("p", "ChoutesOS reads the mirror through two lists. The ChoutesOS repository comes before the Arch Linux repositories, so its packages take the place of packages with the same name.",
+             "ChoutesOS membaca cermin melalui dua senarai. Repositori ChoutesOS diletakkan sebelum repositori Arch Linux, jadi pakejnya menggantikan pakej yang sama nama.")}
       <pre><code># /etc/pacman.d/choutes-mirrorlist
 Server = https://packages.choutes.com/$arch
-Server = https://github.com/Choutes-Project/packages/releases/download/repo-$arch
+Server = https://github.com/ChoutesOS/packages/releases/download/repo-$arch
 
 # /etc/pacman.d/choutes-snapshot
 Server = https://packages.choutes.com/archive/repos/{SNAP}/$repo/os/$arch
@@ -139,8 +139,8 @@ Server = https://archive.archlinux.org/repos/{SNAP}/$repo/os/$arch</code></pre>
     </div>
     <div>
       {b("h2", "Signing key", "Kunci tandatangan")}
-      {b("p", "The Choutes Project packages and the repository database are signed with this key. It comes with the package <code>choutes-keyring</code>, which is installed on every Choutes Project computer. The Arch Linux packages keep the signatures of Arch Linux.",
-             "Pakej Choutes Project dan pangkalan data repositori ditandatangani dengan kunci ini. Ia disertakan dalam pakej <code>choutes-keyring</code>, yang dipasang pada setiap komputer Choutes Project. Pakej Arch Linux mengekalkan tandatangan Arch Linux.")}
+      {b("p", "The ChoutesOS packages and the repository database are signed with this key. It comes with the package <code>choutes-keyring</code>, which is installed on every ChoutesOS computer. The Arch Linux packages keep the signatures of Arch Linux.",
+             "Pakej ChoutesOS dan pangkalan data repositori ditandatangani dengan kunci ini. Ia disertakan dalam pakej <code>choutes-keyring</code>, yang dipasang pada setiap komputer ChoutesOS. Pakej Arch Linux mengekalkan tandatangan Arch Linux.")}
       <pre><code>{FPR}</code></pre>
       {b("p", f'Found something wrong with a package? Report it on <a href="{DISCORD}">Discord</a> or in the <a href="{HUB}/issues">issues on GitHub</a>.',
              f'Menjumpai masalah pada pakej? Laporkan di <a href="{DISCORD}">Discord</a> atau dalam <a href="{HUB}/issues">isu di GitHub</a>.')}
@@ -149,7 +149,7 @@ Server = https://archive.archlinux.org/repos/{SNAP}/$repo/os/$arch</code></pre>
 </section>
 """
 write("package.html", "Package", "Pakej",
-      "A package of the Choutes Project repository: its details, dependencies, files, and download.",
+      "A package of the ChoutesOS repository: its details, dependencies, files, and download.",
       "Package", "Pakej", "Loading…", "Memuatkan…",
       f"""<section class="section pk-detail-section">
   <div class="wrap">
@@ -159,7 +159,7 @@ write("package.html", "Package", "Pakej",
 </section>""")
 
 write("browse.html", "Files", "Fail",
-      "Every file of the Choutes Project mirror packages.choutes.com, with search and download.",
+      "Every file of the ChoutesOS mirror packages.choutes.com, with search and download.",
       "Files", "Fail",
       "Every file of the mirror. Open a folder, search, and download.",
       "Setiap fail cermin. Buka folder, cari dan muat turun.",
@@ -194,10 +194,10 @@ write("browse.html", "Files", "Fail",
 </section>""", scripts=("site.js", "browse.js"))
 
 write("index.html", "Package mirror", "Cermin pakej",
-      "The Choutes Project mirror: the signed choutes repository and the Arch Linux packages of the tested date, with every file to browse and download.",
+      "The ChoutesOS mirror: the signed choutes repository and the Arch Linux packages of the tested date, with every file to browse and download.",
       "Package mirror", "Cermin pakej",
-      "packages.choutes.com: the signed packages that keep every Choutes Project computer up to date.",
-      "packages.choutes.com: pakej bertandatangan yang memastikan setiap komputer Choutes Project sentiasa terkini.", body)
+      "packages.choutes.com: the signed packages that keep every ChoutesOS computer up to date.",
+      "packages.choutes.com: pakej bertandatangan yang memastikan setiap komputer ChoutesOS sentiasa terkini.", body)
 write("404.html", "Page not found", "Halaman tidak ditemui", "This page does not exist.",
       "Page not found", "Halaman tidak ditemui",
       "This page or file does not exist.", "Halaman atau fail ini tidak wujud.",

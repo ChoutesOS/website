@@ -1,14 +1,14 @@
-# Choutes Project wiki, part 3: System and hardware. Executed by wiki.py.
+# ChoutesOS wiki, part 3: System and hardware. Executed by wiki.py.
 
 page("drivers", "system", "Drivers", "Drivers",
      "Find and install the drivers your computer needs, safely.",
      "Cari dan pasang pemacu yang diperlukan oleh komputer anda.",
      SHOT("drivers", "Drivers", "Drivers")
-     + P("Drivers checks every device of your computer (processor, graphics, network, Wi-Fi, sound, printers) against the newest drivers of Choutes Project and Arch Linux, and marks each one as missing, out of date, needing attention, or up to date. Most devices need nothing: the Linux kernel and Mesa include their drivers.",
-         "Drivers menyemak setiap peranti komputer anda (pemproses, grafik, rangkaian, Wi-Fi, bunyi, pencetak) dengan pemacu terbaharu Choutes Project dan Arch Linux, dan menandakan setiap satu sebagai tiada, lapuk, perlu perhatian atau terkini. Kebanyakan peranti tidak memerlukan apa-apa: kernel Linux dan Mesa sudah mengandungi pemacunya.")
+     + P("Drivers checks every device of your computer (processor, graphics, network, Wi-Fi, sound, printers) against the newest drivers of ChoutesOS and Arch Linux, and marks each one as missing, out of date, needing attention, or up to date. Most devices need nothing: the Linux kernel and Mesa include their drivers.",
+         "Drivers menyemak setiap peranti komputer anda (pemproses, grafik, rangkaian, Wi-Fi, bunyi, pencetak) dengan pemacu terbaharu ChoutesOS dan Arch Linux, dan menandakan setiap satu sebagai tiada, lapuk, perlu perhatian atau terkini. Kebanyakan peranti tidak memerlukan apa-apa: kernel Linux dan Mesa sudah mengandungi pemacunya.")
      + H2("what", "What Drivers installs", "Apa yang dipasang oleh Drivers")
      + TABLE([("Device", "Peranti"), ("Driver", "Pemacu")], [
-         [("NVIDIA graphics", "Grafik NVIDIA"), ("Not supported: Choutes Project is made for AMD and Intel graphics", "Tidak disokong: Choutes Project dibuat untuk grafik AMD dan Intel")],
+         [("NVIDIA graphics", "Grafik NVIDIA"), ("Not supported: ChoutesOS is made for AMD and Intel graphics", "Tidak disokong: ChoutesOS dibuat untuk grafik AMD dan Intel")],
          [("AMD and Intel graphics", "Grafik AMD dan Intel"), ("Mesa (open source, already in use)", "Mesa (sumber terbuka, sudah digunakan)")],
          [("Game controllers", "Pengawal permainan"), ("In the kernel (already in use)", "Dalam kernel (sudah digunakan)")],
          [("Broadcom Wi-Fi that needs it", "Wi-Fi Broadcom yang memerlukannya"), ("broadcom-wl", "broadcom-wl")],
@@ -39,8 +39,8 @@ page("hardware", "system", "Network, Bluetooth, sound, and printers", "Rangkaian
      + P("Click the Bluetooth icon in the system tray, turn Bluetooth on, and choose Pair Device. Headphones, controllers, keyboards, and mice work; a headset can be switched between music quality and headset (with microphone) in the sound settings.",
          "Klik ikon Bluetooth dalam dulang sistem, hidupkan Bluetooth dan pilih Pair Device. Fon kepala, pengawal, papan kekunci dan tetikus berfungsi; set kepala boleh ditukar antara kualiti muzik dan set kepala (dengan mikrofon) dalam tetapan bunyi.")
      + H2("sound", "Sound", "Bunyi")
-     + P("Choutes Project uses PipeWire, which also serves programs made for PulseAudio and JACK. Choose the output and input in the sound icon of the system tray, or in System Settings &gt; Sound, where each device has profiles (for example HDMI or analog output).",
-         "Choutes Project menggunakan PipeWire, yang juga melayan program yang dibuat untuk PulseAudio dan JACK. Pilih output dan input dalam ikon bunyi di dulang sistem, atau dalam System Settings &gt; Sound, di mana setiap peranti mempunyai profil (contohnya output HDMI atau analog).")
+     + P("ChoutesOS uses PipeWire, which also serves programs made for PulseAudio and JACK. Choose the output and input in the sound icon of the system tray, or in System Settings &gt; Sound, where each device has profiles (for example HDMI or analog output).",
+         "ChoutesOS menggunakan PipeWire, yang juga melayan program yang dibuat untuk PulseAudio dan JACK. Pilih output dan input dalam ikon bunyi di dulang sistem, atau dalam System Settings &gt; Sound, di mana setiap peranti mempunyai profil (contohnya output HDMI atau analog).")
      + H2("printers", "Printers and scanners", "Pencetak dan pengimbas")
      + P("Network printers are found by themselves (CUPS with Avahi); most current printers print without a driver (IPP Everywhere). Add a printer in System Settings &gt; Printers. For HP USB printers, Drivers installs HPLIP.",
          "Pencetak rangkaian dijumpai dengan sendirinya (CUPS dengan Avahi); kebanyakan pencetak semasa boleh mencetak tanpa pemacu (IPP Everywhere). Tambah pencetak dalam System Settings &gt; Printers. Untuk pencetak USB HP, Drivers memasang HPLIP.")
@@ -48,8 +48,8 @@ page("hardware", "system", "Network, Bluetooth, sound, and printers", "Rangkaian
      + P("firewalld is on from the first start and blocks connections from outside that nothing asked for; everything you start yourself works. Change it in System Settings &gt; Firewall, for example to allow a game server or a program that shares files in your network.",
          "firewalld dihidupkan sejak permulaan pertama dan menyekat sambungan dari luar yang tidak diminta; semua yang anda mulakan sendiri berfungsi. Ubah dalam System Settings &gt; Firewall, contohnya untuk membenarkan pelayan permainan atau program yang berkongsi fail dalam rangkaian anda.")
      + H2("displays", "Displays", "Paparan")
-     + P("System Settings &gt; Display &amp; Monitor sets resolution, refresh rate, scale (for example 125% on small high-resolution screens), arrangement of several screens, HDR, and adaptive sync (FreeSync, G-Sync Compatible) when the screen supports them. Choutes Project uses the Wayland session by default.",
-         "System Settings &gt; Display &amp; Monitor menetapkan resolusi, kadar segar semula, skala (contohnya 125% pada skrin kecil beresolusi tinggi), susunan beberapa skrin, HDR dan adaptive sync (FreeSync, G-Sync Compatible) jika skrin menyokongnya. Choutes Project menggunakan sesi Wayland secara lalai.")
+     + P("System Settings &gt; Display &amp; Monitor sets resolution, refresh rate, scale (for example 125% on small high-resolution screens), arrangement of several screens, HDR, and adaptive sync (FreeSync, G-Sync Compatible) when the screen supports them. ChoutesOS uses the Wayland session by default.",
+         "System Settings &gt; Display &amp; Monitor menetapkan resolusi, kadar segar semula, skala (contohnya 125% pada skrin kecil beresolusi tinggi), susunan beberapa skrin, HDR dan adaptive sync (FreeSync, G-Sync Compatible) jika skrin menyokongnya. ChoutesOS menggunakan sesi Wayland secara lalai.")
      + H2("laptops", "Laptops", "Komputer riba")
      + UL(("<strong>Power profiles</strong>: Power Save, Balanced, or Performance in the battery icon of the system tray.", "<strong>Profil kuasa</strong>: Power Save, Balanced atau Performance dalam ikon bateri di dulang sistem."),
           ("<strong>Two graphics processors</strong>: the integrated one runs the desktop to save power; applications that ask for it, such as Steam, start on the dedicated one.", "<strong>Dua pemproses grafik</strong>: yang bersepadu menjalankan desktop untuk menjimatkan kuasa; aplikasi yang memintanya, seperti Steam, dimulakan pada yang khusus."),
@@ -63,8 +63,8 @@ page("hardware", "system", "Network, Bluetooth, sound, and printers", "Rangkaian
      "network wifi wireless ethernet vpn tethering networkmanager bluetooth headphones controller sound audio pipewire pulseaudio hdmi printer scanner cups avahi ipp hplip firewall firewalld display monitor scale hdr freesync gsync wayland laptop power profile battery touchpad usb ntfs exfat disks smart trim android mtp adb")
 
 page("performance", "system", "Performance and tuning", "Prestasi dan penalaan",
-     "What Choutes Project sets up for a fast, responsive computer, and the exact values.",
-     "Apa yang disediakan oleh Choutes Project untuk komputer yang pantas dan responsif, dan nilai tepatnya.",
+     "What ChoutesOS sets up for a fast, responsive computer, and the exact values.",
+     "Apa yang disediakan oleh ChoutesOS untuk komputer yang pantas dan responsif, dan nilai tepatnya.",
      H2("memory", "Memory and zram", "Memori dan zram")
      + P("Swap lives in compressed memory (zram) instead of on the disk: <code>/dev/zram0</code>, as large as the memory but at most 8 GB, compressed with zstd, with priority 100. The settings are in <code>/usr/lib/systemd/zram-generator.conf</code>. Check it with:",
          "Swap berada dalam memori termampat (zram) dan bukan pada cakera: <code>/dev/zram0</code>, sebesar memori tetapi paling banyak 8 GB, dimampatkan dengan zstd, dengan keutamaan 100. Tetapannya ada dalam <code>/usr/lib/systemd/zram-generator.conf</code>. Semak dengan:")
@@ -90,26 +90,26 @@ page("performance", "system", "Performance and tuning", "Prestasi dan penalaan",
      + H2("startup", "A clean start", "Permulaan yang bersih")
      + P("The boot menu is hidden (it is shown when another system is installed), the kernel starts quietly (<code>quiet splash loglevel=3</code>), and the boot splash covers the start. File indexing (Baloo) is turned off, so it does not keep the disk busy in the background; turn it on in System Settings &gt; Search &gt; File Search to find files by their contents.",
          "Menu but disembunyikan (ia ditunjukkan apabila sistem lain dipasang), kernel bermula dengan senyap (<code>quiet splash loglevel=3</code>), dan skrin but menutupi permulaan. Pengindeksan fail (Baloo) dimatikan, jadi ia tidak menyibukkan cakera di latar belakang; hidupkan dalam System Settings &gt; Search &gt; File Search untuk mencari fail mengikut kandungannya.")
-     + NOTE("info", "Change these settings only when you know why: put your own values in /etc/sysctl.d/ or /etc/systemd/zram-generator.conf, which take precedence over the files of Choutes Project and are kept on updates.",
-            "Ubah tetapan ini hanya jika anda tahu sebabnya: letakkan nilai anda sendiri dalam /etc/sysctl.d/ atau /etc/systemd/zram-generator.conf, yang diutamakan berbanding fail Choutes Project dan dikekalkan semasa kemas kini."),
+     + NOTE("info", "Change these settings only when you know why: put your own values in /etc/sysctl.d/ or /etc/systemd/zram-generator.conf, which take precedence over the files of ChoutesOS and are kept on updates.",
+            "Ubah tetapan ini hanya jika anda tahu sebabnya: letakkan nilai anda sendiri dalam /etc/sysctl.d/ atau /etc/systemd/zram-generator.conf, yang diutamakan berbanding fail ChoutesOS dan dikekalkan semasa kemas kini."),
      "performance tuning zram swap swappiness sysctl vm.max_map_count dirty bytes nmi watchdog split lock io scheduler nvme bfq mq-deadline btrfs compression zstd noatime trim ntsync gamemode baloo boot quiet splash")
 
 page("kernels-and-boot", "system", "Kernels and the boot menu", "Kernel dan menu but",
-     "The Choutes Project kernels, the boot menu, and how to start the computer when something is wrong.",
-     "Kernel Choutes Project, menu but, dan cara memulakan komputer apabila ada masalah.",
-     H2("kernels", "The Choutes Project kernels", "Kernel Choutes Project")
+     "The ChoutesOS kernels, the boot menu, and how to start the computer when something is wrong.",
+     "Kernel ChoutesOS, menu but, dan cara memulakan komputer apabila ada masalah.",
+     H2("kernels", "The ChoutesOS kernels", "Kernel ChoutesOS")
      + TABLE([("Kernel", "Kernel"), ("Use", "Kegunaan")], [
-         [("Choutes Project (<code>linux-choutesproject</code>)", "Choutes Project (<code>linux-choutesproject</code>)"), ("On processors with x86-64-v3 (Intel Core 4th generation, AMD Ryzen, and newer): a current kernel tuned for the desktop and games.", "Pada pemproses dengan x86-64-v3 (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu): kernel semasa yang ditala untuk desktop dan permainan.")],
-         [("Choutes Project LTS (<code>linux-choutesproject-lts</code>)", "Choutes Project LTS (<code>linux-choutesproject-lts</code>)"), ("The long-term support kernel: on every processor, the only one on older processors, and the fallback next to the modern kernel.", "Kernel sokongan jangka panjang: pada setiap pemproses, satu-satunya pada pemproses lama, dan sandaran di sebelah kernel moden.")],
+         [("ChoutesOS (<code>linux-choutesproject</code>)", "ChoutesOS (<code>linux-choutesproject</code>)"), ("On processors with x86-64-v3 (Intel Core 4th generation, AMD Ryzen, and newer): a current kernel tuned for the desktop and games.", "Pada pemproses dengan x86-64-v3 (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu): kernel semasa yang ditala untuk desktop dan permainan.")],
+         [("ChoutesOS LTS (<code>linux-choutesproject-lts</code>)", "ChoutesOS LTS (<code>linux-choutesproject-lts</code>)"), ("The long-term support kernel: on every processor, the only one on older processors, and the fallback next to the modern kernel.", "Kernel sokongan jangka panjang: pada setiap pemproses, satu-satunya pada pemproses lama, dan sandaran di sebelah kernel moden.")],
      ])
-     + P("Both are updated in Software. <strong>Kernel Manager</strong> shows the kernel that is running, switches between the Choutes Project kernels, and adds the kernels of Arch Linux (linux, linux-lts, linux-zen, linux-hardened, and more) next to them; kernels of the AUR such as CachyOS are built by Software. The Choutes Project kernel always starts first. In the terminal, <code>uname -r</code> shows the running kernel.",
-         "Kedua-duanya dikemas kini dalam Software. <strong>Kernel Manager</strong> menunjukkan kernel yang sedang berjalan, menukar antara kernel Choutes Project, dan menambah kernel Arch Linux (linux, linux-lts, linux-zen, linux-hardened dan lain-lain) di sebelahnya; kernel AUR seperti CachyOS dibina oleh Software. Kernel Choutes Project sentiasa dimulakan dahulu. Dalam terminal, <code>uname -r</code> menunjukkan kernel yang sedang berjalan.")
+     + P("Both are updated in Software. <strong>Kernel Manager</strong> shows the kernel that is running, switches between the ChoutesOS kernels, and adds the kernels of Arch Linux (linux, linux-lts, linux-zen, linux-hardened, and more) next to them; kernels of the AUR such as CachyOS are built by Software. The ChoutesOS kernel always starts first. In the terminal, <code>uname -r</code> shows the running kernel.",
+         "Kedua-duanya dikemas kini dalam Software. <strong>Kernel Manager</strong> menunjukkan kernel yang sedang berjalan, menukar antara kernel ChoutesOS, dan menambah kernel Arch Linux (linux, linux-lts, linux-zen, linux-hardened dan lain-lain) di sebelahnya; kernel AUR seperti CachyOS dibina oleh Software. Kernel ChoutesOS sentiasa dimulakan dahulu. Dalam terminal, <code>uname -r</code> menunjukkan kernel yang sedang berjalan.")
      + SHOT("kernel", "Kernel Manager", "Kernel Manager")
      + H2("menu", "Open the boot menu", "Buka menu but")
-     + P("With one kernel and only Choutes Project on the computer, the boot menu is hidden and waits one second. To show it, hold " + KBD("Shift") + " or press " + KBD("Esc") + " repeatedly right after the firmware logo disappears. With several kernels, or with another system such as Windows, the menu is shown for 5 seconds, with the Choutes Project kernel first. The same applies to systemd-boot (hold " + KBD("Space") + " to show its menu).",
-         "Dengan satu kernel dan Choutes Project sahaja pada komputer, menu but disembunyikan dan menunggu satu saat. Untuk menunjukkannya, tahan " + KBD("Shift") + " atau tekan " + KBD("Esc") + " berulang kali sejurus selepas logo perisian tegar hilang. Dengan beberapa kernel, atau dengan sistem lain seperti Windows, menu ditunjukkan selama 5 saat, dengan kernel Choutes Project di atas. Begitu juga untuk systemd-boot (tahan " + KBD("Space") + " untuk menunjukkan menunya).")
-     + P("The menu of GRUB lists Choutes Project with each kernel, its recovery entries, the snapshots, Restart, Shut Down, the memory test, and other systems. Choose the LTS kernel when the default one does not start.",
-         "Menu GRUB menyenaraikan Choutes Project dengan setiap kernel, entri pemulihannya, snapshot, Restart, Shut Down, ujian memori dan sistem lain. Pilih kernel LTS apabila kernel lalai tidak bermula.")
+     + P("With one kernel and only ChoutesOS on the computer, the boot menu is hidden and waits one second. To show it, hold " + KBD("Shift") + " or press " + KBD("Esc") + " repeatedly right after the firmware logo disappears. With several kernels, or with another system such as Windows, the menu is shown for 5 seconds, with the ChoutesOS kernel first. The same applies to systemd-boot (hold " + KBD("Space") + " to show its menu).",
+         "Dengan satu kernel dan ChoutesOS sahaja pada komputer, menu but disembunyikan dan menunggu satu saat. Untuk menunjukkannya, tahan " + KBD("Shift") + " atau tekan " + KBD("Esc") + " berulang kali sejurus selepas logo perisian tegar hilang. Dengan beberapa kernel, atau dengan sistem lain seperti Windows, menu ditunjukkan selama 5 saat, dengan kernel ChoutesOS di atas. Begitu juga untuk systemd-boot (tahan " + KBD("Space") + " untuk menunjukkan menunya).")
+     + P("The menu of GRUB lists ChoutesOS with each kernel, its recovery entries, the snapshots, Restart, Shut Down, the memory test, and other systems. Choose the LTS kernel when the default one does not start.",
+         "Menu GRUB menyenaraikan ChoutesOS dengan setiap kernel, entri pemulihannya, snapshot, Restart, Shut Down, ujian memori dan sistem lain. Pilih kernel LTS apabila kernel lalai tidak bermula.")
      + H2("params", "Start once with other settings", "Mulakan sekali dengan tetapan lain")
      + P("In the boot menu, select an entry and press " + KBD("e") + ". On the line that starts with <code>linux</code>, add a setting at the end, then press " + KBD("Ctrl", "X") + " to start. It applies to this start only. Useful settings:",
          "Dalam menu but, pilih entri dan tekan " + KBD("e") + ". Pada baris yang bermula dengan <code>linux</code>, tambah tetapan di hujungnya, kemudian tekan " + KBD("Ctrl", "X") + " untuk bermula. Ia hanya berkuat kuasa untuk permulaan ini. Tetapan berguna:")
@@ -122,20 +122,20 @@ page("kernels-and-boot", "system", "Kernels and the boot menu", "Kernel dan menu
          "Tetapan menu but ada dalam <code>/etc/default/grub</code> (contohnya <code>GRUB_TIMEOUT</code>, <code>GRUB_TIMEOUT_STYLE</code> dan <code>GRUB_CMDLINE_LINUX_DEFAULT</code>). Edit fail dengan Kate (Open as Administrator dalam Dolphin), kemudian buat semula menu:")
      + CODE("sudo grub-mkconfig -o /boot/grub/grub.cfg")
      + H2("encrypted", "Encrypted disk", "Cakera tersulit")
-     + P("With Encrypt system chosen in the installer, the passphrase is asked at every start, before Choutes Project starts. Type it and press Enter; unlocking takes a few seconds. If it is not accepted although it is right, the prompt may use the US English keyboard layout: type it as on a US keyboard.",
-         "Jika Encrypt system dipilih dalam pemasang, frasa laluan diminta pada setiap permulaan, sebelum Choutes Project dimulakan. Taip dan tekan Enter; membuka kunci mengambil masa beberapa saat. Jika ia tidak diterima walaupun betul, ruang itu mungkin menggunakan susun atur papan kekunci Inggeris AS: taip seperti pada papan kekunci AS."),
+     + P("With Encrypt system chosen in the installer, the passphrase is asked at every start, before ChoutesOS starts. Type it and press Enter; unlocking takes a few seconds. If it is not accepted although it is right, the prompt may use the US English keyboard layout: type it as on a US keyboard.",
+         "Jika Encrypt system dipilih dalam pemasang, frasa laluan diminta pada setiap permulaan, sebelum ChoutesOS dimulakan. Taip dan tekan Enter; membuka kunci mengambil masa beberapa saat. Jika ia tidak diterima walaupun betul, ruang itu mungkin menggunakan susun atur papan kekunci Inggeris AS: taip seperti pada papan kekunci AS."),
      "kernel choutes lts linux-lts linux-choutesproject kernel manager x86-64-v3 uname grub boot menu shift esc timeout recovery nomodeset quiet splash parameters cmdline grub-mkconfig encryption luks passphrase")
 
 page("reset-system", "system", "Starting fresh", "Bermula semula",
      "Reset System was removed in 2026.11.28: how to undo changes, or start again with a fresh installation.",
      "Reset System telah dibuang dalam 2026.11.28: cara membatalkan perubahan, atau bermula semula dengan pemasangan baharu.",
      H2("removed", "Reset System is no longer an application", "Reset System bukan lagi aplikasi")
-     + P("Since Choutes Project 2026.11.28 there is no Reset System application, and the installer keeps no factory copy on the disk any more.",
-         "Sejak Choutes Project 2026.11.28 tiada lagi aplikasi Reset System, dan pemasang tidak lagi menyimpan salinan kilang pada cakera.")
+     + P("Since ChoutesOS 2026.11.28 there is no Reset System application, and the installer keeps no factory copy on the disk any more.",
+         "Sejak ChoutesOS 2026.11.28 tiada lagi aplikasi Reset System, dan pemasang tidak lagi menyimpan salinan kilang pada cakera.")
      + H2("undo", "Undo a change", "Batalkan perubahan")
      + P("To take the system back to how it was before an update or an installation, use " + A("snapshots.html", "Restore Points") + ". Your files stay as they are.",
          "Untuk mengembalikan sistem seperti sebelum kemas kini atau pemasangan, gunakan " + A("snapshots.html", "Restore Points") + ". Fail anda kekal seperti biasa.")
      + H2("fresh", "Start fresh", "Bermula semula")
-     + P("To start with a clean system, save your files on another drive, then " + A("installation.html", "install Choutes Project again", "pasang Choutes Project semula") + " from the installation medium.",
-         "Untuk bermula dengan sistem yang bersih, simpan fail anda pada pemacu lain, kemudian " + A("installation.html", "install Choutes Project again", "pasang Choutes Project semula") + " daripada media pemasangan."),
+     + P("To start with a clean system, save your files on another drive, then " + A("installation.html", "install ChoutesOS again", "pasang ChoutesOS semula") + " from the installation medium.",
+         "Untuk bermula dengan sistem yang bersih, simpan fail anda pada pemacu lain, kemudian " + A("installation.html", "install ChoutesOS again", "pasang ChoutesOS semula") + " daripada media pemasangan."),
      "reset system factory erase fresh start over restore reinstall wipe snapshot btrfs removed")

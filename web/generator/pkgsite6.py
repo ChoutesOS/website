@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds packages.choutes.com, the Choutes Project package server (English first, Malay second), for
+"""Builds packages.choutes.com, the ChoutesOS package server (English first, Malay second), for
 Cloudflare Pages: static pages plus _worker.js, which sends the package files of the repository to
 the GitHub release that holds them. pkgsite6.py [OUT]"""
 import pathlib
@@ -12,7 +12,7 @@ exec(compile((HERE_DIR / "common6.py").read_text(encoding="utf-8"), str(HERE_DIR
 set_site("pkgs")
 V = ASSET_V
 URL = PKGS
-RELEASE = "https://github.com/Choutes-Project/packages/releases/tag/repo-x86_64"
+RELEASE = "https://github.com/ChoutesOS/packages/releases/tag/repo-x86_64"
 FPR = "45EE 66CD 70D6 F24F 3188  C04B 9E96 425D 7F3A 3F8A"
 MASCOT = lambda pose, cls: f'<img class="mascot {cls}" src="assets/img/mascot-{pose}.svg" width="200" height="300" alt="">'
 MESH = '<div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
@@ -22,7 +22,7 @@ def write(name, title_en, title_ms, desc, h1_en, h1_ms, lead_en, lead_ms, body):
     head = f"""<section class="page-head">
   {MESH}<div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
-    {b("span", "Choutes Project", "Choutes Project", 'class="eyebrow"')}
+    {b("span", "ChoutesOS", "ChoutesOS", 'class="eyebrow"')}
     {b("h1", h1_en, h1_ms)}
     {b("p", lead_en, lead_ms, 'class="lead"')}
   </div>
@@ -41,8 +41,8 @@ body = f"""<section class="section">
       {MASCOT("stand", "pk-mascot")}
       <div>
         {b("h2", "The choutes repository", "Repositori choutes")}
-        {b("p", "The Choutes Project packages: the desktop theme, the applications (Welcome, Software, Drivers, Cleaner, and more), settings, artwork, and the keyring. Every package is signed with the Choutes Project key, and pacman checks the signature before it installs anything.",
-               "Pakej Choutes Project: tema desktop, aplikasi (Welcome, Software, Drivers, Cleaner dan lain-lain), tetapan, karya seni dan keyring. Setiap pakej ditandatangani dengan kunci Choutes Project, dan pacman menyemak tandatangan sebelum memasang apa-apa.")}
+        {b("p", "The ChoutesOS packages: the desktop theme, the applications (Welcome, Software, Drivers, Cleaner, and more), settings, artwork, and the keyring. Every package is signed with the ChoutesOS key, and pacman checks the signature before it installs anything.",
+               "Pakej ChoutesOS: tema desktop, aplikasi (Welcome, Software, Drivers, Cleaner dan lain-lain), tetapan, karya seni dan keyring. Setiap pakej ditandatangani dengan kunci ChoutesOS, dan pacman menyemak tandatangan sebelum memasang apa-apa.")}
         <ul class="pk-facts">
           <li><span>{t("Repository", "Repositori")}</span><code>choutes</code></li>
           <li><span>{t("Architecture", "Seni bina")}</span><code>x86_64</code></li>
@@ -57,8 +57,8 @@ body = f"""<section class="section">
   <div class="wrap">
     <div class="section-head">
       {b("h2", "Packages", "Pakej")}
-      {b("p", "The packages that are published now. Computers with Choutes Project get them as updates in Software; nothing needs to be downloaded by hand.",
-             "Pakej yang diterbitkan sekarang. Komputer dengan Choutes Project mendapatnya sebagai kemas kini dalam Software; tiada apa yang perlu dimuat turun secara manual.")}
+      {b("p", "The packages that are published now. Computers with ChoutesOS get them as updates in Software; nothing needs to be downloaded by hand.",
+             "Pakej yang diterbitkan sekarang. Komputer dengan ChoutesOS mendapatnya sebagai kemas kini dalam Software; tiada apa yang perlu dimuat turun secara manual.")}
     </div>
     <form class="pk-tools" id="pk-search" role="search">
       <label class="pk-field pk-q">{t("Package name or description", "Nama atau keterangan pakej")}
@@ -95,8 +95,8 @@ body = f"""<section class="section">
   <div class="wrap pk-grid">
     <div>
       {b("h2", "How computers use it", "Cara komputer menggunakannya")}
-      {b("p", "Choutes Project reads the repository through <code>/etc/pacman.d/choutes-mirrorlist</code>. The repository comes before the Arch Linux repositories, so its packages take the place of packages with the same name.",
-             "Choutes Project membaca repositori melalui <code>/etc/pacman.d/choutes-mirrorlist</code>. Repositori ini diletakkan sebelum repositori Arch Linux, jadi pakejnya menggantikan pakej yang sama nama.")}
+      {b("p", "ChoutesOS reads the repository through <code>/etc/pacman.d/choutes-mirrorlist</code>. The repository comes before the Arch Linux repositories, so its packages take the place of packages with the same name.",
+             "ChoutesOS membaca repositori melalui <code>/etc/pacman.d/choutes-mirrorlist</code>. Repositori ini diletakkan sebelum repositori Arch Linux, jadi pakejnya menggantikan pakej yang sama nama.")}
       <pre><code>[choutes]
 Include = /etc/pacman.d/choutes-mirrorlist</code></pre>
       {b("p", "This server answers at <code>https://packages.choutes.com/choutes/$arch</code> (pacman puts <code>x86_64</code> in the place of <code>$arch</code>) and sends each file to the GitHub release that holds it. The address is for pacman: in a browser it leads back to this page.",
@@ -104,8 +104,8 @@ Include = /etc/pacman.d/choutes-mirrorlist</code></pre>
     </div>
     <div>
       {b("h2", "Signing key", "Kunci tandatangan")}
-      {b("p", "The packages and the repository database are signed with this key. It comes with the package <code>choutes-keyring</code>, which is installed on every Choutes Project computer.",
-             "Pakej dan pangkalan data repositori ditandatangani dengan kunci ini. Ia disertakan dalam pakej <code>choutes-keyring</code>, yang dipasang pada setiap komputer Choutes Project.")}
+      {b("p", "The packages and the repository database are signed with this key. It comes with the package <code>choutes-keyring</code>, which is installed on every ChoutesOS computer.",
+             "Pakej dan pangkalan data repositori ditandatangani dengan kunci ini. Ia disertakan dalam pakej <code>choutes-keyring</code>, yang dipasang pada setiap komputer ChoutesOS.")}
       <pre><code>{FPR}</code></pre>
       {b("p", f'Found something wrong with a package? Tell me on <a href="{DISCORD}">Discord</a> or in the <a href="{HUB}/issues">issues on GitHub</a>.',
              f'Menjumpai masalah pada pakej? Beritahu saya di <a href="{DISCORD}">Discord</a> atau dalam <a href="{HUB}/issues">isu di GitHub</a>.')}
@@ -114,7 +114,7 @@ Include = /etc/pacman.d/choutes-mirrorlist</code></pre>
 </section>
 """
 write("package.html", "Package", "Pakej",
-      "A package of the Choutes Project repository: its details, dependencies, files, and download.",
+      "A package of the ChoutesOS repository: its details, dependencies, files, and download.",
       "Package", "Pakej", "Loading…", "Memuatkan…",
       f"""<section class="section pk-detail-section">
   <div class="wrap">
@@ -124,10 +124,10 @@ write("package.html", "Package", "Pakej",
 </section>""")
 
 write("index.html", "Package server", "Pelayan pakej",
-      "The Choutes Project package server: the signed choutes repository for x86_64.",
+      "The ChoutesOS package server: the signed choutes repository for x86_64.",
       "Package server", "Pelayan pakej",
-      "The signed packages that keep every Choutes Project computer up to date.",
-      "Pakej bertandatangan yang memastikan setiap komputer Choutes Project sentiasa terkini.", body)
+      "The signed packages that keep every ChoutesOS computer up to date.",
+      "Pakej bertandatangan yang memastikan setiap komputer ChoutesOS sentiasa terkini.", body)
 write("404.html", "Page not found", "Halaman tidak ditemui", "This page does not exist.",
       "Page not found", "Halaman tidak ditemui",
       "This page does not exist.", "Halaman ini tidak wujud.",

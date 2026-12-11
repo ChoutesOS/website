@@ -19,26 +19,26 @@ PKGS = "https://packages.choutes.com/"   # packages.choutes.com is the address o
 BLOG = "https://blog.choutes.com/"
 SF_REVIEWS = "https://sourceforge.net/projects/choutes-project/reviews/"
 DISCORD = "https://discord.gg/nYdsKv7Fra"
-TIKTOK = "https://www.tiktok.com/@choutes"
-GITHUB = "https://github.com/Choutes-Project"
-HUB = "https://github.com/Choutes-Project/Choutes-Project"
-DONATE_EXT = "https://sociabuzz.com/choutes_project/donate"
-PATREON = "https://www.patreon.com/join/choutes_project"
+TIKTOK = "https://www.tiktok.com/@choutesproject"
+GITHUB = "https://github.com/ChoutesOS"
+HUB = "https://github.com/ChoutesOS/Choutes-Project"
+DONATE_EXT = "https://sociabuzz.com/choutesos/donate"
+PATREON = "https://www.patreon.com/join/choutesos"
 EMAIL = "admin@choutes.com"
-SECURITY = "https://github.com/Choutes-Project/.github/blob/main/SECURITY.md"
-CONDUCT = "https://github.com/Choutes-Project/.github/blob/main/CODE_OF_CONDUCT.md"
+SECURITY = "https://github.com/ChoutesOS/.github/blob/main/SECURITY.md"
+CONDUCT = "https://github.com/ChoutesOS/.github/blob/main/CODE_OF_CONDUCT.md"
 
 REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
-# The newest version of Choutes Project: the updates in Software (the installation image stays VERSION;
+# The newest version of ChoutesOS: the updates in Software (the installation image stays VERSION;
 # an installation with the internet installs these updates, pack 282).
 LATEST = "2026.12.05"
 LATEST_POST = BLOG + f"p/choutes-project-{LATEST}"
-ASSET_V = "2026.12.05-3"   # raise after every change of CSS, JavaScript, or pictures
-LEGAL_DATE_EN = "5 December 2026"
-LEGAL_DATE_MS = "5 Disember 2026"
+ASSET_V = "2026.12.11-1"   # raise after every change of CSS, JavaScript, or pictures
+LEGAL_DATE_EN = "11 December 2026"
+LEGAL_DATE_MS = "11 Disember 2026"
 
 
 # ---- three languages: English, Malay, and Chinese -----------------------------------------------
@@ -198,8 +198,9 @@ LANG_SWITCH = """<div class="lang" role="group" aria-label="Language / Bahasa / 
 
 def logo_imgs(lazy=False):
     lz = ' loading="lazy"' if lazy else ""
-    return (f'<img class="logo-dark" src="assets/img/logo-white.png" width="129" height="44" alt="Choutes Project"{lz}>'
-            f'<img class="logo-light" src="assets/img/logo-dark.png" width="129" height="44" alt="Choutes Project"{lz}>')
+    # The ChoutesOS logo v9 (pack 302): the icon and the word ChoutesOS, white on dark, dark on light.
+    return (f'<img class="logo-dark" src="assets/img/choutesos-lockup-white.svg" width="152" height="40" alt="ChoutesOS"{lz}>'
+            f'<img class="logo-light" src="assets/img/choutesos-lockup-dark.svg" width="152" height="40" alt="ChoutesOS"{lz}>')
 
 
 def header(current):
@@ -212,6 +213,7 @@ def header(current):
 
     links = "".join([
         nav(link("main", "features.html"), "Features", "Ciri", "features.html"),
+        nav(link("main", "screenshots.html"), "Screenshots", "Tangkapan skrin", "screenshots.html"),
         nav(link("main", "download.html"), "Download", "Muat turun", "download.html"),
         nav(link("blog", ""), "News", "Berita", "news"),
         nav(link("main", "community.html"), "Community", "Komuniti", "community.html"),
@@ -220,15 +222,15 @@ def header(current):
         nav(link("main", "donate.html"), "Donate", "Derma", "donate.html", "nav-link nav-only-mobile"),
     ])
     return f"""<a class="skip" href="#main">{t("Skip to content", "Langkau ke kandungan")}</a>
-<div class="dw-bar" role="region" aria-label="DistroWatch"><div class="wrap dw-row"><span class="dw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 012 2v4h5.5a2 2 0 012 2.3l-1.2 7A2 2 0 0117.3 20H7"/></svg></span><p class="dw-text"><span class="dw-long">{t("Help Choutes Project get listed on DistroWatch: press <strong>Recommend</strong> next to it.<span class='dw-free'> Free, no account needed.</span>", "Bantu Choutes Project disenaraikan di DistroWatch: tekan <strong>Recommend</strong> di sebelahnya.<span class='dw-free'> Percuma, tanpa akaun.</span>")}</span><span class="dw-short">{t("Help Choutes Project get listed on DistroWatch.", "Bantu Choutes Project disenaraikan di DistroWatch.")}</span></p><a class="dw-btn" href="https://distrowatch.com/dwres.php?resource=links#new" target="_blank" rel="noopener"><span class="dw-long">{t("Recommend on DistroWatch", "Cadangkan di DistroWatch")}</span><span class="dw-short">{t("Recommend", "Cadangkan")}</span>{svg(I["external"])}</a><button type="button" class="dw-close" data-dw-close aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+<div class="dw-bar" role="region" aria-label="DistroWatch"><div class="wrap dw-row"><span class="dw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 012 2v4h5.5a2 2 0 012 2.3l-1.2 7A2 2 0 0117.3 20H7"/></svg></span><p class="dw-text"><span class="dw-long">{t("Help ChoutesOS get listed on DistroWatch: press <strong>Recommend</strong> next to it.<span class='dw-free'> Free, no account needed.</span>", "Bantu ChoutesOS disenaraikan di DistroWatch: tekan <strong>Recommend</strong> di sebelahnya.<span class='dw-free'> Percuma, tanpa akaun.</span>")}</span><span class="dw-short">{t("Help ChoutesOS get listed on DistroWatch.", "Bantu ChoutesOS disenaraikan di DistroWatch.")}</span></p><a class="dw-btn" href="https://distrowatch.com/dwres.php?resource=links#new" target="_blank" rel="noopener"><span class="dw-long">{t("Recommend on DistroWatch", "Cadangkan di DistroWatch")}</span><span class="dw-short">{t("Recommend", "Cadangkan")}</span>{svg(I["external"])}</a><button type="button" class="dw-close" data-dw-close aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
 <header class="site-header" data-header>
   <div class="wrap bar">
-    <a class="brand" href="{link("main", "")}" aria-label="Choutes Project">{logo_imgs()}</a>
+    <a class="brand" href="{link("main", "")}" aria-label="ChoutesOS">{logo_imgs()}</a>
     <nav class="nav" id="site-nav" aria-label="Main">
       {links}
       <div class="nav-foot">
         <div class="row">{t("Language", "Bahasa")}{LANG_SWITCH}</div>
-        <a class="btn btn-light btn-big" href="{link("main", "download.html")}">{svg(I["download"])}{t("Download Choutes Project", "Muat turun Choutes Project")}</a>
+        <a class="btn btn-light btn-big" href="{link("main", "download.html")}">{svg(I["download"])}{t("Download ChoutesOS", "Muat turun ChoutesOS")}</a>
       </div>
     </nav>
     <div class="bar-end">
@@ -248,8 +250,9 @@ def footer():
         return f'<div class="foot-col">{b("h2", title_en, title_ms)}<ul>{lis}</ul></div>'
 
     cols = "".join([
-        col("Choutes Project", "Choutes Project", [
+        col("ChoutesOS", "ChoutesOS", [
             (link("main", "features.html"), "Features", "Ciri"),
+            (link("main", "screenshots.html"), "Screenshots", "Tangkapan skrin"),
             (link("main", "download.html"), "Download", "Muat turun"),
             (link("blog", ""), "News & Updates", "Berita & Kemas Kini"),
             (RELEASE_NOTES, "Release notes", "Nota keluaran"),
@@ -290,9 +293,9 @@ def footer():
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a href="{link("main", "")}" aria-label="Choutes Project">{logo_imgs(True)}</a>
-        {b("p", "A free Linux system for gaming and everyday computing, built on Arch Linux.",
-               "Sistem Linux percuma untuk permainan dan kegunaan harian, dibina di atas Arch Linux.")}
+        <a href="{link("main", "")}" aria-label="ChoutesOS">{logo_imgs(True)}</a>
+        {b("p", "A free, stable Linux system for gaming and everyday computing, built on Arch Linux. Developed by Choutes Project.",
+               "Sistem Linux percuma dan stabil untuk permainan dan kegunaan harian, dibina di atas Arch Linux. Dibangunkan oleh Choutes Project.")}
         <div class="social">{social}</div>
       </div>
       <div class="foot-cta">
@@ -303,12 +306,12 @@ def footer():
     </div>
     <div class="foot-cols">{cols}</div>
     <div class="legal">
-      {b("p", "&copy; 2026 Choutes Project. The Choutes Project name, its logo, and its stick figure are trademarks of Choutes Project.",
-             "&copy; 2026 Choutes Project. Nama Choutes Project, logonya dan watak orang lidinya ialah tanda dagangan Choutes Project.")}
-      {b("p", "Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. Choutes Project is built on Arch Linux and is not affiliated with or endorsed by the Arch Linux project. KDE&reg; is a registered trademark of KDE e.V. Other names and logos belong to their owners.",
-             "Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. Choutes Project dibina di atas Arch Linux dan tidak bergabung dengan atau disokong oleh projek Arch Linux. KDE&reg; ialah tanda dagangan berdaftar KDE e.V. Nama dan logo lain milik pemiliknya masing-masing.")}
-      {b("p", f'Choutes Project costs nothing and shows no advertising; it is supported by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">Choutes Project package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to me</a>.',
-             f'Choutes Project tidak dikenakan bayaran dan tidak memaparkan iklan; ia disokong oleh <a href="{link("main", "donate.html")}">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">cermin pakej Choutes Project</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada saya</a>.')}
+      {b("p", "&copy; 2026 Choutes Project. ChoutesOS is developed and maintained by Choutes Project. The ChoutesOS name, its logo, and its stick figure are trademarks of Choutes Project.",
+             "&copy; 2026 Choutes Project. ChoutesOS dibangunkan dan diselenggara oleh Choutes Project. Nama ChoutesOS, logonya dan watak orang lidinya ialah tanda dagangan Choutes Project.")}
+      {b("p", "Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. ChoutesOS is built on Arch Linux and is not affiliated with or endorsed by the Arch Linux project. KDE&reg; is a registered trademark of KDE e.V. Other names and logos belong to their owners.",
+             "Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. ChoutesOS dibina di atas Arch Linux dan tidak bergabung dengan atau disokong oleh projek Arch Linux. KDE&reg; ialah tanda dagangan berdaftar KDE e.V. Nama dan logo lain milik pemiliknya masing-masing.")}
+      {b("p", f'ChoutesOS costs nothing and shows no advertising; it is supported by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">ChoutesOS package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to me</a>.',
+             f'ChoutesOS tidak dikenakan bayaran dan tidak memaparkan iklan; ia disokong oleh <a href="{link("main", "donate.html")}">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">cermin pakej ChoutesOS</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada saya</a>.')}
     </div>
   </div>
 </footer>"""
@@ -320,7 +323,7 @@ SPLASH_BODY = ""
 
 
 # ---- before the page is drawn: language and theme ----------------------------------------------
-HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-color-scheme: dark)">
+HEAD_SCRIPT = """<meta name="theme-color" content="#0B0916" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <script>
   (function () {
@@ -357,19 +360,19 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 
 RELEASED_EN = "28 November 2026"
 RELEASED_MS = "28 November 2026"
-NOTICE_EN = ("The main applications are on the installation image, and the installer sets up the Choutes Project kernel "
-             "for your processor, with GRUB or systemd-boot. Updates now come from the Choutes Project mirror, "
-             "packages.choutes.com, and Software is redesigned. Computers that already run Choutes Project receive "
+NOTICE_EN = ("The main applications are on the installation image, and the installer sets up the ChoutesOS kernel "
+             "for your processor, with GRUB or systemd-boot. Updates now come from the ChoutesOS mirror, "
+             "packages.choutes.com, and Software is redesigned. Computers that already run ChoutesOS receive "
              "the updates through Software; there is no need to install again.")
-NOTICE_MS = ("Aplikasi utama kini ada dalam imej pemasangan, dan pemasang menyediakan kernel Choutes Project "
-             "untuk pemproses anda, dengan GRUB atau systemd-boot. Kemas kini kini datang dari cermin Choutes Project, "
-             "packages.choutes.com, dan Software direka semula. Komputer yang sudah menggunakan Choutes Project menerima "
+NOTICE_MS = ("Aplikasi utama kini ada dalam imej pemasangan, dan pemasang menyediakan kernel ChoutesOS "
+             "untuk pemproses anda, dengan GRUB atau systemd-boot. Kemas kini kini datang dari cermin ChoutesOS, "
+             "packages.choutes.com, dan Software direka semula. Komputer yang sudah menggunakan ChoutesOS menerima "
              "kemas kini melalui Software; tidak perlu memasang semula.")
 
 
 def _notice(more):
     link = (f' <a href="{BLOG}">{t("Read the news", "Baca berita")}</a>' if more else "")
-    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t(f"Choutes Project {VERSION} is here", f"Choutes Project {VERSION} kini tersedia")}</strong>'
+    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t(f"ChoutesOS {VERSION} is here", f"ChoutesOS {VERSION} kini tersedia")}</strong>'
             f'<p>{t(NOTICE_EN, NOTICE_MS)}{link}</p></div></div>')
 
 
@@ -377,17 +380,17 @@ NOTICE_BOX = _notice(True)
 NOTICE_BOX_PLAIN = _notice(False)
 
 NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini?")}</strong>'
-               f'<p>{t("Choutes Project is a free Linux system for gaming and everyday computing, built on Arch Linux. Download it from SourceForge, MediaFire, Google Drive, Gofile, or MEGA. Join the Discord to hear about new versions and what is happening.", "Choutes Project ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turunnya dari SourceForge, MediaFire, Google Drive, Gofile atau MEGA. Sertai Discord untuk tahu tentang versi baharu dan perkembangan terkini.")}</p></div>'
+               f'<p>{t("ChoutesOS is a free Linux system for gaming and everyday computing, built on Arch Linux. Download it from SourceForge, MediaFire, Google Drive, Gofile, or MEGA. Join the Discord to hear about new versions and what is happening.", "ChoutesOS ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turunnya dari SourceForge, MediaFire, Google Drive, Gofile atau MEGA. Sertai Discord untuk tahu tentang versi baharu dan perkembangan terkini.")}</p></div>'
                f'<a class="btn btn-light" href="{DISCORD}" target="_blank" rel="noopener">{t("Join the Discord", "Sertai Discord")}</a></div>')
 
 # ---- the page frame ----------------------------------------------------------------------------
 def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None, extra_head="",
          scripts=("site.js",), body_class="", noindex=False, bare=False):
     """bare: no header, footer, or loading screen (the page that starts the download)."""
-    full_en = f"{title_en} — Choutes Project" if title_en != "Choutes Project" else "Choutes Project — Linux for gaming and everyday computing"
-    full_ms = f"{title_ms} — Choutes Project" if title_ms != "Choutes Project" else "Choutes Project — Linux untuk permainan dan kegunaan harian"
+    full_en = f"{title_en} — ChoutesOS" if title_en != "ChoutesOS" else "ChoutesOS — Linux for gaming and everyday computing"
+    full_ms = f"{title_ms} — ChoutesOS" if title_ms != "ChoutesOS" else "ChoutesOS — Linux untuk permainan dan kegunaan harian"
     _z = zh(title_en)
-    full_zh = (f"{_z} — Choutes Project" if _z else "") if title_en != "Choutes Project" else "Choutes Project — 为游戏和日常使用打造的 Linux"
+    full_zh = (f"{_z} — ChoutesOS" if _z else "") if title_en != "ChoutesOS" else "ChoutesOS — 为游戏和日常使用打造的 Linux"
     base = {"main": SITE, "help": HELP, "pkgs": PKGS, "blog": BLOG}[CURRENT_SITE]
     canon = canonical if canonical is not None else base + ("" if name == "index.html" else name)
     base_tag = '<base href="/">\n' if name == "404.html" else ""
@@ -404,7 +407,7 @@ def page(out, name, title_en, title_ms, desc, body, current=None, canonical=None
 {robots}
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Choutes Project">
+<meta property="og:site_name" content="ChoutesOS">
 <meta property="og:title" content="{full_en}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
@@ -449,5 +452,6 @@ def copy_assets(out, img_names=None):
     shutil.copy(HERE6 / "site7.js", out / "js" / "site.js")
     (out / "img").mkdir(parents=True, exist_ok=True)
     for n in ["logo-white.png", "logo-dark.png", "icon.svg", "favicon-32.png", "apple-touch-icon.png",
+              "choutesos-lockup-white.svg", "choutesos-lockup-dark.svg", "choutesos-icon.svg",
               "mascot-stand.svg", "mascot-wave.svg", "mascot-celebrate.svg", "mascot-explorer.svg"] + list(img_names or []):
         shutil.copy(src / "img" / n, out / "img" / n)

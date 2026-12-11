@@ -482,7 +482,7 @@
     var rep = box.querySelector("[data-report]");
     if (rep) {
       var subject = "Download link not working (" + (result.status || "no answer") + ")";
-      var body = "This download link of Choutes Project does not work:\n" + url + "\n\nAnswer of the server: " +
+      var body = "This download link of ChoutesOS does not work:\n" + url + "\n\nAnswer of the server: " +
         (result.status || "none") + "\nPage: " + location.href + "\n";
       rep.setAttribute("href", "mailto:admin@choutes.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body));
     }

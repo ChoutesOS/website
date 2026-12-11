@@ -1,10 +1,10 @@
-# Choutes Project wiki, part 1: Getting started.
-# Facts come from the Choutes Project sources: choutes-calamares-config (installer), choutes-iso
+# ChoutesOS wiki, part 1: Getting started.
+# Facts come from the ChoutesOS sources: choutes-calamares-config (installer), choutes-iso
 # (image), choutes-pkgs (packages). Executed by wiki.py.
 
 page("system-requirements", "start", "System requirements", "Keperluan sistem",
-     "What a computer needs to run Choutes Project, and how to check it before you install.",
-     "Apa yang diperlukan oleh komputer untuk menjalankan Choutes Project, dan cara menyemaknya sebelum memasang.",
+     "What a computer needs to run ChoutesOS, and how to check it before you install.",
+     "Apa yang diperlukan oleh komputer untuk menjalankan ChoutesOS, dan cara menyemaknya sebelum memasang.",
      TABLE([("", ""), ("Minimum", "Minimum"), ("Recommended", "Disyorkan")], [
          [("Processor", "Pemproses"),
           ("64-bit (x86-64) with 2 cores", "64-bit (x86-64) dengan 2 teras"),
@@ -21,38 +21,38 @@ page("system-requirements", "start", "System requirements", "Keperluan sistem",
          [("Installation medium", "Media pemasangan"), ("USB drive of 8 GB (everything on it is erased)", "Pemacu USB 8 GB (semua kandungannya dipadam)"), ("USB 3 drive of 16 GB", "Pemacu USB 3 sebanyak 16 GB")],
      ])
      + H2("processor", "Processor and kernel", "Pemproses dan kernel")
-     + P("The installation medium starts on every 64-bit (x86-64) processor with the <strong>Choutes Project LTS kernel</strong>. In the installer you choose the kernel of the new system: the <strong>Modern</strong> Choutes Project kernel needs a processor with <strong>x86-64-v3</strong> (Intel Core 4th generation, AMD Ryzen, and newer; it needs AVX2, BMI2, and FMA), and the <strong>LTS</strong> kernel runs on every processor. The installer recommends the right one and offers Modern only where it runs.",
-         "Media pemasangan boleh dimulakan pada setiap pemproses 64-bit (x86-64) dengan <strong>kernel Choutes Project LTS</strong>. Dalam pemasang anda memilih kernel sistem baharu: kernel Choutes Project <strong>Modern</strong> memerlukan pemproses dengan <strong>x86-64-v3</strong> (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu; ia memerlukan AVX2, BMI2 dan FMA), dan kernel <strong>LTS</strong> berjalan pada setiap pemproses. Pemasang mencadangkan yang betul dan hanya menawarkan Modern jika ia boleh berjalan.")
+     + P("The installation medium starts on every 64-bit (x86-64) processor with the <strong>ChoutesOS LTS kernel</strong>. In the installer you choose the kernel of the new system: the <strong>Modern</strong> ChoutesOS kernel needs a processor with <strong>x86-64-v3</strong> (Intel Core 4th generation, AMD Ryzen, and newer; it needs AVX2, BMI2, and FMA), and the <strong>LTS</strong> kernel runs on every processor. The installer recommends the right one and offers Modern only where it runs.",
+         "Media pemasangan boleh dimulakan pada setiap pemproses 64-bit (x86-64) dengan <strong>kernel ChoutesOS LTS</strong>. Dalam pemasang anda memilih kernel sistem baharu: kernel ChoutesOS <strong>Modern</strong> memerlukan pemproses dengan <strong>x86-64-v3</strong> (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu; ia memerlukan AVX2, BMI2 dan FMA), dan kernel <strong>LTS</strong> berjalan pada setiap pemproses. Pemasang mencadangkan yang betul dan hanya menawarkan Modern jika ia boleh berjalan.")
      + P("To check a processor from another Linux system, run:", "Untuk menyemak pemproses dari sistem Linux lain, jalankan:")
      + CODE("/lib/ld-linux-x86-64.so.2 --help | grep x86-64-v")
      + P("The line <code>x86-64-v3 (supported, searched)</code> means the processor can use the Modern kernel.",
          "Baris <code>x86-64-v3 (supported, searched)</code> bermaksud pemproses boleh menggunakan kernel Modern.")
      + H2("memory", "Memory", "Memori")
-     + P("Choutes Project uses <strong>zram</strong>: compressed memory used as swap, as large as the memory of the computer (at most 8 GB). Because zstd compresses about three to one, a computer with 4 GB has noticeably more room before programs slow down. 8 GB is recommended for a browser with many tabs and most games, and 16 GB for recent games.",
-         "Choutes Project menggunakan <strong>zram</strong>: memori termampat yang digunakan sebagai swap, sebesar memori komputer (paling banyak 8 GB). Oleh sebab zstd memampatkan kira-kira tiga kepada satu, komputer 4 GB mempunyai lebih banyak ruang sebelum program menjadi perlahan. 8 GB disyorkan untuk pelayar dengan banyak tab dan kebanyakan permainan, dan 16 GB untuk permainan terkini.")
+     + P("ChoutesOS uses <strong>zram</strong>: compressed memory used as swap, as large as the memory of the computer (at most 8 GB). Because zstd compresses about three to one, a computer with 4 GB has noticeably more room before programs slow down. 8 GB is recommended for a browser with many tabs and most games, and 16 GB for recent games.",
+         "ChoutesOS menggunakan <strong>zram</strong>: memori termampat yang digunakan sebagai swap, sebesar memori komputer (paling banyak 8 GB). Oleh sebab zstd memampatkan kira-kira tiga kepada satu, komputer 4 GB mempunyai lebih banyak ruang sebelum program menjadi perlahan. 8 GB disyorkan untuk pelayar dengan banyak tab dan kebanyakan permainan, dan 16 GB untuk permainan terkini.")
      + H2("graphics", "Graphics", "Grafik")
      + UL(("<strong>AMD and Intel</strong>: the open-source Mesa drivers (OpenGL, Vulkan, video decoding) are included and work from the first start.",
            "<strong>AMD dan Intel</strong>: pemacu sumber terbuka Mesa (OpenGL, Vulkan, penyahkodan video) disertakan dan berfungsi sejak permulaan pertama."),
-          ("<strong>NVIDIA</strong>: Choutes Project is made and tested for AMD and Intel graphics. NVIDIA graphics are not supported: there is no NVIDIA driver, and a computer with only NVIDIA graphics cannot be installed. Laptops with Intel or AMD graphics and an extra NVIDIA chip use their Intel or AMD graphics.",
-           "<strong>NVIDIA</strong>: Choutes Project dibuat dan diuji untuk grafik AMD dan Intel. Grafik NVIDIA tidak disokong: tiada pemacu NVIDIA, dan komputer yang hanya mempunyai grafik NVIDIA tidak boleh dipasang. Komputer riba dengan grafik Intel atau AMD dan cip NVIDIA tambahan menggunakan grafik Intel atau AMD."),
-          ("<strong>Two graphics processors</strong> (most gaming laptops): Choutes Project notices them during the installation, and Plasma can start an application on the dedicated one.",
-           "<strong>Dua pemproses grafik</strong> (kebanyakan komputer riba permainan): Choutes Project mengesannya semasa pemasangan, dan Plasma boleh memulakan aplikasi pada pemproses grafik khusus."))
+          ("<strong>NVIDIA</strong>: ChoutesOS is made and tested for AMD and Intel graphics. NVIDIA graphics are not supported: there is no NVIDIA driver, and a computer with only NVIDIA graphics cannot be installed. Laptops with Intel or AMD graphics and an extra NVIDIA chip use their Intel or AMD graphics.",
+           "<strong>NVIDIA</strong>: ChoutesOS dibuat dan diuji untuk grafik AMD dan Intel. Grafik NVIDIA tidak disokong: tiada pemacu NVIDIA, dan komputer yang hanya mempunyai grafik NVIDIA tidak boleh dipasang. Komputer riba dengan grafik Intel atau AMD dan cip NVIDIA tambahan menggunakan grafik Intel atau AMD."),
+          ("<strong>Two graphics processors</strong> (most gaming laptops): ChoutesOS notices them during the installation, and Plasma can start an application on the dedicated one.",
+           "<strong>Dua pemproses grafik</strong> (kebanyakan komputer riba permainan): ChoutesOS mengesannya semasa pemasangan, dan Plasma boleh memulakan aplikasi pada pemproses grafik khusus."))
      + H2("firmware", "Firmware and Secure Boot", "Perisian tegar dan Secure Boot")
-     + P("Choutes Project starts on computers with UEFI and on older computers with BIOS (legacy). Secure Boot is not supported yet: turn it off in the firmware settings. See " + A("before-installing.html", "Before you install", "Sebelum memasang") + ".",
-         "Choutes Project boleh dimulakan pada komputer UEFI dan komputer lama dengan BIOS (legasi). Secure Boot belum disokong: matikan dalam tetapan perisian tegar. Lihat " + A("before-installing.html", "Before you install", "Sebelum memasang") + ".")
+     + P("ChoutesOS starts on computers with UEFI and on older computers with BIOS (legacy). Secure Boot is not supported yet: turn it off in the firmware settings. See " + A("before-installing.html", "Before you install", "Sebelum memasang") + ".",
+         "ChoutesOS boleh dimulakan pada komputer UEFI dan komputer lama dengan BIOS (legasi). Secure Boot belum disokong: matikan dalam tetapan perisian tegar. Lihat " + A("before-installing.html", "Before you install", "Sebelum memasang") + ".")
      + H2("vm", "Virtual machines", "Mesin maya")
-     + P("Choutes Project runs in QEMU/KVM (also GNOME Boxes and virt-manager), VirtualBox, and VMware. The guest tools of these programs are on the installation medium; the installer keeps only those of the virtual machine in use and removes them all on real hardware. Give the virtual machine at least 4 GB of memory, 40 GB of disk, UEFI firmware when it is offered, and 3D acceleration.",
-         "Choutes Project boleh dijalankan dalam QEMU/KVM (termasuk GNOME Boxes dan virt-manager), VirtualBox dan VMware. Alat tetamu program-program ini ada pada media pemasangan; pemasang hanya menyimpan alat untuk mesin maya yang digunakan dan membuang semuanya pada perkakasan sebenar. Berikan mesin maya sekurang-kurangnya 4 GB memori, cakera 40 GB, perisian tegar UEFI jika ada, dan pecutan 3D."),
+     + P("ChoutesOS runs in QEMU/KVM (also GNOME Boxes and virt-manager), VirtualBox, and VMware. The guest tools of these programs are on the installation medium; the installer keeps only those of the virtual machine in use and removes them all on real hardware. Give the virtual machine at least 4 GB of memory, 40 GB of disk, UEFI firmware when it is offered, and 3D acceleration.",
+         "ChoutesOS boleh dijalankan dalam QEMU/KVM (termasuk GNOME Boxes dan virt-manager), VirtualBox dan VMware. Alat tetamu program-program ini ada pada media pemasangan; pemasang hanya menyimpan alat untuk mesin maya yang digunakan dan membuang semuanya pada perkakasan sebenar. Berikan mesin maya sekurang-kurangnya 4 GB memori, cakera 40 GB, perisian tegar UEFI jika ada, dan pecutan 3D."),
      "cpu processor x86-64-v3 avx2 kernel modern lts ram memory zram disk storage gpu graphics uefi bios secure boot usb virtualbox vmware qemu kvm nvidia amd intel laptop")
 
 page("download", "start", "Download and check the image", "Muat turun dan semak imej",
-     "Get the Choutes Project image from the official website and make sure the download is complete.",
-     "Dapatkan imej Choutes Project dari laman web rasmi dan pastikan muat turun lengkap.",
+     "Get the ChoutesOS image from the official website and make sure the download is complete.",
+     "Dapatkan imej ChoutesOS dari laman web rasmi dan pastikan muat turun lengkap.",
      H2("get", "Get the image", "Dapatkan imej")
-     + P(f'Download Choutes Project only from the {A(SITE + "download.html", "Download page of choutes.com", "halaman Muat turun choutes.com")}. It shows the size and the SHA-256 checksum of the image. The image is named after the release date and channel, for example <code>{ISO}</code>.',
-         f'Muat turun Choutes Project hanya dari {A(SITE + "download.html", "Download page of choutes.com", "halaman Muat turun choutes.com")}. Halaman itu menunjukkan saiz dan checksum SHA-256 imej. Imej dinamakan mengikut tarikh keluaran dan saluran, contohnya <code>{ISO}</code>.')
-     + NOTE("warn", "Images from other websites can be changed or unsafe. The only official source of Choutes Project is choutes.com.",
-            "Imej dari laman web lain mungkin telah diubah atau tidak selamat. Satu-satunya sumber rasmi Choutes Project ialah choutes.com.")
+     + P(f'Download ChoutesOS only from the {A(SITE + "download.html", "Download page of choutes.com", "halaman Muat turun choutes.com")}. It shows the size and the SHA-256 checksum of the image. The image is named after the release date and channel, for example <code>{ISO}</code>.',
+         f'Muat turun ChoutesOS hanya dari {A(SITE + "download.html", "Download page of choutes.com", "halaman Muat turun choutes.com")}. Halaman itu menunjukkan saiz dan checksum SHA-256 imej. Imej dinamakan mengikut tarikh keluaran dan saluran, contohnya <code>{ISO}</code>.')
+     + NOTE("warn", "Images from other websites can be changed or unsafe. The only official source of ChoutesOS is choutes.com.",
+            "Imej dari laman web lain mungkin telah diubah atau tidak selamat. Satu-satunya sumber rasmi ChoutesOS ialah choutes.com.")
      + H2("check", "Check the SHA-256 checksum", "Semak checksum SHA-256")
      + P("A download can be cut off or damaged without an error message. The SHA-256 checksum is a fingerprint of the file: when yours is the same as the one on the Download page, the image is complete and unchanged. If they differ, download the image again before you write it to a USB drive.",
          "Muat turun boleh terputus atau rosak tanpa mesej ralat. Checksum SHA-256 ialah cap jari fail: jika checksum anda sama dengan yang di halaman Muat turun, imej lengkap dan tidak berubah. Jika berbeza, muat turun imej sekali lagi sebelum menulisnya ke pemacu USB.")
@@ -70,28 +70,28 @@ page("download", "start", "Download and check the image", "Muat turun dan semak 
      "iso image sha256 checksum hash verify download powershell")
 
 page("usb", "start", "Create a USB installation drive", "Cipta pemacu USB pemasangan",
-     "Write the Choutes Project image to a USB drive so that a computer can start from it.",
-     "Tulis imej Choutes Project ke pemacu USB supaya komputer boleh dimulakan daripadanya.",
+     "Write the ChoutesOS image to a USB drive so that a computer can start from it.",
+     "Tulis imej ChoutesOS ke pemacu USB supaya komputer boleh dimulakan daripadanya.",
      NOTE("warn", "Writing the image erases everything on the USB drive. Copy what you want to keep first.",
           "Menulis imej akan memadam semua kandungan pemacu USB. Salin dahulu apa yang ingin anda simpan.")
      + P("The image is a hybrid image: written as a whole to a USB drive, it starts on UEFI and on BIOS computers. Copying the .iso file onto a drive like a normal file does not work.",
          "Imej ini ialah imej hibrid: apabila ditulis sepenuhnya ke pemacu USB, ia boleh dimulakan pada komputer UEFI dan BIOS. Menyalin fail .iso ke pemacu seperti fail biasa tidak berfungsi.")
      + H2("etcher", "balenaEtcher (Windows, Linux)", "balenaEtcher (Windows, Linux)")
      + STEPS(("Open balenaEtcher", "Buka balenaEtcher", "Download it from balena.io/etcher and open it.", "Muat turun dari balena.io/etcher dan bukanya."),
-             ("Flash from file", "Flash from file", "Choose the Choutes Project image.", "Pilih imej Choutes Project."),
+             ("Flash from file", "Flash from file", "Choose the ChoutesOS image.", "Pilih imej ChoutesOS."),
              ("Select target", "Select target", "Choose the USB drive. Check its name and size: the wrong drive is erased too.", "Pilih pemacu USB. Semak nama dan saiznya: pemacu yang salah turut dipadam."),
              ("Flash", "Flash", "Wait until it has written and validated the drive, then remove the drive.", "Tunggu sehingga ia selesai menulis dan mengesahkan pemacu, kemudian cabut pemacu."))
      + H2("rufus", "Rufus (Windows)", "Rufus (Windows)")
-     + STEPS(("Choose the drive and the image", "Pilih pemacu dan imej", "Open Rufus, choose the USB drive under Device, and the Choutes Project image with SELECT.",
-              "Buka Rufus, pilih pemacu USB di bawah Device, dan imej Choutes Project dengan SELECT."),
+     + STEPS(("Choose the drive and the image", "Pilih pemacu dan imej", "Open Rufus, choose the USB drive under Device, and the ChoutesOS image with SELECT.",
+              "Buka Rufus, pilih pemacu USB di bawah Device, dan imej ChoutesOS dengan SELECT."),
              ("Start", "Start", "Press START.", "Tekan START."),
-             ("DD Image mode", "DD Image mode", "When Rufus asks how to write the image, choose <strong>Write in DD Image mode</strong>. The ISO mode does not start Choutes Project.",
-              "Apabila Rufus bertanya cara menulis imej, pilih <strong>Write in DD Image mode</strong>. Mod ISO tidak dapat memulakan Choutes Project."))
+             ("DD Image mode", "DD Image mode", "When Rufus asks how to write the image, choose <strong>Write in DD Image mode</strong>. The ISO mode does not start ChoutesOS.",
+              "Apabila Rufus bertanya cara menulis imej, pilih <strong>Write in DD Image mode</strong>. Mod ISO tidak dapat memulakan ChoutesOS."))
      + H2("ventoy", "Ventoy", "Ventoy")
-     + P("A Ventoy drive can hold the Choutes Project image as a normal file. On UEFI computers, the default <strong>Boot in normal mode</strong> may stop before the installer starts: the boot logo stays on the screen, and " + KBD("Esc") + " shows a prompt <code>[rootfs ~]#</code> with the message <code>sh: can't access tty</code>.",
-         "Pemacu Ventoy boleh menyimpan imej Choutes Project sebagai fail biasa. Pada komputer UEFI, pilihan lalai <strong>Boot in normal mode</strong> mungkin berhenti sebelum pemasang bermula: logo but kekal di skrin, dan " + KBD("Esc") + " menunjukkan gesaan <code>[rootfs ~]#</code> dengan mesej <code>sh: can't access tty</code>.")
-     + STEPS(("Choose grub2 mode", "Pilih mod grub2", "In the Ventoy menu, choose the Choutes Project image, then <strong>Boot in grub2 mode</strong> instead of normal mode.",
-              "Dalam menu Ventoy, pilih imej Choutes Project, kemudian <strong>Boot in grub2 mode</strong> dan bukan normal mode."),
+     + P("A Ventoy drive can hold the ChoutesOS image as a normal file. On UEFI computers, the default <strong>Boot in normal mode</strong> may stop before the installer starts: the boot logo stays on the screen, and " + KBD("Esc") + " shows a prompt <code>[rootfs ~]#</code> with the message <code>sh: can't access tty</code>.",
+         "Pemacu Ventoy boleh menyimpan imej ChoutesOS sebagai fail biasa. Pada komputer UEFI, pilihan lalai <strong>Boot in normal mode</strong> mungkin berhenti sebelum pemasang bermula: logo but kekal di skrin, dan " + KBD("Esc") + " menunjukkan gesaan <code>[rootfs ~]#</code> dengan mesej <code>sh: can't access tty</code>.")
+     + STEPS(("Choose grub2 mode", "Pilih mod grub2", "In the Ventoy menu, choose the ChoutesOS image, then <strong>Boot in grub2 mode</strong> instead of normal mode.",
+              "Dalam menu Ventoy, pilih imej ChoutesOS, kemudian <strong>Boot in grub2 mode</strong> dan bukan normal mode."),
              ("Still stops?", "Masih berhenti?", "Write the image to the drive with balenaEtcher, or with Rufus in DD Image mode (above). The installer then starts on every computer that can start from USB.",
               "Tulis imej ke pemacu dengan balenaEtcher, atau dengan Rufus dalam DD Image mode (di atas). Pemasang kemudian bermula pada setiap komputer yang boleh dimulakan daripada USB."))
      + H2("linux", "Linux", "Linux")
@@ -101,8 +101,8 @@ page("usb", "start", "Create a USB installation drive", "Cipta pemacu USB pemasa
      + NOTE("warn", "Replace /dev/sdX with your USB drive. A wrong name erases another disk.",
             "Gantikan /dev/sdX dengan pemacu USB anda. Nama yang salah akan memadam cakera lain.")
      + H2("reuse", "Use the drive normally again", "Gunakan pemacu seperti biasa semula")
-     + P("After the installation, the USB drive keeps the Choutes Project image. To use it for files again, format it, for example with GNOME Disks (Format Disk, then create a partition) or with Windows Disk Management.",
-         "Selepas pemasangan, pemacu USB masih mengandungi imej Choutes Project. Untuk menggunakannya bagi fail semula, format pemacu, contohnya dengan GNOME Disks (Format Disk, kemudian cipta partisyen) atau Windows Disk Management."),
+     + P("After the installation, the USB drive keeps the ChoutesOS image. To use it for files again, format it, for example with GNOME Disks (Format Disk, then create a partition) or with Windows Disk Management.",
+         "Selepas pemasangan, pemacu USB masih mengandungi imej ChoutesOS. Untuk menggunakannya bagi fail semula, format pemacu, contohnya dengan GNOME Disks (Format Disk, kemudian cipta partisyen) atau Windows Disk Management."),
      "usb flash drive etcher rufus dd image mode gnome disks write lsblk hybrid format ventoy grub2 mode normal mode rootfs can't access tty")
 
 page("before-installing", "start", "Before you install", "Sebelum memasang",
@@ -114,7 +114,7 @@ page("before-installing", "start", "Before you install", "Sebelum memasang",
      + H2("firmware", "Firmware settings", "Tetapan perisian tegar")
      + P("Open the firmware settings (often F2, Del, F10, or Esc right after you turn the computer on; on Windows 11 also Settings &gt; System &gt; Recovery &gt; Advanced startup &gt; UEFI Firmware Settings).",
          "Buka tetapan perisian tegar (selalunya F2, Del, F10 atau Esc sejurus selepas komputer dihidupkan; pada Windows 11 juga Settings &gt; System &gt; Recovery &gt; Advanced startup &gt; UEFI Firmware Settings).")
-     + UL(("<strong>Secure Boot</strong>: turn it off. Choutes Project does not start with Secure Boot turned on.", "<strong>Secure Boot</strong>: matikan. Choutes Project tidak boleh dimulakan dengan Secure Boot dihidupkan."),
+     + UL(("<strong>Secure Boot</strong>: turn it off. ChoutesOS does not start with Secure Boot turned on.", "<strong>Secure Boot</strong>: matikan. ChoutesOS tidak boleh dimulakan dengan Secure Boot dihidupkan."),
           ("<strong>Boot mode</strong>: keep UEFI if the computer has it. Install in the same mode as the other system for dual boot (UEFI with UEFI).", "<strong>Mod but</strong>: kekalkan UEFI jika komputer mempunyainya. Pasang dalam mod yang sama dengan sistem lain untuk dwi-but (UEFI dengan UEFI)."),
           ("<strong>SATA mode</strong>: if the installer finds no disk, change Intel RST, RAID, or Optane to <strong>AHCI</strong>. Windows needs preparation for this change; ask on Discord first if Windows is installed.", "<strong>Mod SATA</strong>: jika pemasang tidak menjumpai cakera, tukar Intel RST, RAID atau Optane kepada <strong>AHCI</strong>. Windows memerlukan persediaan untuk perubahan ini; tanya di Discord dahulu jika Windows dipasang."))
      + NOTE("info", "Older UEFI computers (around 2011 to 2013): if the boot logo stays on the screen, see " + A("troubleshooting.html#logo-stays", "Troubleshooting", "Penyelesaian masalah") + ". With Ventoy, choose Boot in grub2 mode; see " + A("usb.html#ventoy", "Ventoy", "Ventoy") + ".",
@@ -127,28 +127,28 @@ page("before-installing", "start", "Before you install", "Sebelum memasang",
              ("Make room, if you like", "Sediakan ruang, jika mahu", "The installer can shrink the Windows partition by itself (Install alongside). You can also do it first in Windows: Disk Management, right-click the Windows partition, Shrink Volume.",
               "Pemasang boleh mengecilkan partisyen Windows sendiri (Install alongside). Anda juga boleh melakukannya dahulu dalam Windows: Disk Management, klik kanan partisyen Windows, Shrink Volume."))
      + H2("power", "Power and internet", "Kuasa dan internet")
-     + P("Connect a laptop to its charger; the installer reminds you when it runs on battery. An internet connection is needed: Choutes Project is installed from the internet, with the newest updates and its applications. Wi-Fi works in the installer, and a network cable is the easiest way.",
-         "Sambungkan komputer riba ke pengecasnya; pemasang mengingatkan anda jika ia berjalan menggunakan bateri. Sambungan internet diperlukan: Choutes Project dipasang dari internet, bersama kemas kini terbaharu dan aplikasinya. Wi-Fi berfungsi dalam pemasang, dan kabel rangkaian ialah cara paling mudah."),
+     + P("Connect a laptop to its charger; the installer reminds you when it runs on battery. An internet connection is needed: ChoutesOS is installed from the internet, with the newest updates and its applications. Wi-Fi works in the installer, and a network cable is the easiest way.",
+         "Sambungkan komputer riba ke pengecasnya; pemasang mengingatkan anda jika ia berjalan menggunakan bateri. Sambungan internet diperlukan: ChoutesOS dipasang dari internet, bersama kemas kini terbaharu dan aplikasinya. Wi-Fi berfungsi dalam pemasang, dan kabel rangkaian ialah cara paling mudah."),
      "before install backup firmware bios uefi secure boot csm legacy ahci raid rst optane windows fast startup bitlocker shrink dual boot battery")
 
-page("installation", "start", "Install Choutes Project", "Pasang Choutes Project",
+page("installation", "start", "Install ChoutesOS", "Pasang ChoutesOS",
      "Start the computer from the USB drive and go through the installer, page by page.",
      "Mulakan komputer daripada pemacu USB dan lalui pemasang, halaman demi halaman.",
      H2("boot", "Start from the USB drive", "Mulakan daripada pemacu USB")
      + P("Plug in the USB drive, restart, and press the key of the boot menu right after the computer turns on, often F12, F11, F8, or Esc (Dell and Lenovo F12, HP F9, ASUS F8 or Esc, Acer F12, MSI F11). Choose the USB drive; on UEFI computers it can appear twice: choose the entry with UEFI.",
          "Pasang pemacu USB, mulakan semula dan tekan kekunci menu but sejurus selepas komputer dihidupkan, selalunya F12, F11, F8 atau Esc (Dell dan Lenovo F12, HP F9, ASUS F8 atau Esc, Acer F12, MSI F11). Pilih pemacu USB; pada komputer UEFI ia boleh muncul dua kali: pilih entri dengan UEFI.")
-     + P("In the boot menu of the USB drive, choose <strong>Install Choutes Project</strong>. If the screen stays black or the picture is wrong, start again and choose <strong>Install Choutes Project (compatibility mode, basic graphics)</strong>. The Choutes Project boot splash appears, and the installer opens by itself. The live system is only for the installation: it never dims, turns off the screen, or goes to sleep while the installer is open, and its browser opens web pages only, in a private window. Nothing is written to your disk until you confirm it on the Summary page.",
-         "Dalam menu but pemacu USB, pilih <strong>Install Choutes Project</strong>. Jika skrin kekal hitam atau paparan tidak betul, mulakan semula dan pilih <strong>Install Choutes Project (compatibility mode, basic graphics)</strong>. Skrin but Choutes Project muncul, dan pemasang dibuka dengan sendirinya. Sistem langsung hanya untuk pemasangan: ia tidak akan malapkan atau mematikan skrin, atau tidur, semasa pemasang dibuka, dan pelayarnya hanya membuka halaman web, dalam tetingkap peribadi. Tiada apa ditulis ke cakera anda sehingga anda mengesahkannya di halaman Summary.")
+     + P("In the boot menu of the USB drive, choose <strong>Install ChoutesOS</strong>. If the screen stays black or the picture is wrong, start again and choose <strong>Install ChoutesOS (compatibility mode, basic graphics)</strong>. The ChoutesOS boot splash appears, and the installer opens by itself. The live system is only for the installation: it never dims, turns off the screen, or goes to sleep while the installer is open, and its browser opens web pages only, in a private window. Nothing is written to your disk until you confirm it on the Summary page.",
+         "Dalam menu but pemacu USB, pilih <strong>Install ChoutesOS</strong>. Jika skrin kekal hitam atau paparan tidak betul, mulakan semula dan pilih <strong>Install ChoutesOS (compatibility mode, basic graphics)</strong>. Skrin but ChoutesOS muncul, dan pemasang dibuka dengan sendirinya. Sistem langsung hanya untuk pemasangan: ia tidak akan malapkan atau mematikan skrin, atau tidur, semasa pemasang dibuka, dan pelayarnya hanya membuka halaman web, dalam tetingkap peribadi. Tiada apa ditulis ke cakera anda sehingga anda mengesahkannya di halaman Summary.")
      + H2("welcome", "1. Welcome", "1. Selamat datang")
-     + P("Choose the language of the installer. The installer checks that the computer has at least 40 GB of storage and enough memory, and whether a laptop is connected to power. When something is not ideal, it says so; when the computer cannot run Choutes Project (for example a computer with only NVIDIA graphics), it tells you why before anything is changed.",
-         "Pilih bahasa pemasang. Pemasang menyemak bahawa komputer mempunyai sekurang-kurangnya 40 GB storan dan memori yang mencukupi, dan sama ada komputer riba disambungkan ke kuasa. Jika ada yang kurang sesuai, ia memberitahu anda; jika komputer tidak boleh menjalankan Choutes Project (contohnya komputer yang hanya mempunyai grafik NVIDIA), ia memberitahu sebabnya sebelum apa-apa diubah.")
+     + P("Choose the language of the installer. The installer checks that the computer has at least 40 GB of storage and enough memory, and whether a laptop is connected to power. When something is not ideal, it says so; when the computer cannot run ChoutesOS (for example a computer with only NVIDIA graphics), it tells you why before anything is changed.",
+         "Pilih bahasa pemasang. Pemasang menyemak bahawa komputer mempunyai sekurang-kurangnya 40 GB storan dan memori yang mencukupi, dan sama ada komputer riba disambungkan ke kuasa. Jika ada yang kurang sesuai, ia memberitahu anda; jika komputer tidak boleh menjalankan ChoutesOS (contohnya komputer yang hanya mempunyai grafik NVIDIA), ia memberitahu sebabnya sebelum apa-apa diubah.")
      + H2("internet", "2. Network", "2. Rangkaian")
-     + P("Choutes Project is installed from the internet. Choose a Wi-Fi network on the right and type its password, or plug in a network cable. <strong>Next</strong> waits until the computer is online. USB Wi-Fi adapters work too. The <strong>Terminal</strong> button at the bottom opens a terminal for network checks only (ping, ip, nmcli, and similar).",
-         "Choutes Project dipasang dari internet. Pilih rangkaian Wi-Fi di sebelah kanan dan taip kata laluannya, atau pasang kabel rangkaian. <strong>Next</strong> menunggu sehingga komputer dalam talian. Penyesuai Wi-Fi USB juga berfungsi. Butang <strong>Terminal</strong> di bawah membuka terminal untuk semakan rangkaian sahaja (ping, ip, nmcli dan seumpamanya).")
+     + P("ChoutesOS is installed from the internet. Choose a Wi-Fi network on the right and type its password, or plug in a network cable. <strong>Next</strong> waits until the computer is online. USB Wi-Fi adapters work too. The <strong>Terminal</strong> button at the bottom opens a terminal for network checks only (ping, ip, nmcli, and similar).",
+         "ChoutesOS dipasang dari internet. Pilih rangkaian Wi-Fi di sebelah kanan dan taip kata laluannya, atau pasang kabel rangkaian. <strong>Next</strong> menunggu sehingga komputer dalam talian. Penyesuai Wi-Fi USB juga berfungsi. Butang <strong>Terminal</strong> di bawah membuka terminal untuk semakan rangkaian sahaja (ping, ip, nmcli dan seumpamanya).")
      + H2("kernel", "3. Kernel", "3. Kernel")
      + P("Choose the kernel for this computer:", "Pilih kernel untuk komputer ini:")
-     + UL(("<strong>Modern</strong>: the newest Choutes Project kernel, built for processors with x86-64-v3 (Intel Core 4th generation, AMD Ryzen, and newer). Recommended on these processors; the LTS kernel is installed next to it as a fallback.",
-           "<strong>Modern</strong>: kernel Choutes Project terbaharu, dibina untuk pemproses dengan x86-64-v3 (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu). Disyorkan pada pemproses ini; kernel LTS dipasang di sebelahnya sebagai sandaran."),
+     + UL(("<strong>Modern</strong>: the newest ChoutesOS kernel, built for processors with x86-64-v3 (Intel Core 4th generation, AMD Ryzen, and newer). Recommended on these processors; the LTS kernel is installed next to it as a fallback.",
+           "<strong>Modern</strong>: kernel ChoutesOS terbaharu, dibina untuk pemproses dengan x86-64-v3 (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu). Disyorkan pada pemproses ini; kernel LTS dipasang di sebelahnya sebagai sandaran."),
           ("<strong>LTS</strong>: the long-term support kernel, for every processor and the most compatible. On older processors it is the only choice, and the installer says so.",
            "<strong>LTS</strong>: kernel sokongan jangka panjang, untuk setiap pemproses dan paling serasi. Pada pemproses yang lebih lama ia satu-satunya pilihan, dan pemasang menyatakannya."))
      + P("If you do not choose, the installer takes the kernel marked <strong>(recommended)</strong>. You can switch later in " + A("kernels-and-boot.html", "Kernel Manager") + ".",
@@ -173,26 +173,26 @@ page("installation", "start", "Install Choutes Project", "Pasang Choutes Project
      + H2("partitions", "7. Partitions", "7. Partisyen")
      + P("Choose the disk at the top, then how to use it:", "Pilih cakera di bahagian atas, kemudian cara menggunakannya:")
      + TABLE([("Choice", "Pilihan"), ("What happens", "Apa yang berlaku")], [
-         [("Erase disk", "Erase disk"), ("Everything on the disk is removed and Choutes Project uses all of it. Recommended on an empty disk or a disk only for Choutes Project.", "Semua kandungan cakera dibuang dan Choutes Project menggunakan seluruhnya. Disyorkan untuk cakera kosong atau cakera khas untuk Choutes Project.")],
+         [("Erase disk", "Erase disk"), ("Everything on the disk is removed and ChoutesOS uses all of it. Recommended on an empty disk or a disk only for ChoutesOS.", "Semua kandungan cakera dibuang dan ChoutesOS menggunakan seluruhnya. Disyorkan untuk cakera kosong atau cakera khas untuk ChoutesOS.")],
          [("Install alongside", "Install alongside"), ("Another system (for example Windows) is kept. Drag the divider to choose the size of each; the other partition is shrunk.", "Sistem lain (contohnya Windows) dikekalkan. Seret pembahagi untuk memilih saiz masing-masing; partisyen lain dikecilkan.")],
-         [("Replace a partition", "Replace a partition"), ("Choutes Project replaces one partition you choose; the others are kept.", "Choutes Project menggantikan satu partisyen yang anda pilih; yang lain dikekalkan.")],
+         [("Replace a partition", "Replace a partition"), ("ChoutesOS replaces one partition you choose; the others are kept.", "ChoutesOS menggantikan satu partisyen yang anda pilih; yang lain dikekalkan.")],
          [("Manual partitioning", "Manual partitioning"), ("You create and choose the partitions yourself (for experienced users).", "Anda mencipta dan memilih partisyen sendiri (untuk pengguna berpengalaman).")],
      ])
-     + P("Choutes Project is always installed on <strong>Btrfs</strong>: snapshots before every system update for " + A("snapshots.html", "Restore Points") + " and compression. A swap partition is not needed: Choutes Project uses zram in memory.",
-         "Choutes Project sentiasa dipasang pada <strong>Btrfs</strong>: snapshot sebelum setiap kemas kini sistem untuk " + A("snapshots.html", "Restore Points") + " dan pemampatan. Partisyen swap tidak diperlukan: Choutes Project menggunakan zram dalam memori.")
+     + P("ChoutesOS is always installed on <strong>Btrfs</strong>: snapshots before every system update for " + A("snapshots.html", "Restore Points") + " and compression. A swap partition is not needed: ChoutesOS uses zram in memory.",
+         "ChoutesOS sentiasa dipasang pada <strong>Btrfs</strong>: snapshot sebelum setiap kemas kini sistem untuk " + A("snapshots.html", "Restore Points") + " dan pemampatan. Partisyen swap tidak diperlukan: ChoutesOS menggunakan zram dalam memori.")
      + H3("Manual partitioning", "Partisyen manual")
      + UL(("UEFI: an EFI system partition of at least 512 MB, FAT32, mounted at <code>/boot/efi</code>, with the boot flag. An existing one (of Windows) can be used without formatting it.", "UEFI: partisyen sistem EFI sekurang-kurangnya 512 MB, FAT32, dilekapkan di <code>/boot/efi</code>, dengan bendera boot. Partisyen sedia ada (milik Windows) boleh digunakan tanpa memformatnya."),
           ("BIOS on a GPT disk: a BIOS boot partition of 8 MB, unformatted, with the bios_grub flag.", "BIOS pada cakera GPT: partisyen BIOS boot sebanyak 8 MB, tidak diformat, dengan bendera bios_grub."),
-          ("A root partition <code>/</code> of at least 40 GB, Btrfs. Choutes Project creates the subvolumes @ (/), @home (/home), @cache (/var/cache), and @log (/var/log), mounted with zstd compression and noatime.", "Partisyen akar <code>/</code> sekurang-kurangnya 40 GB, Btrfs. Choutes Project mencipta subvolume @ (/), @home (/home), @cache (/var/cache) dan @log (/var/log), dilekapkan dengan pemampatan zstd dan noatime."))
+          ("A root partition <code>/</code> of at least 40 GB, Btrfs. ChoutesOS creates the subvolumes @ (/), @home (/home), @cache (/var/cache), and @log (/var/log), mounted with zstd compression and noatime.", "Partisyen akar <code>/</code> sekurang-kurangnya 40 GB, Btrfs. ChoutesOS mencipta subvolume @ (/), @home (/home), @cache (/var/cache) dan @log (/var/log), dilekapkan dengan pemampatan zstd dan noatime."))
      + H2("summary", "8. Summary and installation", "8. Ringkasan dan pemasangan")
      + P("Check the summary: it lists every change of the disks. Choose Install and confirm. Nothing is changed before this point. While it installs, the installer shows its steps, what it is doing at this moment, and short tips.",
          "Semak ringkasan: ia menyenaraikan setiap perubahan pada cakera. Pilih Install dan sahkan. Tiada apa diubah sebelum titik ini. Semasa pemasangan, pemasang menunjukkan langkah-langkahnya, apa yang sedang dilakukan dan tip ringkas.")
-     + STEPS(("Copying Choutes Project", "Menyalin Choutes Project", "The system and the main applications go onto your disk.", "Sistem dan aplikasi utama disalin ke cakera anda."),
+     + STEPS(("Copying ChoutesOS", "Menyalin ChoutesOS", "The system and the main applications go onto your disk.", "Sistem dan aplikasi utama disalin ke cakera anda."),
              ("Getting the newest updates", "Mendapatkan kemas kini terbaharu", "The fixes and improvements of today, the same as an update in Software.", "Pembaikan dan penambahbaikan hari ini, sama seperti kemas kini dalam Software."),
-             ("The kernel for this computer", "Kernel untuk komputer ini", "The Choutes Project kernel you chose; then the kernel of the installation image is removed.", "Kernel Choutes Project yang anda pilih; kemudian kernel imej pemasangan dibuang."),
+             ("The kernel for this computer", "Kernel untuk komputer ini", "The ChoutesOS kernel you chose; then the kernel of the installation image is removed.", "Kernel ChoutesOS yang anda pilih; kemudian kernel imej pemasangan dibuang."),
              ("Your applications", "Aplikasi anda", "The other applications from Flathub, one by one, with their names on the screen (or after the installation, as you chose).", "Aplikasi lain dari Flathub, satu demi satu, dengan namanya di skrin (atau selepas pemasangan, mengikut pilihan anda)."))
-     + P("The installer then makes the boot images with the boot splash and adapts the system to the computer: it keeps only the processor microcode of your processor (Intel or AMD), removes the guest tools of virtual machines on real hardware, prepares laptops with two graphics processors, turns on a weekly TRIM for SSDs, and installs the boot loader you chose (GRUB or systemd-boot). With several kernels, or when it finds another system such as Windows, the boot menu is shown at every start, with the Choutes Project kernel first.",
-         "Pemasang kemudian membuat imej but dengan skrin but dan menyesuaikan sistem dengan komputer: ia hanya menyimpan mikrokod pemproses anda (Intel atau AMD), membuang alat tetamu mesin maya pada perkakasan sebenar, menyediakan komputer riba dengan dua pemproses grafik, menghidupkan TRIM mingguan untuk SSD, dan memasang pemuat but yang anda pilih (GRUB atau systemd-boot). Dengan beberapa kernel, atau apabila ia menjumpai sistem lain seperti Windows, menu but ditunjukkan pada setiap permulaan, dengan kernel Choutes Project di atas.")
+     + P("The installer then makes the boot images with the boot splash and adapts the system to the computer: it keeps only the processor microcode of your processor (Intel or AMD), removes the guest tools of virtual machines on real hardware, prepares laptops with two graphics processors, turns on a weekly TRIM for SSDs, and installs the boot loader you chose (GRUB or systemd-boot). With several kernels, or when it finds another system such as Windows, the boot menu is shown at every start, with the ChoutesOS kernel first.",
+         "Pemasang kemudian membuat imej but dengan skrin but dan menyesuaikan sistem dengan komputer: ia hanya menyimpan mikrokod pemproses anda (Intel atau AMD), membuang alat tetamu mesin maya pada perkakasan sebenar, menyediakan komputer riba dengan dua pemproses grafik, menghidupkan TRIM mingguan untuk SSD, dan memasang pemuat but yang anda pilih (GRUB atau systemd-boot). Dengan beberapa kernel, atau apabila ia menjumpai sistem lain seperti Windows, menu but ditunjukkan pada setiap permulaan, dengan kernel ChoutesOS di atas.")
      + NOTE("info", "If Flathub cannot be reached for a moment, the installation still finishes; the missing applications are installed by themselves at the first start with the internet.",
             "Jika Flathub tidak dapat dicapai seketika, pemasangan tetap selesai; aplikasi yang tertinggal dipasang dengan sendirinya pada permulaan pertama dengan internet.")
      + H2("finish", "9. Finish", "9. Selesai")
@@ -201,33 +201,33 @@ page("installation", "start", "Install Choutes Project", "Pasang Choutes Project
      + NOTE("tip", "The installer does not create an account. Your account is created at the first start of the installed system; see " + A("first-start.html", "The first start", "Permulaan pertama") + ".",
             "Pemasang tidak mencipta akaun. Akaun anda dicipta semasa permulaan pertama sistem yang dipasang; lihat " + A("first-start.html", "The first start", "Permulaan pertama") + ".")
      + H2("failed", "When the installation fails", "Apabila pemasangan gagal")
-     + P(f'The last page says what went wrong, and the computer does not restart. Nothing on other disks is touched. Ask on the {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")} with a photo of the message and the file <code>installation.log</code> from the home folder of the live system (copy it to another USB drive).',
-         f'Halaman terakhir menyatakan apa yang tidak kena, dan komputer tidak dimulakan semula. Cakera lain tidak disentuh. Tanya di {A(DISCORD, "Choutes Project Discord server", "pelayan Discord Choutes Project")} dengan gambar mesej dan fail <code>installation.log</code> dari folder rumah sistem langsung (salin ke pemacu USB lain).'),
+     + P(f'The last page says what went wrong, and the computer does not restart. Nothing on other disks is touched. Ask on the {A(DISCORD, "ChoutesOS Discord server", "pelayan Discord ChoutesOS")} with a photo of the message and the file <code>installation.log</code> from the home folder of the live system (copy it to another USB drive).',
+         f'Halaman terakhir menyatakan apa yang tidak kena, dan komputer tidak dimulakan semula. Cakera lain tidak disentuh. Tanya di {A(DISCORD, "ChoutesOS Discord server", "pelayan Discord ChoutesOS")} dengan gambar mesej dan fail <code>installation.log</code> dari folder rumah sistem langsung (salin ke pemacu USB lain).'),
      "install installer calamares boot menu key f12 compatibility mode basic graphics secure boot dual boot windows alongside erase disk replace manual partition btrfs swap zram efi subvolume codecs online internet wifi kernel modern lts x86-64-v3 flathub applications restart countdown log factory nvidia")
 
 page("dual-boot", "start", "Dual boot with Windows", "Dwi-but dengan Windows",
-     "Keep Windows and Choutes Project on one computer and choose at every start.",
-     "Kekalkan Windows dan Choutes Project pada satu komputer dan pilih pada setiap permulaan.",
+     "Keep Windows and ChoutesOS on one computer and choose at every start.",
+     "Kekalkan Windows dan ChoutesOS pada satu komputer dan pilih pada setiap permulaan.",
      H2("install", "Install alongside Windows", "Pasang bersebelahan Windows")
      + STEPS(("Prepare Windows", "Sediakan Windows", "Turn off Fast Startup and save the BitLocker recovery key; see " + A("before-installing.html", "Before you install", "Sebelum memasang") + ".",
               "Matikan Fast Startup dan simpan kunci pemulihan BitLocker; lihat " + A("before-installing.html", "Before you install", "Sebelum memasang") + "."),
-             ("Install alongside", "Install alongside", "On the Partitions page, choose the disk of Windows, then Install alongside, and drag the divider: at least 40 GB for Choutes Project, more for games.",
-              "Di halaman Partitions, pilih cakera Windows, kemudian Install alongside, dan seret pembahagi: sekurang-kurangnya 40 GB untuk Choutes Project, lebih untuk permainan."),
-             ("Finish the installation", "Selesaikan pemasangan", "Choutes Project uses the EFI partition of Windows for its boot loader, next to the Windows boot manager.",
-              "Choutes Project menggunakan partisyen EFI Windows untuk pemuat butnya, bersebelahan pengurus but Windows."))
-     + P("A second disk only for Choutes Project is the safest way: choose that disk and Erase disk. Each system then keeps its own disk.",
-         "Cakera kedua khas untuk Choutes Project ialah cara paling selamat: pilih cakera itu dan Erase disk. Setiap sistem kemudian mempunyai cakeranya sendiri.")
+             ("Install alongside", "Install alongside", "On the Partitions page, choose the disk of Windows, then Install alongside, and drag the divider: at least 40 GB for ChoutesOS, more for games.",
+              "Di halaman Partitions, pilih cakera Windows, kemudian Install alongside, dan seret pembahagi: sekurang-kurangnya 40 GB untuk ChoutesOS, lebih untuk permainan."),
+             ("Finish the installation", "Selesaikan pemasangan", "ChoutesOS uses the EFI partition of Windows for its boot loader, next to the Windows boot manager.",
+              "ChoutesOS menggunakan partisyen EFI Windows untuk pemuat butnya, bersebelahan pengurus but Windows."))
+     + P("A second disk only for ChoutesOS is the safest way: choose that disk and Erase disk. Each system then keeps its own disk.",
+         "Cakera kedua khas untuk ChoutesOS ialah cara paling selamat: pilih cakera itu dan Erase disk. Setiap sistem kemudian mempunyai cakeranya sendiri.")
      + H2("choose", "Choose the system at every start", "Pilih sistem pada setiap permulaan")
-     + P("When the installer finds Windows, the boot menu is shown for 5 seconds at every start, with Choutes Project first and Windows Boot Manager below. Use the arrow keys and Enter.",
-         "Apabila pemasang menjumpai Windows, menu but ditunjukkan selama 5 saat pada setiap permulaan, dengan Choutes Project di atas dan Windows Boot Manager di bawah. Gunakan kekunci anak panah dan Enter.")
+     + P("When the installer finds Windows, the boot menu is shown for 5 seconds at every start, with ChoutesOS first and Windows Boot Manager below. Use the arrow keys and Enter.",
+         "Apabila pemasang menjumpai Windows, menu but ditunjukkan selama 5 saat pada setiap permulaan, dengan ChoutesOS di atas dan Windows Boot Manager di bawah. Gunakan kekunci anak panah dan Enter.")
      + H2("time", "The clock is wrong in Windows", "Jam salah dalam Windows")
-     + P("Windows keeps local time in the hardware clock, Linux keeps UTC, so the clock of one of them can be hours off after switching. The simplest fix is to let Choutes Project use local time too:",
-         "Windows menyimpan waktu tempatan dalam jam perkakasan, Linux menyimpan UTC, jadi jam salah satu sistem boleh berbeza beberapa jam selepas bertukar. Cara paling mudah ialah membiarkan Choutes Project juga menggunakan waktu tempatan:")
+     + P("Windows keeps local time in the hardware clock, Linux keeps UTC, so the clock of one of them can be hours off after switching. The simplest fix is to let ChoutesOS use local time too:",
+         "Windows menyimpan waktu tempatan dalam jam perkakasan, Linux menyimpan UTC, jadi jam salah satu sistem boleh berbeza beberapa jam selepas bertukar. Cara paling mudah ialah membiarkan ChoutesOS juga menggunakan waktu tempatan:")
      + CODE("sudo timedatectl set-local-rtc 1 --adjust-system-clock")
      + H2("order", "Windows starts directly after a Windows update", "Windows dimulakan terus selepas kemas kini Windows")
-     + P("A large Windows update can put Windows Boot Manager first again. Open the boot menu of the firmware once (F12, F11, F8, or Esc) and choose Choutes Project, or move it to the first place under Boot Order in the firmware settings.",
-         "Kemas kini Windows yang besar boleh meletakkan Windows Boot Manager di tempat pertama semula. Buka menu but perisian tegar sekali (F12, F11, F8 atau Esc) dan pilih Choutes Project, atau alihkannya ke tempat pertama di bawah Boot Order dalam tetapan perisian tegar.")
-     + H2("files", "Windows files in Choutes Project", "Fail Windows dalam Choutes Project")
+     + P("A large Windows update can put Windows Boot Manager first again. Open the boot menu of the firmware once (F12, F11, F8, or Esc) and choose ChoutesOS, or move it to the first place under Boot Order in the firmware settings.",
+         "Kemas kini Windows yang besar boleh meletakkan Windows Boot Manager di tempat pertama semula. Buka menu but perisian tegar sekali (F12, F11, F8 atau Esc) dan pilih ChoutesOS, atau alihkannya ke tempat pertama di bawah Boot Order dalam tetapan perisian tegar.")
+     + H2("files", "Windows files in ChoutesOS", "Fail Windows dalam ChoutesOS")
      + P("Dolphin shows the Windows partition under Devices; click it to open it (NTFS is supported). With Fast Startup turned on in Windows, the partition can only be read, not changed.",
          "Dolphin menunjukkan partisyen Windows di bawah Devices; klik untuk membukanya (NTFS disokong). Jika Fast Startup dihidupkan dalam Windows, partisyen itu hanya boleh dibaca, bukan diubah."),
      "dual boot windows alongside boot menu grub windows boot manager time clock utc local rtc bitlocker fast startup ntfs efi boot order")
@@ -235,9 +235,9 @@ page("dual-boot", "start", "Dual boot with Windows", "Dwi-but dengan Windows",
 page("first-start", "start", "The first start", "Permulaan pertama",
      "Create your account, make the computer yours, and get to know your new desktop.",
      "Cipta akaun anda, jadikan komputer milik anda dan kenali desktop baharu anda.",
-     H2("setup", "Choutes Project Setup", "Choutes Project Setup")
-     + P("At the first start, <strong>Choutes Project Setup</strong> welcomes you: <em>a few steps and your computer is ready</em>. The language, keyboard, time zone, and internet connection come from the installer, so it asks only the rest. Choose <strong>Begin Setup</strong>:",
-         "Pada permulaan pertama, <strong>Choutes Project Setup</strong> mengalu-alukan anda: <em>beberapa langkah dan komputer anda sedia</em>. Bahasa, papan kekunci, zon waktu dan sambungan internet datang daripada pemasang, jadi ia hanya bertanya selebihnya. Pilih <strong>Begin Setup</strong>:")
+     H2("setup", "ChoutesOS Setup", "ChoutesOS Setup")
+     + P("At the first start, <strong>ChoutesOS Setup</strong> welcomes you: <em>a few steps and your computer is ready</em>. The language, keyboard, time zone, and internet connection come from the installer, so it asks only the rest. Choose <strong>Begin Setup</strong>:",
+         "Pada permulaan pertama, <strong>ChoutesOS Setup</strong> mengalu-alukan anda: <em>beberapa langkah dan komputer anda sedia</em>. Bahasa, papan kekunci, zon waktu dan sambungan internet datang daripada pemasang, jadi ia hanya bertanya selebihnya. Pilih <strong>Begin Setup</strong>:")
      + STEPS(("Your account", "Akaun anda", "Your full name, a user name (small letters, for example <code>aina</code>), and a password.", "Nama penuh, nama pengguna (huruf kecil, contohnya <code>aina</code>) dan kata laluan."),
              ("The name of the computer", "Nama komputer", "How the computer is shown on the network.", "Cara komputer dipaparkan pada rangkaian."),
              ("Gaming, Daily Use, or Both", "Gaming, Daily Use atau Both", "<strong>Both</strong> (recommended) keeps everything. <strong>Gaming</strong> leaves out the office suite. <strong>Daily Use</strong> leaves out the gaming tools (Steam, GameMode, MangoHud, Gamescope, and the game launchers) and keeps Windows App Support for your Windows programs. You can add or remove applications any time in Software.",
@@ -249,10 +249,10 @@ page("first-start", "start", "The first start", "Permulaan pertama",
      + SHOT("setup-usage", "Gaming, Daily Use, or Both", "Gaming, Daily Use atau Both")
      + NOTE("warn", "Your password is also the administrator password of the computer (the root account is locked; administrators use sudo). It is asked for system updates, AUR packages, and other changes to the system. Keep it safe: it cannot be recovered.",
             "Kata laluan anda juga kata laluan pentadbir komputer (akaun root dikunci; pentadbir menggunakan sudo). Ia diminta untuk kemas kini sistem, pakej AUR dan perubahan lain pada sistem. Simpan dengan selamat: ia tidak boleh dipulihkan.")
-     + H2("welcome", "Welcome to Choutes Project", "Welcome to Choutes Project")
+     + H2("welcome", "Welcome to ChoutesOS", "Welcome to ChoutesOS")
      + P("After you log in, <strong>Welcome</strong> shows your processor, graphics, and memory, and the first things to do: drivers, updates, applications, and gaming, each in a few steps. It opens at every login until you clear <strong>Show Welcome when I log in</strong>. Open it again from the application menu.",
          "Selepas anda log masuk, <strong>Welcome</strong> menunjukkan pemproses, grafik dan memori anda, serta perkara pertama yang perlu dilakukan: pemacu, kemas kini, aplikasi dan permainan, masing-masing dalam beberapa langkah. Ia dibuka pada setiap log masuk sehingga anda mengosongkan <strong>Show Welcome when I log in</strong>. Buka semula dari menu aplikasi.")
-     + SHOT("welcome", "Welcome to Choutes Project", "Welcome to Choutes Project")
+     + SHOT("welcome", "Welcome to ChoutesOS", "Welcome to ChoutesOS")
      + H2("next", "First things to do", "Perkara pertama yang perlu dilakukan")
      + STEPS(("Check for updates", "Semak kemas kini", "The installer brought the newest updates. Later updates appear in Software; see " + A("updates.html", "Updates", "Kemas kini") + ".",
               "Pemasang sudah membawa kemas kini terbaharu. Kemas kini seterusnya muncul dalam Software; lihat " + A("updates.html", "Updates", "Kemas kini") + "."),

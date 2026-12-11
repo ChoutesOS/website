@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds help.choutes.com, the Choutes Project Help Center (English first, Malay second), with the
+"""Builds help.choutes.com, the ChoutesOS Help Center (English first, Malay second), with the
 header, footer, fonts, and language switch of choutes.com: help5.py [OUT]."""
 import html
 import json
@@ -87,8 +87,8 @@ def A(href, en, ms=None):
 # --- Pages (wiki_pages.py) ------------------------------------------------------------------
 SECTIONS = [
     ("start", "Getting started", "Bermula"),
-    ("use", "Using Choutes Project", "Menggunakan Choutes Project"),
-    ("tools", "Choutes Project tools", "Alat Choutes Project"),
+    ("use", "Using ChoutesOS", "Menggunakan ChoutesOS"),
+    ("tools", "ChoutesOS tools", "Alat ChoutesOS"),
     ("system", "System and hardware", "Sistem dan perkakasan"),
     ("help", "Help", "Bantuan"),
     ("more", "Privacy and the project", "Privasi dan projek"),
@@ -180,11 +180,11 @@ LAYOUT = """<div class="wrap wiki-layout">
 
 
 def write(filename, title_en, title_ms, description, eyebrow, h1_en, h1_ms, lead_en, lead_ms, current, article, hero=None):
-    full_en = f"{title_en} — Choutes Project Help Center"
-    full_ms = f"{title_ms} — Pusat Bantuan Choutes Project"
-    full_zh = f"{zh(title_en)} — Choutes Project 帮助中心" if zh(title_en) else ""
+    full_en = f"{title_en} — ChoutesOS Help Center"
+    full_ms = f"{title_ms} — Pusat Bantuan ChoutesOS"
+    full_zh = f"{zh(title_en)} — ChoutesOS 帮助中心" if zh(title_en) else ""
     if filename == "index.html":
-        full_en, full_ms, full_zh = "Choutes Project Help Center", "Pusat Bantuan Choutes Project", "Choutes Project 帮助中心"
+        full_en, full_ms, full_zh = "ChoutesOS Help Center", "Pusat Bantuan ChoutesOS", "ChoutesOS 帮助中心"
     url = WIKI_URL + ("" if filename == "index.html" else filename)
     eb = b("p", eyebrow[0], eyebrow[1], 'class="hero-eyebrow"') if eyebrow else ""
     doc = f"""<!doctype html>
@@ -196,7 +196,7 @@ def write(filename, title_en, title_ms, description, eyebrow, h1_en, h1_ms, lead
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Choutes Project Help Center">
+<meta property="og:site_name" content="ChoutesOS Help Center">
 <meta property="og:title" content="{full_en}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{url}">
@@ -260,8 +260,8 @@ for i, p in enumerate(PAGES):
 ABOUT = {
     "start": ("guide", "What your computer needs, the download, the USB drive, and the installation step by step.",
               "Apa yang komputer anda perlukan, muat turun, pemacu USB dan pemasangan langkah demi langkah."),
-    "use": ("monitor", "The desktop, shortcuts, apps, updates, games, and the look of Choutes Project.",
-            "Desktop, pintasan, aplikasi, kemas kini, permainan dan rupa Choutes Project."),
+    "use": ("monitor", "The desktop, shortcuts, apps, updates, games, and the look of ChoutesOS.",
+            "Desktop, pintasan, aplikasi, kemas kini, permainan dan rupa ChoutesOS."),
     "tools": ("sparkle", "Welcome, System Health, restore points, Game Center, Windows apps, and the kernels.",
               "Welcome, System Health, titik pemulihan, Game Center, aplikasi Windows dan kernel."),
     "system": ("chip", "Drivers, hardware, laptops, accessibility, performance, and starting the computer.",
@@ -287,8 +287,8 @@ HERO = f"""<section class="wiki-hero">
   <div class="wrap wiki-hero-in">
     <img class="wiki-hero-logo" src="assets/img/icon.svg" width="88" height="88" alt="">
     {b("p", "Documentation", "Dokumentasi", 'class="hero-eyebrow"')}
-    <h1>Choutes Project <span class="grad">Help Center</span></h1>
-    {b("p", "Everything about installing and using Choutes Project " + VERSION + ": guides, tools, and fixes, in one place.", "Segala-galanya tentang memasang dan menggunakan Choutes Project " + VERSION + ": panduan, alat dan pembaikan, di satu tempat.", 'class="lead"')}
+    <h1>ChoutesOS <span class="grad">Help Center</span></h1>
+    {b("p", "Everything about installing and using ChoutesOS " + VERSION + ": guides, tools, and fixes, in one place.", "Segala-galanya tentang memasang dan menggunakan ChoutesOS " + VERSION + ": panduan, alat dan pembaikan, di satu tempat.", 'class="lead"')}
     {search_box(big=True)}
     <div class="wiki-hero-btns">
       <a class="btn btn-light btn-big" href="installation.html">{svg(I["guide"])}{t("Install guide", "Panduan pemasangan")}</a>
@@ -299,13 +299,13 @@ HERO = f"""<section class="wiki-hero">
   {CURVE}
 </section>"""
 home = (f'<div class="wrap wiki-home-body"><div class="wiki-cards">{cards}</div>'
-        + '<div class="wiki-home-note">' + NOTE("tip", f'New here? Start with {A("system-requirements.html", "System requirements", "Keperluan sistem")}, then {A("installation.html", "Install Choutes Project", "Pasang Choutes Project")}.',
-               f'Baru di sini? Mulakan dengan {A("system-requirements.html", "System requirements", "Keperluan sistem")}, kemudian {A("installation.html", "Install Choutes Project", "Pasang Choutes Project")}.')
+        + '<div class="wiki-home-note">' + NOTE("tip", f'New here? Start with {A("system-requirements.html", "System requirements", "Keperluan sistem")}, then {A("installation.html", "Install ChoutesOS", "Pasang ChoutesOS")}.',
+               f'Baru di sini? Mulakan dengan {A("system-requirements.html", "System requirements", "Keperluan sistem")}, kemudian {A("installation.html", "Install ChoutesOS", "Pasang ChoutesOS")}.')
         + '</div></div>')
 MASCOT = lambda pose, cls: f'<img class="mascot {cls}" src="assets/img/mascot-{pose}.svg" width="200" height="300" alt="">'
-write("index.html", "Home", "Utama", "The Choutes Project Help Center: install, use, and get help with Choutes Project.",
-      None, "Choutes Project Help Center", "Pusat Bantuan Choutes Project", "", "", "index", home, hero=HERO)
-write("404.html", "Page not found", "Halaman tidak ditemui", "This page of the Choutes Project Help Center does not exist.",
+write("index.html", "Home", "Utama", "The ChoutesOS Help Center: install, use, and get help with ChoutesOS.",
+      None, "ChoutesOS Help Center", "Pusat Bantuan ChoutesOS", "", "", "index", home, hero=HERO)
+write("404.html", "Page not found", "Halaman tidak ditemui", "This page of the ChoutesOS Help Center does not exist.",
       None, "Page not found", "Halaman tidak ditemui",
       "This page does not exist. Search the Help Center or choose a topic.",
       "Halaman ini tidak wujud. Cari dalam Pusat Bantuan atau pilih topik.", "",
@@ -314,7 +314,7 @@ write("404.html", "Page not found", "Halaman tidak ditemui", "This page of the C
       + '</div>')
 
 (OUT / "assets/js/wiki-index.js").write_text(
-    "/* Search index of the Choutes Project Help Center (made by the generator). */\nwindow.CHOUTES_HELP = "
+    "/* Search index of the ChoutesOS Help Center (made by the generator). */\nwindow.CHOUTES_HELP = "
     + json.dumps(index, ensure_ascii=False) + ";\n", encoding="utf-8")
 (OUT / "_headers").write_text(
     "# Cloudflare Pages: browsers always ask for the newest pages.\n/*.html\n  Cache-Control: no-cache\n/\n  Cache-Control: no-cache\n",

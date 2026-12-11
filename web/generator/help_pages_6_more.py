@@ -1,12 +1,12 @@
-# Choutes Project Help Center, part 6: more pages for every part, and additions to the pages of
+# ChoutesOS Help Center, part 6: more pages for every part, and additions to the pages of
 # parts 1 to 4 (extra). Executed by help6.py.
 
-# --- Using Choutes Project ---------------------------------------------------------------------
+# --- Using ChoutesOS ---------------------------------------------------------------------
 page("keyboard-shortcuts", "use", "Keyboard shortcuts", "Pintasan papan kekunci",
      "The shortcuts you know from Windows, the ones of KDE Plasma, and how to change them.",
      "Pintasan yang anda kenali dari Windows, pintasan KDE Plasma, dan cara mengubahnya.",
-     P("Choutes Project gives the keys the actions you know from Windows. <kbd>Meta</kbd> is the Windows key. The action that KDE Plasma had on such a key is not lost: it moves to another key. Shortcuts that you changed yourself are never touched.",
-       "Choutes Project memberikan kekunci tindakan yang anda kenali dari Windows. <kbd>Meta</kbd> ialah kekunci Windows. Tindakan asal KDE Plasma pada kekunci itu tidak hilang: ia dipindahkan ke kekunci lain. Pintasan yang anda ubah sendiri tidak pernah disentuh.")
+     P("ChoutesOS gives the keys the actions you know from Windows. <kbd>Meta</kbd> is the Windows key. The action that KDE Plasma had on such a key is not lost: it moves to another key. Shortcuts that you changed yourself are never touched.",
+       "ChoutesOS memberikan kekunci tindakan yang anda kenali dari Windows. <kbd>Meta</kbd> ialah kekunci Windows. Tindakan asal KDE Plasma pada kekunci itu tidak hilang: ia dipindahkan ke kekunci lain. Pintasan yang anda ubah sendiri tidak pernah disentuh.")
      + H2("windows", "Like Windows", "Seperti Windows")
      + TABLE([("Keys", "Kekunci"), ("Action", "Tindakan")], [
          [(KBD("Meta"), KBD("Meta")), ("Open the application menu (also " + KBD("Ctrl", "Esc") + " and " + KBD("Alt", "F1") + ")", "Buka menu aplikasi (juga " + KBD("Ctrl", "Esc") + " dan " + KBD("Alt", "F1") + ")")],
@@ -47,8 +47,8 @@ page("keyboard-shortcuts", "use", "Keyboard shortcuts", "Pintasan papan kekunci"
      + P("Prefer the shortcuts of KDE Plasma? Open Welcome and choose <strong>Original KDE</strong> under Keyboard Shortcuts. The choice is set the next time you sign in. With it, for example, " + KBD("Meta", "W") + " is the Overview, " + KBD("Meta", "PgUp") + " maximizes, and " + KBD("Alt", "Space") + " opens KRunner.",
          "Lebih suka pintasan KDE Plasma? Buka Welcome dan pilih <strong>Original KDE</strong> di bawah Keyboard Shortcuts. Pilihan ditetapkan apabila anda log masuk seterusnya. Dengannya, contohnya, " + KBD("Meta", "W") + " ialah Overview, " + KBD("Meta", "PgUp") + " memaksimumkan, dan " + KBD("Alt", "Space") + " membuka KRunner.")
      + H2("change", "Change a shortcut", "Ubah pintasan")
-     + P("System Settings &gt; Keyboard &gt; Shortcuts lists every action. Choose one, then <strong>Add custom shortcut</strong> and press the keys. A shortcut you change yourself stays, also after updates and when you switch between the Choutes Project and KDE shortcuts.",
-         "System Settings &gt; Keyboard &gt; Shortcuts menyenaraikan setiap tindakan. Pilih satu, kemudian <strong>Add custom shortcut</strong> dan tekan kekunci. Pintasan yang anda ubah sendiri kekal, juga selepas kemas kini dan apabila anda bertukar antara pintasan Choutes Project dan KDE."),
+     + P("System Settings &gt; Keyboard &gt; Shortcuts lists every action. Choose one, then <strong>Add custom shortcut</strong> and press the keys. A shortcut you change yourself stays, also after updates and when you switch between the ChoutesOS and KDE shortcuts.",
+         "System Settings &gt; Keyboard &gt; Shortcuts menyenaraikan setiap tindakan. Pilih satu, kemudian <strong>Add custom shortcut</strong> dan tekan kekunci. Pintasan yang anda ubah sendiri kekal, juga selepas kemas kini dan apabila anda bertukar antara pintasan ChoutesOS dan KDE."),
      "keyboard shortcuts keys meta windows key win super screenshot print clipboard emoji overview snap maximize minimize krunner search lock task manager kde original zoom layout")
 
 page("everyday-tasks", "use", "Everyday tasks", "Tugasan harian",
@@ -92,10 +92,10 @@ page("everyday-tasks", "use", "Everyday tasks", "Tugasan harian",
      "everyday how to screenshot screen recording spectacle clipboard copy paste emoji find files search zip unzip ark compress extract open with default applications language region formats keyboard layout date time night light autostart format usb exfat users account")
 
 page("older-versions", "use", "Update from an earlier version", "Kemas kini dari versi terdahulu",
-     "Bring a computer with an older version of Choutes Project to the newest one, without installing again.",
-     "Bawa komputer dengan versi Choutes Project yang lebih lama ke versi terbaharu, tanpa memasang semula.",
-     P("Choutes Project never needs to be installed again for a new version: every version arrives as an update. Your files, accounts, and applications stay.",
-       "Choutes Project tidak perlu dipasang semula untuk versi baharu: setiap versi tiba sebagai kemas kini. Fail, akaun dan aplikasi anda kekal.")
+     "Bring a computer with an older version of ChoutesOS to the newest one, without installing again.",
+     "Bawa komputer dengan versi ChoutesOS yang lebih lama ke versi terbaharu, tanpa memasang semula.",
+     P("ChoutesOS never needs to be installed again for a new version: every version arrives as an update. Your files, accounts, and applications stay.",
+       "ChoutesOS tidak perlu dipasang semula untuk versi baharu: setiap versi tiba sebagai kemas kini. Fail, akaun dan aplikasi anda kekal.")
      + H2("which", "Which version do I have?", "Versi mana yang saya ada?")
      + P("About This System shows your version, and so does this command in a terminal:",
          "About This System menunjukkan versi anda, begitu juga arahan ini dalam terminal:")
@@ -113,10 +113,10 @@ page("older-versions", "use", "Update from an earlier version", "Kemas kini dari
           ("Keep at least a few GB free on the system disk; " + A("cleaner.html", "Cleaner") + " frees space.", "Pastikan sekurang-kurangnya beberapa GB kosong pada cakera sistem; " + A("cleaner.html", "Cleaner") + " mengosongkan ruang."),
           ("A restore point is made by itself before the update, so you can go back with " + A("restore-points.html", "Restore Points") + ".", "Titik pemulihan dibuat sendiri sebelum kemas kini, jadi anda boleh kembali dengan " + A("restore-points.html", "Restore Points") + "."))
      + H2("after", "After the update", "Selepas kemas kini")
-     + P("The new kernel is installed while the computer restarts. Afterwards the computer has everything of the new version: the new Software, Kernel Manager with other kernels, the Choutes Project boot menu, and the updates from packages.choutes.com. What is new is listed in the release notes on GitHub and on the " + A("https://blog.choutes.com", "News &amp; Updates", "Berita &amp; Kemas Kini") + " site.",
-         "Kernel baharu dipasang semasa komputer dimulakan semula. Selepas itu komputer mempunyai segala-galanya daripada versi baharu: Software baharu, Kernel Manager dengan kernel lain, menu but Choutes Project, dan kemas kini dari packages.choutes.com. Apa yang baharu disenaraikan dalam nota keluaran di GitHub dan di laman " + A("https://blog.choutes.com", "News &amp; Updates", "Berita &amp; Kemas Kini") + ".")
-     + NOTE("info", "When the update stops with a message, choose Copy Log in Software and paste it on the Choutes Project Discord server. An update that fails before it starts changes nothing.",
-            "Apabila kemas kini berhenti dengan mesej, pilih Copy Log dalam Software dan tampalkannya di pelayan Discord Choutes Project. Kemas kini yang gagal sebelum ia bermula tidak mengubah apa-apa."),
+     + P("The new kernel is installed while the computer restarts. Afterwards the computer has everything of the new version: the new Software, Kernel Manager with other kernels, the ChoutesOS boot menu, and the updates from packages.choutes.com. What is new is listed in the release notes on GitHub and on the " + A("https://blog.choutes.com", "News &amp; Updates", "Berita &amp; Kemas Kini") + " site.",
+         "Kernel baharu dipasang semasa komputer dimulakan semula. Selepas itu komputer mempunyai segala-galanya daripada versi baharu: Software baharu, Kernel Manager dengan kernel lain, menu but ChoutesOS, dan kemas kini dari packages.choutes.com. Apa yang baharu disenaraikan dalam nota keluaran di GitHub dan di laman " + A("https://blog.choutes.com", "News &amp; Updates", "Berita &amp; Kemas Kini") + ".")
+     + NOTE("info", "When the update stops with a message, choose Copy Log in Software and paste it on the ChoutesOS Discord server. An update that fails before it starts changes nothing.",
+            "Apabila kemas kini berhenti dengan mesej, pilih Copy Log dalam Software dan tampalkannya di pelayan Discord ChoutesOS. Kemas kini yang gagal sebelum ia bermula tidak mengubah apa-apa."),
      "update upgrade earlier older version 2026.11.14 2026.11.21 2026.11.28 new version release choutes-release system-update")
 
 # --- System and hardware -----------------------------------------------------------------------
@@ -134,8 +134,8 @@ page("laptops", "system", "Laptops", "Komputer riba",
      + H2("graphics", "Two graphics processors", "Dua pemproses grafik")
      + P("The installer prepares laptops with two graphics processors. The integrated one runs the desktop to save power; Steam and applications that ask for it start on the dedicated one. For another program, right-click it in the application menu &gt; Run using dedicated graphics card, when the option is shown.",
          "Pemasang menyediakan komputer riba dengan dua pemproses grafik. Grafik bersepadu menjalankan desktop untuk menjimatkan kuasa; Steam dan aplikasi yang memintanya bermula pada grafik khusus. Untuk program lain, klik kanan dalam menu aplikasi &gt; Run using dedicated graphics card, apabila pilihan itu ditunjukkan.")
-     + NOTE("warn", "NVIDIA graphics are not supported. On laptops with Intel or AMD graphics and an extra NVIDIA chip, Choutes Project uses the Intel or AMD graphics.",
-            "Grafik NVIDIA tidak disokong. Pada komputer riba dengan grafik Intel atau AMD dan cip NVIDIA tambahan, Choutes Project menggunakan grafik Intel atau AMD.")
+     + NOTE("warn", "NVIDIA graphics are not supported. On laptops with Intel or AMD graphics and an extra NVIDIA chip, ChoutesOS uses the Intel or AMD graphics.",
+            "Grafik NVIDIA tidak disokong. Pada komputer riba dengan grafik Intel atau AMD dan cip NVIDIA tambahan, ChoutesOS menggunakan grafik Intel atau AMD.")
      + H2("touchpad", "Touchpad", "Pad sentuh")
      + P("Tap to click, the direction of scrolling, and gestures are in System Settings &gt; Touchpad. Swipe up with four fingers for the Overview and sideways to switch virtual desktops.",
          "Ketik untuk klik, arah tatal dan gerak isyarat ada dalam System Settings &gt; Touchpad. Leret ke atas dengan empat jari untuk Overview dan ke tepi untuk menukar desktop maya.")
@@ -172,8 +172,8 @@ page("accessibility", "system", "Accessibility", "Kebolehcapaian",
 
 # --- Help --------------------------------------------------------------------------------------
 page("logs-and-reports", "help", "Logs and reports", "Log dan laporan",
-     "Where Choutes Project writes what happened, and how to send it so that a problem is solved quickly.",
-     "Di mana Choutes Project menulis apa yang berlaku, dan cara menghantarnya supaya masalah diselesaikan dengan cepat.",
+     "Where ChoutesOS writes what happened, and how to send it so that a problem is solved quickly.",
+     "Di mana ChoutesOS menulis apa yang berlaku, dan cara menghantarnya supaya masalah diselesaikan dengan cepat.",
      P("A report shows the helpers what your computer did, so that they do not have to guess. Nothing on this page is sent anywhere by itself: you decide what you share.",
        "Laporan menunjukkan kepada pembantu apa yang dilakukan oleh komputer anda, supaya mereka tidak perlu meneka. Tiada apa-apa di halaman ini dihantar ke mana-mana dengan sendiri: anda yang menentukan apa yang dikongsi.")
      + H2("quick", "The quickest reports", "Laporan paling pantas")
@@ -186,8 +186,8 @@ page("logs-and-reports", "help", "Logs and reports", "Log dan laporan",
          [("A failed installation", "Pemasangan yang gagal"), ("<code>installation.log</code> in the home folder of the live system (copy it to another USB drive).", "<code>installation.log</code> dalam folder home sistem langsung (salin ke pemacu USB lain).")],
      ])
      + H2("crash", "After a crash", "Selepas ranap")
-     + P("When the computer stopped because of a system error and restarted by itself, a notification tells you after you log in: <strong>Choutes Project restarted after a problem</strong>. <strong>Save the Report</strong> saves the report of the error as a text file in your home folder, to attach to a question; <strong>Get Help</strong> opens this Help Center.",
-         "Apabila komputer berhenti kerana ralat sistem dan dimulakan semula dengan sendiri, pemberitahuan memberitahu anda selepas anda log masuk: <strong>Choutes Project restarted after a problem</strong>. <strong>Save the Report</strong> menyimpan laporan ralat sebagai fail teks dalam folder home anda, untuk dilampirkan pada soalan; <strong>Get Help</strong> membuka Pusat Bantuan ini.")
+     + P("When the computer stopped because of a system error and restarted by itself, a notification tells you after you log in: <strong>ChoutesOS restarted after a problem</strong>. <strong>Save the Report</strong> saves the report of the error as a text file in your home folder, to attach to a question; <strong>Get Help</strong> opens this Help Center.",
+         "Apabila komputer berhenti kerana ralat sistem dan dimulakan semula dengan sendiri, pemberitahuan memberitahu anda selepas anda log masuk: <strong>ChoutesOS restarted after a problem</strong>. <strong>Save the Report</strong> menyimpan laporan ralat sebagai fail teks dalam folder home anda, untuk dilampirkan pada soalan; <strong>Get Help</strong> membuka Pusat Bantuan ini.")
      + P("Programs that stopped in the last 7 days are listed in System Health, with <strong>Copy details</strong>.",
          "Program yang berhenti dalam 7 hari lalu disenaraikan dalam System Health, dengan <strong>Copy details</strong>.")
      + H2("journal", "The system log", "Log sistem")
@@ -197,7 +197,7 @@ page("logs-and-reports", "help", "Logs and reports", "Log dan laporan",
      + H2("files", "Log files", "Fail log")
      + TABLE([("File", "Fail"), ("What is in it", "Apa yang ada di dalamnya")], [
          [("<code>/var/log/pacman.log</code>", "<code>/var/log/pacman.log</code>"), ("Every package that was installed, updated, or removed. Software shows the same as Update history.", "Setiap pakej yang dipasang, dikemas kini atau dibuang. Software menunjukkan perkara yang sama sebagai Update history.")],
-         [("<code>/var/log/choutes-warnings.log</code>", "<code>/var/log/choutes-warnings.log</code>"), ("Every time the protection of Choutes Project stopped or asked about a change (for example <code>pacman -Syu</code>).", "Setiap kali perlindungan Choutes Project menghentikan atau bertanya tentang sesuatu perubahan (contohnya <code>pacman -Syu</code>).")],
+         [("<code>/var/log/choutes-warnings.log</code>", "<code>/var/log/choutes-warnings.log</code>"), ("Every time the protection of ChoutesOS stopped or asked about a change (for example <code>pacman -Syu</code>).", "Setiap kali perlindungan ChoutesOS menghentikan atau bertanya tentang sesuatu perubahan (contohnya <code>pacman -Syu</code>).")],
          [("<code>~/.local/state/choutes/windows-apps.log</code>", "<code>~/.local/state/choutes/windows-apps.log</code>"), ("What Wine said when Windows programs ran.", "Apa yang dikatakan Wine semasa program Windows berjalan.")],
      ])
      + NOTE("warn", "Logs can contain the names of your files, networks, and devices. Read a log before you post it in a public channel, and never post passwords or keys.",
@@ -208,11 +208,11 @@ page("logs-and-reports", "help", "Logs and reports", "Log dan laporan",
 
 # --- Privacy and the project -------------------------------------------------------------------
 page("privacy-and-security", "more", "Privacy and security", "Privasi dan keselamatan",
-     "What Choutes Project sends (nothing about you), and what keeps your computer safe.",
-     "Apa yang dihantar oleh Choutes Project (tiada apa-apa tentang anda), dan apa yang memastikan komputer anda selamat.",
+     "What ChoutesOS sends (nothing about you), and what keeps your computer safe.",
+     "Apa yang dihantar oleh ChoutesOS (tiada apa-apa tentang anda), dan apa yang memastikan komputer anda selamat.",
      H2("privacy", "No telemetry", "Tiada telemetri")
-     + P("Choutes Project collects no data about you and has no telemetry. The connections it makes are only the ones needed for its work:",
-         "Choutes Project tidak mengumpul data tentang anda dan tidak mempunyai telemetri. Sambungan yang dibuatnya hanyalah yang diperlukan untuk kerjanya:")
+     + P("ChoutesOS collects no data about you and has no telemetry. The connections it makes are only the ones needed for its work:",
+         "ChoutesOS tidak mengumpul data tentang anda dan tidak mempunyai telemetri. Sambungan yang dibuatnya hanyalah yang diperlukan untuk kerjanya:")
      + UL(("<strong>Software</strong>: the package servers (packages.choutes.com, with the Arch Linux Archive and GitHub as the fallback), Flathub, and the AUR, to find applications and updates.", "<strong>Software</strong>: pelayan pakej (packages.choutes.com, dengan Arch Linux Archive dan GitHub sebagai sandaran), Flathub dan AUR, untuk mencari aplikasi dan kemas kini."),
           ("<strong>Ratings and reviews</strong> of Flatpak applications come from the Open Desktop Ratings Service, the service of GNOME Software and KDE Discover. Nothing about your computer is sent: a new random number is used for every request.", "<strong>Penilaian dan ulasan</strong> aplikasi Flatpak datang dari Open Desktop Ratings Service, perkhidmatan GNOME Software dan KDE Discover. Tiada apa-apa tentang komputer anda dihantar: nombor rawak baharu digunakan untuk setiap permintaan."),
           ("<strong>System Health, crash reports, and logs</strong> stay on your computer. You decide what you copy and share.", "<strong>System Health, laporan ranap dan log</strong> kekal pada komputer anda. Anda yang menentukan apa yang disalin dan dikongsi."),
@@ -220,7 +220,7 @@ page("privacy-and-security", "more", "Privacy and security", "Privasi dan kesela
      + H2("protection", "What protects the computer", "Apa yang melindungi komputer")
      + TABLE([("Protection", "Perlindungan"), ("What it does", "Apa yang dilakukannya")], [
          [("Signed packages", "Pakej bertandatangan"), ("pacman checks the signature of every package before it is installed.", "pacman menyemak tandatangan setiap pakej sebelum ia dipasang.")],
-         [("Updates", "Kemas kini"), ("Security fixes of the kernel and the system packages arrive with the updates of Choutes Project.", "Pembaikan keselamatan kernel dan pakej sistem tiba bersama kemas kini Choutes Project.")],
+         [("Updates", "Kemas kini"), ("Security fixes of the kernel and the system packages arrive with the updates of ChoutesOS.", "Pembaikan keselamatan kernel dan pakej sistem tiba bersama kemas kini ChoutesOS.")],
          [("Firewall", "Tembok api"), ("firewalld blocks connections from outside that nothing asked for. See " + A("hardware.html", "Network", "Rangkaian") + ".", "firewalld menyekat sambungan dari luar yang tidak diminta. Lihat " + A("hardware.html", "Network", "Rangkaian") + ".")],
          [("Administrator password", "Kata laluan pentadbir"), ("The root account is locked; system changes ask for the password of an administrator (sudo).", "Akaun root dikunci; perubahan sistem meminta kata laluan pentadbir (sudo).")],
          [("Flatpak permissions", "Kebenaran Flatpak"), ("Flatpak applications see only what they are allowed to; Flatseal shows and changes it.", "Aplikasi Flatpak hanya melihat apa yang dibenarkan; Flatseal menunjukkan dan mengubahnya.")],
@@ -241,17 +241,17 @@ page("privacy-and-security", "more", "Privacy and security", "Privasi dan kesela
 page("repo-mirror", "more", "Where the packages come from", "Dari mana pakej datang",
      "packages.choutes.com, the tested date of the Arch Linux packages, and the fallbacks that keep updates working.",
      "packages.choutes.com, tarikh pakej Arch Linux yang telah diuji, dan sandaran yang memastikan kemas kini berfungsi.",
-     P("Every installation and every update of Choutes Project gets its packages from one place: <strong>" + A("https://packages.choutes.com", "packages.choutes.com") + "</strong>, the mirror of Choutes Project.",
-       "Setiap pemasangan dan setiap kemas kini Choutes Project mendapatkan pakejnya dari satu tempat: <strong>" + A("https://packages.choutes.com", "packages.choutes.com") + "</strong>, cermin Choutes Project.")
+     P("Every installation and every update of ChoutesOS gets its packages from one place: <strong>" + A("https://packages.choutes.com", "packages.choutes.com") + "</strong>, the mirror of ChoutesOS.",
+       "Setiap pemasangan dan setiap kemas kini ChoutesOS mendapatkan pakejnya dari satu tempat: <strong>" + A("https://packages.choutes.com", "packages.choutes.com") + "</strong>, cermin ChoutesOS.")
      + H2("what", "What is on it", "Apa yang ada di dalamnya")
-     + UL(("The Choutes Project packages (themes, tools, settings, kernels), signed with the key of the project.", "Pakej Choutes Project (tema, alat, tetapan, kernel), ditandatangani dengan kunci projek."),
+     + UL(("The ChoutesOS packages (themes, tools, settings, kernels), signed with the key of the project.", "Pakej ChoutesOS (tema, alat, tetapan, kernel), ditandatangani dengan kunci projek."),
           ("The Arch Linux packages (core, extra, multilib) of the tested date.", "Pakej Arch Linux (core, extra, multilib) bagi tarikh yang telah diuji."))
      + H2("date", "One tested date", "Satu tarikh yang diuji")
-     + P("The Arch Linux packages of Choutes Project come from one date that was tested with the Choutes Project desktop; for 2026.11.28 it is 15 November 2026. A new version of Choutes Project moves that date for all packages together, after testing. This keeps the system stable: an update is always a complete, tested set, never a mix.",
-         "Pakej Arch Linux bagi Choutes Project datang dari satu tarikh yang telah diuji dengan desktop Choutes Project; bagi 2026.11.28 ia ialah 15 November 2026. Versi Choutes Project baharu memindahkan tarikh itu untuk semua pakej sekali gus, selepas diuji. Ini memastikan sistem stabil: kemas kini sentiasa satu set lengkap yang telah diuji, tidak pernah bercampur.")
+     + P("The Arch Linux packages of ChoutesOS come from one date that was tested with the ChoutesOS desktop; for 2026.11.28 it is 15 November 2026. A new version of ChoutesOS moves that date for all packages together, after testing. This keeps the system stable: an update is always a complete, tested set, never a mix.",
+         "Pakej Arch Linux bagi ChoutesOS datang dari satu tarikh yang telah diuji dengan desktop ChoutesOS; bagi 2026.11.28 ia ialah 15 November 2026. Versi ChoutesOS baharu memindahkan tarikh itu untuk semua pakej sekali gus, selepas diuji. Ini memastikan sistem stabil: kemas kini sentiasa satu set lengkap yang telah diuji, tidak pernah bercampur.")
      + H2("fallback", "When the mirror cannot be reached", "Apabila cermin tidak dapat dicapai")
-     + P("GitHub (for the Choutes Project packages) and the Arch Linux Archive (for the Arch Linux packages) stay as the fallback, so an update always finds its files. You do not choose a server: this is set up by the installer.",
-         "GitHub (untuk pakej Choutes Project) dan Arch Linux Archive (untuk pakej Arch Linux) kekal sebagai sandaran, jadi kemas kini sentiasa menemui failnya. Anda tidak perlu memilih pelayan: ini disediakan oleh pemasang.")
+     + P("GitHub (for the ChoutesOS packages) and the Arch Linux Archive (for the Arch Linux packages) stay as the fallback, so an update always finds its files. You do not choose a server: this is set up by the installer.",
+         "GitHub (untuk pakej ChoutesOS) dan Arch Linux Archive (untuk pakej Arch Linux) kekal sebagai sandaran, jadi kemas kini sentiasa menemui failnya. Anda tidak perlu memilih pelayan: ini disediakan oleh pemasang.")
      + H2("browse", "Browse the packages", "Lihat pakej")
      + P(A("https://packages.choutes.com", "packages.choutes.com") + " lists every package and every file in a web browser, with search and download. The earlier address repo.choutes.com leads there too.",
          A("https://packages.choutes.com", "packages.choutes.com") + " menyenaraikan setiap pakej dan setiap fail dalam pelayar web, dengan carian dan muat turun. Alamat lama repo.choutes.com juga membawa ke sana.")
@@ -260,10 +260,10 @@ page("repo-mirror", "more", "Where the packages come from", "Dari mana pakej dat
      "packages.choutes.com mirror repository packages server arch linux archive github fallback tested date snapshot stable repo.choutes.com signed")
 
 page("news-site", "more", "News & Updates and your account", "Berita & Kemas Kini dan akaun anda",
-     "blog.choutes.com: the news of Choutes Project, comments, accounts, and what is kept about you.",
-     "blog.choutes.com: berita Choutes Project, komen, akaun, dan apa yang disimpan tentang anda.",
-     P(A("https://blog.choutes.com", "blog.choutes.com") + " has the news of Choutes Project: new versions, fixes, and plans. The newest posts are also on the home page of choutes.com.",
-       A("https://blog.choutes.com", "blog.choutes.com") + " mempunyai berita Choutes Project: versi baharu, pembaikan dan rancangan. Siaran terbaharu juga ada di halaman utama choutes.com.")
+     "blog.choutes.com: the news of ChoutesOS, comments, accounts, and what is kept about you.",
+     "blog.choutes.com: berita ChoutesOS, komen, akaun, dan apa yang disimpan tentang anda.",
+     P(A("https://blog.choutes.com", "blog.choutes.com") + " has the news of ChoutesOS: new versions, fixes, and plans. The newest posts are also on the home page of choutes.com.",
+       A("https://blog.choutes.com", "blog.choutes.com") + " mempunyai berita ChoutesOS: versi baharu, pembaikan dan rancangan. Siaran terbaharu juga ada di halaman utama choutes.com.")
      + H2("without", "Without an account", "Tanpa akaun")
      + P("Everyone can read the posts and the comments, translate a comment, and like or dislike a post or a comment. One connection likes or dislikes once: clearing the cookies does not give a second like.",
          "Semua orang boleh membaca siaran dan komen, menterjemah komen, serta suka atau tidak suka siaran atau komen. Satu sambungan hanya boleh suka atau tidak suka sekali: memadam kuki tidak memberi suka kedua.")
@@ -277,13 +277,13 @@ page("news-site", "more", "News & Updates and your account", "Berita & Kemas Kin
              ("Make it yours", "Jadikannya milik anda", "Add a name, a picture (PNG, JPEG, or WebP, at most 500 KB), a short bio, and, if you like, your gender. Without a picture, your account has a colour of its own. Others see them on your profile.",
               "Tambah nama, gambar (PNG, JPEG atau WebP, paling besar 500 KB), bio ringkas dan, jika mahu, jantina anda. Tanpa gambar, akaun anda mempunyai warnanya sendiri. Orang lain melihatnya pada profil anda."))
      + H2("comments", "Comments", "Komen")
-     + UL(("Comment on a post, or reply to a comment. Replies of the maintainer are marked as Choutes Project.", "Komen pada siaran, atau balas komen. Balasan penyelenggara ditandakan sebagai Choutes Project."),
+     + UL(("Comment on a post, or reply to a comment. Replies of the maintainer are marked as ChoutesOS.", "Komen pada siaran, atau balas komen. Balasan penyelenggara ditandakan sebagai ChoutesOS."),
           ("Sort the comments by Newest or Top. Every comment shows the flag of the country it was written from.", "Susun komen mengikut Newest atau Top. Setiap komen menunjukkan bendera negara tempat ia ditulis."),
           ("<strong>Translate</strong> under a comment shows it in your language (English, Malay, or Chinese).", "<strong>Translate</strong> di bawah komen menunjukkannya dalam bahasa anda (Inggeris, Melayu atau Cina)."),
           ("Click a name to see that person's profile.", "Klik nama untuk melihat profil orang itu."),
           ("<strong>Report</strong> a comment that is rude, spam, or harmful; it is looked at by the maintainer.", "<strong>Report</strong> komen yang kasar, spam atau berbahaya; ia akan diperiksa oleh penyelenggara."),
-          ("Not allowed: rude words, links (except to Choutes Project, GitHub, Arch Linux, KDE, and Flathub), phone numbers, promotion, gambling, scams, adult content, nonsense, and the same comment again and again. Accounts that keep trying cannot comment for a while. The full rules are in the " + A("https://choutes.com/terms.html#news", "Terms of Use") + ".",
-           "Tidak dibenarkan: perkataan kasar, pautan (kecuali ke Choutes Project, GitHub, Arch Linux, KDE dan Flathub), nombor telefon, promosi, perjudian, penipuan, kandungan lucah, ulasan mengarut, dan ulasan yang sama berulang kali. Akaun yang terus mencuba tidak boleh mengulas untuk satu tempoh. Peraturan penuh ada dalam " + A("https://choutes.com/terms.html#news", "Terma Penggunaan") + "."))
+          ("Not allowed: rude words, links (except to ChoutesOS, GitHub, Arch Linux, KDE, and Flathub), phone numbers, promotion, gambling, scams, adult content, nonsense, and the same comment again and again. Accounts that keep trying cannot comment for a while. The full rules are in the " + A("https://choutes.com/terms.html#news", "Terms of Use") + ".",
+           "Tidak dibenarkan: perkataan kasar, pautan (kecuali ke ChoutesOS, GitHub, Arch Linux, KDE dan Flathub), nombor telefon, promosi, perjudian, penipuan, kandungan lucah, ulasan mengarut, dan ulasan yang sama berulang kali. Akaun yang terus mencuba tidak boleh mengulas untuk satu tempoh. Peraturan penuh ada dalam " + A("https://choutes.com/terms.html#news", "Terma Penggunaan") + "."))
      + H2("kept", "What is kept", "Apa yang disimpan")
      + UL(("An account that is not used for <strong>30 days</strong> is deleted by itself, with its picture. Its comments stay, shown as from a deleted account.", "Akaun yang tidak digunakan selama <strong>30 hari</strong> dipadam dengan sendiri, bersama gambarnya. Komennya kekal, ditunjukkan sebagai daripada akaun yang dipadam."),
           ("Your e-mail address only if you gave one; it is never shown and no mail is sent to it. The IP address and country of the connection are kept with the account; only the maintainer sees the IP address, to stop spam and misuse. Passwords are stored only as a salted hash.",
@@ -294,18 +294,18 @@ page("news-site", "more", "News & Updates and your account", "Berita & Kemas Kin
      "blog news updates account sign up register login e-mail email password recovery key profile bio gender picture avatar comments reply translate country flag report like dislike 30 days deleted privacy cookie captcha")
 
 page("glossary", "more", "Glossary", "Glosari",
-     "The words of Linux and Choutes Project, in plain words.",
-     "Perkataan Linux dan Choutes Project, dalam bahasa mudah.",
+     "The words of Linux and ChoutesOS, in plain words.",
+     "Perkataan Linux dan ChoutesOS, dalam bahasa mudah.",
      TABLE([("Word", "Perkataan"), ("Meaning", "Maksud")], [
-         [("Arch Linux", "Arch Linux"), ("The Linux system that Choutes Project is based on, and the source of most of its packages.", "Sistem Linux yang menjadi asas Choutes Project, dan sumber kebanyakan pakejnya.")],
-         [("AUR", "AUR"), ("The Arch User Repository: recipes by the community, built on your computer. Not checked by Arch Linux or Choutes Project.", "Arch User Repository: resipi oleh komuniti, dibina pada komputer anda. Tidak disemak oleh Arch Linux atau Choutes Project.")],
+         [("Arch Linux", "Arch Linux"), ("The Linux system that ChoutesOS is based on, and the source of most of its packages.", "Sistem Linux yang menjadi asas ChoutesOS, dan sumber kebanyakan pakejnya.")],
+         [("AUR", "AUR"), ("The Arch User Repository: recipes by the community, built on your computer. Not checked by Arch Linux or ChoutesOS.", "Arch User Repository: resipi oleh komuniti, dibina pada komputer anda. Tidak disemak oleh Arch Linux atau ChoutesOS.")],
          [("Boot loader", "Pemuat but"), ("The program that starts first and starts the system: GRUB or systemd-boot. It shows the boot menu.", "Program yang bermula dahulu dan memulakan sistem: GRUB atau systemd-boot. Ia menunjukkan menu but.")],
-         [("Btrfs", "Btrfs"), ("The file system of Choutes Project. It makes snapshots and compresses files.", "Sistem fail Choutes Project. Ia membuat snapshot dan memampatkan fail.")],
+         [("Btrfs", "Btrfs"), ("The file system of ChoutesOS. It makes snapshots and compresses files.", "Sistem fail ChoutesOS. Ia membuat snapshot dan memampatkan fail.")],
          [("Firmware (UEFI, BIOS)", "Perisian tegar (UEFI, BIOS)"), ("The settings of the computer itself, before any system starts; opened with a key such as F2 or Del at power on.", "Tetapan komputer itu sendiri, sebelum mana-mana sistem bermula; dibuka dengan kekunci seperti F2 atau Del semasa dihidupkan.")],
          [("Flatpak, Flathub", "Flatpak, Flathub"), ("Applications in their own box, kept apart from the system; Flathub is where they come from.", "Aplikasi dalam kotak tersendiri, berasingan daripada sistem; Flathub ialah sumbernya.")],
          [("GameMode", "GameMode"), ("Gives a game priority and full processor power while it runs.", "Memberi permainan keutamaan dan kuasa pemproses penuh semasa ia berjalan.")],
          [("Kernel", "Kernel"), ("The heart of the system, between the programs and the hardware.", "Nadi sistem, di antara program dan perkakasan.")],
-         [("KDE Plasma", "KDE Plasma"), ("The desktop of Choutes Project: panel, windows, and System Settings.", "Desktop Choutes Project: panel, tetingkap dan System Settings.")],
+         [("KDE Plasma", "KDE Plasma"), ("The desktop of ChoutesOS: panel, windows, and System Settings.", "Desktop ChoutesOS: panel, tetingkap dan System Settings.")],
          [("LTS", "LTS"), ("Long-term support: a version that changes less often and gets fixes for a long time.", "Sokongan jangka panjang: versi yang kurang kerap berubah dan mendapat pembaikan untuk tempoh yang lama.")],
          [("MangoHud", "MangoHud"), ("The performance overlay: frame rate and more in the corner of a game.", "Tindanan prestasi: kadar bingkai dan lain-lain di sudut permainan.")],
          [("Package", "Pakej"), ("A program or a part of the system in one file, ready to be installed.", "Program atau bahagian sistem dalam satu fail, sedia untuk dipasang.")],
@@ -313,10 +313,10 @@ page("glossary", "more", "Glossary", "Glosari",
          [("Proton, Wine", "Proton, Wine"), ("Make Windows games (Proton) and programs (Wine) run on Linux.", "Menjalankan permainan (Proton) dan program (Wine) Windows di Linux.")],
          [("Restore point, snapshot", "Titik pemulihan, snapshot"), ("The state of the system files at one moment, to go back to.", "Keadaan fail sistem pada satu masa, untuk kembali kepadanya.")],
          [("Root, sudo", "Root, sudo"), ("The administrator. <code>sudo</code> runs one command as administrator after your password.", "Pentadbir. <code>sudo</code> menjalankan satu arahan sebagai pentadbir selepas kata laluan anda.")],
-         [("Secure Boot", "Secure Boot"), ("A firmware setting that starts only signed systems. Turn it off for Choutes Project.", "Tetapan perisian tegar yang hanya memulakan sistem bertandatangan. Matikannya untuk Choutes Project.")],
+         [("Secure Boot", "Secure Boot"), ("A firmware setting that starts only signed systems. Turn it off for ChoutesOS.", "Tetapan perisian tegar yang hanya memulakan sistem bertandatangan. Matikannya untuk ChoutesOS.")],
          [("Terminal", "Terminal"), ("A window for typing commands (Konsole).", "Tetingkap untuk menaip arahan (Konsole).")],
-         [("Wayland", "Wayland"), ("The modern way the desktop draws on the screen; the default session of Choutes Project.", "Cara moden desktop melukis pada skrin; sesi lalai Choutes Project.")],
-         [("x86-64-v3", "x86-64-v3"), ("Newer processors (Intel Core 4th generation, AMD Ryzen, and newer) that can run the Choutes Project kernel.", "Pemproses lebih baharu (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu) yang boleh menjalankan kernel Choutes Project.")],
+         [("Wayland", "Wayland"), ("The modern way the desktop draws on the screen; the default session of ChoutesOS.", "Cara moden desktop melukis pada skrin; sesi lalai ChoutesOS.")],
+         [("x86-64-v3", "x86-64-v3"), ("Newer processors (Intel Core 4th generation, AMD Ryzen, and newer) that can run the ChoutesOS kernel.", "Pemproses lebih baharu (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu) yang boleh menjalankan kernel ChoutesOS.")],
          [("zram", "zram"), ("Compressed memory used as swap, instead of a swap file on the disk.", "Memori termampat yang digunakan sebagai swap, dan bukannya fail swap pada cakera.")],
      ]),
      "glossary words terms meaning arch aur boot loader btrfs firmware uefi bios flatpak flathub gamemode kernel kde plasma lts mangohud package pacman paru proton wine snapshot root sudo secure boot terminal wayland x86-64-v3 zram")

@@ -149,9 +149,9 @@
     function show(p, d) {
       var own = {};
       (d.packages || []).forEach(function (x) { own[x.name] = true; });
-      document.title = p.name + " — Choutes Project packages";
+      document.title = p.name + " — ChoutesOS packages";
       if (title) title.innerHTML = esc(p.name);
-      if (lead) lead.innerHTML = p.desc ? esc(p.desc) : both("A package of the Choutes Project repository.", "Pakej repositori Choutes Project.");
+      if (lead) lead.innerHTML = p.desc ? esc(p.desc) : both("A package of the ChoutesOS repository.", "Pakej repositori ChoutesOS.");
       var head = document.querySelector(".page-head .wrap");
       if (head && !document.getElementById("pk-head-extra")) {
         var extra = document.createElement("div");
@@ -195,11 +195,11 @@
           "<li><span>" + both("Package size", "Saiz pakej") + "</span><b>" + size(p.csize || p.size) + "</b></li>" +
           (p.isize ? "<li><span>" + both("Installed size", "Saiz dipasang") + "</span><b>" + size(p.isize) + "</b></li>" : "") +
           "<li><span>" + both("Last updated", "Kemas kini terakhir") + "</span><b>" + day(p.updated) + "</b></li></ul>") +
-        card("On Choutes Project", "Pada Choutes Project", '<p class="pk-muted">' + both("Installed on every Choutes Project computer that needs it, and kept up to date by Software. To see the installed version:",
-          "Dipasang pada setiap komputer Choutes Project yang memerlukannya, dan dikemas kini oleh Software. Untuk melihat versi yang dipasang:") + "</p>" + copyCode("pacman -Qi " + p.name)) +
-        card("Check the download", "Semak muat turun", '<p class="pk-muted">' + both("Download the file and its signature, then check them with the Choutes Project key:", "Muat turun fail dan tandatangannya, kemudian semak dengan kunci Choutes Project:") + "</p>" +
+        card("On ChoutesOS", "Pada ChoutesOS", '<p class="pk-muted">' + both("Installed on every ChoutesOS computer that needs it, and kept up to date by Software. To see the installed version:",
+          "Dipasang pada setiap komputer ChoutesOS yang memerlukannya, dan dikemas kini oleh Software. Untuk melihat versi yang dipasang:") + "</p>" + copyCode("pacman -Qi " + p.name)) +
+        card("Check the download", "Semak muat turun", '<p class="pk-muted">' + both("Download the file and its signature, then check them with the ChoutesOS key:", "Muat turun fail dan tandatangannya, kemudian semak dengan kunci ChoutesOS:") + "</p>" +
           copyCode("gpg --verify " + file + ".sig " + file) + '<p class="pk-muted small"><a href="/#use">' + both("About the signing key", "Tentang kunci tandatangan") + "</a></p>") +
-        card("Something wrong?", "Ada masalah?", '<div class="pk-links"><a class="btn btn-glass btn-small" href="https://github.com/Choutes-Project/Choutes-Project/issues" rel="noopener">' + ICON.bug + both("Report on GitHub", "Lapor di GitHub") + "</a>" +
+        card("Something wrong?", "Ada masalah?", '<div class="pk-links"><a class="btn btn-glass btn-small" href="https://github.com/ChoutesOS/Choutes-Project/issues" rel="noopener">' + ICON.bug + both("Report on GitHub", "Lapor di GitHub") + "</a>" +
           '<a class="btn btn-glass btn-small" href="mailto:admin@choutes.com?subject=' + encodeURIComponent("Package " + p.name + " " + p.version) + '">' + ICON.mail + "admin@choutes.com</a></div>");
       box.className = "pk-layout";
       box.innerHTML = '<div class="pk-main">' + main + '</div><aside class="pk-side">' + side + "</aside>";

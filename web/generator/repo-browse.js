@@ -48,7 +48,7 @@
   });
   crumbs.innerHTML = c;
   if (title) { title.textContent = "/" + path; title.classList.add("rb-h1"); }
-  document.title = "/" + path + " — Choutes Project mirror";
+  document.title = "/" + path + " — ChoutesOS mirror";
 
   function pages(total, cur) {
     if (total <= 7) return Array.from({ length: total }, function (_, i) { return i + 1; });
