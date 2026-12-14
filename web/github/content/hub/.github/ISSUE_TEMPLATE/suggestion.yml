@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for your idea. Search the [open issues](https://github.com/Choutes-Project/Choutes-Project/issues) first: if it is already suggested, add your thoughts there.
+        Thank you for your idea. Search the [open issues](https://github.com/ChoutesOS/ChoutesOS/issues) first: if it is already suggested, add your thoughts there.
   - type: textarea
     id: idea
     attributes:

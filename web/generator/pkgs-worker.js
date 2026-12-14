@@ -1,10 +1,10 @@
 // packages.choutes.com (Cloudflare Pages): the package files of the choutes repository are kept in
-// the GitHub release repo-x86_64 of Choutes-Project/packages. This worker sends every request for a
+// the GitHub release repo-x86_64 of ChoutesOS/packages. This worker sends every request for a
 // file of the repository there, gives the packages and their details as JSON, and serves the pages.
 //   /api/packages.json        every package with its details (from choutes-index.json of the release,
 //                             made by scripts/repo-index.py when the repository is published)
 //   /api/files/<name>.json    the files of one package (from choutes-files.json)
-const OWNER_REPO = "Choutes-Project/packages";
+const OWNER_REPO = "ChoutesOS/packages";
 const TAG = "repo-x86_64";
 const FILES = `https://github.com/${OWNER_REPO}/releases/download/${TAG}/`;
 const API = `https://api.github.com/repos/${OWNER_REPO}/releases/tags/${TAG}`;

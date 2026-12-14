@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Choutes-Project/Choutes-Project/main/assets/banner.png" alt="Choutes Project" width="100%">
+  <img src="https://raw.githubusercontent.com/ChoutesOS/ChoutesOS/main/assets/banner.png" alt="Choutes Project" width="100%">
 </p>
 
 **Choutes Project 2026.11.14** is the first version under the name Choutes Project: a Linux distribution for gaming and everyday computing, built on Arch Linux with a KDE Plasma desktop of its own.
@@ -34,4 +34,4 @@ Computers installed with 2026.11.07 or earlier do not receive this version as an
 
 ## Help
 
-Ask on the [Discord server](https://discord.gg/nYdsKv7Fra), read the [Help Center](https://help.choutes.com), or [report a problem](https://github.com/Choutes-Project/Choutes-Project/issues/new?template=bug_report.yml).
+Ask on the [Discord server](https://discord.gg/nYdsKv7Fra), read the [Help Center](https://help.choutes.com), or [report a problem](https://github.com/ChoutesOS/ChoutesOS/issues/new?template=bug_report.yml).

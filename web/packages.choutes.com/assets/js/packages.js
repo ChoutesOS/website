@@ -199,7 +199,7 @@
           "Dipasang pada setiap komputer Choutes Project yang memerlukannya, dan dikemas kini oleh Software. Untuk melihat versi yang dipasang:") + "</p>" + copyCode("pacman -Qi " + p.name)) +
         card("Check the download", "Semak muat turun", '<p class="pk-muted">' + both("Download the file and its signature, then check them with the Choutes Project key:", "Muat turun fail dan tandatangannya, kemudian semak dengan kunci Choutes Project:") + "</p>" +
           copyCode("gpg --verify " + file + ".sig " + file) + '<p class="pk-muted small"><a href="./#use">' + both("About the signing key", "Tentang kunci tandatangan") + "</a></p>") +
-        card("Something wrong?", "Ada masalah?", '<div class="pk-links"><a class="btn btn-glass btn-small" href="https://github.com/Choutes-Project/Choutes-Project/issues" rel="noopener">' + ICON.bug + both("Report on GitHub", "Lapor di GitHub") + "</a>" +
+        card("Something wrong?", "Ada masalah?", '<div class="pk-links"><a class="btn btn-glass btn-small" href="https://github.com/ChoutesOS/ChoutesOS/issues" rel="noopener">' + ICON.bug + both("Report on GitHub", "Lapor di GitHub") + "</a>" +
           '<a class="btn btn-glass btn-small" href="mailto:admin@choutes.com?subject=' + encodeURIComponent("Package " + p.name + " " + p.version) + '">' + ICON.mail + "admin@choutes.com</a></div>");
       box.className = "pk-layout";
       box.innerHTML = '<div class="pk-main">' + main + '</div><aside class="pk-side">' + side + "</aside>";

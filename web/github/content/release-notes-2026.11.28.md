@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Choutes-Project/Choutes-Project/main/assets/banner.png" alt="Choutes Project" width="100%">
+  <img src="https://raw.githubusercontent.com/ChoutesOS/ChoutesOS/main/assets/banner.png" alt="Choutes Project" width="100%">
 </p>
 
 **Choutes Project 2026.11.28** puts the main applications on the installation image, sets up the Choutes Project kernel for your processor, brings every update from the own mirror repo.choutes.com, and comes with a redesigned Software and the official logo everywhere.
@@ -83,4 +83,4 @@ sudo /usr/lib/choutes/system-update choutes choutes-release
 
 ## Help
 
-Ask on the [Discord server](https://discord.gg/nYdsKv7Fra) (problems are solved fastest in #bug-reports), read the [Help Center](https://help.choutes.com), or [report a problem on GitHub](https://github.com/Choutes-Project/Choutes-Project/issues/new?template=bug_report.yml). Like Choutes Project? [Write a review on SourceForge](https://sourceforge.net/projects/choutes-project/reviews/).
+Ask on the [Discord server](https://discord.gg/nYdsKv7Fra) (problems are solved fastest in #bug-reports), read the [Help Center](https://help.choutes.com), or [report a problem on GitHub](https://github.com/ChoutesOS/ChoutesOS/issues/new?template=bug_report.yml). Like Choutes Project? [Write a review on SourceForge](https://sourceforge.net/projects/choutes-project/reviews/).
