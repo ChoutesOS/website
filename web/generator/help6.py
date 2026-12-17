@@ -123,7 +123,7 @@ ORDER = ["system-requirements", "download", "usb", "before-installing", "install
          "desktop", "keyboard-shortcuts", "everyday-tasks", "software", "updates", "older-versions", "terminal",
          "snapshots", "cleaner", "gaming", "appearance", "applications",
          "welcome", "system-health", "restore-points", "game-center", "windows-apps", "kernel-manager", "choutes-command",
-         "drivers", "hardware", "laptops", "accessibility", "performance", "kernels-and-boot", "reset-system",
+         "drivers", "hardware", "laptops", "accessibility", "performance", "kernels-and-boot", "secure-boot", "reset-system",
          "troubleshooting", "logs-and-reports", "faq", "get-help",
          "privacy-and-security", "repo-mirror", "news-site", "glossary"]
 _keys = [s[0] for s in SECTIONS]
