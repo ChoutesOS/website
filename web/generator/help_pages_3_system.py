@@ -126,6 +126,36 @@ page("kernels-and-boot", "system", "Kernels and the boot menu", "Kernel dan menu
          "Jika Encrypt system dipilih dalam pemasang, frasa laluan diminta pada setiap permulaan, sebelum ChoutesOS dimulakan. Taip dan tekan Enter; membuka kunci mengambil masa beberapa saat. Jika ia tidak diterima walaupun betul, ruang itu mungkin menggunakan susun atur papan kekunci Inggeris AS: taip seperti pada papan kekunci AS."),
      "kernel choutes lts linux-lts linux-choutesproject kernel manager x86-64-v3 uname grub boot menu shift esc timeout recovery nomodeset quiet splash parameters cmdline grub-mkconfig encryption luks passphrase")
 
+# Secure Boot guide: English only (Wafiq wants public site text in English only).
+def _en(s):
+    return (s, s)
+
+
+page("secure-boot", "system", *_en("Secure Boot"),
+     *_en("Set up Secure Boot on ChoutesOS: the steps in Software, the blue MokManager screen, and the ChoutesOS password."),
+     H2("password", *_en("The ChoutesOS password"))
+     + P(*_en("When MokManager asks for a password, type:"))
+     + CODE("choutesproject")
+     + P(*_en("All lowercase letters, with no space. It is the same on every ChoutesOS computer and it does not change. It is not your account password: it only shows that a person at the computer agreed to add the ChoutesOS key."))
+     + H2("what", *_en("What the setup does"))
+     + P(*_en("With Secure Boot on, the firmware starts only software that is signed. ChoutesOS starts with shim, which is signed by Microsoft, and signs GRUB and the ChoutesOS kernel with a key made on your computer. The firmware has to learn that key once, in MokManager. After that, Software signs every new kernel by itself."))
+     + H2("steps", *_en("Set up Secure Boot"))
+     + STEPS(
+         _en("Set up in Software") + _en("Open Software, go to Updates, and choose <strong>Set Up Secure Boot</strong> on the Secure Boot card. Type your account password when asked."),
+         _en("Restart") + _en("Choose <strong>Restart Now</strong>. A blue screen, MokManager, appears before ChoutesOS starts."),
+         _en("Enroll the key") + _en("With the arrow keys and " + KBD("Enter") + ", choose <strong>Enroll MOK</strong>, then <strong>Continue</strong>, then <strong>Yes</strong>."),
+         _en("Type the password") + _en("Type <code>choutesproject</code> and press " + KBD("Enter") + ". The letters do not show while you type."),
+         _en("Reboot") + _en("Choose <strong>Reboot</strong>. ChoutesOS starts as usual."),
+         _en("Turn Secure Boot on") + _en("In Software, choose <strong>Open Firmware Settings</strong> on the Secure Boot card, turn Secure Boot on, then save and exit. The card shows when Secure Boot is on."),
+     )
+     + NOTE("tip", *_en("If the password is not accepted, the screen may use the US English keyboard layout: type it as on a US keyboard. After a wrong password, press " + KBD("Enter") + " and type it again."))
+     + H2("missed", *_en("If MokManager did not appear"))
+     + P(*_en("MokManager appears at the next restart only, and goes away if nothing is chosen. If it was missed, choose <strong>Ask Again</strong> on the Secure Boot card in Software, then restart and follow the steps above."))
+     + H2("undo", *_en("Undo"))
+     + P(*_en("Turn Secure Boot off in the firmware first, then choose <strong>Undo</strong> on the Secure Boot card in Software."))
+     + NOTE("info", *_en("Secure Boot works on computers with 64-bit UEFI. It is not available with an encrypted /boot partition. With Secure Boot on, the boot menu is shown as text.")),
+     "secure boot mok mokmanager enroll mok password choutesproject shim uefi signed kernel key firmware bios")
+
 page("reset-system", "system", "Starting fresh", "Bermula semula",
      "Reset System was removed in 2026.11.28: how to undo changes, or start again with a fresh installation.",
      "Reset System telah dibuang dalam 2026.11.28: cara membatalkan perubahan, atau bermula semula dengan pemasangan baharu.",
