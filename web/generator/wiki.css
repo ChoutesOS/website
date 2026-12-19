@@ -142,3 +142,24 @@ details.faq p { padding: 0 18px 14px; margin: 0; color: var(--muted); }
 .wiki-card-go:hover { text-decoration: underline; }
 .wiki-home-note { max-width: 46em; margin: 28px auto 0; }
 @media (prefers-reduced-motion: reduce) { .wiki-home-body .wiki-card, .wiki-home-body .wiki-card:hover { transition: none; transform: none; } }
+
+/* ChoutesOS Liquid Glass: the contents as a glass sidebar, the chosen page as a lens (like the ChoutesOS apps) */
+.wiki-side { padding: 14px 10px; border: 1px solid var(--glass-edge); border-radius: 28px; top: calc(var(--head-h) + 16px); max-height: calc(100vh - var(--head-h) - 32px); }
+.wiki-search input { border-radius: 999px; border: 1px solid var(--glass-edge); }
+.wiki-search input:focus { border-color: var(--accent); box-shadow: var(--glass-rim), 0 0 0 4px var(--tint-strong); }
+.wiki-search-big input { border-radius: 999px; height: 60px; }
+.wiki-search-big > svg { top: 21px; left: 20px; }
+.wiki-search-big .wiki-kbd { top: 18px; }
+.wiki-results { border-radius: 20px; border: 1px solid var(--glass-edge); }
+.wiki-nav a { border-radius: 999px; padding: 8px 14px; }
+.wiki-nav a[aria-current="page"] { background: var(--lens); color: var(--text); box-shadow: var(--lens-rim); }
+.wiki-nav-title { margin-left: 14px; }
+.wiki-card, .wiki-home-body .wiki-card { border: 1px solid var(--glass-edge); border-radius: 28px; }
+.wiki-home-body .wiki-card:hover { border-color: var(--glass-edge-hi); background-color: var(--glass-2); box-shadow: var(--glass-rim), var(--glass-shadow-l); }
+.callout { border-radius: 20px; border: 1px solid var(--glass-edge); border-left-width: 4px; }
+.callout.info { border-left-color: #3D8BFD; } .callout.warn { border-left-color: #E0A12E; } .callout:not(.info):not(.warn) { border-left-color: var(--violet); }
+details.faq, .wiki-pager a { border-radius: 20px; border: 1px solid var(--glass-edge); }
+.wiki-shot img { border-radius: 20px; }
+ol.wiki-steps > li::before { background: var(--lens); box-shadow: var(--lens-rim); }
+@media (max-width: 900px) { .wiki-side { padding: 0; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .wiki-nav { border-radius: 22px; background-color: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(165%); backdrop-filter: blur(22px) saturate(165%); box-shadow: var(--glass-rim); } }
