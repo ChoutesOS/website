@@ -78,6 +78,7 @@ home = f"""<section class="hero">
       <a class="btn btn-glass btn-big" href="features.html">{t("Explore the features", "Terokai ciri-cirinya")}{svg(I["arrow"])}</a>
     </div>
     {b("p", f"Version {LATEST} (installation image {VERSION}) &middot; {SIZE} &middot; 64-bit PCs with AMD or Intel graphics", f"Versi {LATEST} (imej pemasangan {VERSION}) &middot; {SIZE} &middot; PC 64-bit dengan grafik AMD atau Intel", 'class="hero-note"')}
+    {os_note()}
     <div class="hero-shot">
       <div class="window">
         <img src="assets/img/desktop.webp" srcset="assets/img/desktop-800.webp 800w, assets/img/desktop.webp 1600w" sizes="(max-width: 1140px) 100vw, 1100px" width="1600" height="818" alt="The ChoutesOS desktop">
@@ -574,6 +575,7 @@ download = f"""<section class="page-head">
             <a class="btn btn-glass btn-big" href="{LATEST_POST}">{t("What's new", "Apa yang baharu")}</a>
           </div>
           {b("p", 'The Download button starts the download from SourceForge. The same files are on the other servers below.', 'Butang Muat turun memulakan muat turun dari SourceForge. Fail yang sama ada di pelayan lain di bawah.', 'class="hero-note"')}
+          {os_note()}
           <div class="servers show glass" id="servers">
             {b("h2", "Download servers", "Pelayan muat turun")}
             <ul>{"".join(f"""<li><a href="{s['url']}" target="_blank" rel="noopener"><span class="srv-icon">{srv_icon(s)}</span><span><strong>{s['name']}</strong><small>{t(s['note_en'], s['note_ms'])}</small></span>{svg(I["external"])}</a></li>""" for s in REL["servers"])}</ul>
