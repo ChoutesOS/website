@@ -1171,3 +1171,94 @@ html.lite .card:hover, html.lite .svc:hover, html.lite .wiki-home-body .wiki-car
 /* ---- home: the screenshot of the desktop as a plain picture, no window frame (pack 264f) ---- */
 .hero-shot .window { border-radius: 14px; border-bottom: 1px solid var(--line-strong); transition: none; will-change: auto; }
 @media (max-width: 560px) { .hero-shot .window { border-radius: 10px; } }
+/* Pack 282: the note on the version of the updates (download page). */
+.dl-latest { margin: 4px 0 18px; max-width: 70ch; }
+
+/* Pack 306: the sections added on 11 December 2026 (ChoutesOS and Choutes Project, the maker, the team,
+   Screenshots), drawn with the components of this design. Nothing else of the design changes. */
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 980px; margin: 0 auto; }
+.duo-card > img { display: block; width: 42px; height: 42px; margin-bottom: 18px; }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+
+.maker { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 28px; align-items: center; max-width: 980px; margin: 0 auto 24px;
+  padding: 28px; border-radius: var(--radius-l); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.maker-mark { width: 160px; height: 160px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); }
+.maker-mark img { width: 120px; height: 120px; }
+.maker-text h2 { margin: 8px 0 12px; }
+.maker-text p { margin: 0 0 10px; }
+.maker-cards { max-width: 980px; margin: 0 auto; }
+@media (max-width: 760px) { .maker { grid-template-columns: 1fr; padding: 22px; text-align: center; } .maker-mark { margin: 0 auto; width: 128px; height: 128px; } .maker-mark img { width: 96px; height: 96px; } }
+
+.team-table { max-width: 980px; margin: 0 auto; border-radius: var(--radius-m); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.tt-row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, .8fr); gap: 16px; padding: 14px 20px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.tt-row:first-child { border-top: 0; }
+.tt-head { background: var(--violet); color: #fff; font-weight: 600; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+.tt-row:nth-child(odd):not(.tt-head) { background: var(--tint); }
+.team-more { text-align: center; margin-top: 16px; }
+@media (max-width: 760px) { .tt-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 16px; } .tt-head { display: none; } }
+
+.shot-gallery .tab-radio { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+.tab-bar { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 0 auto 28px; border-bottom: 1px solid var(--line); max-width: 100%; }
+.tab-label { padding: 10px 16px; cursor: var(--cur-pointer); color: var(--muted); font-weight: 600; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab-label:hover { color: var(--text); }
+.sg-panel { display: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+#tab-desktop:checked ~ .tab-bar label[for="tab-desktop"], #tab-apps:checked ~ .tab-bar label[for="tab-apps"],
+#tab-games:checked ~ .tab-bar label[for="tab-games"], #tab-install:checked ~ .tab-bar label[for="tab-install"] { color: var(--accent-text); border-bottom-color: var(--accent); }
+#tab-desktop:checked ~ .sg-panel[data-tab="desktop"], #tab-apps:checked ~ .sg-panel[data-tab="apps"],
+#tab-games:checked ~ .sg-panel[data-tab="games"], #tab-install:checked ~ .sg-panel[data-tab="install"] { display: grid; }
+.sg-item { margin: 0; min-width: 0; }
+.sg-item a { display: block; border-radius: var(--radius-s); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.sg-item img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.sg-item figcaption { margin-top: 8px; font-size: .92rem; color: var(--muted); text-align: center; }
+
+/* =================================================================================================
+   rust-glass touches (December 2026): the elements and motion of the ChoutesOS apps (rust-glass) on
+   top of the website as it is. Layout, sizes, corners and colours stay as they are. Added:
+   a rim of light and a soft inner glow on panels, a light that follows the pointer over them
+   (the specular highlight of the glass), spring motion when a panel or button is touched, and a
+   lens that slides to the chosen item of the language, look and screenshot switches.
+   ================================================================================================= */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); --spring-soft: cubic-bezier(.22, 1.2, .36, 1);
+  --rg-rim: rgba(255, 255, 255, .09); --rg-glow: rgba(167, 139, 250, .07); --rg-sheen: rgba(255, 255, 255, .07); }
+:root[data-theme="light"] { --rg-rim: rgba(255, 255, 255, .9); --rg-glow: rgba(124, 58, 237, .045); --rg-sheen: rgba(255, 255, 255, .55); }
+
+/* panels: rim light, inner glow and the pointer light (on ::after, so nothing of the panel changes) */
+.card, .bento-tile, .app, .faq-item, .partner, .hn-card, .svc, .give-card, .wiki-card, .pk-card, .bl-box, .bl-card { position: relative; }
+.card::after, .bento-tile::after, .app::after, .faq-item::after, .partner::after, .hn-card::after, .svc::after,
+.give-card::after, .wiki-card::after, .pk-card::after, .bl-box::after, .bl-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  box-shadow: inset 0 1px 0 var(--rg-rim), inset 0 0 28px var(--rg-glow);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -40%), var(--rg-sheen), transparent 65%);
+  background-repeat: no-repeat; opacity: .55; transition: opacity .35s ease;
+}
+.card:hover::after, .bento-tile:hover::after, .app:hover::after, .faq-item:hover::after, .partner:hover::after, .hn-card:hover::after,
+.svc:hover::after, .give-card:hover::after, .wiki-card:hover::after, .pk-card:hover::after, .bl-box:hover::after, .bl-card:hover::after { opacity: 1; }
+
+/* spring motion */
+.btn, .card, .bento-tile, .app, .partner, .hn-card, .svc, .wiki-card, .icon-btn {
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  transition-duration: .2s, .2s, .2s, .25s, .45s, .35s;
+  transition-timing-function: ease, ease, ease, ease, var(--spring), ease;
+}
+.btn:active, .icon-btn:active { transform: scale(.96); transition-duration: .2s, .2s, .2s, .25s, .12s, .35s; }
+a.card:active, .app:active, .partner:active, .hn-card:active, a.wiki-card:active { transform: scale(.985); }
+
+/* the bar keeps its glass, with a rim of light at its edge */
+.site-header.scrolled { box-shadow: inset 0 -1px 0 var(--rg-rim); }
+
+/* the lens: one piece of glass that slides to the chosen item (the colours of the chosen item stay the same) */
+.rg-switch { position: relative; isolation: isolate; }
+.rg-lens { position: absolute; z-index: -1; left: 0; top: 0; border-radius: inherit; pointer-events: none;
+  transition: transform .5s var(--spring), width .5s var(--spring), height .5s var(--spring), opacity .2s ease; }
+.lang .rg-lens { border-radius: 7px; background: var(--tint-strong); box-shadow: inset 0 1px 0 var(--rg-rim); }
+.look-switch .rg-lens { border-radius: 9px; background: var(--accent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 6px 16px -8px var(--accent); }
+.lang.rg-switch button[aria-pressed="true"], .look-switch.rg-switch button[aria-pressed="true"] { background: transparent; }
+.rg-lens.rg-press { transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .card, .bento-tile, .app, .partner, .hn-card, .svc, .wiki-card, .icon-btn, .rg-lens { transition: none !important; }
+  .btn:active, .icon-btn:active, a.card:active, .app:active, .partner:active, .hn-card:active, a.wiki-card:active { transform: none; }
+}
+html.lite .card::after, html.lite .bento-tile::after, html.lite .app::after, html.lite .faq-item::after, html.lite .partner::after,
+html.lite .hn-card::after, html.lite .svc::after, html.lite .give-card::after, html.lite .wiki-card::after, html.lite .pk-card::after,
+html.lite .bl-box::after, html.lite .bl-card::after { background: none; }

@@ -1210,3 +1210,55 @@ html.lite .card:hover, html.lite .svc:hover, html.lite .wiki-home-body .wiki-car
 .sg-item a { display: block; border-radius: var(--radius-s); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .sg-item img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .sg-item figcaption { margin-top: 8px; font-size: .92rem; color: var(--muted); text-align: center; }
+
+/* =================================================================================================
+   rust-glass touches (December 2026): the elements and motion of the ChoutesOS apps (rust-glass) on
+   top of the website as it is. Layout, sizes, corners and colours stay as they are. Added:
+   a rim of light and a soft inner glow on panels, a light that follows the pointer over them
+   (the specular highlight of the glass), spring motion when a panel or button is touched, and a
+   lens that slides to the chosen item of the language, look and screenshot switches.
+   ================================================================================================= */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); --spring-soft: cubic-bezier(.22, 1.2, .36, 1);
+  --rg-rim: rgba(255, 255, 255, .09); --rg-glow: rgba(167, 139, 250, .07); --rg-sheen: rgba(255, 255, 255, .07); }
+:root[data-theme="light"] { --rg-rim: rgba(255, 255, 255, .9); --rg-glow: rgba(124, 58, 237, .045); --rg-sheen: rgba(255, 255, 255, .55); }
+
+/* panels: rim light, inner glow and the pointer light (on ::after, so nothing of the panel changes) */
+.card, .bento-tile, .app, .faq-item, .partner, .hn-card, .svc, .give-card, .wiki-card, .pk-card, .bl-box, .bl-card { position: relative; }
+.card::after, .bento-tile::after, .app::after, .faq-item::after, .partner::after, .hn-card::after, .svc::after,
+.give-card::after, .wiki-card::after, .pk-card::after, .bl-box::after, .bl-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  box-shadow: inset 0 1px 0 var(--rg-rim), inset 0 0 28px var(--rg-glow);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -40%), var(--rg-sheen), transparent 65%);
+  background-repeat: no-repeat; opacity: .55; transition: opacity .35s ease;
+}
+.card:hover::after, .bento-tile:hover::after, .app:hover::after, .faq-item:hover::after, .partner:hover::after, .hn-card:hover::after,
+.svc:hover::after, .give-card:hover::after, .wiki-card:hover::after, .pk-card:hover::after, .bl-box:hover::after, .bl-card:hover::after { opacity: 1; }
+
+/* spring motion */
+.btn, .card, .bento-tile, .app, .partner, .hn-card, .svc, .wiki-card, .icon-btn {
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  transition-duration: .2s, .2s, .2s, .25s, .45s, .35s;
+  transition-timing-function: ease, ease, ease, ease, var(--spring), ease;
+}
+.btn:active, .icon-btn:active { transform: scale(.96); transition-duration: .2s, .2s, .2s, .25s, .12s, .35s; }
+a.card:active, .app:active, .partner:active, .hn-card:active, a.wiki-card:active { transform: scale(.985); }
+
+/* the bar keeps its glass, with a rim of light at its edge */
+.site-header.scrolled { box-shadow: inset 0 -1px 0 var(--rg-rim); }
+
+/* the lens: one piece of glass that slides to the chosen item (the colours of the chosen item stay the same) */
+.rg-switch { position: relative; isolation: isolate; }
+.rg-lens { position: absolute; z-index: -1; left: 0; top: 0; border-radius: inherit; pointer-events: none;
+  transition: transform .5s var(--spring), width .5s var(--spring), height .5s var(--spring), opacity .2s ease; }
+.lang .rg-lens { border-radius: 7px; background: var(--tint-strong); box-shadow: inset 0 1px 0 var(--rg-rim); }
+.look-switch .rg-lens { border-radius: 9px; background: var(--accent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 6px 16px -8px var(--accent); }
+.lang.rg-switch button[aria-pressed="true"], .look-switch.rg-switch button[aria-pressed="true"] { background: transparent; }
+.rg-lens.rg-press { transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .card, .bento-tile, .app, .partner, .hn-card, .svc, .wiki-card, .icon-btn, .rg-lens { transition: none !important; }
+  .btn:active, .icon-btn:active, a.card:active, .app:active, .partner:active, .hn-card:active, a.wiki-card:active { transform: none; }
+}
+html.lite .card::after, html.lite .bento-tile::after, html.lite .app::after, html.lite .faq-item::after, html.lite .partner::after,
+html.lite .hn-card::after, html.lite .svc::after, html.lite .give-card::after, html.lite .wiki-card::after, html.lite .pk-card::after,
+html.lite .bl-box::after, html.lite .bl-card::after { background: none; }

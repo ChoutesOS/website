@@ -36,7 +36,7 @@ RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
 # an installation with the internet installs these updates, pack 282).
 LATEST = "2026.12.05"
 LATEST_POST = BLOG + f"p/choutes-project-{LATEST}"
-ASSET_V = "2026.12.11-2"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.12.19-5"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "11 December 2026"
 LEGAL_DATE_MS = "11 Disember 2026"
 

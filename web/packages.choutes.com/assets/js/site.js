@@ -482,7 +482,7 @@
     var rep = box.querySelector("[data-report]");
     if (rep) {
       var subject = "Download link not working (" + (result.status || "no answer") + ")";
-      var body = "This download link of Choutes Project does not work:\n" + url + "\n\nAnswer of the server: " +
+      var body = "This download link of ChoutesOS does not work:\n" + url + "\n\nAnswer of the server: " +
         (result.status || "none") + "\nPage: " + location.href + "\n";
       rep.setAttribute("href", "mailto:admin@choutes.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body));
     }
@@ -697,4 +697,51 @@
   var go = dlg.querySelector("[data-warn-go]");
   if (go) go.addEventListener("click", function () { setTimeout(close, 50); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && dlg.classList.contains("show")) close(); });
+})();
+
+/* ---- rust-glass touches: the light that follows the pointer over a panel, and the sliding lens ---- */
+(function () {
+  var root = document.documentElement;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var PANELS = ".card, .bento-tile, .app, .faq-item, .partner, .hn-card, .svc, .give-card, .wiki-card, .pk-card, .bl-box, .bl-card";
+  if (!still && window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+    var raf = 0, last = null, ev = null;
+    document.addEventListener("pointermove", function (e) {
+      ev = e;
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        if (root.classList.contains("lite")) return;
+        var el = ev.target && ev.target.closest ? ev.target.closest(PANELS) : null;
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", (ev.clientX - r.left) + "px");
+        el.style.setProperty("--my", (ev.clientY - r.top) + "px");
+        last = el;
+      });
+    }, { passive: true });
+  }
+  function lens(group) {
+    var buttons = group.querySelectorAll("button[aria-pressed]");
+    if (buttons.length < 2) return;
+    var glass = document.createElement("span");
+    glass.className = "rg-lens"; glass.setAttribute("aria-hidden", "true");
+    group.insertBefore(glass, group.firstChild);
+    group.classList.add("rg-switch");
+    function place(animate) {
+      var on = group.querySelector('button[aria-pressed="true"]');
+      if (!on) { glass.style.opacity = "0"; return; }
+      if (!animate) glass.style.transition = "none";
+      glass.style.opacity = "1";
+      glass.style.width = on.offsetWidth + "px";
+      glass.style.height = on.offsetHeight + "px";
+      glass.style.transform = "translate(" + on.offsetLeft + "px," + on.offsetTop + "px)";
+      if (!animate) { void glass.offsetWidth; glass.style.transition = ""; }
+    }
+    place(false);
+    new MutationObserver(function () { place(!still); }).observe(group, { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
+    window.addEventListener("resize", function () { place(false); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(false); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".lang, .look-switch"), lens);
 })();
