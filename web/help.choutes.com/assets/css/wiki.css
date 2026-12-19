@@ -163,3 +163,4 @@ details.faq, .wiki-pager a { border-radius: 20px; border: 1px solid var(--glass-
 ol.wiki-steps > li::before { background: var(--lens); box-shadow: var(--lens-rim); }
 @media (max-width: 900px) { .wiki-side { padding: 0; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .wiki-nav { border-radius: 22px; background-color: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(165%); backdrop-filter: blur(22px) saturate(165%); box-shadow: var(--glass-rim); } }
+.wiki-search > svg, .wiki-search .wiki-kbd { z-index: 2; }
