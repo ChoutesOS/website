@@ -34,8 +34,8 @@ ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
 # The newest version of ChoutesOS: the updates in Software (the installation image stays VERSION;
 # an installation with the internet installs these updates, pack 282).
-LATEST = "2026.12.05"
-LATEST_POST = BLOG + f"p/choutes-project-{LATEST}"
+LATEST = "2026.12.19"
+LATEST_POST = BLOG
 ASSET_V = "2026.12.19-8"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "11 December 2026"
 LEGAL_DATE_MS = "11 Disember 2026"
@@ -314,7 +314,7 @@ def footer():
     </div>
     <div class="foot-cols">{cols}</div>
     <div class="legal">
-      {os_foot()}
+      
       {b("p", "&copy; 2026 Choutes Project. ChoutesOS is developed and maintained by Choutes Project. The ChoutesOS name, its logo, and its stick figure are trademarks of Choutes Project.",
              "&copy; 2026 Choutes Project. ChoutesOS dibangunkan dan diselenggara oleh Choutes Project. Nama ChoutesOS, logonya dan watak orang lidinya ialah tanda dagangan Choutes Project.")}
       {b("p", "Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. ChoutesOS is built on Arch Linux and is not affiliated with or endorsed by the Arch Linux project. KDE&reg; is a registered trademark of KDE e.V. Other names and logos belong to their owners.",
