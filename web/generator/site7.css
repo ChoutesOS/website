@@ -1212,207 +1212,52 @@ html.lite .card:hover, html.lite .svc:hover, html.lite .wiki-home-body .wiki-car
 .sg-item figcaption { margin-top: 8px; font-size: .92rem; color: var(--muted); text-align: center; }
 
 /* =================================================================================================
-   ChoutesOS Liquid Glass (December 2026)
-   The look of the ChoutesOS apps (rust-glass): see-through glass over the ChoutesOS violet light,
-   a floating glass bar, pill buttons, a lens for the chosen item, large rounded glass panels.
-   The colours stay the ChoutesOS colours above: only the material changes.
+   rust-glass touches (December 2026): the elements and motion of the ChoutesOS apps (rust-glass) on
+   top of the website as it is. Layout, sizes, corners and colours stay as they are. Added:
+   a rim of light and a soft inner glow on panels, a light that follows the pointer over them
+   (the specular highlight of the glass), spring motion when a panel or button is touched, and a
+   lens that slides to the chosen item of the language, look and screenshot switches.
    ================================================================================================= */
-:root { --head-h: 80px; --radius-s: 12px; --radius-m: 22px; --radius-l: 30px; --spring: cubic-bezier(.34, 1.36, .5, 1); }
-:root, :root[data-theme="dark"] {
-  --glass: rgba(18, 18, 25, .5); --glass-2: rgba(23, 23, 31, .6); --glass-thick: rgba(28, 28, 38, .8);
-  --glass-edge: rgba(255, 255, 255, .09); --glass-edge-hi: rgba(255, 255, 255, .18);
-  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, .11), inset 0 -1px 0 rgba(255, 255, 255, .02);
-  --glass-shadow: 0 14px 34px -16px rgba(0, 0, 0, .6);
-  --glass-shadow-l: 0 30px 70px -24px rgba(0, 0, 0, .7);
-  --lens: rgba(255, 255, 255, .12); --lens-rim: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 12px -4px rgba(0, 0, 0, .5);
-  --wall-a: rgba(124, 58, 237, .42); --wall-b: rgba(59, 76, 230, .28); --wall-c: rgba(139, 92, 246, .2);
-}
-:root[data-theme="light"] {
-  --glass: rgba(255, 255, 255, .56); --glass-2: rgba(246, 246, 249, .66); --glass-thick: rgba(255, 255, 255, .84);
-  --glass-edge: rgba(255, 255, 255, .8); --glass-edge-hi: rgba(255, 255, 255, 1);
-  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, .95), 0 0 0 1px rgba(40, 20, 100, .05);
-  --glass-shadow: 0 14px 34px -18px rgba(40, 20, 100, .28);
-  --glass-shadow-l: 0 30px 70px -28px rgba(40, 20, 100, .35);
-  --lens: rgba(255, 255, 255, .92); --lens-rim: inset 0 1px 0 #fff, 0 0 0 1px rgba(40, 20, 100, .06), 0 4px 12px -4px rgba(40, 20, 100, .28);
-  --wall-a: rgba(124, 58, 237, .2); --wall-b: rgba(59, 130, 246, .14); --wall-c: rgba(167, 139, 250, .22);
-}
-:root, :root[data-theme] { --surface: var(--glass); --surface-2: var(--glass-2); --raised: var(--glass-thick); --line: var(--glass-edge); }
-:root[data-theme="light"] { --line: rgba(40, 20, 100, .09); --line-strong: rgba(40, 20, 100, .14); --header-bg: var(--glass-thick); }
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); --spring-soft: cubic-bezier(.22, 1.2, .36, 1);
+  --rg-rim: rgba(255, 255, 255, .09); --rg-glow: rgba(167, 139, 250, .07); --rg-sheen: rgba(255, 255, 255, .07); }
+:root[data-theme="light"] { --rg-rim: rgba(255, 255, 255, .9); --rg-glow: rgba(124, 58, 237, .045); --rg-sheen: rgba(255, 255, 255, .55); }
 
-/* the wallpaper: the ChoutesOS violet light behind every page */
-html { background: var(--bg); }
-body { background: transparent; }
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(55% 45% at 12% 6%, var(--wall-a), transparent 72%),
-    radial-gradient(45% 40% at 90% 14%, var(--wall-b), transparent 72%),
-    radial-gradient(60% 55% at 70% 96%, var(--wall-c), transparent 72%),
-    radial-gradient(40% 35% at 6% 78%, var(--wall-b), transparent 72%),
-    var(--bg);
+/* panels: rim light, inner glow and the pointer light (on ::after, so nothing of the panel changes) */
+.card, .bento-tile, .app, .faq-item, .partner, .hn-card, .svc, .give-card, .wiki-card, .pk-card { position: relative; }
+.card::after, .bento-tile::after, .app::after, .faq-item::after, .partner::after, .hn-card::after, .svc::after,
+.give-card::after, .wiki-card::after, .pk-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  box-shadow: inset 0 1px 0 var(--rg-rim), inset 0 0 28px var(--rg-glow);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -40%), var(--rg-sheen), transparent 65%);
+  background-repeat: no-repeat; opacity: .55; transition: opacity .35s ease;
 }
-.mesh, .grid-bg { display: none !important; }
+.card:hover::after, .bento-tile:hover::after, .app:hover::after, .faq-item:hover::after, .partner:hover::after, .hn-card:hover::after,
+.svc:hover::after, .give-card:hover::after, .wiki-card:hover::after, .pk-card:hover::after { opacity: 1; }
 
-/* the glass itself */
-.card, .bento-tile, .app, .faq-item, .partner, .facts, .table-scroll, .cta, .foot-cta, .maker, .team-table, .pill, .chips li,
-.glass, .steps li, .toc, .hn-card, .give-card, .svc, .sup, .mascot-card, .pattern, .mark, .use, .start-card, .notice, .notice-zh,
-.lang, .icon-btn, .btn-glass, .btn-outline, .look-switch, .theme-menu, .cookie-note, .lang-notice, .win-dock, .trust-row,
-.hero-shot, .site-footer > .wrap, .site-header .bar, .sg-item a, .name-rule, .swatch, .data-table, .start-next a, .dl-meta > span,
-.doc-meta, .wiki-card, .wiki-side, .wiki-search input, .callout, .wiki-pager a, details.faq, .wiki-results, .page-head .wrap > .glass-head {
-  background-color: var(--glass); border-color: var(--glass-edge);
-  -webkit-backdrop-filter: blur(22px) saturate(165%); backdrop-filter: blur(22px) saturate(165%);
-  box-shadow: var(--glass-rim), var(--glass-shadow);
+/* spring motion */
+.btn, .card, .bento-tile, .app, .partner, .hn-card, .svc, .wiki-card, .icon-btn {
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  transition-duration: .2s, .2s, .2s, .25s, .45s, .35s;
+  transition-timing-function: ease, ease, ease, ease, var(--spring), ease;
 }
-.theme-menu, .cookie-note, .lang-notice, .win-dock, .wiki-results { background-color: var(--glass-thick); box-shadow: var(--glass-rim), var(--glass-shadow-l);
-  -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); }
+.btn:active, .icon-btn:active { transform: scale(.96); transition-duration: .2s, .2s, .2s, .25s, .12s, .35s; }
+a.card:active, .app:active, .partner:active, .hn-card:active, a.wiki-card:active { transform: scale(.985); }
 
-/* bar: a floating glass capsule */
-.site-header, .site-header.scrolled, .site-header.open { background: transparent; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: 12px; }
-.site-header .bar { width: min(1240px, 100% - 24px); height: 56px; padding: 0 8px 0 20px; border: 1px solid var(--glass-edge); border-radius: 999px;
-  background-color: var(--glass-2); transition: box-shadow .3s ease, background-color .3s ease; }
-.site-header.scrolled .bar { background-color: var(--glass-thick); box-shadow: var(--glass-rim), var(--glass-shadow-l); }
-.brand img { height: 30px; }
-.nav-link { height: 38px; padding: 0 14px; border-radius: 999px; transition: color .2s, background-color .2s, box-shadow .2s; }
-.nav-link:hover { background: var(--tint); }
-.nav-link[aria-current="page"] { background: var(--lens); box-shadow: var(--lens-rim); color: var(--text); }
-.bar-end { gap: 6px; }
-.lang { padding: 3px; border-radius: 999px; }
-.lang button { height: 30px; min-width: 38px; border-radius: 999px; transition: background-color .25s var(--spring), color .2s, box-shadow .25s; }
-.lang button[aria-pressed="true"] { background: var(--lens); color: var(--text); box-shadow: var(--lens-rim); }
-.icon-btn { width: 38px; height: 38px; border-radius: 50%; }
-.icon-btn:hover { background-color: var(--glass-thick); border-color: var(--glass-edge-hi); }
-.theme-menu { border-radius: 20px; padding: 6px; }
-.theme-menu button { border-radius: 14px; }
-@media (max-width: 980px) {
-  .site-header.open { background: var(--bg); }
-  .site-header.open .bar { box-shadow: none; }
-  .nav { background: var(--bg); }
-  .nav-link, .nav-link[aria-current="page"] { border-radius: 0; background: transparent; box-shadow: none; height: auto; }
-  .nav-link[aria-current="page"] { color: var(--accent-text); }
-}
-@media (max-width: 420px) { .site-header .bar { padding-left: 14px; } }
+/* the bar keeps its glass, with a rim of light at its edge */
+.site-header.scrolled { box-shadow: inset 0 -1px 0 var(--rg-rim); }
 
-/* buttons: pills; the main one is violet glass with a light edge */
-.btn { border-radius: 999px; transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .35s var(--spring), box-shadow .25s ease; }
-.btn:hover { transform: translateY(-1px); }
-.btn:active { transform: scale(.97); }
-.btn-small, .btn-big { border-radius: 999px; }
-.btn-light, .btn-violet {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, #fff) 0%, var(--accent) 52%, var(--accent) 100%);
-  border-color: color-mix(in srgb, var(--accent) 60%, #fff);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -1px 0 rgba(0, 0, 0, .14), 0 10px 26px -10px var(--glow-a);
-}
-.btn-light:hover, .btn-violet:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--accent-hover) 74%, #fff) 0%, var(--accent-hover) 55%); }
-.btn-glass, .btn-outline { color: var(--text); }
-.btn-glass:hover, .btn-outline:hover { border-color: var(--glass-edge-hi); background-color: var(--glass-thick); }
-.dw-btn { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3); }
+/* the lens: one piece of glass that slides to the chosen item (the colours of the chosen item stay the same) */
+.rg-switch { position: relative; isolation: isolate; }
+.rg-lens { position: absolute; z-index: -1; left: 0; top: 0; border-radius: inherit; pointer-events: none;
+  transition: transform .5s var(--spring), width .5s var(--spring), height .5s var(--spring), opacity .2s ease; }
+.lang .rg-lens { border-radius: 7px; background: var(--tint-strong); box-shadow: inset 0 1px 0 var(--rg-rim); }
+.look-switch .rg-lens { border-radius: 9px; background: var(--accent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 6px 16px -8px var(--accent); }
+.lang.rg-switch button[aria-pressed="true"], .look-switch.rg-switch button[aria-pressed="true"] { background: transparent; }
+.rg-lens.rg-press { transform-origin: center; }
 
-/* the notice above the bar: a thin glass line */
-.dw-bar { background: color-mix(in srgb, var(--accent) 14%, transparent); border-bottom-color: var(--glass-edge);
-  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
-
-/* home: a left-aligned title beside the logo on a glass tile, the desktop in a glass frame below */
-.hero { text-align: left; padding-top: calc(var(--head-h) + clamp(40px, 7vw, 88px)); }
-.hero .wrap {
-  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); column-gap: clamp(32px, 6vw, 80px);
-  grid-template-areas: "pill art" "title art" "lead art" "btns art" "note art" "shot shot"; align-items: start;
+@media (prefers-reduced-motion: reduce) {
+  .btn, .card, .bento-tile, .app, .partner, .hn-card, .svc, .wiki-card, .icon-btn, .rg-lens { transition: none !important; }
+  .btn:active, .icon-btn:active, a.card:active, .app:active, .partner:active, .hn-card:active, a.wiki-card:active { transform: none; }
 }
-.hero .pill { grid-area: pill; justify-self: start; }
-.hero h1 { grid-area: title; max-width: 12em; font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.04; letter-spacing: -.04em; margin-bottom: 22px; }
-.hero .lead { grid-area: lead; margin: 0 0 30px; max-width: 34em; }
-.hero .btn-row { grid-area: btns; }
-.hero .hero-note { grid-area: note; }
-.hero-shot { grid-area: shot; }
-.hero .logo3d { grid-area: art; align-self: center; justify-self: center; width: clamp(140px, 17vw, 230px); margin: 0; }
-.hero .logo3d::before {
-  content: ""; position: absolute; inset: -26%; border-radius: 32%; border: 1px solid var(--glass-edge);
-  background: linear-gradient(150deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02) 60%), var(--glass);
-  -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
-  box-shadow: var(--glass-rim), inset 0 0 40px rgba(167, 139, 250, .14), var(--glass-shadow-l);
-}
-.hero .logo3d .glow { opacity: .7; }
-.pill { padding: 6px 6px 6px 16px; }
-.pill b { background: var(--lens); color: var(--accent-text); box-shadow: var(--lens-rim); }
-.hero-shot { padding: 12px; border-radius: 34px; border: 1px solid var(--glass-edge); width: 100%; margin-top: clamp(48px, 7vw, 84px); }
-.hero-shot .window { border-radius: 24px; border: 0; box-shadow: 0 0 0 1px var(--glass-edge); }
-.hero-shot::before { left: 4%; right: 4%; top: 2%; height: 80%; }
-@media (max-width: 880px) {
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "art" "pill" "title" "lead" "btns" "note" "shot"; }
-  .hero .logo3d { justify-self: start; width: 84px; margin: 18px 0 40px 18px; }
-}
-@media (max-width: 560px) { .hero-shot { padding: 6px; border-radius: 20px; } .hero-shot .window { border-radius: 14px; } }
-
-.trust { background: transparent; border: 0; padding: 28px 0 0; }
-.trust-row { width: fit-content; max-width: min(1180px, 100% - 40px); padding: 16px 30px; border: 1px solid var(--glass-edge); border-radius: 999px; }
-@media (max-width: 760px) { .trust-row { border-radius: var(--radius-l); padding: 18px 20px; } }
-
-/* sections: no bands, only glass on the wallpaper */
-.section.white, .night { background: transparent; border: 0; }
-.section-head { text-align: left; margin-left: 0; max-width: 780px; }
-.section-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.035em; }
-.page-head { border-bottom: 0; }
-.page-head h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); letter-spacing: -.04em; line-height: 1.04; }
-
-.card, .bento-tile, .partner, .faq-item, .app, .svc, .give-card, .hn-card, .steps li { border: 1px solid var(--glass-edge); }
-.card, .bento-tile, .give-card, .hn-card { border-radius: var(--radius-l); }
-.card:hover, .bento-tile:hover, .partner:hover, .app:hover, .svc:hover, .hn-card:hover {
-  border-color: var(--glass-edge-hi); background-color: var(--glass-2); box-shadow: var(--glass-rim), var(--glass-shadow-l);
-}
-a.card:hover, .partner:hover, .app:hover { transform: translateY(-3px); }
-.card .tile, .bt-icon, .wiki-card-icon { border-radius: 14px; background: var(--lens); box-shadow: var(--lens-rim); border: 0; }
-.ticks svg { border-radius: 50%; background: var(--lens); box-shadow: var(--lens-rim); }
-.bento-tile.stat { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), var(--glass-shadow-l); }
-.faq-item, .app { border-radius: 20px; }
-.faq-item[open] { background-color: var(--glass-2); }
-.look-switch, .tab-bar { border-radius: 999px; }
-.look-switch button { border-radius: 999px; }
-.look-switch button[aria-pressed="true"] { background: var(--lens); color: var(--text); box-shadow: var(--lens-rim); }
-.tab-bar { display: flex; width: fit-content; margin-inline: auto; padding: 4px; border: 1px solid var(--glass-edge); background: var(--glass);
-  -webkit-backdrop-filter: blur(22px) saturate(165%); backdrop-filter: blur(22px) saturate(165%); box-shadow: var(--glass-rim); }
-.tab-label { border-radius: 999px; border-bottom: 0 !important; margin: 0; padding: 8px 18px; }
-#tab-desktop:checked ~ .tab-bar label[for="tab-desktop"], #tab-apps:checked ~ .tab-bar label[for="tab-apps"],
-#tab-games:checked ~ .tab-bar label[for="tab-games"], #tab-install:checked ~ .tab-bar label[for="tab-install"] { background: var(--lens); color: var(--text); box-shadow: var(--lens-rim); }
-.chips li { border: 1px solid var(--glass-edge); }
-.shot, .bt-shot, .wiki-shot img { border-color: var(--glass-edge); }
-.shot { border-radius: var(--radius-m); }
-.cta { border: 1px solid var(--glass-edge); border-radius: 36px; }
-.team-table .tt-head { background: color-mix(in srgb, var(--violet) 86%, transparent); }
-.cookie-note, .lang-notice { border-radius: 24px; border-color: var(--glass-edge); }
-
-/* footer: one glass panel */
-.site-footer { background: transparent; border-top: 0; padding: clamp(40px, 6vw, 72px) 0 24px; }
-.site-footer > .wrap { padding: clamp(28px, 4vw, 48px) clamp(22px, 4vw, 48px) 26px; border: 1px solid var(--glass-edge); border-radius: 36px; }
-.foot-top, .foot-cols { border-bottom-color: var(--glass-edge); }
-.foot-cta { border-radius: var(--radius-m); background-color: var(--glass-2); }
-.site-footer .social a { border-radius: 50%; background: var(--lens); box-shadow: var(--lens-rim); border: 0; }
-
-/* less glass where it is asked for or where the device is weak: solid surfaces of the same colours */
-html.lite, html.lite[data-theme="dark"] { --glass: #121219; --glass-2: #17171F; --glass-thick: #1C1C26; }
-html.lite[data-theme="light"] { --glass: #FFFFFF; --glass-2: #F6F6F9; --glass-thick: #FFFFFF; }
-@media (prefers-reduced-transparency: reduce) {
-  :root, :root[data-theme="dark"] { --glass: #121219; --glass-2: #17171F; --glass-thick: #1C1C26; }
-  :root[data-theme="light"] { --glass: #FFFFFF; --glass-2: #F6F6F9; --glass-thick: #FFFFFF; }
-  [class] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :root, :root[data-theme="dark"] { --glass: rgba(18, 18, 25, .92); --glass-2: rgba(23, 23, 31, .94); --glass-thick: #1C1C26; }
-  :root[data-theme="light"] { --glass: rgba(255, 255, 255, .94); --glass-2: rgba(246, 246, 249, .95); --glass-thick: #FFFFFF; }
-}
-@media (prefers-contrast: more) {
-  :root, :root[data-theme="dark"] { --glass-edge: rgba(255, 255, 255, .3); }
-  :root[data-theme="light"] { --glass-edge: rgba(12, 12, 20, .3); }
-}
-@media (prefers-reduced-motion: reduce) { .btn, .lang button { transition: none; } .btn:hover, .btn:active { transform: none; } }
-/* packages.choutes.com: the same glass */
-.pk-tools, .pk-card, .pk-panel { background-color: var(--glass); border-color: var(--glass-edge) !important; border-radius: var(--radius-l) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(165%); backdrop-filter: blur(22px) saturate(165%); box-shadow: var(--glass-rim), var(--glass-shadow); }
-.pk-field input, .pk-field select, .pk-per select { border-radius: 999px !important; background: var(--glass-2) !important; border-color: var(--glass-edge) !important; padding-inline: 16px !important; }
-.pk-pager button { border-radius: 999px !important; }
-.pk-pager button[aria-current="page"], .pk-pager button[aria-current="true"] { background: var(--lens) !important; box-shadow: var(--lens-rim); }
-.pk-facts li { border-radius: 18px !important; background: var(--lens) !important; box-shadow: var(--lens-rim); }
-/* on a weak device the bar stays a floating capsule, only without blur */
-html.lite .site-header:not(.open), html.lite .site-header.scrolled:not(.open) { background: transparent !important; }
-/* one alignment: content under a left-aligned section head starts on the left too */
-.section .duo, .section .maker, .section .maker-cards, .section .team-table, .section .timeline { margin-left: 0; }
-.section .btn-row[style*="center"] { justify-content: flex-start !important; }
-.team-more { text-align: left; }
+html.lite .card::after, html.lite .bento-tile::after, html.lite .app::after, html.lite .faq-item::after, html.lite .partner::after,
+html.lite .hn-card::after, html.lite .svc::after, html.lite .give-card::after, html.lite .wiki-card::after, html.lite .pk-card::after { background: none; }
