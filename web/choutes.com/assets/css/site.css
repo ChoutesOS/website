@@ -1262,3 +1262,15 @@ a.card:active, .app:active, .partner:active, .hn-card:active, a.wiki-card:active
 html.lite .card::after, html.lite .bento-tile::after, html.lite .app::after, html.lite .faq-item::after, html.lite .partner::after,
 html.lite .hn-card::after, html.lite .svc::after, html.lite .give-card::after, html.lite .wiki-card::after, html.lite .pk-card::after,
 html.lite .bl-box::after, html.lite .bl-card::after { background: none; }
+
+/* ChoutesOS notice above the header (rust-glass light, site colours) */
+.os-notice { position: relative; z-index: 102; overflow: hidden; border-bottom: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 26%, var(--bg)), color-mix(in srgb, var(--accent) 10%, var(--bg)) 60%, var(--bg)); }
+.os-notice::after { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--rg-rim, color-mix(in srgb, #fff 45%, transparent)), transparent); pointer-events: none; }
+.menu-open .os-notice { display: none; }
+.os-row { display: flex; align-items: center; gap: 14px; min-height: 46px; padding-top: 7px; padding-bottom: 7px; }
+.os-badge { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+.os-badge svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.os-text { flex: 1; min-width: 0; margin: 0; font-size: .9rem; line-height: 1.4; color: var(--text); }
+.os-text strong { font-weight: 700; }
+@media (max-width: 760px) { .os-badge { display: none; } .os-text { font-size: .84rem; } }
