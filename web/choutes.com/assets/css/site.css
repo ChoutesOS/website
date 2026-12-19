@@ -1410,3 +1410,9 @@ html.lite[data-theme="light"] { --glass: #FFFFFF; --glass-2: #F6F6F9; --glass-th
 .pk-pager button { border-radius: 999px !important; }
 .pk-pager button[aria-current="page"], .pk-pager button[aria-current="true"] { background: var(--lens) !important; box-shadow: var(--lens-rim); }
 .pk-facts li { border-radius: 18px !important; background: var(--lens) !important; box-shadow: var(--lens-rim); }
+/* on a weak device the bar stays a floating capsule, only without blur */
+html.lite .site-header:not(.open), html.lite .site-header.scrolled:not(.open) { background: transparent !important; }
+/* one alignment: content under a left-aligned section head starts on the left too */
+.section .duo, .section .maker, .section .maker-cards, .section .team-table, .section .timeline { margin-left: 0; }
+.section .btn-row[style*="center"] { justify-content: flex-start !important; }
+.team-more { text-align: left; }

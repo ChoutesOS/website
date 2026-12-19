@@ -36,7 +36,7 @@ RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
 # an installation with the internet installs these updates, pack 282).
 LATEST = "2026.12.05"
 LATEST_POST = BLOG + f"p/choutes-project-{LATEST}"
-ASSET_V = "2026.12.19-1"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.12.19-2"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "11 December 2026"
 LEGAL_DATE_MS = "11 Disember 2026"
 
@@ -345,7 +345,7 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
     // the pages leave out the heavy effects (blur, glass, moving light, the loading screen).
     try {
       var n = navigator, c = n.connection || {};
-      if ((n.hardwareConcurrency && n.hardwareConcurrency <= 4) || (n.deviceMemory && n.deviceMemory <= 4) || c.saveData ||
+      if ((n.hardwareConcurrency && n.hardwareConcurrency <= 2) || (n.deviceMemory && n.deviceMemory <= 2) || c.saveData ||
           /(^|-)2g$/.test(c.effectiveType || "") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("lite");
     } catch (e) {}
     if (p !== "light" && p !== "dark") p = "system";
