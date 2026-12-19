@@ -316,7 +316,7 @@ page("applications", "use", "Included applications", "Aplikasi yang disertakan",
      "What is ready to use after the installation.",
      "Apa yang sedia digunakan selepas pemasangan.",
      TABLE([("Use", "Kegunaan"), ("Applications", "Aplikasi")], [
-         [("Internet", "Internet"), ("Helium browser (the default browser), Discord, ZapTide (WhatsApp)", "Pelayar Helium (pelayar lalai), Discord, ZapTide (WhatsApp)")],
+         [("Internet", "Internet"), ("Helium browser (the default browser), Discord, ZapZap (WhatsApp)", "Pelayar Helium (pelayar lalai), Discord, ZapZap (WhatsApp)")],
          [("Games", "Permainan"), ("Steam, Faugus Launcher, ProtonPlus, Prism Launcher, Sober", "Steam, Faugus Launcher, ProtonPlus, Prism Launcher, Sober")],
          [("Media", "Media"), ("Spotify, Gwenview (pictures), Okular (PDF and documents), Spectacle (screenshots and screen recording)", "Spotify, Gwenview (gambar), Okular (PDF dan dokumen), Spectacle (tangkapan skrin dan rakaman skrin)")],
          [("Everyday", "Harian"), ("Dolphin (files), Kate (text), Konsole (terminal), Ark (archives), KCalc (calculator)", "Dolphin (fail), Kate (teks), Konsole (terminal), Ark (arkib), KCalc (kalkulator)")],
@@ -336,4 +336,4 @@ page("applications", "use", "Included applications", "Aplikasi yang disertakan",
      + H2("more", "More applications", "Lebih banyak aplikasi")
      + P(f'Thousands more are in the {A("software.html", "Software")}. Applications you do not need can be removed there.',
          f'Ribuan lagi ada dalam {A("software.html", "Software")}. Aplikasi yang anda tidak perlukan boleh dibuang di situ.'),
-     "applications apps helium browser chromium discord zaptide zapzap whatsapp spotify gwenview okular spectacle dolphin kate konsole ark kcalc gnome boxes virtual machine vt-x amd-v svm disks btrfs assistant flatseal")
+     "applications apps helium browser chromium discord zapzap whatsapp spotify gwenview okular spectacle dolphin kate konsole ark kcalc gnome boxes virtual machine vt-x amd-v svm disks btrfs assistant flatseal")

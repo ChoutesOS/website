@@ -287,7 +287,7 @@ home = f"""<section class="hero">
       <li class="app reveal"><span class="ico"><img src="assets/img/apps/onlyoffice.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>ONLYOFFICE</strong>{t("Documents, sheets, slides", "Dokumen, hamparan, slaid")}</span></li>
       <li class="app reveal"><span class="ico"><img src="assets/img/apps/spotify.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Spotify</strong>{t("Music", "Muzik")}</span></li>
       <li class="app reveal"><span class="ico"><img src="assets/img/apps/discord.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Discord</strong>{t("Chat and voice", "Sembang dan suara")}</span></li>
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/zaptide.svg" width="48" height="48" alt="" loading="lazy"></span><span><strong>ZapTide</strong>{t("WhatsApp", "WhatsApp")}</span></li>
+      <li class="app reveal"><span class="ico"><img src="assets/img/apps/zapzap.svg" width="48" height="48" alt="" loading="lazy"></span><span><strong>ZapZap</strong>{t("WhatsApp", "WhatsApp")}</span></li>
       <li class="app reveal"><span class="ico"><img src="assets/img/apps/steam.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Steam</strong>{t("Games", "Permainan")}</span></li>
       <li class="app reveal"><span class="ico"><img src="assets/img/apps/dolphin.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Dolphin</strong>{t("Files", "Fail")}</span></li>
       <li class="app reveal"><span class="ico"><img src="assets/img/apps/konsole.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Konsole</strong>{t("Terminal", "Terminal")}</span></li>
@@ -404,7 +404,7 @@ feat_sections = [
      "Choutes Dark and Choutes Light, eight accent colours, the Choutes cursors, and wallpapers that change by themselves. The login screen, the boot screen, and the ChoutesOS apps follow your choice.",
      "Choutes Dark dan Choutes Light, lapan warna aksen, kursor Choutes, dan kertas dinding yang bertukar sendiri. Skrin log masuk, skrin but dan aplikasi ChoutesOS mengikut pilihan anda.",
      "desktop", [("Wayland with smooth animations, KDE Plasma 6.8", "Wayland dengan animasi yang lancar, KDE Plasma 6.8"),
-                       ("Helium, ONLYOFFICE, Spotify, Discord, ZapTide, Files, Konsole, GNOME Boxes", "Helium, ONLYOFFICE, Spotify, Discord, ZapTide, Files, Konsole, GNOME Boxes")]),
+                       ("Helium, ONLYOFFICE, Spotify, Discord, ZapZap, Files, Konsole, GNOME Boxes", "Helium, ONLYOFFICE, Spotify, Discord, ZapZap, Files, Konsole, GNOME Boxes")]),
     ("tools", "Tools", "Alatan", "Looked after, without you thinking about it", "Dijaga, tanpa anda perlu memikirkannya",
      "System Health checks the computer and says in plain words what helps. Restore Points takes the system back to how it was before a change. Cleaner clears old packages, caches, and logs once a week, and Kernel Manager puts the ChoutesOS kernel first and adds other kernels next to it.",
      "System Health menyemak komputer dan menerangkan dengan mudah apa yang membantu. Restore Points mengembalikan sistem seperti sebelum sesuatu perubahan. Cleaner membersihkan pakej lama, cache dan log seminggu sekali, dan Kernel Manager meletakkan kernel ChoutesOS di tempat pertama dan menambah kernel lain di sebelahnya.",
