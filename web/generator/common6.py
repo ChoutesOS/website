@@ -36,7 +36,7 @@ RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
 # an installation with the internet installs these updates, pack 282).
 LATEST = "2026.12.05"
 LATEST_POST = BLOG + f"p/choutes-project-{LATEST}"
-ASSET_V = "2026.12.19-6"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.12.19-7"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "11 December 2026"
 LEGAL_DATE_MS = "11 Disember 2026"
 
@@ -222,7 +222,7 @@ def header(current):
         nav(link("main", "donate.html"), "Donate", "Derma", "donate.html", "nav-link nav-only-mobile"),
     ])
     return f"""<a class="skip" href="#main">{t("Skip to content", "Langkau ke kandungan")}</a>
-<div class="os-notice" role="note" aria-label="Notice"><div class="wrap os-row"><span class="os-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><p class="os-text">{t("<strong>ChoutesOS has ended.</strong> ChoutesOS 2026.12.05 is the final release. ChoutesOS is no longer maintained, so there will be no new ChoutesOS releases. Your current install keeps working, and you can still install updates through Software.", "<strong>ChoutesOS telah tamat.</strong> ChoutesOS 2026.12.05 ialah keluaran terakhir. ChoutesOS tidak lagi diselenggara, jadi tiada keluaran ChoutesOS baharu. Pemasangan anda kekal berfungsi, dan anda masih boleh memasang kemas kini melalui Software.")}</p></div></div>
+<div class="os-notice" role="note" aria-label="Notice"><div class="wrap os-row"><span class="os-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><p class="os-text">{t("<strong>ChoutesOS 2026.12.05 is the latest and final release.</strong> You can keep using ChoutesOS as normal.", "<strong>ChoutesOS 2026.12.05 ialah keluaran terkini dan terakhir.</strong> Anda boleh terus menggunakan ChoutesOS seperti biasa.")}</p></div></div>
 <div class="dw-bar" role="region" aria-label="DistroWatch"><div class="wrap dw-row"><span class="dw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 012 2v4h5.5a2 2 0 012 2.3l-1.2 7A2 2 0 0117.3 20H7"/></svg></span><p class="dw-text"><span class="dw-long">{t("Help ChoutesOS get listed on DistroWatch: press <strong>Recommend</strong> next to it.<span class='dw-free'> Free, no account needed.</span>", "Bantu ChoutesOS disenaraikan di DistroWatch: tekan <strong>Recommend</strong> di sebelahnya.<span class='dw-free'> Percuma, tanpa akaun.</span>")}</span><span class="dw-short">{t("Help ChoutesOS get listed on DistroWatch.", "Bantu ChoutesOS disenaraikan di DistroWatch.")}</span></p><a class="dw-btn" href="https://distrowatch.com/dwres.php?resource=links#new" target="_blank" rel="noopener"><span class="dw-long">{t("Recommend on DistroWatch", "Cadangkan di DistroWatch")}</span><span class="dw-short">{t("Recommend", "Cadangkan")}</span>{svg(I["external"])}</a><button type="button" class="dw-close" data-dw-close aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
 <header class="site-header" data-header>
   <div class="wrap bar">
