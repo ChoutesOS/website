@@ -703,7 +703,7 @@
 (function () {
   var root = document.documentElement;
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var PANELS = ".card, .bento-tile, .app, .faq-item, .partner, .hn-card, .svc, .give-card, .wiki-card, .pk-card";
+  var PANELS = ".card, .bento-tile, .app, .faq-item, .partner, .hn-card, .svc, .give-card, .wiki-card, .pk-card, .bl-box, .bl-card";
   if (!still && window.matchMedia && window.matchMedia("(hover: hover)").matches) {
     var raf = 0, last = null, ev = null;
     document.addEventListener("pointermove", function (e) {

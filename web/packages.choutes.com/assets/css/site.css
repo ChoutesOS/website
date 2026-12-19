@@ -1223,16 +1223,16 @@ html.lite .card:hover, html.lite .svc:hover, html.lite .wiki-home-body .wiki-car
 :root[data-theme="light"] { --rg-rim: rgba(255, 255, 255, .9); --rg-glow: rgba(124, 58, 237, .045); --rg-sheen: rgba(255, 255, 255, .55); }
 
 /* panels: rim light, inner glow and the pointer light (on ::after, so nothing of the panel changes) */
-.card, .bento-tile, .app, .faq-item, .partner, .hn-card, .svc, .give-card, .wiki-card, .pk-card { position: relative; }
+.card, .bento-tile, .app, .faq-item, .partner, .hn-card, .svc, .give-card, .wiki-card, .pk-card, .bl-box, .bl-card { position: relative; }
 .card::after, .bento-tile::after, .app::after, .faq-item::after, .partner::after, .hn-card::after, .svc::after,
-.give-card::after, .wiki-card::after, .pk-card::after {
+.give-card::after, .wiki-card::after, .pk-card::after, .bl-box::after, .bl-card::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
   box-shadow: inset 0 1px 0 var(--rg-rim), inset 0 0 28px var(--rg-glow);
   background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -40%), var(--rg-sheen), transparent 65%);
   background-repeat: no-repeat; opacity: .55; transition: opacity .35s ease;
 }
 .card:hover::after, .bento-tile:hover::after, .app:hover::after, .faq-item:hover::after, .partner:hover::after, .hn-card:hover::after,
-.svc:hover::after, .give-card:hover::after, .wiki-card:hover::after, .pk-card:hover::after { opacity: 1; }
+.svc:hover::after, .give-card:hover::after, .wiki-card:hover::after, .pk-card:hover::after, .bl-box:hover::after, .bl-card:hover::after { opacity: 1; }
 
 /* spring motion */
 .btn, .card, .bento-tile, .app, .partner, .hn-card, .svc, .wiki-card, .icon-btn {
@@ -1260,4 +1260,5 @@ a.card:active, .app:active, .partner:active, .hn-card:active, a.wiki-card:active
   .btn:active, .icon-btn:active, a.card:active, .app:active, .partner:active, .hn-card:active, a.wiki-card:active { transform: none; }
 }
 html.lite .card::after, html.lite .bento-tile::after, html.lite .app::after, html.lite .faq-item::after, html.lite .partner::after,
-html.lite .hn-card::after, html.lite .svc::after, html.lite .give-card::after, html.lite .wiki-card::after, html.lite .pk-card::after { background: none; }
+html.lite .hn-card::after, html.lite .svc::after, html.lite .give-card::after, html.lite .wiki-card::after, html.lite .pk-card::after,
+html.lite .bl-box::after, html.lite .bl-card::after { background: none; }
