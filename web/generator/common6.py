@@ -34,8 +34,8 @@ ISO = REL["file"]
 RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
 # The newest version of ChoutesOS: the updates in Software (the installation image stays VERSION;
 # an installation with the internet installs these updates, pack 282).
-LATEST = "2026.12.19"
-LATEST_POST = BLOG
+LATEST = "2026.12.20"
+LATEST_POST = BLOG + "p/choutesos-2026.12.20"
 ASSET_V = "2026.12.19-8"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "11 December 2026"
 LEGAL_DATE_MS = "11 Disember 2026"
