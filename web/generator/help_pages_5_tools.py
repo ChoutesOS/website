@@ -13,13 +13,11 @@ page("welcome", "tools", "Welcome to ChoutesOS", "Welcome to ChoutesOS",
      + TABLE([("Tool", "Alat"), ("What it does", "Apa yang dilakukannya")], [
          [("Software", "Software"), ("Applications and games from Flathub and the AUR, and every update. See " + A("software.html", "Software") + ".", "Aplikasi dan permainan dari Flathub dan AUR, serta setiap kemas kini. Lihat " + A("software.html", "Software") + ".")],
          [("Drivers", "Drivers"), ("Graphics, Wi-Fi, printers, and controllers. See " + A("drivers.html", "Drivers") + ".", "Grafik, Wi-Fi, pencetak dan alat kawalan. Lihat " + A("drivers.html", "Drivers") + ".")],
-         [("Game Center", "Game Center"), ("Your games and launchers, Proton, and the performance overlay. See " + A("game-center.html", "Game Center") + ".", "Permainan dan pelancar anda, Proton dan tindanan prestasi. Lihat " + A("game-center.html", "Game Center") + ".")],
-         [("Windows App Support", "Windows App Support"), ("Open a .exe file with a double click; Wine is ready. See " + A("windows-apps.html", "Windows programs", "Program Windows") + ".", "Buka fail .exe dengan dwiklik; Wine sudah sedia. Lihat " + A("windows-apps.html", "Windows programs", "Program Windows") + ".")],
-         [("System Health", "System Health"), ("What needs a look, at a glance. See " + A("system-health.html", "System Health") + ".", "Apa yang perlu dilihat, sekilas pandang. Lihat " + A("system-health.html", "System Health") + ".")],
-         [("Restore Points", "Restore Points"), ("Go back to how the system was before a change. See " + A("restore-points.html", "Restore Points") + ".", "Kembali kepada keadaan sistem sebelum sesuatu perubahan. Lihat " + A("restore-points.html", "Restore Points") + ".")],
-         [("Kernel Manager", "Kernel Manager"), ("The ChoutesOS kernel or the LTS kernel, and other kernels. See " + A("kernel-manager.html", "Kernel Manager") + ".", "Kernel ChoutesOS atau kernel LTS, dan kernel lain. Lihat " + A("kernel-manager.html", "Kernel Manager") + ".")],
          [("Cleaner", "Cleaner"), ("Free up space from caches and old packages. See " + A("cleaner.html", "Cleaner") + ".", "Kosongkan ruang daripada cache dan pakej lama. Lihat " + A("cleaner.html", "Cleaner") + ".")],
-         [("Task Manager", "Task Manager"), ("What runs now, and how busy the processor, memory, and graphics are (Mission Center). See " + A("system-health.html#task-manager", "Task Manager") + ".", "Apa yang sedang berjalan, dan sesibuk mana pemproses, memori dan grafik (Mission Center). Lihat " + A("system-health.html#task-manager", "Task Manager") + ".")],
+         [("System Settings", "System Settings"), ("Display, sound, network, printers, and more. See " + A("appearance.html", "Appearance", "Rupa") + ".", "Paparan, bunyi, rangkaian, pencetak dan banyak lagi. Lihat " + A("appearance.html", "Appearance", "Rupa") + ".")],
+         [("Windows App Support", "Windows App Support"), ("Open a .exe file with a double click; Wine is ready. See " + A("windows-apps.html", "Windows programs", "Program Windows") + ".", "Buka fail .exe dengan dwiklik; Wine sudah sedia. Lihat " + A("windows-apps.html", "Windows programs", "Program Windows") + ".")],
+         [("Task Manager", "Task Manager"), ("What runs now, and how busy the processor, memory, and graphics are. See " + A("task-manager.html", "Task Manager") + ".", "Apa yang sedang berjalan, dan sesibuk mana pemproses, memori dan grafik. Lihat " + A("task-manager.html", "Task Manager") + ".")],
+         [("Restore Points", "Restore Points"), ("Go back to how the system was before a change. See " + A("restore-points.html", "Restore Points") + ".", "Kembali kepada keadaan sistem sebelum sesuatu perubahan. Lihat " + A("restore-points.html", "Restore Points") + ".")],
      ])
      + H2("performance", "Performance mode", "Mod prestasi")
      + P("Welcome has three performance modes. Your choice applies to your account at once.",
@@ -44,44 +42,28 @@ page("welcome", "tools", "Welcome to ChoutesOS", "Welcome to ChoutesOS",
          "Pilih gelap atau cerah, dan warna butang serta pilihan. Ia berubah serta-merta; lebih lanjut dalam " + A("appearance.html", "Appearance", "Rupa") + "."),
      "welcome performance mode automatic everyday gaming gamemode autologin automatic login sign in shortcuts windows tools overview")
 
-page("system-health", "tools", "System Health and Task Manager", "System Health dan Task Manager",
-     "A check-up of the computer in plain words, and what runs on it right now.",
-     "Pemeriksaan komputer dalam bahasa mudah, dan apa yang sedang berjalan padanya sekarang.",
-     SHOT("health", "System Health with its score and checks", "System Health dengan skor dan semakannya")
-     + P("System Health looks at the disks, updates, background services, error messages, and more, and tells in plain words what it found, why it matters, and what helps. It gives a score out of 100 and lists what needs attention first. Nothing is changed without a question first.",
-         "System Health melihat cakera, kemas kini, perkhidmatan latar belakang, mesej ralat dan banyak lagi, dan memberitahu dalam bahasa mudah apa yang ditemuinya, kenapa ia penting dan apa yang membantu. Ia memberi skor daripada 100 dan menyenaraikan perkara yang perlu diberi perhatian dahulu. Tiada apa-apa diubah tanpa bertanya dahulu.")
-     + H2("checks", "What it checks", "Apa yang disemaknya")
-     + TABLE([("Check", "Semakan"), ("What it looks at", "Apa yang dilihatnya")], [
-         [("Disks", "Cakera"), ("Free space of the system disk and of your files. Below 15% free is a warning, below 5% a problem: a full disk makes updates fail. <strong>Open Cleaner</strong> helps.", "Ruang kosong cakera sistem dan cakera fail anda. Kurang daripada 15% kosong ialah amaran, kurang daripada 5% ialah masalah: cakera penuh menyebabkan kemas kini gagal. <strong>Open Cleaner</strong> membantu.")],
-         [("Updates", "Kemas kini"), ("Waiting updates, and a warning when the last system update was more than 30 days ago. Shows when updates are paused.", "Kemas kini yang menunggu, dan amaran apabila kemas kini sistem terakhir lebih daripada 30 hari lalu. Menunjukkan bila kemas kini dijeda.")],
-         [("Background services", "Perkhidmatan latar belakang"), ("Services that stopped with an error; <strong>Start it again</strong> restarts one.", "Perkhidmatan yang berhenti dengan ralat; <strong>Start it again</strong> memulakan semula satu perkhidmatan.")],
-         [("Programs that stopped", "Program yang berhenti"), ("Programs that crashed in the last 7 days; <strong>Copy details</strong> for a question on Discord.", "Program yang ranap dalam 7 hari lalu; <strong>Copy details</strong> untuk soalan di Discord.")],
-         [("Error messages", "Mesej ralat"), ("Error messages of the system since the computer started. Most are harmless; <strong>Copy them</strong> when something does not work.", "Mesej ralat sistem sejak komputer dimulakan. Kebanyakannya tidak berbahaya; <strong>Copy them</strong> apabila sesuatu tidak berfungsi.")],
-         [("Kernel", "Kernel"), ("Whether the computer must restart after a kernel update (<strong>Restart now</strong>).", "Sama ada komputer perlu dimulakan semula selepas kemas kini kernel (<strong>Restart now</strong>).")],
-         [("Restore points", "Titik pemulihan"), ("How many there are and how old the newest one is.", "Berapa banyak yang ada dan berapa lama titik terbaharu.")],
-         [("Memory", "Memori"), ("The memory, zram, and whether the computer often waits for memory.", "Memori, zram, dan sama ada komputer kerap menunggu memori.")],
-         [("Temperature", "Suhu"), ("Processor and graphics: from 80 °C a warning, from 90 °C a problem. Clean the fans and keep the air vents free.", "Pemproses dan grafik: dari 80 °C amaran, dari 90 °C masalah. Bersihkan kipas dan pastikan lubang udara tidak terhalang.")],
-         [("Battery", "Bateri"), ("On laptops: how much of its first capacity the battery still holds, and how often it was charged.", "Pada komputer riba: berapa banyak kapasiti asal yang masih dipegang bateri, dan berapa kali ia dicas.")],
-         [("Clock", "Jam"), ("Whether the clock is set from the internet; <strong>Set it automatically</strong> turns that on. A wrong clock makes websites and updates fail.", "Sama ada jam ditetapkan dari internet; <strong>Set it automatically</strong> menghidupkannya. Jam yang salah menyebabkan laman web dan kemas kini gagal.")],
-         [("Internet", "Internet"), ("The connection and the names of websites (DNS).", "Sambungan dan nama laman web (DNS).")],
-         [("Firmware", "Perisian tegar"), ("New firmware from the maker of a device, when there is any.", "Perisian tegar baharu daripada pembuat peranti, jika ada.")],
-         [("Start of the computer", "Permulaan komputer"), ("How many seconds the last start took until the login screen, and what was slow.", "Berapa saat permulaan terakhir mengambil masa sehingga skrin log masuk, dan apa yang perlahan.")],
+page("task-manager", "tools", "Task Manager", "Task Manager",
+     "What runs on the computer right now, how busy it is, and how to end a program that does not respond.",
+     "Apa yang sedang berjalan pada komputer sekarang, sesibuk mana ia, dan cara menamatkan program yang tidak bertindak balas.",
+     P("Task Manager is the ChoutesOS tool that shows what runs now. Open it with " + KBD("Ctrl", "Shift", "Esc") + ", from Welcome, or from the application menu. It replaces Mission Center since ChoutesOS " + LATEST + ".",
+       "Task Manager ialah alat ChoutesOS yang menunjukkan apa yang sedang berjalan. Bukanya dengan " + KBD("Ctrl", "Shift", "Esc") + ", dari Welcome, atau dari menu aplikasi. Ia menggantikan Mission Center sejak ChoutesOS " + LATEST + ".")
+     + H2("pages", "What it shows", "Apa yang ditunjukkannya")
+     + TABLE([("Page", "Halaman"), ("What is on it", "Apa yang ada padanya")], [
+         [("<strong>Processes</strong>", "<strong>Processes</strong>"), ("The open applications and the background processes, with the use of the processor, memory, disk, and graphics of each. Search by name or by process number.", "Aplikasi yang dibuka dan proses latar belakang, dengan penggunaan pemproses, memori, cakera dan grafik bagi setiap satu. Cari mengikut nama atau nombor proses.")],
+         [("<strong>Performance</strong>", "<strong>Performance</strong>"), ("Graphs of the processor, memory, every disk, the network, and the graphics.", "Graf pemproses, memori, setiap cakera, rangkaian dan grafik.")],
+         [("<strong>Startup apps</strong>", "<strong>Startup apps</strong>"), ("The programs that start when you log in. Fewer programs here make the desktop ready sooner.", "Program yang bermula apabila anda log masuk. Lebih sedikit program di sini menjadikan desktop sedia lebih cepat.")],
+         [("<strong>Users</strong>", "<strong>Users</strong>"), ("The accounts that are signed in, and what each one uses.", "Akaun yang sedang log masuk, dan apa yang digunakan oleh setiap satu.")],
+         [("<strong>Details</strong>", "<strong>Details</strong>"), ("Every process with its number, state, and owner.", "Setiap proses dengan nombor, keadaan dan pemiliknya.")],
+         [("<strong>Services</strong>", "<strong>Services</strong>"), ("The background services of the system and whether they run.", "Perkhidmatan latar belakang sistem dan sama ada ia berjalan.")],
      ])
-     + H2("faster", "Make the computer faster", "Jadikan komputer lebih pantas")
-     + UL(("<strong>Start with the desktop</strong>: the programs that start when you log in. Fewer programs here make the desktop ready sooner. ChoutesOS and KDE parts are not shown.",
-           "<strong>Start with the desktop</strong>: program yang bermula apabila anda log masuk. Lebih sedikit program di sini menjadikan desktop sedia lebih cepat. Bahagian ChoutesOS dan KDE tidak ditunjukkan."),
-          ("<strong>Faster on older computers</strong>: shorter animations, and search inside files (file indexing) on or off. Safe to change at any time, and back again.",
-           "<strong>Faster on older computers</strong>: animasi lebih pendek, dan carian dalam fail (pengindeksan fail) hidup atau mati. Selamat diubah bila-bila masa, dan dikembalikan semula."))
-     + H2("report", "Send a report", "Hantar laporan")
-     + P("<strong>Copy report</strong> copies every check as text. Paste it in your question on the ChoutesOS Discord server: it shows the helpers the state of your computer at once. See " + A("logs-and-reports.html", "Logs and reports", "Log dan laporan") + ".",
-         "<strong>Copy report</strong> menyalin setiap semakan sebagai teks. Tampalkannya dalam soalan anda di pelayan Discord ChoutesOS: ia menunjukkan keadaan komputer anda kepada pembantu dengan segera. Lihat " + A("logs-and-reports.html", "Logs and reports", "Log dan laporan") + ".")
-     + H2("task-manager", "Task Manager", "Task Manager")
-     + SHOT("task-manager", "Task Manager (Mission Center)", "Task Manager (Mission Center)")
-     + P("Task Manager (Mission Center) shows what runs now: the use of the processor, memory, disks, network, and graphics on <strong>Performance</strong>, the open applications on <strong>Apps</strong>, and the background services on <strong>Services</strong>. Open it with " + KBD("Ctrl", "Shift", "Esc") + ".",
-         "Task Manager (Mission Center) menunjukkan apa yang sedang berjalan: penggunaan pemproses, memori, cakera, rangkaian dan grafik dalam <strong>Performance</strong>, aplikasi yang dibuka dalam <strong>Apps</strong>, dan perkhidmatan latar belakang dalam <strong>Services</strong>. Bukanya dengan " + KBD("Ctrl", "Shift", "Esc") + ".")
-     + NOTE("tip", "A program that does not respond: select it on Apps and end it. A whole desktop that does not respond: press " + KBD("Ctrl", "Alt", "Del") + " to sign out, or see " + A("troubleshooting.html", "Troubleshooting", "Penyelesaian masalah") + ".",
-            "Program yang tidak bertindak balas: pilihnya dalam Apps dan tamatkannya. Seluruh desktop tidak bertindak balas: tekan " + KBD("Ctrl", "Alt", "Del") + " untuk log keluar, atau lihat " + A("troubleshooting.html", "Troubleshooting", "Penyelesaian masalah") + "."),
-     "system health check score disk space temperature battery services crash errors clock ntp internet firmware boot time autostart animations baloo indexing task manager mission center ctrl shift esc")
+     + H2("end", "A program that does not respond", "Program yang tidak bertindak balas")
+     + STEPS(("Find it", "Cari", "Press " + KBD("Ctrl", "Shift", "Esc") + " and find the program on <strong>Processes</strong>.",
+              "Tekan " + KBD("Ctrl", "Shift", "Esc") + " dan cari program itu dalam <strong>Processes</strong>."),
+             ("End it", "Tamatkan", "Select it and choose <strong>End task</strong>. Work that was not saved in that program is lost.",
+              "Pilihnya dan pilih <strong>End task</strong>. Kerja yang belum disimpan dalam program itu akan hilang."))
+     + P("<strong>Run new task</strong> opens a program or a command by its name. When the whole desktop does not respond, press " + KBD("Ctrl", "Alt", "Del") + " to sign out, or see " + A("troubleshooting.html", "Troubleshooting", "Penyelesaian masalah") + ".",
+         "<strong>Run new task</strong> membuka program atau arahan mengikut namanya. Apabila seluruh desktop tidak bertindak balas, tekan " + KBD("Ctrl", "Alt", "Del") + " untuk log keluar, atau lihat " + A("troubleshooting.html", "Troubleshooting", "Penyelesaian masalah") + "."),
+     "task manager ctrl shift esc processes performance startup apps users details services end task run new task cpu memory disk gpu mission center")
 
 page("restore-points", "tools", "Restore Points", "Restore Points",
      "Take the system back to how it was before an update or a change, in a few clicks.",
@@ -91,8 +73,8 @@ page("restore-points", "tools", "Restore Points", "Restore Points",
          "Titik pemulihan ialah snapshot fail sistem (program, pemacu, tetapan sistem) pada satu masa. Restore Points menunjukkannya dalam bahasa mudah. <strong>Fail anda dalam folder home tidak pernah berubah</strong>, sama ada anda kembali atau tidak.")
      + H2("made", "Where restore points come from", "Dari mana titik pemulihan datang")
      + TABLE([("Label", "Label"), ("When it is made", "Bila ia dibuat")], [
-         [("Before an update or an installation", "Before an update or an installation"), ("By itself, before every change of packages (updates, applications, drivers).", "Secara automatik, sebelum setiap perubahan pakej (kemas kini, aplikasi, pemacu).")],
-         [("Saved automatically", "Saved automatically"), ("By itself, every hour; old ones are removed by themselves.", "Secara automatik, setiap jam; yang lama dibuang dengan sendiri.")],
+         [("Before an update or an installation", "Before an update or an installation"), ("By itself, before every update and every installation of applications or drivers. Only the newest of these points is kept.", "Secara automatik, sebelum setiap kemas kini dan setiap pemasangan aplikasi atau pemacu. Hanya titik terbaharu jenis ini yang disimpan.")],
+         [("Before the usage profile changed", "Before the usage profile changed"), ("By itself, before the usage profile (Gaming, Daily Use, or Both) adds or removes applications.", "Secara automatik, sebelum profil penggunaan (Gaming, Daily Use atau Both) menambah atau membuang aplikasi.")],
          [("Your own name", "Nama anda sendiri"), ("When you choose <strong>Make a restore point</strong>, for example “Before new drivers”.", "Apabila anda memilih <strong>Make a restore point</strong>, contohnya “Before new drivers”.")],
          [("Before going back to an earlier point (undo)", "Before going back to an earlier point (undo)"), ("Before the system goes back, so that going back can be undone.", "Sebelum sistem kembali, supaya tindakan kembali itu boleh dibatalkan.")],
      ])
@@ -114,43 +96,6 @@ page("restore-points", "tools", "Restore Points", "Restore Points",
           ("The same update is offered again by Software after you go back; tell me on Discord which update caused the problem.", "Kemas kini yang sama akan ditawarkan semula oleh Software selepas anda kembali; beritahu saya di Discord kemas kini mana yang menyebabkan masalah."),
           ("When the system does not start at all, choose a snapshot in the boot menu (GRUB). See " + A("snapshots.html", "Snapshots") + ".", "Apabila sistem langsung tidak bermula, pilih snapshot dalam menu but (GRUB). Lihat " + A("snapshots.html", "Snapshots", "Snapshot") + ".")),
      "restore points snapshot go back undo snapper btrfs before update password restart")
-
-page("game-center", "tools", "Game Center", "Game Center",
-     "Your Steam games, game launchers, Proton versions, the performance overlay, and Discord activity in one window.",
-     "Permainan Steam, pelancar permainan, versi Proton, tindanan prestasi dan aktiviti Discord anda dalam satu tetingkap.",
-     SHOT("game-center", "Game Center", "Game Center")
-     + H2("games", "Your Steam games", "Permainan Steam anda")
-     + P("The games installed in Steam appear here. <strong>Play</strong> starts a game through Steam. No games yet? Install Steam, sign in, and install a game; it shows here.",
-         "Permainan yang dipasang dalam Steam dipaparkan di sini. <strong>Play</strong> memulakan permainan melalui Steam. Belum ada permainan? Pasang Steam, log masuk dan pasang permainan; ia akan dipaparkan di sini.")
-     + H2("launchers", "Game launchers", "Pelancar permainan")
-     + P("Steam, Faugus Launcher, Heroic (Epic Games, GOG, and Amazon games), Lutris, Prism Launcher (Minecraft), Sober (Roblox), ProtonPlus, and Bottles. <strong>Open</strong> starts one that is installed; <strong>Get</strong> opens it in Software.",
-         "Steam, Faugus Launcher, Heroic (permainan Epic Games, GOG dan Amazon), Lutris, Prism Launcher (Minecraft), Sober (Roblox), ProtonPlus dan Bottles. <strong>Open</strong> memulakan yang telah dipasang; <strong>Get</strong> membukanya dalam Software.")
-     + H2("proton", "Proton versions", "Versi Proton")
-     + P("Game Center lists the Proton versions installed for Steam. Steam downloads Proton by itself the first time you start a Windows game; ProtonPlus installs other versions, such as GE-Proton. Choose one per game in Steam: Properties, Compatibility.",
-         "Game Center menyenaraikan versi Proton yang dipasang untuk Steam. Steam memuat turun Proton sendiri kali pertama anda memulakan permainan Windows; ProtonPlus memasang versi lain, seperti GE-Proton. Pilih satu bagi setiap permainan dalam Steam: Properties, Compatibility.")
-     + H2("overlay", "Performance overlay", "Tindanan prestasi")
-     + P("MangoHud shows the frame rate and more in the corner of a game. Choose what it shows (for example <strong>Frame rate only</strong> or <strong>Frame rate, CPU, GPU</strong>), and whether it is shown in every game from the next sign in. " + KBD("Shift", "F12") + " hides it while you play.",
-         "MangoHud menunjukkan kadar bingkai dan lain-lain di sudut permainan. Pilih apa yang ditunjukkannya (contohnya <strong>Frame rate only</strong> atau <strong>Frame rate, CPU, GPU</strong>), dan sama ada ia ditunjukkan dalam setiap permainan mulai log masuk seterusnya. " + KBD("Shift", "F12") + " menyembunyikannya semasa anda bermain.")
-     + H2("launch-options", "Steam launch options", "Pilihan pelancaran Steam")
-     + P("In Steam: right-click a game, Properties, General, Launch Options. Game Center has these ready to copy:",
-         "Dalam Steam: klik kanan permainan, Properties, General, Launch Options. Game Center menyediakan yang berikut untuk disalin:")
-     + TABLE([("Launch option", "Pilihan pelancaran"), ("What it does", "Apa yang dilakukannya")], [
-         [("<code>gamemoderun %command%</code>", "<code>gamemoderun %command%</code>"), ("GameMode: full speed for the processor while you play.", "GameMode: kelajuan penuh pemproses semasa anda bermain.")],
-         [("<code>mangohud %command%</code>", "<code>mangohud %command%</code>"), ("The performance overlay in this game.", "Tindanan prestasi dalam permainan ini.")],
-         [("<code>gamemoderun mangohud %command%</code>", "<code>gamemoderun mangohud %command%</code>"), ("Both together.", "Kedua-duanya sekali.")],
-         [("<code>gamescope -f -- %command%</code>", "<code>gamescope -f -- %command%</code>"), ("Gamescope: full screen with its own scaling, for games with problems.", "Gamescope: skrin penuh dengan penskalaan sendiri, untuk permainan yang bermasalah.")],
-         [("<code>PROTON_ENABLE_WAYLAND=1 %command%</code>", "<code>PROTON_ENABLE_WAYLAND=1 %command%</code>"), ("Proton on Wayland directly (newer Proton versions).", "Proton terus pada Wayland (versi Proton yang lebih baharu).")],
-     ])
-     + H2("discord", "Discord activity", "Aktiviti Discord")
-     + P("Discord shows the game you play on your profile, as on Windows. Discord finds most games by itself, also Windows games with Proton and Wine. Game Center can also let Sober, Prism Launcher, Faugus Launcher, Heroic, Lutris, and Bottles tell Discord what you play.",
-         "Discord menunjukkan permainan yang anda main pada profil anda, seperti di Windows. Discord mengesan kebanyakan permainan sendiri, termasuk permainan Windows dengan Proton dan Wine. Game Center juga boleh membenarkan Sober, Prism Launcher, Faugus Launcher, Heroic, Lutris dan Bottles memberitahu Discord apa yang anda main.")
-     + UL(("A game Discord does not know: Discord &gt; User Settings &gt; Registered Games &gt; Add it, and choose the game.", "Permainan yang Discord tidak kenal: Discord &gt; User Settings &gt; Registered Games &gt; Add it, dan pilih permainan itu."),
-          ("To hide what you play: Discord &gt; User Settings &gt; Activity Privacy &gt; Share your detected activities with others: off.", "Untuk menyembunyikan apa yang anda main: Discord &gt; User Settings &gt; Activity Privacy &gt; Share your detected activities with others: off."))
-     + NOTE("info", "ChoutesOS sends nothing anywhere: the game and Discord talk only on your computer.",
-            "ChoutesOS tidak menghantar apa-apa ke mana-mana: permainan dan Discord berhubung hanya pada komputer anda.")
-     + P("More about games, controllers, and anti-cheat: " + A("gaming.html", "Gaming", "Permainan") + ".",
-         "Lebih lanjut tentang permainan, alat kawalan dan anti-cheat: " + A("gaming.html", "Gaming", "Permainan") + "."),
-     "game center steam games launchers heroic lutris bottles prism sober protonplus proton ge-proton mangohud overlay gamescope gamemode launch options discord activity rich presence")
 
 page("windows-apps", "tools", "Windows programs", "Program Windows",
      "Open .exe and .msi files with a double click, install the parts Windows programs need, and know what works.",
@@ -190,42 +135,6 @@ page("windows-apps", "tools", "Windows programs", "Program Windows",
             "Cari versi Linux dahulu: banyak program ada versi Linux dalam " + A("software.html", "Software") + ", dan ia sentiasa berjalan lebih baik daripada versi Windows."),
      "windows exe msi wine proton faugus dxvk vkd3d visual c++ vcrun fonts corefonts dotnet .net office adobe wine settings c drive log fresh start bottles")
 
-page("kernel-manager", "tools", "Kernel Manager", "Kernel Manager",
-     "Switch between the ChoutesOS kernels, and add other kernels next to them.",
-     "Tukar antara kernel ChoutesOS, dan tambah kernel lain di sebelahnya.",
-     SHOT("kernel", "Kernel Manager", "Kernel Manager")
-     + P("The kernel is the heart of the system: it talks to the processor, memory, and devices. Kernel Manager shows the kernel that runs now (<strong>Running now</strong>) and which kernels your processor supports.",
-         "Kernel ialah nadi sistem: ia berhubung dengan pemproses, memori dan peranti. Kernel Manager menunjukkan kernel yang sedang berjalan (<strong>Running now</strong>) dan kernel mana yang disokong oleh pemproses anda.")
-     + H2("choutes", "The ChoutesOS kernels", "Kernel ChoutesOS")
-     + TABLE([("Kernel", "Kernel"), ("For", "Untuk")], [
-         [("ChoutesOS kernel", "Kernel ChoutesOS"), ("The fastest choice for games and everyday use: built for newer processors (Intel Core 4th generation, AMD Ryzen, and newer, with x86-64-v3), with a quick response of the desktop.", "Pilihan terpantas untuk permainan dan kegunaan harian: dibina untuk pemproses lebih baharu (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu, dengan x86-64-v3), dengan tindak balas desktop yang pantas.")],
-         [("ChoutesOS LTS kernel", "Kernel LTS ChoutesOS"), ("Long-term support: changes less often and works on every 64-bit processor. The safe choice for older computers and when something does not work with the other one.", "Sokongan jangka panjang: kurang kerap berubah dan berfungsi pada setiap pemproses 64-bit. Pilihan selamat untuk komputer lama dan apabila sesuatu tidak berfungsi dengan kernel yang satu lagi.")],
-     ])
-     + H3("Switch", "Tukar")
-     + P("Choose <strong>Switch to this kernel</strong> and give your password. The new kernel is installed and checked first; only then is the kernel of now removed and the boot menu made again. Then restart.",
-         "Pilih <strong>Switch to this kernel</strong> dan berikan kata laluan anda. Kernel baharu dipasang dan disemak dahulu; hanya selepas itu kernel semasa dibuang dan menu but dibuat semula. Kemudian mulakan semula.")
-     + H2("other", "Other kernels", "Kernel lain")
-     + P("Add a kernel next to the ChoutesOS kernel and choose it in the boot menu. The ChoutesOS kernel stays the first entry.",
-         "Tambah kernel di sebelah kernel ChoutesOS dan pilihnya dalam menu but. Kernel ChoutesOS kekal sebagai entri pertama.")
-     + TABLE([("Kernel", "Kernel"), ("What it is", "Apakah ia")], [
-         [("<code>linux</code>", "<code>linux</code>"), ("The newest stable kernel of Arch Linux.", "Kernel stabil terbaharu Arch Linux.")],
-         [("<code>linux-lts</code>", "<code>linux-lts</code>"), ("The long-term support kernel of Arch Linux.", "Kernel sokongan jangka panjang Arch Linux.")],
-         [("<code>linux-zen</code>", "<code>linux-zen</code>"), ("Tuned for desktops and games (lower latency).", "Ditala untuk desktop dan permainan (kependaman lebih rendah).")],
-         [("<code>linux-hardened</code>", "<code>linux-hardened</code>"), ("Extra security protections, a little slower.", "Perlindungan keselamatan tambahan, sedikit lebih perlahan.")],
-         [("<code>linux-rt</code>, <code>linux-rt-lts</code>", "<code>linux-rt</code>, <code>linux-rt-lts</code>"), ("Real-time kernels, for audio and music production.", "Kernel masa nyata, untuk penghasilan audio dan muzik.")],
-         [("CachyOS kernels (AUR)", "Kernel CachyOS (AUR)"), ("The CachyOS tuning; built on your computer by Software, which takes about an hour.", "Penalaan CachyOS; dibina pada komputer anda oleh Software, yang mengambil masa kira-kira sejam.")],
-     ])
-     + P("<strong>Search the AUR for more kernels</strong> finds others, for example with the words zen, lts, or cachyos; <strong>Open in Software</strong> builds one.",
-         "<strong>Search the AUR for more kernels</strong> mencari kernel lain, contohnya dengan perkataan zen, lts atau cachyos; <strong>Open in Software</strong> membinanya.")
-     + H2("safe", "Safe by design", "Selamat secara reka bentuk")
-     + UL(("The kernel that runs now and the last kernel are never removed.", "Kernel yang sedang berjalan dan kernel terakhir tidak pernah dibuang."),
-          ("XanMod is removed when you switch to a ChoutesOS kernel; the kernels you added stay.", "XanMod dibuang apabila anda menukar kepada kernel ChoutesOS; kernel yang anda tambah kekal."),
-          ("With Secure Boot on, the kernel stays as it is, so that the computer keeps starting. ChoutesOS does not support Secure Boot: turn it off in the firmware settings first.", "Dengan Secure Boot hidup, kernel kekal seperti sedia ada, supaya komputer terus boleh bermula. ChoutesOS tidak menyokong Secure Boot: matikannya dalam tetapan perisian tegar dahulu."),
-          ("When a kernel does not start, choose another one in the boot menu. See " + A("kernels-and-boot.html", "Kernels and the boot menu", "Kernel dan menu but") + ".", "Apabila kernel tidak bermula, pilih yang lain dalam menu but. Lihat " + A("kernels-and-boot.html", "Kernels and the boot menu", "Kernel dan menu but") + "."))
-     + P("In the terminal, <code>choutes kernel</code> shows the kernel in use and the installed kernels.",
-         "Dalam terminal, <code>choutes kernel</code> menunjukkan kernel yang digunakan dan kernel yang dipasang."),
-     "kernel manager switch lts x86-64-v3 linux linux-lts linux-zen zen hardened rt real-time cachyos aur xanmod secure boot")
-
 page("choutes-command", "tools", "The choutes command", "Arahan choutes",
      "Update, install, remove, and clean up from the terminal, the safe way of Software.",
      "Kemas kini, pasang, buang dan bersihkan dari terminal, dengan cara selamat Software.",
@@ -241,7 +150,7 @@ page("choutes-command", "tools", "The choutes command", "Arahan choutes",
          [("<code>choutes info NAME</code>", "<code>choutes info NAMA</code>"), ("Details of a package.", "Butiran sesuatu pakej.")],
          [("<code>choutes list</code>", "<code>choutes list</code>"), ("The applications you installed (packages and Flatpak).", "Aplikasi yang anda pasang (pakej dan Flatpak).")],
          [("<code>choutes clean</code>", "<code>choutes clean</code>"), ("Frees space: old package versions, unused Flatpak runtimes, old logs.", "Mengosongkan ruang: versi pakej lama, runtime Flatpak yang tidak digunakan, log lama.")],
-         [("<code>choutes kernel</code>", "<code>choutes kernel</code>"), ("The kernel in use and the installed kernels; can open Kernel Manager.", "Kernel yang digunakan dan kernel yang dipasang; boleh membuka Kernel Manager.")],
+         [("<code>choutes kernel</code>", "<code>choutes kernel</code>"), ("The kernel in use and the installed kernels.", "Kernel yang digunakan dan kernel yang dipasang.")],
          [("<code>choutes version</code>", "<code>choutes version</code>"), ("The version of ChoutesOS.", "Versi ChoutesOS.")],
          [("<code>choutes help</code>", "<code>choutes help</code>"), ("The list of commands.", "Senarai arahan.")],
      ])

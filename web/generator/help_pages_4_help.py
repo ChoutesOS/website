@@ -4,7 +4,7 @@ page("troubleshooting", "help", "Troubleshooting", "Penyelesaian masalah",
      "Solutions for common problems, from the installation to everyday use.",
      "Penyelesaian untuk masalah biasa, daripada pemasangan hingga penggunaan harian.",
      H2("usb", "The computer does not start from the USB drive", "Komputer tidak dapat dimulakan daripada pemacu USB")
-     + UL(("Turn off Secure Boot in the firmware settings.", "Matikan Secure Boot dalam tetapan perisian tegar."),
+     + UL(("Turn off Secure Boot in the firmware settings: the installation medium does not start with it on.", "Matikan Secure Boot dalam tetapan perisian tegar: media pemasangan tidak boleh dimulakan jika ia dihidupkan."),
           ("Check the SHA-256 checksum of the image, then write it again; in Rufus, choose DD Image mode.", "Semak checksum SHA-256 imej, kemudian tulis semula; dalam Rufus, pilih DD Image mode."),
           ("Choose the UEFI entry of the USB drive in the boot menu of the firmware.", "Pilih entri UEFI pemacu USB dalam menu but perisian tegar."),
           ("Try another USB port, preferably directly on the computer, or another USB drive.", "Cuba port USB lain, sebaiknya terus pada komputer, atau pemacu USB lain."),
@@ -25,10 +25,8 @@ page("troubleshooting", "help", "Troubleshooting", "Penyelesaian masalah",
      + H2("black-screen", "Black screen at the start", "Skrin hitam semasa permulaan")
      + STEPS(("Wait a minute", "Tunggu seminit", "The first start after an update of the graphics driver can take longer.",
               "Permulaan pertama selepas kemas kini pemacu grafik boleh mengambil masa lebih lama."),
-             ("Start the LTS kernel", "Mulakan kernel LTS", "Open the boot menu (hold Shift or press Esc right after the firmware logo) and choose the entry of the LTS kernel (linux-choutesproject-lts).",
-              "Buka menu but (tahan Shift atau tekan Esc sejurus selepas logo perisian tegar) dan pilih entri kernel LTS (linux-choutesproject-lts)."),
-             ("Start with nomodeset", "Mulakan dengan nomodeset", "Select the entry, press e, add nomodeset at the end of the line that starts with linux, and press Ctrl+X. Then install or change the graphics driver in Drivers.",
-              "Pilih entri, tekan e, tambah nomodeset di hujung baris yang bermula dengan linux, dan tekan Ctrl+X. Kemudian pasang atau tukar pemacu grafik dalam Drivers."),
+             ("Start with nomodeset", "Mulakan dengan nomodeset", "Open the boot menu (hold Shift or press Esc right after the firmware logo), select the entry, press e, add nomodeset at the end of the line that starts with linux, and press Ctrl+X. Then install or change the graphics driver in Drivers.",
+              "Buka menu but (tahan Shift atau tekan Esc sejurus selepas logo perisian tegar), pilih entri, tekan e, tambah nomodeset di hujung baris yang bermula dengan linux, dan tekan Ctrl+X. Kemudian pasang atau tukar pemacu grafik dalam Drivers."),
              ("Restore a snapshot", "Pulihkan snapshot", "If it started after an update, restore the snapshot from before it; see " + A("snapshots.html", "Snapshots", "Snapshot") + ".",
               "Jika ia bermula selepas kemas kini, pulihkan snapshot sebelumnya; lihat " + A("snapshots.html", "Snapshots", "Snapshot") + "."))
      + H2("tty", "A text console for repairs", "Konsol teks untuk pembaikan")
@@ -50,8 +48,8 @@ page("troubleshooting", "help", "Troubleshooting", "Penyelesaian masalah",
           ("Restart the sound system without logging out:", "Mulakan semula sistem bunyi tanpa log keluar:"))
      + CODE("systemctl --user restart pipewire pipewire-pulse wireplumber")
      + H2("terminal", "\"ChoutesOS updates are installed in Software\"", "\"ChoutesOS updates are installed in Software\"")
-     + P(f'This appears when the system is updated from a terminal (pacman -Syu, paru, yay). Use Software; see {A("updates.html#terminal", "Updates", "Kemas kini")}. Installing a new application with <code>sudo pacman -S name</code> still works.',
-         f'Ini muncul apabila sistem dikemas kini dari terminal (pacman -Syu, paru, yay). Gunakan Software; lihat {A("updates.html#terminal", "Updates", "Kemas kini")}. Memasang aplikasi baharu dengan <code>sudo pacman -S nama</code> masih berfungsi.')
+     + P(f'This appears when the system is updated from a terminal (pacman -Syu, paru, yay). Use Software or <code>choutes update</code>; see {A("updates.html#terminal", "Updates", "Kemas kini")}. Installing a new application with <code>choutes install name</code> or <code>sudo pacman -S name</code> still works.',
+         f'Ini muncul apabila sistem dikemas kini dari terminal (pacman -Syu, paru, yay). Gunakan Software atau <code>choutes update</code>; lihat {A("updates.html#terminal", "Updates", "Kemas kini")}. Memasang aplikasi baharu dengan <code>choutes install nama</code> atau <code>sudo pacman -S nama</code> masih berfungsi.')
      + H2("desktop", "\"Another desktop environment would break it\"", "\"Another desktop environment would break it\"")
      + P("ChoutesOS is made for KDE Plasma and its settings, so other desktop environments and window managers (GNOME, Xfce, Hyprland, and others) cannot be installed.",
          "ChoutesOS dibina untuk KDE Plasma dan tetapannya, jadi persekitaran desktop dan pengurus tetingkap lain (GNOME, Xfce, Hyprland dan lain-lain) tidak boleh dipasang.")
@@ -70,7 +68,7 @@ page("troubleshooting", "help", "Troubleshooting", "Penyelesaian masalah",
      + H2("game", "A game does not start", "Permainan tidak bermula")
      + UL(("Look the game up on protondb.com and try the Proton version and launch options other players use.", "Cari permainan di protondb.com dan cuba versi Proton dan pilihan pelancaran yang digunakan pemain lain."),
           ("Try another Proton version (Properties &gt; Compatibility), for example GE-Proton from ProtonPlus.", "Cuba versi Proton lain (Properties &gt; Compatibility), contohnya GE-Proton daripada ProtonPlus."),
-          ("NVIDIA graphics are not supported; ChoutesOS is made for AMD and Intel graphics.", "Grafik NVIDIA tidak disokong; ChoutesOS dibuat untuk grafik AMD dan Intel."),
+          ("With NVIDIA graphics, check in " + A("drivers.html", "Drivers") + " that the NVIDIA driver for the Choutes Kernel is installed.", "Dengan grafik NVIDIA, semak dalam " + A("drivers.html", "Drivers") + " bahawa pemacu NVIDIA untuk Choutes Kernel sudah dipasang."),
           ("Online games with kernel anti-cheat may not run on Linux at all; check areweanticheatyet.com.", "Permainan dalam talian dengan anti-tipu kernel mungkin langsung tidak berjalan di Linux; semak areweanticheatyet.com."))
      + H2("password", "Forgot the password", "Lupa kata laluan")
      + P("Another administrator can set a new password in System Settings &gt; Users. Without another administrator, ask on Discord: it can be reset from the installation medium.",
@@ -101,20 +99,20 @@ page("faq", "help", "Frequently asked questions", "Soalan lazim",
           "Yes. Choose Install alongside in the installer and choose the size of each. See " + A("dual-boot.html", "Dual boot with Windows", "Dwi-but dengan Windows") + ".",
           "Boleh. Pilih Install alongside dalam pemasang dan pilih saiz masing-masing. Lihat " + A("dual-boot.html", "Dual boot with Windows", "Dwi-but dengan Windows") + "."),
          ("Why can I not run pacman -Syu?", "Mengapa saya tidak boleh menjalankan pacman -Syu?",
-          "System updates are installed in Software, all together and with snapshots, so that the system keeps working. Installing new applications with sudo pacman -S stays possible.",
-          "Kemas kini sistem dipasang dalam Software, semuanya bersama dan dengan snapshot, supaya sistem terus berfungsi. Memasang aplikasi baharu dengan sudo pacman -S masih boleh."),
+          "System updates are installed in Software or with choutes update, all together and with snapshots, so that the system keeps working. Installing new applications with choutes install or sudo pacman -S stays possible.",
+          "Kemas kini sistem dipasang dalam Software atau dengan choutes update, semuanya bersama dan dengan snapshot, supaya sistem terus berfungsi. Memasang aplikasi baharu dengan choutes install atau sudo pacman -S masih boleh."),
          ("Will KDE Plasma be updated to a newer version?", "Adakah KDE Plasma akan dikemas kini ke versi lebih baharu?",
           "No. ChoutesOS stays on KDE Plasma 6.8.2, the version its desktop is made and tested for. The rest of the system keeps updating. See " + A("updates.html#plasma", "Updates", "Kemas kini") + ".",
           "Tidak. ChoutesOS kekal pada KDE Plasma 6.8.2, versi yang desktopnya dibuat dan diuji. Bahagian lain sistem terus dikemas kini. Lihat " + A("updates.html#plasma", "Updates", "Kemas kini") + "."),
          ("Can I use the AUR?", "Bolehkah saya menggunakan AUR?",
-          "Yes: in Software, or with paru -S for a new package. AUR packages are updated in Software.",
-          "Boleh: dalam Software, atau dengan paru -S untuk pakej baharu. Pakej AUR dikemas kini dalam Software."),
+          "Yes, in Software: it builds AUR packages on your computer and keeps them updated.",
+          "Boleh, dalam Software: ia membina pakej AUR pada komputer anda dan mengemas kininya."),
          ("Does ChoutesOS work with Secure Boot?", "Adakah ChoutesOS berfungsi dengan Secure Boot?",
-          "Not yet. Turn off Secure Boot before you install ChoutesOS.",
-          "Belum lagi. Matikan Secure Boot sebelum anda memasang ChoutesOS."),
+          "Yes, on computers with 64-bit UEFI. Turn it off to install ChoutesOS, then set it up in Software and turn it on again. See " + A("secure-boot.html", "Secure Boot") + ".",
+          "Ya, pada komputer dengan UEFI 64-bit. Matikannya untuk memasang ChoutesOS, kemudian sediakan dalam Software dan hidupkan semula. Lihat " + A("secure-boot.html", "Secure Boot") + "."),
          ("Does it work with NVIDIA graphics?", "Adakah ia berfungsi dengan grafik NVIDIA?",
-          "No. ChoutesOS is made and tested for AMD and Intel graphics. NVIDIA graphics are not supported: there is no NVIDIA driver, and a computer with only NVIDIA graphics cannot be installed. Laptops with Intel or AMD graphics and an extra NVIDIA chip use their Intel or AMD graphics.",
-          "Tidak. ChoutesOS dibuat dan diuji untuk grafik AMD dan Intel. Grafik NVIDIA tidak disokong: tiada pemacu NVIDIA, dan komputer yang hanya mempunyai grafik NVIDIA tidak boleh dipasang. Komputer riba dengan grafik Intel atau AMD dan cip NVIDIA tambahan menggunakan grafik Intel atau AMD."),
+          "Yes. Drivers installs the NVIDIA driver built for the Choutes Kernel: 620 for GeForce GTX 16 and RTX cards, 580 for GeForce GTX 750 to GTX 10 cards. The installer of the 2026.11.28 image is older than this support, so on a computer with only NVIDIA graphics it stops and tells you why. See " + A("drivers.html", "Drivers") + ".",
+          "Ya. Drivers memasang pemacu NVIDIA yang dibina untuk Choutes Kernel: 620 untuk kad GeForce GTX 16 dan RTX, 580 untuk kad GeForce GTX 750 hingga GTX 10. Pemasang imej 2026.11.28 lebih lama daripada sokongan ini, jadi pada komputer yang hanya mempunyai grafik NVIDIA ia berhenti dan memberitahu sebabnya. Lihat " + A("drivers.html", "Drivers") + "."),
          ("Can I play my Windows games?", "Bolehkah saya bermain permainan Windows saya?",
           "Most of them, through Proton in Steam and Faugus Launcher. Some online games with kernel anti-cheat do not run on Linux. See " + A("gaming.html", "Gaming", "Permainan") + ".",
           "Kebanyakannya, melalui Proton dalam Steam dan Faugus Launcher. Sesetengah permainan dalam talian dengan anti-tipu kernel tidak berjalan di Linux. Lihat " + A("gaming.html", "Gaming", "Permainan") + "."),

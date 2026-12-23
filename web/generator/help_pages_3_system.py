@@ -8,7 +8,8 @@ page("drivers", "system", "Drivers", "Drivers",
          "Drivers menyemak setiap peranti komputer anda (pemproses, grafik, rangkaian, Wi-Fi, bunyi, pencetak) dengan pemacu terbaharu ChoutesOS dan Arch Linux, dan menandakan setiap satu sebagai tiada, lapuk, perlu perhatian atau terkini. Kebanyakan peranti tidak memerlukan apa-apa: kernel Linux dan Mesa sudah mengandungi pemacunya.")
      + H2("what", "What Drivers installs", "Apa yang dipasang oleh Drivers")
      + TABLE([("Device", "Peranti"), ("Driver", "Pemacu")], [
-         [("NVIDIA graphics", "Grafik NVIDIA"), ("Not supported: ChoutesOS is made for AMD and Intel graphics", "Tidak disokong: ChoutesOS dibuat untuk grafik AMD dan Intel")],
+         [("NVIDIA graphics", "Grafik NVIDIA"), ("The NVIDIA driver built and signed for the Choutes Kernel: 620 for GeForce GTX 16 and RTX cards, 580 for GeForce GTX 750 to GTX 10 cards. It works with Secure Boot. Until it is installed, the open-source Nouveau driver shows the desktop.", "Pemacu NVIDIA yang dibina dan ditandatangani untuk Choutes Kernel: 620 untuk kad GeForce GTX 16 dan RTX, 580 untuk kad GeForce GTX 750 hingga GTX 10. Ia berfungsi dengan Secure Boot. Sehingga ia dipasang, pemacu sumber terbuka Nouveau memaparkan desktop.")],
+         [("NVIDIA on laptops with Intel or AMD graphics", "NVIDIA pada komputer riba dengan grafik Intel atau AMD"), ("prime-run starts a game on the NVIDIA chip", "prime-run memulakan permainan pada cip NVIDIA")],
          [("AMD and Intel graphics", "Grafik AMD dan Intel"), ("Mesa (open source, already in use)", "Mesa (sumber terbuka, sudah digunakan)")],
          [("Game controllers", "Pengawal permainan"), ("In the kernel (already in use)", "Dalam kernel (sudah digunakan)")],
          [("Broadcom Wi-Fi that needs it", "Wi-Fi Broadcom yang memerlukannya"), ("broadcom-wl", "broadcom-wl")],
@@ -24,10 +25,10 @@ page("drivers", "system", "Drivers", "Drivers",
               "Pilih Apply Changes (pentadbir komputer tidak memerlukan kata laluan untuknya). Pemacu dipasang bersama kemas kini terbaharu (Arch Linux memerlukan kemas kini lengkap), dengan snapshot sebelum dan selepas. Revert membatalkan pilihan anda sebelum anda menggunakannya."),
              ("Restart", "Mulakan semula", "Restart the computer to use the new driver.", "Mulakan semula komputer untuk menggunakan pemacu baharu."))
      + H2("check", "Check the graphics driver", "Semak pemacu grafik")
-     + CODE("lspci -k | grep -A3 -E 'VGA|3D'      # 'Kernel driver in use' shows the driver\ncat /sys/class/drm/card*/device/vendor # 0x1002 is AMD, 0x8086 is Intel")
-     + NOTE("tip", "If the screen stays black after a driver change, open the boot menu and start the LTS kernel or restore the snapshot from before; see " + A("troubleshooting.html#black-screen", "Troubleshooting", "Penyelesaian masalah") + ".",
-            "Jika skrin kekal hitam selepas pertukaran pemacu, buka menu but dan mulakan kernel LTS atau pulihkan snapshot sebelumnya; lihat " + A("troubleshooting.html#black-screen", "Troubleshooting", "Penyelesaian masalah") + "."),
-     "driver manager amd intel mesa graphics nvidia broadcom wl wifi hp printer hplip microcode intel amd lspci fix all revert")
+     + CODE("lspci -k | grep -A3 -E 'VGA|3D'      # 'Kernel driver in use' shows the driver\ncat /sys/class/drm/card*/device/vendor # 0x1002 is AMD, 0x8086 is Intel, 0x10de is NVIDIA")
+     + NOTE("tip", "If the screen stays black after a driver change, open the boot menu and start the snapshot from before the change; see " + A("troubleshooting.html#black-screen", "Troubleshooting", "Penyelesaian masalah") + ".",
+            "Jika skrin kekal hitam selepas pertukaran pemacu, buka menu but dan mulakan snapshot sebelum perubahan itu; lihat " + A("troubleshooting.html#black-screen", "Troubleshooting", "Penyelesaian masalah") + "."),
+     "driver manager amd intel mesa graphics nvidia geforce rtx gtx 620 580 nouveau prime broadcom wl wifi hp printer hplip microcode intel amd lspci fix all revert")
 
 page("hardware", "system", "Network, Bluetooth, sound, and printers", "Rangkaian, Bluetooth, bunyi dan pencetak",
      "Connect to networks and devices, and the firewall that protects the computer.",
@@ -95,21 +96,18 @@ page("performance", "system", "Performance and tuning", "Prestasi dan penalaan",
      "performance tuning zram swap swappiness sysctl vm.max_map_count dirty bytes nmi watchdog split lock io scheduler nvme bfq mq-deadline btrfs compression zstd noatime trim ntsync gamemode baloo boot quiet splash")
 
 page("kernels-and-boot", "system", "Kernels and the boot menu", "Kernel dan menu but",
-     "The ChoutesOS kernels, the boot menu, and how to start the computer when something is wrong.",
-     "Kernel ChoutesOS, menu but, dan cara memulakan komputer apabila ada masalah.",
-     H2("kernels", "The ChoutesOS kernels", "Kernel ChoutesOS")
-     + TABLE([("Kernel", "Kernel"), ("Use", "Kegunaan")], [
-         [("ChoutesOS (<code>linux-choutesproject</code>)", "ChoutesOS (<code>linux-choutesproject</code>)"), ("On processors with x86-64-v3 (Intel Core 4th generation, AMD Ryzen, and newer): a current kernel tuned for the desktop and games.", "Pada pemproses dengan x86-64-v3 (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu): kernel semasa yang ditala untuk desktop dan permainan.")],
-         [("ChoutesOS LTS (<code>linux-choutesproject-lts</code>)", "ChoutesOS LTS (<code>linux-choutesproject-lts</code>)"), ("The long-term support kernel: on every processor, the only one on older processors, and the fallback next to the modern kernel.", "Kernel sokongan jangka panjang: pada setiap pemproses, satu-satunya pada pemproses lama, dan sandaran di sebelah kernel moden.")],
-     ])
-     + P("Both are updated in Software. <strong>Kernel Manager</strong> shows the kernel that is running, switches between the ChoutesOS kernels, and adds the kernels of Arch Linux (linux, linux-lts, linux-zen, linux-hardened, and more) next to them; kernels of the AUR such as CachyOS are built by Software. The ChoutesOS kernel always starts first. In the terminal, <code>uname -r</code> shows the running kernel.",
-         "Kedua-duanya dikemas kini dalam Software. <strong>Kernel Manager</strong> menunjukkan kernel yang sedang berjalan, menukar antara kernel ChoutesOS, dan menambah kernel Arch Linux (linux, linux-lts, linux-zen, linux-hardened dan lain-lain) di sebelahnya; kernel AUR seperti CachyOS dibina oleh Software. Kernel ChoutesOS sentiasa dimulakan dahulu. Dalam terminal, <code>uname -r</code> menunjukkan kernel yang sedang berjalan.")
-     + SHOT("kernel", "Kernel Manager", "Kernel Manager")
+     "The Choutes Kernel, the boot menu, and how to start the computer when something is wrong.",
+     "Choutes Kernel, menu but, dan cara memulakan komputer apabila ada masalah.",
+     H2("kernels", "The Choutes Kernel", "Choutes Kernel")
+     + P("ChoutesOS has one kernel: the <strong>Choutes Kernel</strong> (<code>linux-choutes</code>), version 7.3.8. It runs on every 64-bit processor and is tuned for games and the desktop. It comes with NVIDIA drivers built and signed for it (see " + A("drivers.html", "Drivers") + "), and it works with " + A("secure-boot.html", "Secure Boot") + ".",
+         "ChoutesOS mempunyai satu kernel: <strong>Choutes Kernel</strong> (<code>linux-choutes</code>), versi 7.3.8. Ia berjalan pada setiap pemproses 64-bit dan ditala untuk permainan dan desktop. Ia disertakan dengan pemacu NVIDIA yang dibina dan ditandatangani untuknya (lihat " + A("drivers.html", "Drivers") + "), dan ia berfungsi dengan " + A("secure-boot.html", "Secure Boot") + ".")
+     + P("Computers move to the Choutes Kernel with the system update in Software. Every earlier kernel (the Modern and LTS kernels of the installer, and any other) is removed only after the Choutes Kernel is in place with its startup files, its NVIDIA driver when one is in use, and its boot menu entry. The kernel is updated with the system updates. In a terminal, <code>choutes kernel</code> shows the kernel in use and the installed ones.",
+         "Komputer beralih ke Choutes Kernel dengan kemas kini sistem dalam Software. Setiap kernel terdahulu (kernel Modern dan LTS daripada pemasang, dan mana-mana yang lain) dibuang hanya selepas Choutes Kernel tersedia dengan fail permulaannya, pemacu NVIDIA jika ada yang digunakan, dan entri menu butnya. Kernel dikemas kini bersama kemas kini sistem. Dalam terminal, <code>choutes kernel</code> menunjukkan kernel yang digunakan dan yang dipasang.")
      + H2("menu", "Open the boot menu", "Buka menu but")
-     + P("With one kernel and only ChoutesOS on the computer, the boot menu is hidden and waits one second. To show it, hold " + KBD("Shift") + " or press " + KBD("Esc") + " repeatedly right after the firmware logo disappears. With several kernels, or with another system such as Windows, the menu is shown for 5 seconds, with the ChoutesOS kernel first. The same applies to systemd-boot (hold " + KBD("Space") + " to show its menu).",
-         "Dengan satu kernel dan ChoutesOS sahaja pada komputer, menu but disembunyikan dan menunggu satu saat. Untuk menunjukkannya, tahan " + KBD("Shift") + " atau tekan " + KBD("Esc") + " berulang kali sejurus selepas logo perisian tegar hilang. Dengan beberapa kernel, atau dengan sistem lain seperti Windows, menu ditunjukkan selama 5 saat, dengan kernel ChoutesOS di atas. Begitu juga untuk systemd-boot (tahan " + KBD("Space") + " untuk menunjukkan menunya).")
-     + P("The menu of GRUB lists ChoutesOS with each kernel, its recovery entries, the snapshots, Restart, Shut Down, the memory test, and other systems. Choose the LTS kernel when the default one does not start.",
-         "Menu GRUB menyenaraikan ChoutesOS dengan setiap kernel, entri pemulihannya, snapshot, Restart, Shut Down, ujian memori dan sistem lain. Pilih kernel LTS apabila kernel lalai tidak bermula.")
+     + P("With one kernel and only ChoutesOS on the computer, the boot menu is hidden and waits one second. To show it, hold " + KBD("Shift") + " or press " + KBD("Esc") + " repeatedly right after the firmware logo disappears. With another system such as Windows, the menu is shown for 5 seconds, with ChoutesOS first. The same applies to systemd-boot (hold " + KBD("Space") + " to show its menu).",
+         "Dengan satu kernel dan ChoutesOS sahaja pada komputer, menu but disembunyikan dan menunggu satu saat. Untuk menunjukkannya, tahan " + KBD("Shift") + " atau tekan " + KBD("Esc") + " berulang kali sejurus selepas logo perisian tegar hilang. Dengan sistem lain seperti Windows, menu ditunjukkan selama 5 saat, dengan ChoutesOS di atas. Begitu juga untuk systemd-boot (tahan " + KBD("Space") + " untuk menunjukkan menunya).")
+     + P("The menu of GRUB lists ChoutesOS, its recovery entry, the snapshots, Restart, Shut Down, the memory test, and other systems. When ChoutesOS does not start after a change, start the snapshot from before it; see " + A("snapshots.html", "Restore Points") + ".",
+         "Menu GRUB menyenaraikan ChoutesOS, entri pemulihannya, snapshot, Restart, Shut Down, ujian memori dan sistem lain. Apabila ChoutesOS tidak bermula selepas sesuatu perubahan, mulakan snapshot sebelum perubahan itu; lihat " + A("snapshots.html", "Restore Points") + ".")
      + H2("params", "Start once with other settings", "Mulakan sekali dengan tetapan lain")
      + P("In the boot menu, select an entry and press " + KBD("e") + ". On the line that starts with <code>linux</code>, add a setting at the end, then press " + KBD("Ctrl", "X") + " to start. It applies to this start only. Useful settings:",
          "Dalam menu but, pilih entri dan tekan " + KBD("e") + ". Pada baris yang bermula dengan <code>linux</code>, tambah tetapan di hujungnya, kemudian tekan " + KBD("Ctrl", "X") + " untuk bermula. Ia hanya berkuat kuasa untuk permulaan ini. Tetapan berguna:")
@@ -124,7 +122,7 @@ page("kernels-and-boot", "system", "Kernels and the boot menu", "Kernel dan menu
      + H2("encrypted", "Encrypted disk", "Cakera tersulit")
      + P("With Encrypt system chosen in the installer, the passphrase is asked at every start, before ChoutesOS starts. Type it and press Enter; unlocking takes a few seconds. If it is not accepted although it is right, the prompt may use the US English keyboard layout: type it as on a US keyboard.",
          "Jika Encrypt system dipilih dalam pemasang, frasa laluan diminta pada setiap permulaan, sebelum ChoutesOS dimulakan. Taip dan tekan Enter; membuka kunci mengambil masa beberapa saat. Jika ia tidak diterima walaupun betul, ruang itu mungkin menggunakan susun atur papan kekunci Inggeris AS: taip seperti pada papan kekunci AS."),
-     "kernel choutes lts linux-lts linux-choutesproject kernel manager x86-64-v3 uname grub boot menu shift esc timeout recovery nomodeset quiet splash parameters cmdline grub-mkconfig encryption luks passphrase")
+     "kernel choutes kernel linux-choutes 7.3.8 nvidia secure boot choutes kernel command uname grub boot menu shift esc timeout recovery nomodeset quiet splash parameters cmdline grub-mkconfig encryption luks passphrase")
 
 # Secure Boot guide (English, Malay, and Chinese from zh.json).
 page("secure-boot", "system", "Secure Boot", "Secure Boot",
@@ -141,8 +139,8 @@ page("secure-boot", "system", "Secure Boot", "Secure Boot",
      + H2("steps", "Set up Secure Boot", "Sediakan Secure Boot")
      + STEPS(
          ("Set up in Software", "Sediakan dalam Software",
-          "Open Software, go to Updates, and choose <strong>Set Up Secure Boot</strong> on the Secure Boot card. Type your account password when asked.",
-          "Buka Software, pergi ke Updates, dan pilih <strong>Set Up Secure Boot</strong> pada kad Secure Boot. Taip kata laluan akaun anda apabila diminta."),
+          "Open Software, choose Library, then Updates, and choose <strong>Set Up Secure Boot</strong> on the Secure Boot card. Type your account password when asked.",
+          "Buka Software, pilih Library, kemudian Updates, dan pilih <strong>Set Up Secure Boot</strong> pada kad Secure Boot. Taip kata laluan akaun anda apabila diminta."),
          ("Restart", "Mulakan semula",
           "Choose <strong>Restart Now</strong>. A blue screen, MokManager, appears before ChoutesOS starts.",
           "Pilih <strong>Restart Now</strong>. Skrin biru, MokManager, muncul sebelum ChoutesOS bermula."),
@@ -176,15 +174,19 @@ page("secure-boot", "system", "Secure Boot", "Secure Boot",
      "secure boot mok mokmanager enroll mok password choutesproject shim uefi signed kernel key firmware bios grub rescue prohibited fix startup boot menu f11 msi kata laluan daftar kunci")
 
 page("reset-system", "system", "Starting fresh", "Bermula semula",
-     "Reset System was removed in 2026.11.28: how to undo changes, or start again with a fresh installation.",
-     "Reset System telah dibuang dalam 2026.11.28: cara membatalkan perubahan, atau bermula semula dengan pemasangan baharu.",
-     H2("removed", "Reset System is no longer an application", "Reset System bukan lagi aplikasi")
-     + P("Since ChoutesOS 2026.11.28 there is no Reset System application, and the installer keeps no factory copy on the disk any more.",
-         "Sejak ChoutesOS 2026.11.28 tiada lagi aplikasi Reset System, dan pemasang tidak lagi menyimpan salinan kilang pada cakera.")
+     "Reset System puts back a fresh, up-to-date ChoutesOS; Restore Points undoes a single change.",
+     "Reset System mengembalikan ChoutesOS yang baharu dan terkini; Restore Points membatalkan satu perubahan.",
+     H2("removed", "Reset System", "Reset System")
+     + P("Reset System erases every account, file, app, and setting, and puts back a fresh ChoutesOS with the newest updates, as if it was just installed. Open it from the application menu, read what happens, tick that you have copied what you want to keep, and choose <strong>Reset This Computer</strong>; you confirm twice. ChoutesOS downloads the newest updates and restarts, and the start screen shows the progress. If anything goes wrong, nothing is changed. Afterwards you set up an account again, like the first time.",
+         "Reset System memadam setiap akaun, fail, aplikasi dan tetapan, dan mengembalikan ChoutesOS yang baharu dengan kemas kini terbaharu, seolah-olah baru dipasang. Bukanya dari menu aplikasi, baca apa yang berlaku, tandakan bahawa anda sudah menyalin apa yang mahu disimpan, dan pilih <strong>Reset This Computer</strong>; anda mengesahkan dua kali. ChoutesOS memuat turun kemas kini terbaharu dan dimulakan semula, dan skrin permulaan menunjukkan kemajuannya. Jika ada yang tidak kena, tiada apa yang diubah. Selepas itu anda menyediakan akaun semula, seperti kali pertama.")
+     + NOTE("warn", "Copy everything you want to keep to a USB drive or the cloud first. On a laptop, plug in the charger: a reset can take from a few minutes to over an hour.",
+            "Salin dahulu semua yang mahu disimpan ke pemacu USB atau awan. Pada komputer riba, pasang pengecas: set semula boleh mengambil masa beberapa minit hingga lebih sejam.")
+     + P("Reset System needs the factory copy that the installer keeps on a Btrfs disk. When a computer has none, for example because it was installed before Reset System existed, the app says so: then install ChoutesOS again, as below.",
+         "Reset System memerlukan salinan kilang yang disimpan oleh pemasang pada cakera Btrfs. Jika komputer tiada salinan itu, contohnya kerana ia dipasang sebelum Reset System wujud, aplikasi akan memberitahu: kemudian pasang semula ChoutesOS, seperti di bawah.")
      + H2("undo", "Undo a change", "Batalkan perubahan")
      + P("To take the system back to how it was before an update or an installation, use " + A("snapshots.html", "Restore Points") + ". Your files stay as they are.",
          "Untuk mengembalikan sistem seperti sebelum kemas kini atau pemasangan, gunakan " + A("snapshots.html", "Restore Points") + ". Fail anda kekal seperti biasa.")
      + H2("fresh", "Start fresh", "Bermula semula")
      + P("To start with a clean system, save your files on another drive, then " + A("installation.html", "install ChoutesOS again", "pasang ChoutesOS semula") + " from the installation medium.",
          "Untuk bermula dengan sistem yang bersih, simpan fail anda pada pemacu lain, kemudian " + A("installation.html", "install ChoutesOS again", "pasang ChoutesOS semula") + " daripada media pemasangan."),
-     "reset system factory erase fresh start over restore reinstall wipe snapshot btrfs removed")
+     "reset system factory erase fresh start over restore reinstall wipe snapshot btrfs")

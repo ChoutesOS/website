@@ -24,7 +24,7 @@ page("keyboard-shortcuts", "use", "Keyboard shortcuts", "Pintasan papan kekunci"
          [(KBD("Alt", "Space"), KBD("Alt", "Space")), ("The menu of the window (also " + KBD("Alt", "F3") + ")", "Menu tetingkap (juga " + KBD("Alt", "F3") + ")")],
          [(KBD("Meta", "V"), KBD("Meta", "V")), ("Clipboard history", "Sejarah papan keratan")],
          [(KBD("Meta", "."), KBD("Meta", ".")), ("Emoji", "Emoji")],
-         [(KBD("Ctrl", "Shift", "Esc"), KBD("Ctrl", "Shift", "Esc")), ("Task Manager (Mission Center)", "Task Manager (Mission Center)")],
+         [(KBD("Ctrl", "Shift", "Esc"), KBD("Ctrl", "Shift", "Esc")), ("Task Manager", "Task Manager")],
          [(KBD("Ctrl", "Alt", "Del"), KBD("Ctrl", "Alt", "Del")), ("Sign out, restart, or shut down", "Log keluar, mulakan semula atau tutup")],
          [(KBD("Ctrl", "Alt", "T"), KBD("Ctrl", "Alt", "T")), ("Terminal (Konsole)", "Terminal (Konsole)")],
      ])
@@ -79,8 +79,8 @@ page("everyday-tasks", "use", "Everyday tasks", "Tugasan harian",
      + P("Night Light makes the screen warmer in the evening, which is easier on the eyes. Search for <strong>Night Light</strong> in System Settings and choose when it is on.",
          "Night Light menjadikan skrin lebih hangat pada waktu petang, yang lebih selesa untuk mata. Cari <strong>Night Light</strong> dalam System Settings dan pilih bila ia hidup.")
      + H2("autostart", "Start a program when you log in", "Mulakan program apabila anda log masuk")
-     + P("System Settings &gt; Autostart &gt; Add. To make the desktop ready sooner, turn programs off in " + A("system-health.html", "System Health") + " under Start with the desktop.",
-         "System Settings &gt; Autostart &gt; Add. Untuk menjadikan desktop sedia lebih cepat, matikan program dalam " + A("system-health.html", "System Health") + " di bawah Start with the desktop.")
+     + P("System Settings &gt; Autostart &gt; Add. To make the desktop ready sooner, turn programs off on <strong>Startup apps</strong> in " + A("task-manager.html", "Task Manager") + ".",
+         "System Settings &gt; Autostart &gt; Add. Untuk menjadikan desktop sedia lebih cepat, matikan program dalam <strong>Startup apps</strong> di " + A("task-manager.html", "Task Manager") + ".")
      + H2("usb", "Format a USB drive", "Format pemacu USB")
      + P("Open GNOME Disks, choose the USB drive on the left, then the menu (⋮) &gt; Format Disk, and create a partition with + . Choose exFAT for a drive that Windows and other computers can read too.",
          "Buka GNOME Disks, pilih pemacu USB di sebelah kiri, kemudian menu (⋮) &gt; Format Disk, dan cipta partisyen dengan + . Pilih exFAT untuk pemacu yang boleh dibaca oleh Windows dan komputer lain juga.")
@@ -102,7 +102,7 @@ page("older-versions", "use", "Update from an earlier version", "Kemas kini dari
      + CODE("choutes version")
      + H2("how", "How to update", "Cara mengemas kini")
      + TABLE([("Your version", "Versi anda"), ("What to do", "Apa yang perlu dilakukan")], [
-         [("2026.11.21", "2026.11.21"), ("Open Software &gt; Updates and choose Update All. Restart when asked.", "Buka Software &gt; Updates dan pilih Update All. Mulakan semula apabila diminta.")],
+         [("2026.11.21 or newer", "2026.11.21 atau lebih baharu"), ("Open Software, choose <strong>Updates</strong> (in newer versions <strong>Library &gt; Updates</strong>), then <strong>Update All</strong>. Restart when it suits you: the system update is installed during the restart.", "Buka Software, pilih <strong>Updates</strong> (dalam versi lebih baharu <strong>Library &gt; Updates</strong>), kemudian <strong>Update All</strong>. Mulakan semula bila sesuai: kemas kini sistem dipasang semasa permulaan semula.")],
          [("2026.11.14", "2026.11.14"), ("Run the command below once in a terminal, then update in Software.", "Jalankan arahan di bawah sekali dalam terminal, kemudian kemas kini dalam Software.")],
      ])
      + CODE("sudo /usr/lib/choutes/system-update choutes choutes-release")
@@ -113,11 +113,11 @@ page("older-versions", "use", "Update from an earlier version", "Kemas kini dari
           ("Keep at least a few GB free on the system disk; " + A("cleaner.html", "Cleaner") + " frees space.", "Pastikan sekurang-kurangnya beberapa GB kosong pada cakera sistem; " + A("cleaner.html", "Cleaner") + " mengosongkan ruang."),
           ("A restore point is made by itself before the update, so you can go back with " + A("restore-points.html", "Restore Points") + ".", "Titik pemulihan dibuat sendiri sebelum kemas kini, jadi anda boleh kembali dengan " + A("restore-points.html", "Restore Points") + "."))
      + H2("after", "After the update", "Selepas kemas kini")
-     + P("The new kernel is installed while the computer restarts. Afterwards the computer has everything of the new version: the new Software, Kernel Manager with other kernels, the ChoutesOS boot menu, and the updates from packages.choutes.com. What is new is listed in the release notes on GitHub and on the " + A("https://blog.choutes.com", "News &amp; Updates", "Berita &amp; Kemas Kini") + " site.",
-         "Kernel baharu dipasang semasa komputer dimulakan semula. Selepas itu komputer mempunyai segala-galanya daripada versi baharu: Software baharu, Kernel Manager dengan kernel lain, menu but ChoutesOS, dan kemas kini dari packages.choutes.com. Apa yang baharu disenaraikan dalam nota keluaran di GitHub dan di laman " + A("https://blog.choutes.com", "News &amp; Updates", "Berita &amp; Kemas Kini") + ".")
+     + P("The system update is installed while the computer restarts. Afterwards the computer has everything of ChoutesOS " + LATEST + ": the Choutes Kernel, the new look of the desktop, Task Manager, the newest Software, and the updates from packages.choutes.com. What's New opens after the restart and shows what changed. What is new is listed in the release notes on GitHub and on the " + A("https://blog.choutes.com", "News &amp; Updates", "Berita &amp; Kemas Kini") + " site.",
+         "Kemas kini sistem dipasang semasa komputer dimulakan semula. Selepas itu komputer mempunyai segala-galanya daripada ChoutesOS " + LATEST + ": Choutes Kernel, rupa baharu desktop, Task Manager, Software terbaharu, dan kemas kini dari packages.choutes.com. What's New dibuka selepas permulaan semula dan menunjukkan apa yang berubah. Apa yang baharu disenaraikan dalam nota keluaran di GitHub dan di laman " + A("https://blog.choutes.com", "News &amp; Updates", "Berita &amp; Kemas Kini") + ".")
      + NOTE("info", "When the update stops with a message, choose Copy Log in Software and paste it on the ChoutesOS Discord server. An update that fails before it starts changes nothing.",
             "Apabila kemas kini berhenti dengan mesej, pilih Copy Log dalam Software dan tampalkannya di pelayan Discord ChoutesOS. Kemas kini yang gagal sebelum ia bermula tidak mengubah apa-apa."),
-     "update upgrade earlier older version 2026.11.14 2026.11.21 2026.11.28 new version release choutes-release system-update")
+     "update upgrade earlier older version 2026.11.14 2026.11.21 2026.11.28 2026.12.05 new version release choutes-release system-update")
 
 # --- System and hardware -----------------------------------------------------------------------
 page("laptops", "system", "Laptops", "Komputer riba",
@@ -129,21 +129,21 @@ page("laptops", "system", "Laptops", "Komputer riba",
      + P("The performance mode of " + A("welcome.html#performance", "Welcome") + " decides what happens while you play: <strong>Automatic</strong> gives games full power and saves power the rest of the time.",
          "Mod prestasi dalam " + A("welcome.html#performance", "Welcome") + " menentukan apa yang berlaku semasa anda bermain: <strong>Automatic</strong> memberi permainan kuasa penuh dan menjimatkan kuasa pada masa lain.")
      + H2("battery", "Battery health", "Kesihatan bateri")
-     + P(A("system-health.html", "System Health") + " shows how much of its first capacity the battery still holds and how often it was charged. Below 80% the battery runs out noticeably sooner; below 60% a new battery helps. Battery and power settings, such as what happens when the lid is closed, are in System Settings &gt; Power Management.",
-         A("system-health.html", "System Health") + " menunjukkan berapa banyak kapasiti asal yang masih dipegang bateri dan berapa kali ia dicas. Di bawah 80% bateri habis dengan lebih cepat; di bawah 60% bateri baharu membantu. Tetapan bateri dan kuasa, seperti apa yang berlaku apabila penutup ditutup, ada dalam System Settings &gt; Power Management.")
+     + P("About This System &gt; <strong>Energy Information</strong> shows how much of its first capacity the battery still holds. Below 80% the battery runs out noticeably sooner; below 60% a new battery helps. Battery and power settings, such as what happens when the lid is closed, are in System Settings &gt; Power Management.",
+         "About This System &gt; <strong>Energy Information</strong> menunjukkan berapa banyak kapasiti asal yang masih dipegang bateri. Di bawah 80% bateri habis dengan lebih cepat; di bawah 60% bateri baharu membantu. Tetapan bateri dan kuasa, seperti apa yang berlaku apabila penutup ditutup, ada dalam System Settings &gt; Power Management.")
      + H2("graphics", "Two graphics processors", "Dua pemproses grafik")
      + P("The installer prepares laptops with two graphics processors. The integrated one runs the desktop to save power; Steam and applications that ask for it start on the dedicated one. For another program, right-click it in the application menu &gt; Run using dedicated graphics card, when the option is shown.",
          "Pemasang menyediakan komputer riba dengan dua pemproses grafik. Grafik bersepadu menjalankan desktop untuk menjimatkan kuasa; Steam dan aplikasi yang memintanya bermula pada grafik khusus. Untuk program lain, klik kanan dalam menu aplikasi &gt; Run using dedicated graphics card, apabila pilihan itu ditunjukkan.")
-     + NOTE("warn", "NVIDIA graphics are not supported. On laptops with Intel or AMD graphics and an extra NVIDIA chip, ChoutesOS uses the Intel or AMD graphics.",
-            "Grafik NVIDIA tidak disokong. Pada komputer riba dengan grafik Intel atau AMD dan cip NVIDIA tambahan, ChoutesOS menggunakan grafik Intel atau AMD.")
+     + NOTE("info", "A laptop with an extra NVIDIA chip: install the NVIDIA driver in " + A("drivers.html", "Drivers") + " (it comes with the Choutes Kernel). Then <code>prime-run</code> starts a program or game on the NVIDIA chip, for example <code>prime-run %command%</code> in the launch options of a Steam game.",
+            "Komputer riba dengan cip NVIDIA tambahan: pasang pemacu NVIDIA dalam " + A("drivers.html", "Drivers") + " (ia datang bersama Choutes Kernel). Kemudian <code>prime-run</code> memulakan program atau permainan pada cip NVIDIA, contohnya <code>prime-run %command%</code> dalam pilihan pelancaran permainan Steam.")
      + H2("touchpad", "Touchpad", "Pad sentuh")
      + P("Tap to click, the direction of scrolling, and gestures are in System Settings &gt; Touchpad. Swipe up with four fingers for the Overview and sideways to switch virtual desktops.",
          "Ketik untuk klik, arah tatal dan gerak isyarat ada dalam System Settings &gt; Touchpad. Leret ke atas dengan empat jari untuk Overview dan ke tepi untuk menukar desktop maya.")
      + H2("sleep", "Sleep", "Tidur")
      + P("Sleep is at the bottom of the application menu and in " + KBD("Ctrl", "Alt", "Del") + ". While an update is installed, Sleep, Restart, and Shut Down wait until it is done.",
          "Tidur ada di bahagian bawah menu aplikasi dan dalam " + KBD("Ctrl", "Alt", "Del") + ". Semasa kemas kini dipasang, Sleep, Restart dan Shut Down menunggu sehingga ia selesai.")
-     + NOTE("tip", "Laptop does not wake up from sleep? Try the LTS kernel in " + A("kernel-manager.html", "Kernel Manager") + ", and tell me the model on the Discord server.",
-            "Komputer riba tidak bangun dari tidur? Cuba kernel LTS dalam " + A("kernel-manager.html", "Kernel Manager") + ", dan beritahu saya modelnya di pelayan Discord."),
+     + NOTE("tip", "Laptop does not wake up from sleep? Tell me the model on the Discord server, with the report of " + A("logs-and-reports.html", "Logs and reports", "Log dan laporan") + ".",
+            "Komputer riba tidak bangun dari tidur? Beritahu saya modelnya di pelayan Discord, bersama laporan dari " + A("logs-and-reports.html", "Logs and reports", "Log dan laporan") + "."),
      "laptop notebook battery health power profile power save balanced performance lid sleep suspend touchpad gestures two graphics hybrid prime dedicated nvidia")
 
 page("accessibility", "system", "Accessibility", "Kebolehcapaian",
@@ -166,8 +166,8 @@ page("accessibility", "system", "Accessibility", "Kebolehcapaian",
      + P("A visible bell flashes the screen instead of a sound (Accessibility &gt; Bell). Sound devices and their volume are in System Settings &gt; Sound.",
          "Loceng visual mengelipkan skrin dan bukannya berbunyi (Accessibility &gt; Bell). Peranti bunyi dan kelantangannya ada dalam System Settings &gt; Sound.")
      + H2("motion", "Less motion", "Kurang pergerakan")
-     + P("Shorter animations make the desktop calmer and feel faster: turn them on in " + A("system-health.html#faster", "System Health") + ", or search for <strong>Animation speed</strong> in System Settings.",
-         "Animasi yang lebih pendek menjadikan desktop lebih tenang dan terasa lebih pantas: hidupkannya dalam " + A("system-health.html#faster", "System Health") + ", atau cari <strong>Animation speed</strong> dalam System Settings."),
+     + P("Shorter animations make the desktop calmer and feel faster: search for <strong>Animation speed</strong> in System Settings and move it towards Instant.",
+         "Animasi yang lebih pendek menjadikan desktop lebih tenang dan terasa lebih pantas: cari <strong>Animation speed</strong> dalam System Settings dan gerakkannya ke arah Instant."),
      "accessibility a11y larger text scale font size zoom magnifier contrast cursor size pointer colour blindness sticky keys slow keys bounce keys bell animations")
 
 # --- Help --------------------------------------------------------------------------------------
@@ -179,17 +179,15 @@ page("logs-and-reports", "help", "Logs and reports", "Log dan laporan",
      + H2("quick", "The quickest reports", "Laporan paling pantas")
      + TABLE([("Report", "Laporan"), ("How", "Cara")], [
          [("The whole computer", "Seluruh komputer"), ("Run <code>choutes-diag</code> in a terminal. It shows the system, memory, services, boot settings, and graphics, and saves it as <code>choutes-diag.txt</code> in your home folder.", "Jalankan <code>choutes-diag</code> dalam terminal. Ia menunjukkan sistem, memori, perkhidmatan, tetapan but dan grafik, dan menyimpannya sebagai <code>choutes-diag.txt</code> dalam folder home anda.")],
-         [("A check-up in plain words", "Pemeriksaan dalam bahasa mudah"), ("System Health &gt; <strong>Copy report</strong>.", "System Health &gt; <strong>Copy report</strong>.")],
          [("A failed update", "Kemas kini yang gagal"), ("Software &gt; <strong>Copy Log</strong>.", "Software &gt; <strong>Copy Log</strong>.")],
          [("A Windows program that stops", "Program Windows yang berhenti"), ("Windows App Support &gt; <strong>Show the log</strong>.", "Windows App Support &gt; <strong>Show the log</strong>.")],
-         [("A failed kernel switch", "Pertukaran kernel yang gagal"), ("Kernel Manager &gt; <strong>Copy the log</strong>.", "Kernel Manager &gt; <strong>Copy the log</strong>.")],
          [("A failed installation", "Pemasangan yang gagal"), ("<code>installation.log</code> in the home folder of the live system (copy it to another USB drive).", "<code>installation.log</code> dalam folder home sistem langsung (salin ke pemacu USB lain).")],
      ])
      + H2("crash", "After a crash", "Selepas ranap")
      + P("When the computer stopped because of a system error and restarted by itself, a notification tells you after you log in: <strong>ChoutesOS restarted after a problem</strong>. <strong>Save the Report</strong> saves the report of the error as a text file in your home folder, to attach to a question; <strong>Get Help</strong> opens this Help Center.",
          "Apabila komputer berhenti kerana ralat sistem dan dimulakan semula dengan sendiri, pemberitahuan memberitahu anda selepas anda log masuk: <strong>ChoutesOS restarted after a problem</strong>. <strong>Save the Report</strong> menyimpan laporan ralat sebagai fail teks dalam folder home anda, untuk dilampirkan pada soalan; <strong>Get Help</strong> membuka Pusat Bantuan ini.")
-     + P("Programs that stopped in the last 7 days are listed in System Health, with <strong>Copy details</strong>.",
-         "Program yang berhenti dalam 7 hari lalu disenaraikan dalam System Health, dengan <strong>Copy details</strong>.")
+     + P("Programs that stopped are listed with <code>coredumpctl list</code> in a terminal.",
+         "Program yang berhenti disenaraikan dengan <code>coredumpctl list</code> dalam terminal.")
      + H2("journal", "The system log", "Log sistem")
      + P("Everything the system says is in the journal. These commands show the useful parts:",
          "Segala yang dikatakan sistem ada dalam journal. Arahan ini menunjukkan bahagian yang berguna:")
@@ -215,8 +213,7 @@ page("privacy-and-security", "more", "Privacy and security", "Privasi dan kesela
          "ChoutesOS tidak mengumpul data tentang anda dan tidak mempunyai telemetri. Sambungan yang dibuatnya hanyalah yang diperlukan untuk kerjanya:")
      + UL(("<strong>Software</strong>: the package servers (packages.choutes.com, with the Arch Linux Archive and GitHub as the fallback), Flathub, and the AUR, to find applications and updates.", "<strong>Software</strong>: pelayan pakej (packages.choutes.com, dengan Arch Linux Archive dan GitHub sebagai sandaran), Flathub dan AUR, untuk mencari aplikasi dan kemas kini."),
           ("<strong>Ratings and reviews</strong> of Flatpak applications come from the Open Desktop Ratings Service, the service of GNOME Software and KDE Discover. Nothing about your computer is sent: a new random number is used for every request.", "<strong>Penilaian dan ulasan</strong> aplikasi Flatpak datang dari Open Desktop Ratings Service, perkhidmatan GNOME Software dan KDE Discover. Tiada apa-apa tentang komputer anda dihantar: nombor rawak baharu digunakan untuk setiap permintaan."),
-          ("<strong>System Health, crash reports, and logs</strong> stay on your computer. You decide what you copy and share.", "<strong>System Health, laporan ranap dan log</strong> kekal pada komputer anda. Anda yang menentukan apa yang disalin dan dikongsi."),
-          ("<strong>Game Center and Discord</strong> talk only on your computer.", "<strong>Game Center dan Discord</strong> berhubung hanya pada komputer anda."))
+          ("<strong>Crash reports and logs</strong> stay on your computer. You decide what you copy and share.", "<strong>Laporan ranap dan log</strong> kekal pada komputer anda. Anda yang menentukan apa yang disalin dan dikongsi."))
      + H2("protection", "What protects the computer", "Apa yang melindungi komputer")
      + TABLE([("Protection", "Perlindungan"), ("What it does", "Apa yang dilakukannya")], [
          [("Signed packages", "Pakej bertandatangan"), ("pacman checks the signature of every package before it is installed.", "pacman menyemak tandatangan setiap pakej sebelum ia dipasang.")],
@@ -229,13 +226,13 @@ page("privacy-and-security", "more", "Privacy and security", "Privasi dan kesela
          [("Disk encryption", "Penyulitan cakera"), ("Choose Encrypt system in the installer: without the passphrase, nobody can read the disk, also when the computer is stolen.", "Pilih Encrypt system dalam pemasang: tanpa frasa laluan, tiada sesiapa boleh membaca cakera, walaupun komputer dicuri.")],
      ])
      + H2("habits", "Good habits", "Tabiat yang baik")
-     + UL(("Install updates soon; System Health reminds you after 30 days.", "Pasang kemas kini dengan segera; System Health mengingatkan anda selepas 30 hari."),
+     + UL(("Install updates soon; Software tells you when updates are waiting.", "Pasang kemas kini dengan segera; Software memberitahu anda apabila kemas kini sedang menunggu."),
           ("Install applications from Software, not from random websites. Prefer Flathub; use the AUR only for packages you trust.", "Pasang aplikasi dari Software, bukan dari laman web sembarangan. Utamakan Flathub; gunakan AUR hanya untuk pakej yang anda percayai."),
           ("Never paste commands from strangers into a terminal, especially with <code>sudo</code> or <code>curl … | sh</code>.", "Jangan sekali-kali menampal arahan daripada orang yang tidak dikenali ke dalam terminal, terutamanya dengan <code>sudo</code> atau <code>curl … | sh</code>."),
           ("Never give your password or a recovery key to anyone, also not to helpers on Discord.", "Jangan sekali-kali memberikan kata laluan atau kunci pemulihan anda kepada sesiapa, termasuk pembantu di Discord."),
           ("Keep a backup of important files on another drive: snapshots are not a backup.", "Simpan sandaran fail penting pada pemacu lain: snapshot bukan sandaran."))
-     + NOTE("info", "Secure Boot is not supported: turn it off before you install. Found a security problem? Report it privately, as described in the security policy (see " + A("get-help.html", "Get help", "Dapatkan bantuan") + ").",
-            "Secure Boot tidak disokong: matikannya sebelum memasang. Menemui masalah keselamatan? Laporkannya secara peribadi, seperti yang diterangkan dalam dasar keselamatan (lihat " + A("get-help.html", "Get help", "Dapatkan bantuan") + ")."),
+     + NOTE("info", "Secure Boot works after the installation: turn it off to start the USB drive and install, then set it up in Software (see " + A("secure-boot.html", "Secure Boot") + "). Found a security problem? Report it privately, as described in the security policy (see " + A("get-help.html", "Get help", "Dapatkan bantuan") + ").",
+            "Secure Boot berfungsi selepas pemasangan: matikannya untuk memulakan pemacu USB dan memasang, kemudian sediakannya dalam Software (lihat " + A("secure-boot.html", "Secure Boot") + "). Menemui masalah keselamatan? Laporkannya secara peribadi, seperti yang diterangkan dalam dasar keselamatan (lihat " + A("get-help.html", "Get help", "Dapatkan bantuan") + ")."),
      "privacy telemetry data tracking security firewall firewalld signature signed packages sudo root flatpak permissions aur warning encryption luks secure boot backup reviews odrs")
 
 page("repo-mirror", "more", "Where the packages come from", "Dari mana pakej datang",
@@ -244,11 +241,11 @@ page("repo-mirror", "more", "Where the packages come from", "Dari mana pakej dat
      P("Every installation and every update of ChoutesOS gets its packages from one place: <strong>" + A("https://packages.choutes.com", "packages.choutes.com") + "</strong>, the mirror of ChoutesOS.",
        "Setiap pemasangan dan setiap kemas kini ChoutesOS mendapatkan pakejnya dari satu tempat: <strong>" + A("https://packages.choutes.com", "packages.choutes.com") + "</strong>, cermin ChoutesOS.")
      + H2("what", "What is on it", "Apa yang ada di dalamnya")
-     + UL(("The ChoutesOS packages (themes, tools, settings, kernels), signed with the key of the project.", "Pakej ChoutesOS (tema, alat, tetapan, kernel), ditandatangani dengan kunci projek."),
+     + UL(("The ChoutesOS packages (themes, tools, settings, the Choutes Kernel), signed with the key of the project.", "Pakej ChoutesOS (tema, alat, tetapan, Choutes Kernel), ditandatangani dengan kunci projek."),
           ("The Arch Linux packages (core, extra, multilib) of the tested date.", "Pakej Arch Linux (core, extra, multilib) bagi tarikh yang telah diuji."))
      + H2("date", "One tested date", "Satu tarikh yang diuji")
-     + P("The Arch Linux packages of ChoutesOS come from one date that was tested with the ChoutesOS desktop; for 2026.11.28 it is 15 November 2026. A new version of ChoutesOS moves that date for all packages together, after testing. This keeps the system stable: an update is always a complete, tested set, never a mix.",
-         "Pakej Arch Linux bagi ChoutesOS datang dari satu tarikh yang telah diuji dengan desktop ChoutesOS; bagi 2026.11.28 ia ialah 15 November 2026. Versi ChoutesOS baharu memindahkan tarikh itu untuk semua pakej sekali gus, selepas diuji. Ini memastikan sistem stabil: kemas kini sentiasa satu set lengkap yang telah diuji, tidak pernah bercampur.")
+     + P("The Arch Linux packages of ChoutesOS come from one date that was tested with the ChoutesOS desktop; for ChoutesOS " + LATEST + " it is 15 November 2026. A new version of ChoutesOS moves that date for all packages together, after testing. This keeps the system stable: an update is always a complete, tested set, never a mix.",
+         "Pakej Arch Linux bagi ChoutesOS datang dari satu tarikh yang telah diuji dengan desktop ChoutesOS; bagi ChoutesOS " + LATEST + " ia ialah 15 November 2026. Versi ChoutesOS baharu memindahkan tarikh itu untuk semua pakej sekali gus, selepas diuji. Ini memastikan sistem stabil: kemas kini sentiasa satu set lengkap yang telah diuji, tidak pernah bercampur.")
      + H2("fallback", "When the mirror cannot be reached", "Apabila cermin tidak dapat dicapai")
      + P("GitHub (for the ChoutesOS packages) and the Arch Linux Archive (for the Arch Linux packages) stay as the fallback, so an update always finds its files. You do not choose a server: this is set up by the installer.",
          "GitHub (untuk pakej ChoutesOS) dan Arch Linux Archive (untuk pakej Arch Linux) kekal sebagai sandaran, jadi kemas kini sentiasa menemui failnya. Anda tidak perlu memilih pelayan: ini disediakan oleh pemasang.")
@@ -301,25 +298,24 @@ page("glossary", "more", "Glossary", "Glosari",
          [("AUR", "AUR"), ("The Arch User Repository: recipes by the community, built on your computer. Not checked by Arch Linux or ChoutesOS.", "Arch User Repository: resipi oleh komuniti, dibina pada komputer anda. Tidak disemak oleh Arch Linux atau ChoutesOS.")],
          [("Boot loader", "Pemuat but"), ("The program that starts first and starts the system: GRUB or systemd-boot. It shows the boot menu.", "Program yang bermula dahulu dan memulakan sistem: GRUB atau systemd-boot. Ia menunjukkan menu but.")],
          [("Btrfs", "Btrfs"), ("The file system of ChoutesOS. It makes snapshots and compresses files.", "Sistem fail ChoutesOS. Ia membuat snapshot dan memampatkan fail.")],
+         [("Choutes Kernel", "Choutes Kernel"), ("The kernel of ChoutesOS (linux-choutes), for every 64-bit processor, with the NVIDIA driver ready in Drivers.", "Kernel ChoutesOS (linux-choutes), untuk setiap pemproses 64-bit, dengan pemacu NVIDIA tersedia dalam Drivers.")],
          [("Firmware (UEFI, BIOS)", "Perisian tegar (UEFI, BIOS)"), ("The settings of the computer itself, before any system starts; opened with a key such as F2 or Del at power on.", "Tetapan komputer itu sendiri, sebelum mana-mana sistem bermula; dibuka dengan kekunci seperti F2 atau Del semasa dihidupkan.")],
          [("Flatpak, Flathub", "Flatpak, Flathub"), ("Applications in their own box, kept apart from the system; Flathub is where they come from.", "Aplikasi dalam kotak tersendiri, berasingan daripada sistem; Flathub ialah sumbernya.")],
          [("GameMode", "GameMode"), ("Gives a game priority and full processor power while it runs.", "Memberi permainan keutamaan dan kuasa pemproses penuh semasa ia berjalan.")],
          [("Kernel", "Kernel"), ("The heart of the system, between the programs and the hardware.", "Nadi sistem, di antara program dan perkakasan.")],
          [("KDE Plasma", "KDE Plasma"), ("The desktop of ChoutesOS: panel, windows, and System Settings.", "Desktop ChoutesOS: panel, tetingkap dan System Settings.")],
-         [("LTS", "LTS"), ("Long-term support: a version that changes less often and gets fixes for a long time.", "Sokongan jangka panjang: versi yang kurang kerap berubah dan mendapat pembaikan untuk tempoh yang lama.")],
          [("MangoHud", "MangoHud"), ("The performance overlay: frame rate and more in the corner of a game.", "Tindanan prestasi: kadar bingkai dan lain-lain di sudut permainan.")],
          [("Package", "Pakej"), ("A program or a part of the system in one file, ready to be installed.", "Program atau bahagian sistem dalam satu fail, sedia untuk dipasang.")],
-         [("pacman, paru", "pacman, paru"), ("The package manager of Arch Linux, and the helper for the AUR. Software uses them for you.", "Pengurus pakej Arch Linux, dan pembantu untuk AUR. Software menggunakannya untuk anda.")],
+         [("pacman", "pacman"), ("The package manager of Arch Linux. Software and the choutes command use it for you.", "Pengurus pakej Arch Linux. Software dan arahan choutes menggunakannya untuk anda.")],
          [("Proton, Wine", "Proton, Wine"), ("Make Windows games (Proton) and programs (Wine) run on Linux.", "Menjalankan permainan (Proton) dan program (Wine) Windows di Linux.")],
          [("Restore point, snapshot", "Titik pemulihan, snapshot"), ("The state of the system files at one moment, to go back to.", "Keadaan fail sistem pada satu masa, untuk kembali kepadanya.")],
          [("Root, sudo", "Root, sudo"), ("The administrator. <code>sudo</code> runs one command as administrator after your password.", "Pentadbir. <code>sudo</code> menjalankan satu arahan sebagai pentadbir selepas kata laluan anda.")],
-         [("Secure Boot", "Secure Boot"), ("A firmware setting that starts only signed systems. Turn it off for ChoutesOS.", "Tetapan perisian tegar yang hanya memulakan sistem bertandatangan. Matikannya untuk ChoutesOS.")],
+         [("Secure Boot", "Secure Boot"), ("A firmware setting that starts only signed systems. ChoutesOS works with it after the installation; see " + A("secure-boot.html", "Secure Boot") + ".", "Tetapan perisian tegar yang hanya memulakan sistem bertandatangan. ChoutesOS berfungsi dengannya selepas pemasangan; lihat " + A("secure-boot.html", "Secure Boot") + ".")],
          [("Terminal", "Terminal"), ("A window for typing commands (Konsole).", "Tetingkap untuk menaip arahan (Konsole).")],
          [("Wayland", "Wayland"), ("The modern way the desktop draws on the screen; the default session of ChoutesOS.", "Cara moden desktop melukis pada skrin; sesi lalai ChoutesOS.")],
-         [("x86-64-v3", "x86-64-v3"), ("Newer processors (Intel Core 4th generation, AMD Ryzen, and newer) that can run the ChoutesOS kernel.", "Pemproses lebih baharu (Intel Core generasi ke-4, AMD Ryzen dan lebih baharu) yang boleh menjalankan kernel ChoutesOS.")],
          [("zram", "zram"), ("Compressed memory used as swap, instead of a swap file on the disk.", "Memori termampat yang digunakan sebagai swap, dan bukannya fail swap pada cakera.")],
      ]),
-     "glossary words terms meaning arch aur boot loader btrfs firmware uefi bios flatpak flathub gamemode kernel kde plasma lts mangohud package pacman paru proton wine snapshot root sudo secure boot terminal wayland x86-64-v3 zram")
+     "glossary words terms meaning arch aur boot loader btrfs firmware uefi bios flatpak flathub gamemode kernel kde plasma choutes kernel linux-choutes mangohud package pacman proton wine snapshot root sudo secure boot terminal wayland zram")
 
 # --- Additions to the pages of parts 1 to 4 ------------------------------------------------------
 extra("software",
@@ -356,17 +352,17 @@ extra("snapshots",
         "Lebih lanjut tentang kembali dengan Restore Points: " + A("restore-points.html", "Restore Points") + "."))
 
 extra("gaming",
-      P("Your games, launchers, Proton versions, the performance overlay, and Discord activity in one window: " + A("game-center.html", "Game Center") + ". Windows programs: " + A("windows-apps.html", "Windows programs", "Program Windows") + ".",
-        "Permainan, pelancar, versi Proton, tindanan prestasi dan aktiviti Discord anda dalam satu tetingkap: " + A("game-center.html", "Game Center") + ". Program Windows: " + A("windows-apps.html", "Windows programs", "Program Windows") + "."))
+      P("Windows programs and games outside Steam: " + A("windows-apps.html", "Windows programs", "Program Windows") + ".",
+        "Program dan permainan Windows di luar Steam: " + A("windows-apps.html", "Windows programs", "Program Windows") + "."))
 
 extra("kernels-and-boot",
-      P("Switching kernels and adding others: " + A("kernel-manager.html", "Kernel Manager") + ".",
-        "Menukar kernel dan menambah yang lain: " + A("kernel-manager.html", "Kernel Manager") + "."))
+      P("The kernel in use and the installed kernels: <code>choutes kernel</code> in a terminal (see " + A("choutes-command.html", "The choutes command", "Arahan choutes") + ").",
+        "Kernel yang digunakan dan kernel yang dipasang: <code>choutes kernel</code> dalam terminal (lihat " + A("choutes-command.html", "The choutes command", "Arahan choutes") + ")."))
 
 extra("desktop",
       P("All shortcuts, and how to switch to the original ones of KDE: " + A("keyboard-shortcuts.html", "Keyboard shortcuts", "Pintasan papan kekunci") + ". Quick answers for everyday things: " + A("everyday-tasks.html", "Everyday tasks", "Tugasan harian") + ".",
         "Semua pintasan, dan cara bertukar kepada pintasan asal KDE: " + A("keyboard-shortcuts.html", "Keyboard shortcuts", "Pintasan papan kekunci") + ". Jawapan pantas untuk perkara harian: " + A("everyday-tasks.html", "Everyday tasks", "Tugasan harian") + "."))
 
 extra("troubleshooting",
-      P("Before you ask: " + A("system-health.html", "System Health") + " often names the problem, and " + A("logs-and-reports.html", "Logs and reports", "Log dan laporan") + " shows what to send.",
-        "Sebelum anda bertanya: " + A("system-health.html", "System Health") + " selalunya menamakan masalah itu, dan " + A("logs-and-reports.html", "Logs and reports", "Log dan laporan") + " menunjukkan apa yang perlu dihantar."))
+      P("Before you ask: " + A("logs-and-reports.html", "Logs and reports", "Log dan laporan") + " shows what to send, so that the problem is found quickly.",
+        "Sebelum anda bertanya: " + A("logs-and-reports.html", "Logs and reports", "Log dan laporan") + " menunjukkan apa yang perlu dihantar, supaya masalah ditemui dengan cepat."))

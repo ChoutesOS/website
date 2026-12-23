@@ -122,7 +122,7 @@ assert not EXTRA, f"extra() for pages that do not exist: {sorted(EXTRA)}"
 ORDER = ["system-requirements", "download", "usb", "before-installing", "installation", "dual-boot", "first-start",
          "desktop", "keyboard-shortcuts", "everyday-tasks", "software", "updates", "older-versions", "terminal",
          "snapshots", "cleaner", "gaming", "appearance", "applications",
-         "welcome", "system-health", "restore-points", "game-center", "windows-apps", "kernel-manager", "choutes-command",
+         "welcome", "task-manager", "restore-points", "windows-apps", "choutes-command",
          "drivers", "hardware", "laptops", "accessibility", "performance", "kernels-and-boot", "secure-boot", "reset-system",
          "troubleshooting", "logs-and-reports", "faq", "get-help",
          "privacy-and-security", "repo-mirror", "news-site", "glossary"]
@@ -236,7 +236,7 @@ def plain(text):
 if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir(parents=True)
-copy_assets(OUT, [f"{n}{x}.webp" for n in ("welcome", "software", "software-updates", "drivers", "game-1", "desktop", "desktop-light", "setup-usage", "kernel", "restore", "health", "game-center", "windows", "installer", "installer-kernel", "boot-menu", "task-manager", "game-roblox") for x in ("", "-800")] + ["contour.webp"])
+copy_assets(OUT, [f"{n}{x}.webp" for n in ("welcome", "software", "software-updates", "drivers", "game-1", "desktop", "desktop-light", "setup-usage", "restore", "windows", "installer", "installer-kernel", "boot-menu", "game-roblox") for x in ("", "-800")] + ["contour.webp"])
 shutil.copy(HERE_DIR / "wiki.css", OUT / "assets/css/wiki.css")
 shutil.copy(HERE_DIR / "wiki.js", OUT / "assets/js/wiki.js")
 index = []
@@ -262,8 +262,8 @@ ABOUT = {
               "Apa yang komputer anda perlukan, muat turun, pemacu USB dan pemasangan langkah demi langkah."),
     "use": ("monitor", "The desktop, shortcuts, apps, updates, games, and the look of ChoutesOS.",
             "Desktop, pintasan, aplikasi, kemas kini, permainan dan rupa ChoutesOS."),
-    "tools": ("sparkle", "Welcome, System Health, restore points, Game Center, Windows apps, and the kernels.",
-              "Welcome, System Health, titik pemulihan, Game Center, aplikasi Windows dan kernel."),
+    "tools": ("sparkle", "Welcome, Task Manager, restore points, Windows apps, and the choutes command.",
+              "Welcome, Task Manager, titik pemulihan, aplikasi Windows dan arahan choutes."),
     "system": ("chip", "Drivers, hardware, laptops, accessibility, performance, and starting the computer.",
                "Pemacu, perkakasan, komputer riba, kebolehcapaian, prestasi dan memulakan komputer."),
     "help": ("help", "When something does not work: fixes, logs and reports, questions, and where to ask.",
@@ -328,13 +328,20 @@ urls = [""] + [f'{p["slug"]}.html' for p in PAGES]
 (OUT / "_redirects").write_text(
     "# Addresses of pages that were renamed in 2026.11.14 (links in older versions keep working).\n"
     "/choutesos-store.html /software.html 301\n/choutesos-store /software 301\n"
-    "/driver-manager.html /drivers.html 301\n/driver-manager /drivers 301\n", encoding="utf-8")
+    "/driver-manager.html /drivers.html 301\n/driver-manager /drivers 301\n"
+    "# Tools that were removed in 2026.12 (links in older versions keep working).\n"
+    "/system-health.html /task-manager.html 301\n/system-health /task-manager 301\n"
+    "/game-center.html /gaming.html 301\n/game-center /gaming 301\n"
+    "/kernel-manager.html /kernels-and-boot.html 301\n/kernel-manager /kernels-and-boot 301\n", encoding="utf-8")
 # The Help Center is at help.choutes.com (pack 264g, the maintainer's choice): every address of
 # wiki.choutes.com, used for a few days in December 2026, goes to the same page of help.choutes.com. The worker also tells the page the country of the visitor (only the two letters
 # that Cloudflare gives every request; nothing is kept), so the page can choose the language.
 (OUT / "_worker.js").write_text("""// help.choutes.com (Cloudflare Pages): the pages of the Help Center.
 const OLD = { "/choutesos-store.html": "/software.html", "/choutesos-store": "/software",
-  "/driver-manager.html": "/drivers.html", "/driver-manager": "/drivers" };
+  "/driver-manager.html": "/drivers.html", "/driver-manager": "/drivers",
+  "/system-health.html": "/task-manager.html", "/system-health": "/task-manager",
+  "/game-center.html": "/gaming.html", "/game-center": "/gaming",
+  "/kernel-manager.html": "/kernels-and-boot.html", "/kernel-manager": "/kernels-and-boot" };
 const SECURITY = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",

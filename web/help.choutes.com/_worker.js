@@ -1,6 +1,9 @@
 // help.choutes.com (Cloudflare Pages): the pages of the Help Center.
 const OLD = { "/choutesos-store.html": "/software.html", "/choutesos-store": "/software",
-  "/driver-manager.html": "/drivers.html", "/driver-manager": "/drivers" };
+  "/driver-manager.html": "/drivers.html", "/driver-manager": "/drivers",
+  "/system-health.html": "/task-manager.html", "/system-health": "/task-manager",
+  "/game-center.html": "/gaming.html", "/game-center": "/gaming",
+  "/kernel-manager.html": "/kernels-and-boot.html", "/kernel-manager": "/kernels-and-boot" };
 const SECURITY = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",

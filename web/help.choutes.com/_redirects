@@ -3,3 +3,10 @@
 /choutesos-store /software 301
 /driver-manager.html /drivers.html 301
 /driver-manager /drivers 301
+# Tools that were removed in 2026.12 (links in older versions keep working).
+/system-health.html /task-manager.html 301
+/system-health /task-manager 301
+/game-center.html /gaming.html 301
+/game-center /gaming 301
+/kernel-manager.html /kernels-and-boot.html 301
+/kernel-manager /kernels-and-boot 301
