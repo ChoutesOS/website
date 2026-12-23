@@ -431,8 +431,8 @@ for i, (anchor, eb_en, eb_ms, h_en, h_ms, p_en, p_ms, img, ticks) in enumerate(f
 </section>
 """
 features = page_head(("Features", "Ciri"), ("Everything in ChoutesOS", "Segala-galanya dalam ChoutesOS"),
-                     (f"A closer look at ChoutesOS {VERSION}: the installer, the first start, the apps, the desktop, and the tools that keep it all running.",
-                      f"Tinjauan lebih dekat pada ChoutesOS {VERSION}: pemasang, permulaan pertama, aplikasi, desktop dan alat yang memastikan semuanya berjalan lancar."),
+                     (f"A closer look at ChoutesOS {LATEST}: the installer, the first start, the apps, the desktop, and the tools that keep it all running.",
+                      f"Tinjauan lebih dekat pada ChoutesOS {LATEST}: pemasang, permulaan pertama, aplikasi, desktop dan alat yang memastikan semuanya berjalan lancar."),
                      f'<div class="btn-row">{DL_BTN}</div>') + feat_html + f"""
 <section class="night section" id="gaming">
   {mesh()}

@@ -2310,5 +2310,6 @@
 "choutes: the ChoutesOS command": "choutes：ChoutesOS 命令",
 "driver for its kernel": "适用于其内核的驱动程序",
 "pacman": "pacman",
-"prime-run starts a game on the NVIDIA chip": "prime-run 让游戏在 NVIDIA 芯片上运行"
+"prime-run starts a game on the NVIDIA chip": "prime-run 让游戏在 NVIDIA 芯片上运行",
+"A closer look at ChoutesOS 2026.12.23: the installer, the first start, the apps, the desktop, and the tools that keep it all running.": "深入了解 ChoutesOS 2026.12.23：安装程序、首次启动、应用、桌面，以及让一切顺畅运行的工具。"
 }

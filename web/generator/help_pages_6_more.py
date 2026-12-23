@@ -355,10 +355,6 @@ extra("gaming",
       P("Windows programs and games outside Steam: " + A("windows-apps.html", "Windows programs", "Program Windows") + ".",
         "Program dan permainan Windows di luar Steam: " + A("windows-apps.html", "Windows programs", "Program Windows") + "."))
 
-extra("kernels-and-boot",
-      P("The kernel in use and the installed kernels: <code>choutes kernel</code> in a terminal (see " + A("choutes-command.html", "The choutes command", "Arahan choutes") + ").",
-        "Kernel yang digunakan dan kernel yang dipasang: <code>choutes kernel</code> dalam terminal (lihat " + A("choutes-command.html", "The choutes command", "Arahan choutes") + ")."))
-
 extra("desktop",
       P("All shortcuts, and how to switch to the original ones of KDE: " + A("keyboard-shortcuts.html", "Keyboard shortcuts", "Pintasan papan kekunci") + ". Quick answers for everyday things: " + A("everyday-tasks.html", "Everyday tasks", "Tugasan harian") + ".",
         "Semua pintasan, dan cara bertukar kepada pintasan asal KDE: " + A("keyboard-shortcuts.html", "Keyboard shortcuts", "Pintasan papan kekunci") + ". Jawapan pantas untuk perkara harian: " + A("everyday-tasks.html", "Everyday tasks", "Tugasan harian") + "."))
