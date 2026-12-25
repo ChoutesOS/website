@@ -18,6 +18,11 @@ HELP = "https://help.choutes.com/"
 PKGS = "https://packages.choutes.com/"   # packages.choutes.com is the address of the package mirror (pack 282)
 BLOG = "https://blog.choutes.com/"
 SF_REVIEWS = "https://sourceforge.net/projects/choutes-project/reviews/"
+SF_PROJECT = "https://sourceforge.net/projects/choutes-project/"
+SF_LATEST = "https://sourceforge.net/projects/choutes-project/files/latest/download"
+DISTROSCOPE = "https://www.distroscope.com/en/distro/choutes-os/"
+REDDIT = "https://www.reddit.com/r/ChoutesOS/"
+KNOWN_ISSUES = "https://blog.choutes.com/p/2026-12-23-known-issues"
 DISCORD = "https://discord.gg/nYdsKv7Fra"
 TIKTOK = "https://www.tiktok.com/@choutesproject"
 GITHUB = "https://github.com/ChoutesOS"
@@ -150,6 +155,7 @@ GITHUB_MARK = ("M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.
                " 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9"
                " 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0022 12.25C22 6.58 17.52 2 12 2z")
 DISCORD_MARK = ("M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z")
+REDDIT_MARK = "M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"
 TIKTOK_MARK = ("M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03"
                "c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94"
                "-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49"
@@ -276,10 +282,12 @@ def footer():
         ]),
         col("Community", "Komuniti", [
             (DISCORD, "Discord", "Discord"),
+            (REDDIT, "Reddit", "Reddit"),
             (TIKTOK, "TikTok", "TikTok"),
             (GITHUB, "GitHub", "GitHub"),
             (link("main", "community.html"), "Get involved", "Sertai komuniti"),
-            (SF_REVIEWS, "Write a review", "Tulis ulasan"),
+            (DISTROSCOPE, "Review on DistroScope", "Ulas di DistroScope"),
+            (SF_REVIEWS, "Review on SourceForge", "Ulas di SourceForge"),
             (link("main", "donate.html"), "Donate", "Derma"),
         ]),
         col("Project", "Projek", [
@@ -294,6 +302,7 @@ def footer():
     ])
     social = "".join(f'<a href="{h}" title="{n}" aria-label="{n}">{ic}</a>' for h, n, ic in [
         (DISCORD, "Discord", svg(DISCORD_MARK, fill=True)),
+        (REDDIT, "Reddit", svg(REDDIT_MARK, fill=True)),
         (TIKTOK, "TikTok", svg(TIKTOK_MARK, fill=True)),
         (GITHUB, "GitHub", svg(GITHUB_MARK, fill=True)),
         (f"mailto:{EMAIL}", "Email", svg(I["mail"])),
@@ -303,8 +312,8 @@ def footer():
     <div class="foot-top">
       <div class="foot-brand">
         <a href="{link("main", "")}" aria-label="ChoutesOS">{logo_imgs(True)}</a>
-        {b("p", "A free, stable Linux system for gaming and everyday computing, built on Arch Linux. Developed by Choutes Project.",
-               "Sistem Linux percuma dan stabil untuk permainan dan kegunaan harian, dibina di atas Arch Linux. Dibangunkan oleh Choutes Project.")}
+        {b("p", "A free, stable Linux system for gaming and everyday computing, built on Arch Linux. Developed in Malaysia.",
+               "Sistem Linux percuma dan stabil untuk permainan dan kegunaan harian, dibina di atas Arch Linux. Dibangunkan di Malaysia.")}
         <div class="social">{social}</div>
       </div>
       <div class="foot-cta">
@@ -316,8 +325,8 @@ def footer():
     <div class="foot-cols">{cols}</div>
     <div class="legal">
       
-      {b("p", "&copy; 2026 Choutes Project. ChoutesOS is developed and maintained by Choutes Project. The ChoutesOS name, its logo, and its stick figure are trademarks of Choutes Project.",
-             "&copy; 2026 Choutes Project. ChoutesOS dibangunkan dan diselenggara oleh Choutes Project. Nama ChoutesOS, logonya dan watak orang lidinya ialah tanda dagangan Choutes Project.")}
+      {b("p", "&copy; 2026 ChoutesOS. The ChoutesOS name, its logo, and its stick figure are trademarks of ChoutesOS.",
+             "&copy; 2026 ChoutesOS. Nama ChoutesOS, logonya dan watak orang lidinya ialah tanda dagangan ChoutesOS.")}
       {b("p", "Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. ChoutesOS is built on Arch Linux and is not affiliated with or endorsed by the Arch Linux project. KDE&reg; is a registered trademark of KDE e.V. Other names and logos belong to their owners.",
              "Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. ChoutesOS dibina di atas Arch Linux dan tidak bergabung dengan atau disokong oleh projek Arch Linux. KDE&reg; ialah tanda dagangan berdaftar KDE e.V. Nama dan logo lain milik pemiliknya masing-masing.")}
       {b("p", f'ChoutesOS costs nothing and shows no advertising; it is supported by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">ChoutesOS package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to me</a>.',
@@ -465,3 +474,18 @@ def copy_assets(out, img_names=None):
               "choutesos-lockup-white.svg", "choutesos-lockup-dark.svg", "choutesos-icon.svg",
               "mascot-stand.svg", "mascot-wave.svg", "mascot-celebrate.svg", "mascot-explorer.svg"] + list(img_names or []):
         shutil.copy(src / "img" / n, out / "img" / n)
+
+
+# ---- DistroScope and SourceForge badges (Wafiq's codes, 25 Dec 2026; DistroScope's LTS badge left out: ChoutesOS has no LTS release and it shows "not found")
+def badges():
+    ds = "".join(f'<a href="{DISTROSCOPE}" target="_blank" rel="noopener"><img src="{src}" alt="{alt}" height="20" loading="lazy"></a>' for src, alt in [
+        ("https://www.distroscope.com/badge/choutes-os.svg", "ChoutesOS &ndash; DistroScope"),
+        ("https://www.distroscope.com/badge/choutes-os/rank.svg", "ChoutesOS &ndash; DistroScope"),
+    ])
+    sf = "".join(f'<a href="{SF_LATEST}" target="_blank" rel="noopener"><img alt="Download ChoutesOS" src="https://img.shields.io/sourceforge/{k}/choutes-project.svg" height="20" loading="lazy"></a>' for k in ("dm", "dw", "dd", "dt"))
+    awards = "".join(f'<div class="sf-root" data-id="4169974" data-badge="{badge}"{meta} style="width:125px"><a href="{SF_PROJECT}" target="_blank" rel="noopener">ChoutesOS</a></div>' for badge, meta in [
+        ("oss-users-love-us-white", ""),
+        ("oss-rising-star-white", ' data-metadata="achievement=oss-rising-star"'),
+    ])
+    script = "<script>(function () {var sc=document.createElement('script');sc.async=true;sc.src='https://b.sf-syn.com/badge_js?sf_id=4169974';var p=document.getElementsByTagName('script')[0];p.parentNode.insertBefore(sc, p);})();</script>"
+    return f'<div class="badge-row">{ds}{sf}</div><div class="badge-row sf-awards">{awards}</div>{script}'

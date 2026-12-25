@@ -79,7 +79,8 @@ page("software", "use", "Software", "Software",
 page("updates", "use", "Updates", "Kemas kini",
      "How the system stays up to date, safely, and why updates come only from Software.",
      "Bagaimana sistem sentiasa dikemas kini dengan selamat, dan mengapa kemas kini hanya datang dari Software.",
-     SHOT("software-updates", "Updates in Software", "Kemas kini dalam Software")
+     NOTE("warn", "Known issues in the 2026.12.23 update: Dolphin cannot open, and some computers can be very slow. A further update will fix them. <a href=\"https://blog.choutes.com/p/2026-12-23-known-issues\">Read the known issues</a>.", "Masalah yang diketahui dalam kemas kini 2026.12.23: Dolphin tidak dapat dibuka, dan sesetengah komputer boleh menjadi sangat perlahan. Kemas kini seterusnya akan membaikinya. <a href=\"https://blog.choutes.com/p/2026-12-23-known-issues\">Baca masalah yang diketahui</a>.")
+     + SHOT("software-updates", "Updates in Software", "Kemas kini dalam Software")
      + H2("store", "Install updates", "Pasang kemas kini")
      + STEPS(("Open Updates", "Buka Updates", "Open Software and choose Library, then Updates. Check Now looks for updates at once.",
               "Buka Software dan pilih Library, kemudian Updates. Check Now mencari kemas kini serta-merta."),

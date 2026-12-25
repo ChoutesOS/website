@@ -39,6 +39,6 @@ with `choutes-keyring`:
 - Help Center: [help.choutes.com](https://help.choutes.com)
 - Security problems: [security policy](https://github.com/ChoutesOS/.github/blob/main/SECURITY.md)
 
-<sub>Developed by Choutes Project. Each package carries the license of its contents; the packages made for
+<sub>Developed by Wafiq in Malaysia. Each package carries the license of its contents; the packages made for
 ChoutesOS are licensed under the GNU GPL, version 3 or later. The ChoutesOS name, logo, and artwork are not
 covered by that license.</sub>

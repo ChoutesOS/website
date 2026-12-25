@@ -3,7 +3,8 @@
 page("troubleshooting", "help", "Troubleshooting", "Penyelesaian masalah",
      "Solutions for common problems, from the installation to everyday use.",
      "Penyelesaian untuk masalah biasa, daripada pemasangan hingga penggunaan harian.",
-     H2("usb", "The computer does not start from the USB drive", "Komputer tidak dapat dimulakan daripada pemacu USB")
+     NOTE("warn", "Known issues in the 2026.12.23 update: Dolphin cannot open, and some computers can be very slow. A further update will fix them. <a href=\"https://blog.choutes.com/p/2026-12-23-known-issues\">Read the known issues</a>.", "Masalah yang diketahui dalam kemas kini 2026.12.23: Dolphin tidak dapat dibuka, dan sesetengah komputer boleh menjadi sangat perlahan. Kemas kini seterusnya akan membaikinya. <a href=\"https://blog.choutes.com/p/2026-12-23-known-issues\">Baca masalah yang diketahui</a>.")
+     + H2("usb", "The computer does not start from the USB drive", "Komputer tidak dapat dimulakan daripada pemacu USB")
      + UL(("Turn off Secure Boot in the firmware settings: the installation medium does not start with it on.", "Matikan Secure Boot dalam tetapan perisian tegar: media pemasangan tidak boleh dimulakan jika ia dihidupkan."),
           ("Check the SHA-256 checksum of the image, then write it again; in Rufus, choose DD Image mode.", "Semak checksum SHA-256 imej, kemudian tulis semula; dalam Rufus, pilih DD Image mode."),
           ("Choose the UEFI entry of the USB drive in the boot menu of the firmware.", "Pilih entri UEFI pemacu USB dalam menu but perisian tegar."),
@@ -136,8 +137,10 @@ page("get-help", "help", "Get help", "Dapatkan bantuan",
            f'<strong>Paling pantas:</strong> saluran #bug-reports di {A(DISCORD, "ChoutesOS Discord server", "pelayan Discord ChoutesOS")}, untuk masalah, dan saluran lain untuk soalan.'),
           (f'<strong>Also possible:</strong> {A("https://github.com/ChoutesOS/ChoutesOS/issues/new?template=bug_report.yml", "a bug report on GitHub", "laporan pepijat di GitHub")}, and {A("https://github.com/ChoutesOS/ChoutesOS/issues/new?template=suggestion.yml", "ideas", "idea")} there too.',
            f'<strong>Juga boleh:</strong> {A("https://github.com/ChoutesOS/ChoutesOS/issues/new?template=bug_report.yml", "a bug report on GitHub", "laporan pepijat di GitHub")}, dan {A("https://github.com/ChoutesOS/ChoutesOS/issues/new?template=suggestion.yml", "ideas", "idea")} di sana juga.'),
-          (f'<strong>Like ChoutesOS?</strong> {A("https://sourceforge.net/projects/choutes-project/reviews/", "Write a review on SourceForge", "Tulis ulasan di SourceForge")}.',
-           f'<strong>Suka ChoutesOS?</strong> {A("https://sourceforge.net/projects/choutes-project/reviews/", "Write a review on SourceForge", "Tulis ulasan di SourceForge")}.'))
+          (f'<strong>Community:</strong> {A(REDDIT, "r/ChoutesOS on Reddit", "r/ChoutesOS di Reddit")}, for questions and to share your desktop.',
+           f'<strong>Komuniti:</strong> {A(REDDIT, "r/ChoutesOS on Reddit", "r/ChoutesOS di Reddit")}, untuk soalan dan berkongsi desktop anda.'),
+          (f'<strong>Like ChoutesOS?</strong> Write a review on {A(DISTROSCOPE, "DistroScope", "DistroScope")} or {A(SF_REVIEWS, "SourceForge", "SourceForge")}.',
+           f'<strong>Suka ChoutesOS?</strong> Tulis ulasan di {A(DISTROSCOPE, "DistroScope", "DistroScope")} atau {A(SF_REVIEWS, "SourceForge", "SourceForge")}.'))
      + H2("send", "What to send", "Apa yang perlu dihantar")
      + UL(("What you did, what you expected, and what happened instead.", "Apa yang anda lakukan, apa yang anda jangkakan dan apa yang berlaku."),
           ("Your version (shown in About This System) and your computer (model, processor, graphics).", "Versi anda (ditunjukkan dalam About This System) dan komputer anda (model, pemproses, grafik)."),

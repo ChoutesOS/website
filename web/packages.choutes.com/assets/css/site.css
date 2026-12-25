@@ -1174,7 +1174,7 @@ html.lite .card:hover, html.lite .svc:hover, html.lite .wiki-home-body .wiki-car
 /* Pack 282: the note on the version of the updates (download page). */
 .dl-latest { margin: 4px 0 18px; max-width: 70ch; }
 
-/* Pack 306: the sections added on 11 December 2026 (ChoutesOS and Choutes Project, the maker, the team,
+/* Pack 306: the sections added on 11 December 2026 (ChoutesOS and its developer, the maker, the team,
    Screenshots), drawn with the components of this design. Nothing else of the design changes. */
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 980px; margin: 0 auto; }
 .duo-card > img { display: block; width: 42px; height: 42px; margin-bottom: 18px; }
@@ -1275,3 +1275,10 @@ html.lite .bl-box::after, html.lite .bl-card::after { background: none; }
 .legal .os-foot { color: var(--muted); }
 .legal .os-foot strong { font-weight: 600; }
 @media (max-width: 640px) { .os-card { padding: 12px 14px; gap: 10px; } .os-card p { font-size: .86rem; } }
+
+/* DistroScope and SourceForge badges (download and community pages) */
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.badge-row img { display: block; height: 20px; width: auto; }
+.badge-row.sf-awards { gap: 16px; }
+.badges-block { margin-top: 28px; display: grid; justify-items: center; }
+.badges-block .badge-row { justify-content: center; }

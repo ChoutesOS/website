@@ -32,11 +32,11 @@ Community leaders have the right and responsibility to remove, edit, or reject c
 
 ## Scope
 
-This Code of Conduct applies within all community spaces, including the Choutes Project Discord server and the Choutes Project repositories on GitHub, and also applies when an individual is officially representing the community in public spaces. Examples of representing our community include using an official email address, posting via an official social media account, or acting as an appointed representative at an online or offline event.
+This Code of Conduct applies within all community spaces, including the ChoutesOS Discord server, the r/ChoutesOS community on Reddit, and the ChoutesOS repositories on GitHub, and also applies when an individual is officially representing the community in public spaces. Examples of representing our community include using an official email address, posting via an official social media account, or acting as an appointed representative at an online or offline event.
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement by a direct message to a member of the Choutes Project team on the [Choutes Project Discord server](https://discord.gg/nYdsKv7Fra). All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement by a direct message to Wafiq, the developer of ChoutesOS, on the [ChoutesOS Discord server](https://discord.gg/nYdsKv7Fra). All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

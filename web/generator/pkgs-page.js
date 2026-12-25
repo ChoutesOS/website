@@ -141,7 +141,7 @@
       mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
       bug: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9V7a3 3 0 016 0v2"/><rect x="6" y="9" width="12" height="11" rx="6"/><path d="M12 13v7M3 13h3M18 13h3M4 7l2.5 2.5M20 7l-2.5 2.5M4 20l2.5-2.5M20 20l-2.5-2.5"/></svg>'
     };
-    var MAINTAINER = "Choutes Project <admin@choutes.com>";
+    var MAINTAINER = "ChoutesOS <admin@choutes.com>";
     function card(en, m, inner, extra) { return '<section class="pk-panel"' + (extra || "") + "><h2>" + both(en, m) + "</h2>" + inner + "</section>"; }
     function copyCode(text) {
       return '<div class="pk-code"><code>' + esc(text) + '</code><button type="button" class="copy" data-copy="' + esc(text) + '" aria-label="Copy">' + ICON.copy + both("Copy", "Salin") + "</button></div>";
@@ -168,7 +168,7 @@
       if (p.url) rows += row("Homepage", "Laman utama", '<a href="' + esc(p.url) + '" rel="noopener">' + esc(p.url) + "</a>");
       if (p.licenses && p.licenses.length) rows += row("Licences", "Lesen", '<span class="pk-chips">' + p.licenses.map(function (l) { return '<span class="chip">' + esc(l) + "</span>"; }).join("") + "</span>");
       rows += row("Maintainer", "Penyelenggara", '<a href="mailto:admin@choutes.com">' + esc(MAINTAINER) + "</a>");
-      if (packager && packager !== MAINTAINER) rows += row("Packager", "Pembungkus", esc(packager));
+      if (packager && packager.indexOf("admin@choutes.com") < 0) rows += row("Packager", "Pembungkus", esc(packager));
       rows += row("Build date", "Tarikh dibina", moment(p.updated));
       rows += row("Package size", "Saiz pakej", size(p.csize || p.size));
       if (p.isize) rows += row("Installed size", "Saiz dipasang", size(p.isize));

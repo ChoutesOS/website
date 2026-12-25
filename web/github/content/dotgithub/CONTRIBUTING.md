@@ -10,13 +10,13 @@ When you report a problem, describe what you did, what you expected, and what ha
 
 ## Questions and help
 
-Ask questions and get help on the [Choutes Project Discord server](https://discord.gg/nYdsKv7Fra) and in the [Help Center](https://help.choutes.com).
+Ask questions and get help on the [ChoutesOS Discord server](https://discord.gg/nYdsKv7Fra), on [r/ChoutesOS](https://www.reddit.com/r/ChoutesOS/), and in the [Help Center](https://help.choutes.com).
 
 Report security vulnerabilities privately, as described in the [security policy](SECURITY.md).
 
 ## Changes to ChoutesOS
 
-The source repositories are maintained by the Choutes Project team. If you would like to help with code, artwork, translations, or testing, introduce yourself on the [Choutes Project Discord server](https://discord.gg/nYdsKv7Fra) and describe what you would like to work on. The team gives access to the repositories that the work needs.
+The source repositories are maintained by Wafiq, the developer of ChoutesOS. If you would like to help with code, artwork, translations, or testing, introduce yourself on the [ChoutesOS Discord server](https://discord.gg/nYdsKv7Fra) and describe what you would like to work on. Wafiq gives access to the repositories that the work needs.
 
 Do not share secrets, private keys, passwords, or access tokens, in any channel.
 
