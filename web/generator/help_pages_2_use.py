@@ -244,7 +244,8 @@ page("gaming", "use", "Gaming", "Permainan",
      + H2("included", "Included", "Disertakan")
      + TABLE([("Program", "Program"), ("What it is for", "Kegunaannya")], [
          [("Steam", "Steam"), ("Steam games; Windows games run through Proton", "Permainan Steam; permainan Windows berjalan melalui Proton")],
-         [("Faugus Launcher", "Faugus Launcher"), ("Windows games outside Steam (Epic, GOG, Battle.net, any .exe) with Proton through umu-launcher", "Permainan Windows di luar Steam (Epic, GOG, Battle.net, sebarang .exe) dengan Proton melalui umu-launcher")],
+         [("Choutes Play", "Choutes Play"), ("The ChoutesOS game launcher: Windows games outside Steam (Epic Games, Battle.net, EA App, Ubisoft Connect, any .exe) with Choutes Proton, and Linux games", "Pelancar permainan ChoutesOS: permainan Windows di luar Steam (Epic Games, Battle.net, EA App, Ubisoft Connect, sebarang .exe) dengan Choutes Proton, dan permainan Linux")],
+         [("Choutes Proton", "Choutes Proton"), ("The default Proton of ChoutesOS (11.19), in Choutes Play and in Steam", "Proton lalai ChoutesOS (11.19), dalam Choutes Play dan dalam Steam")],
          [("ProtonPlus", "ProtonPlus"), ("Add other Proton and Wine versions (for example GE-Proton) to Steam and the launchers", "Tambah versi Proton dan Wine lain (contohnya GE-Proton) ke Steam dan pelancar")],
          [("Prism Launcher", "Prism Launcher"), ("Minecraft: Java Edition, with mods and several instances", "Minecraft: Java Edition, dengan mod dan beberapa instans")],
          [("Sober", "Sober"), ("Roblox", "Roblox")],
@@ -253,6 +254,14 @@ page("gaming", "use", "Gaming", "Permainan",
      ])
      + P("More games and launchers are in the " + A("software.html", "Software", "Software") + ", for example <strong>PineconeMC</strong>, a Minecraft launcher with Ely.by accounts, under Games.",
          "Lebih banyak permainan dan pelancar ada dalam " + A("software.html", "Software", "Software") + ", contohnya <strong>PineconeMC</strong>, pelancar Minecraft dengan akaun Ely.by, di bawah Games.")
+     + H2("choutes-play", "Choutes Play", "Choutes Play")
+     + P("Choutes Play is the game launcher of ChoutesOS. Windows games run with Choutes Proton, and Linux games sit in the same library. Open it from the Games folder of the application menu.",
+         "Choutes Play ialah pelancar permainan ChoutesOS. Permainan Windows berjalan dengan Choutes Proton, dan permainan Linux berada dalam koleksi yang sama. Bukanya dari folder Games dalam menu aplikasi.")
+     + UL(("<strong>Add a game:</strong> press +, choose the game's .exe, and Choutes Play gives it its own Windows prefix in ~/ChoutesPlay.", "<strong>Tambah permainan:</strong> tekan +, pilih fail .exe permainan, dan Choutes Play memberinya prefix Windows sendiri dalam ~/ChoutesPlay."),
+          ("<strong>Install a store:</strong> Battle.net, Epic Games, EA App, Ubisoft Connect, and Rockstar Launcher install from Choutes Play itself.", "<strong>Pasang kedai:</strong> Battle.net, Epic Games, EA App, Ubisoft Connect dan Rockstar Launcher dipasang dari Choutes Play sendiri."),
+          ("<strong>Per game:</strong> switches for GameMode and MangoHud, and shortcuts on the desktop, in the application menu, or in Steam.", "<strong>Bagi setiap permainan:</strong> suis untuk GameMode dan MangoHud, dan pintasan di desktop, dalam menu aplikasi atau dalam Steam."))
+     + NOTE("info", "Choutes Play replaces Faugus Launcher, and installed systems get it with system updates. At its first start it moves the games, prefixes, covers, and settings of Faugus Launcher, and ~/Faugus becomes ~/ChoutesPlay. Games in folders you chose yourself stay where they are.",
+            "Choutes Play menggantikan Faugus Launcher, dan sistem yang sudah dipasang mendapatnya melalui kemas kini sistem. Pada permulaan pertama ia memindahkan permainan, prefix, kulit muka dan tetapan Faugus Launcher, dan ~/Faugus menjadi ~/ChoutesPlay. Permainan dalam folder yang anda pilih sendiri kekal di tempatnya.")
      + H2("roblox", "Roblox", "Roblox")
      + P("Sober runs Roblox on ChoutesOS. Open it from the Games folder of the application menu, and sign in with your Roblox account.",
          "Sober menjalankan Roblox pada ChoutesOS. Bukanya dari folder Games dalam menu aplikasi, dan log masuk dengan akaun Roblox anda.")
@@ -269,8 +278,8 @@ page("gaming", "use", "Gaming", "Permainan",
      + P("ProtonDB (protondb.com) lists how well each game runs and which settings other players use.",
          "ProtonDB (protondb.com) menyenaraikan sejauh mana setiap permainan berjalan dan tetapan yang digunakan pemain lain.")
      + H2("options", "Launch options", "Pilihan pelancaran")
-     + P("In Steam: right-click a game &gt; Properties &gt; General &gt; Launch Options. In Faugus Launcher, GameMode and MangoHud are switches of each game.",
-         "Dalam Steam: klik kanan permainan &gt; Properties &gt; General &gt; Launch Options. Dalam Faugus Launcher, GameMode dan MangoHud ialah suis bagi setiap permainan.")
+     + P("In Steam: right-click a game &gt; Properties &gt; General &gt; Launch Options. In Choutes Play, GameMode and MangoHud are switches of each game.",
+         "Dalam Steam: klik kanan permainan &gt; Properties &gt; General &gt; Launch Options. Dalam Choutes Play, GameMode dan MangoHud ialah suis bagi setiap permainan.")
      + TABLE([("Launch option", "Pilihan pelancaran"), ("What it does", "Fungsinya")], [
          [("<code>gamemoderun %command%</code>", "<code>gamemoderun %command%</code>"), ("GameMode: the processor runs at full speed while you play", "GameMode: pemproses berjalan pada kelajuan penuh semasa anda bermain")],
          [("<code>mangohud %command%</code>", "<code>mangohud %command%</code>"), ("MangoHud: frames per second, frame time, temperatures, and load on screen; " + KBD("Shift") + " (right) + " + KBD("F12") + " shows or hides it", "MangoHud: bingkai sesaat, masa bingkai, suhu dan beban pada skrin; " + KBD("Shift") + " (kanan) + " + KBD("F12") + " menunjukkan atau menyembunyikannya")],
@@ -290,7 +299,7 @@ page("gaming", "use", "Gaming", "Permainan",
           ("Controllers (Xbox, PlayStation, Switch) work in Steam through Steam Input.", "Pengawal (Xbox, PlayStation, Switch) berfungsi dalam Steam melalui Steam Input."))
      + NOTE("warn", "Some online games with kernel anti-cheat (for example Valorant, Fortnite, and several Call of Duty games) do not run on Linux at all, because their makers do not allow it. Check a game on areweanticheatyet.com before buying it.",
             "Sesetengah permainan dalam talian dengan anti-tipu kernel (contohnya Valorant, Fortnite dan beberapa permainan Call of Duty) langsung tidak berjalan di Linux, kerana pembuatnya tidak membenarkannya. Semak permainan di areweanticheatyet.com sebelum membelinya."),
-     "gaming games steam proton protondb wine winetricks faugus umu protonplus ge-proton prism minecraft sober roblox gamemode mangohud gamescope launch options fps ntsync kernel anti-cheat controller nvidia laptop performance")
+     "gaming games steam proton protondb wine winetricks choutes play choutes proton faugus umu protonplus ge-proton prism minecraft sober roblox gamemode mangohud gamescope launch options fps ntsync kernel anti-cheat controller nvidia laptop performance")
 
 page("appearance", "use", "Appearance", "Rupa",
      "Choutes Dark and Light, your accent colour, and how the login, lock, and boot screens follow them.",
@@ -324,7 +333,7 @@ page("applications", "use", "Included applications", "Aplikasi yang disertakan",
      "Apa yang sedia digunakan selepas pemasangan.",
      TABLE([("Use", "Kegunaan"), ("Applications", "Aplikasi")], [
          [("Internet", "Internet"), ("Helium browser (the default browser), Discord, ZapZap (WhatsApp)", "Pelayar Helium (pelayar lalai), Discord, ZapZap (WhatsApp)")],
-         [("Games", "Permainan"), ("Steam, Faugus Launcher, ProtonPlus, Prism Launcher, Sober", "Steam, Faugus Launcher, ProtonPlus, Prism Launcher, Sober")],
+         [("Games", "Permainan"), ("Steam, Choutes Play, ProtonPlus, Prism Launcher, Sober", "Steam, Choutes Play, ProtonPlus, Prism Launcher, Sober")],
          [("Media", "Media"), ("Spotify, Gwenview (pictures), Okular (PDF and documents), Spectacle (screenshots and screen recording)", "Spotify, Gwenview (gambar), Okular (PDF dan dokumen), Spectacle (tangkapan skrin dan rakaman skrin)")],
          [("Everyday", "Harian"), ("Dolphin (files), Kate (text), Konsole (terminal), Ark (archives), KCalc (calculator)", "Dolphin (fail), Kate (teks), Konsole (terminal), Ark (arkib), KCalc (kalkulator)")],
          [("ChoutesOS", "ChoutesOS"), ("Software, Drivers, Restore Points, Reset System, Windows App Support, Cleaner, Task Manager, Welcome, About This System", "Software, Drivers, Restore Points, Reset System, Windows App Support, Cleaner, Task Manager, Welcome, About This System")],

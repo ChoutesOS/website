@@ -27,8 +27,8 @@ page("welcome", "tools", "Welcome to ChoutesOS", "Welcome to ChoutesOS",
          [("<strong>Everyday</strong>", "<strong>Everyday</strong>"), ("Balanced power, and nothing else changes.", "Kuasa seimbang, dan tiada perkara lain yang berubah.")],
          [("<strong>Gaming</strong>", "<strong>Gaming</strong>"), ("The computer always runs at full power, and games get GameMode.", "Komputer sentiasa berjalan dengan kuasa penuh, dan permainan mendapat GameMode.")],
      ])
-     + P("Games are found without any setting in the game: Steam games (also with Proton), Windows games and programs (Wine, Proton, umu, Faugus Launcher, Lutris, Heroic), and Gamescope. Nothing leaves the computer: the mode only looks at the programs of your account.",
-         "Permainan dikesan tanpa sebarang tetapan dalam permainan: permainan Steam (juga dengan Proton), permainan dan program Windows (Wine, Proton, umu, Faugus Launcher, Lutris, Heroic), dan Gamescope. Tiada apa-apa yang keluar dari komputer: mod ini hanya melihat program akaun anda.")
+     + P("Games are found without any setting in the game: Steam games (also with Proton), Windows games and programs (Wine, Proton, umu, Choutes Play, Lutris, Heroic), and Gamescope. Nothing leaves the computer: the mode only looks at the programs of your account.",
+         "Permainan dikesan tanpa sebarang tetapan dalam permainan: permainan Steam (juga dengan Proton), permainan dan program Windows (Wine, Proton, umu, Choutes Play, Lutris, Heroic), dan Gamescope. Tiada apa-apa yang keluar dari komputer: mod ini hanya melihat program akaun anda.")
      + H2("autologin", "Sign in automatically", "Log masuk secara automatik")
      + P("<strong>Sign in automatically when the computer starts</strong> opens your account without the password at every start. The lock screen and the administrator password stay. Saved passwords (the wallet) may ask for your password once after an automatic login.",
          "<strong>Sign in automatically when the computer starts</strong> membuka akaun anda tanpa kata laluan pada setiap permulaan. Skrin kunci dan kata laluan pentadbir kekal. Kata laluan yang disimpan (wallet) mungkin meminta kata laluan anda sekali selepas log masuk automatik.")
@@ -111,8 +111,8 @@ page("windows-apps", "tools", "Windows programs", "Program Windows",
              ("Open it", "Bukanya", "The installed programs appear under <strong>Your Windows programs</strong> and in the application menu.",
               "Program yang dipasang dipaparkan di bawah <strong>Your Windows programs</strong> dan dalam menu aplikasi."))
      + H2("games", "Windows games", "Permainan Windows")
-     + P("Games run best with <strong>Play a Windows game</strong> (Faugus Launcher with Proton, DXVK, and VKD3D) or through Steam. In Dolphin: right-click the game's .exe &gt; Open With &gt; Play as a Game.",
-         "Permainan berjalan paling baik dengan <strong>Play a Windows game</strong> (Faugus Launcher dengan Proton, DXVK dan VKD3D) atau melalui Steam. Dalam Dolphin: klik kanan .exe permainan &gt; Open With &gt; Play as a Game.")
+     + P("Games run best with <strong>Play a Windows game</strong> (Choutes Play with Choutes Proton, DXVK, and VKD3D) or through Steam. In Dolphin: right-click the game's .exe &gt; Open With &gt; Play as a Game.",
+         "Permainan berjalan paling baik dengan <strong>Play a Windows game</strong> (Choutes Play dengan Choutes Proton, DXVK dan VKD3D) atau melalui Steam. Dalam Dolphin: klik kanan .exe permainan &gt; Open With &gt; Play as a Game.")
      + H2("parts", "Parts that Windows programs need", "Komponen yang diperlukan program Windows")
      + P("Many programs need these. They are downloaded from Microsoft once; install them when a program asks for them or does not start.",
          "Banyak program memerlukannya. Ia dimuat turun daripada Microsoft sekali; pasang apabila program memintanya atau tidak mahu bermula.")
@@ -133,7 +133,7 @@ page("windows-apps", "tools", "Windows programs", "Program Windows",
      ])
      + NOTE("tip", "Look for a Linux version first: many programs have one in " + A("software.html", "Software") + ", and it always runs better than a Windows version.",
             "Cari versi Linux dahulu: banyak program ada versi Linux dalam " + A("software.html", "Software") + ", dan ia sentiasa berjalan lebih baik daripada versi Windows."),
-     "windows exe msi wine proton faugus dxvk vkd3d visual c++ vcrun fonts corefonts dotnet .net office adobe wine settings c drive log fresh start bottles")
+     "windows exe msi wine proton choutes play faugus dxvk vkd3d visual c++ vcrun fonts corefonts dotnet .net office adobe wine settings c drive log fresh start bottles")
 
 page("choutes-command", "tools", "The choutes command", "Arahan choutes",
      "Update, install, remove, and clean up from the terminal, the safe way of Software.",
