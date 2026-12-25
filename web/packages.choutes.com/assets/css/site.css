@@ -1280,5 +1280,6 @@ html.lite .bl-box::after, html.lite .bl-card::after { background: none; }
 .badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
 .badge-row img { display: block; height: 20px; width: auto; }
 .badge-row.sf-awards { gap: 16px; }
+.badge-row.sf-awards img { height: auto; max-width: 125px; }
 .badges-block { margin-top: 28px; display: grid; justify-items: center; }
 .badges-block .badge-row { justify-content: center; }
