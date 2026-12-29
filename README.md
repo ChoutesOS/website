@@ -1,31 +1,42 @@
-# choutes-web
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChoutesOS/.profile/main/assets/banner.png" alt="ChoutesOS" width="100%">
+</p>
 
-The ChoutesOS websites and everything around them that is not part of the system itself. This repository is
-private. The system is in [choutes-pkgs](https://github.com/ChoutesOS/choutes-pkgs), [choutes-iso](https://github.com/ChoutesOS/choutes-iso),
-and [choutes-calamares-config](https://github.com/ChoutesOS/choutes-calamares-config).
+<p align="center">
+  <a href="https://choutes.com">Website</a> &nbsp;&middot;&nbsp;
+  <a href="https://choutes.com/download.html">Download</a> &nbsp;&middot;&nbsp;
+  <a href="https://help.choutes.com">Help Center</a> &nbsp;&middot;&nbsp;
+  <a href="https://blog.choutes.com">News</a> &nbsp;&middot;&nbsp;
+  <a href="https://discord.gg/nYdsKv7Fra">Discord</a> &nbsp;&middot;&nbsp;
+  <a href="https://www.youtube.com/@ChoutesOS">YouTube</a> &nbsp;&middot;&nbsp;
+  <a href="https://www.facebook.com/ChoutesOS">Facebook</a> &nbsp;&middot;&nbsp;
+  <a href="https://www.tiktok.com/@choutesproject">TikTok</a> &nbsp;&middot;&nbsp;
+  <a href="https://choutes.com/donate.html">Donate</a>
+</p>
+
+# ChoutesOS websites
+
+The ChoutesOS websites: [choutes.com](https://choutes.com), the [Help Center](https://help.choutes.com), [packages.choutes.com](https://packages.choutes.com) and the [blog](https://blog.choutes.com). The pages are made by Python generators in English, Malay and Chinese, and Cloudflare serves the built folders as they are, with no build step on its side, so build the pages before you commit.
 
 ## Sites
 
-| Site | Folder | Cloudflare Pages project |
+| Site | Folder | Served by |
 | --- | --- | --- |
-| [choutes.com](https://choutes.com) | `web/choutes.com/` | `choutes-web` |
-| [help.choutes.com](https://help.choutes.com) | `web/help.choutes.com/` | `choutes-help` |
-| [packages.choutes.com](https://packages.choutes.com) | `web/packages.choutes.com/` | `choutes-packages` |
-
-Every push to `main` deploys all three sites. The folders are served as they are, with no build step, so build
-the pages before you commit.
+| [choutes.com](https://choutes.com) | `web/choutes.com/` | Cloudflare Pages `choutes-web` |
+| [help.choutes.com](https://help.choutes.com) | `web/help.choutes.com/` | Cloudflare Pages `choutes-help` |
+| [packages.choutes.com](https://packages.choutes.com) | `web/packages.choutes.com/` | Cloudflare Pages `choutes-packages` |
+| [blog.choutes.com](https://blog.choutes.com) | `web/blog/` | Cloudflare Worker |
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
-| `web/generator/` | The Python generators of the sites (English, Malay, and Chinese) |
-| `web/packages.choutes.com/_worker.js` | Sends pacman to the `repo-x86_64` release of [packages](https://github.com/ChoutesOS/packages) and serves the package API |
-| `web/blog/` | The blog Worker (`blog.choutes.com`) and its posts |
-| `web/promo/` | The promotional videos: `landscape/` (16:9, home page) and `vertical/` (9:16, TikTok, Reels, Shorts) |
-| `web/github/` | The content of the public GitHub repositories, the GitHub banner, and the release notes |
+| `web/generator/` | The generators of the sites |
+| `web/blog/` | The blog Worker and its posts |
+| `web/promo/` | Promotional videos: `landscape/` (16:9, home page) and `vertical/` (9:16, short video sites) |
+| `web/github/` | Text and banner used on the code repositories, and the release notes |
 | `art/` | Artwork sources |
-| `packgen/` | The release packs (`packNN.sh`) and the tools that made them, kept as a record |
+| `packgen/` | Earlier release packs and the tools that made them, kept as a record |
 
 ## Building the pages
 
@@ -33,9 +44,16 @@ the pages before you commit.
 web/generator/build7.sh
 ```
 
-`build7.sh` builds the three sites (Python 3) with `pages6.py`, `help6.py`, and `pkgsite6.py` into `web/site6`,
-`web/help6`, and `web/pkgs6`; the served folders are the ones in the table above. The download
-links of choutes.com are in `web/generator/release.json`. After a change to CSS, JavaScript, or pictures, raise
-`ASSET_V` in `common6.py` so that browsers load the new files.
+`build7.sh` builds the three sites with `pages6.py`, `help6.py` and `pkgsite6.py` into `web/site6`, `web/help6` and `web/pkgs6`; the served folders are the ones in the table above. The download links of choutes.com are in `web/generator/release.json`. After a change to CSS, JavaScript or pictures, raise `ASSET_V` in `common6.py` so that browsers load the new files.
 
-<sub>Developed by Choutes Project.</sub>
+## Help and bug reports
+
+Ask on the [ChoutesOS Discord server](https://discord.gg/nYdsKv7Fra) or open an issue in this repository. To report a security problem, follow the [security policy](https://github.com/ChoutesOS/.profile/blob/main/SECURITY.md). You can also write to me at [admin@choutes.com](mailto:admin@choutes.com).
+
+## License
+
+This repository has no license file yet. The ChoutesOS name, logo, artwork, wallpapers and site text are not covered by any code license.
+
+---
+
+<sub>ChoutesOS is developed by Wafiq (Choutes Project) in Malaysia. The ChoutesOS name, logo and artwork are not covered by the license of this repository.</sub>
