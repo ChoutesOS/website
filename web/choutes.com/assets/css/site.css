@@ -1283,3 +1283,20 @@ html.lite .bl-box::after, html.lite .bl-card::after { background: none; }
 .badge-row.sf-awards img { height: auto; max-width: 125px; }
 .badges-block { margin-top: 28px; display: grid; justify-items: center; }
 .badges-block .badge-row { justify-content: center; }
+
+/* ---- the home page, calmer (2026.12.29): text on the left, the desktop on the right ---- */
+.hero.calm { text-align: left; padding-bottom: clamp(56px, 8vw, 104px); }
+.hero.calm .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero.calm .hero-text { display: flex; flex-direction: column; align-items: flex-start; }
+.hero.calm .pill { margin-bottom: 22px; }
+.hero.calm h1 { font-size: clamp(2.3rem, 4.4vw, 3.7rem); line-height: 1.08; letter-spacing: -.035em; max-width: 12em; margin-bottom: 20px; }
+.hero.calm h1 .soft { color: var(--muted); }
+.hero.calm .lead { margin: 0 0 30px; max-width: 32em; }
+.hero.calm .hero-note { margin-top: 20px; max-width: 34em; }
+.hero.calm .hero-shot { width: 100%; margin: 0; }
+.hero.calm .hero-shot::before { opacity: .45; }
+.hero.calm > .mesh i { opacity: .55; }
+@media (max-width: 980px) {
+  .hero.calm .wrap { grid-template-columns: 1fr; }
+  .hero.calm .hero-shot { margin-top: 12px; }
+}

@@ -25,8 +25,10 @@ REDDIT = "https://www.reddit.com/r/ChoutesOS/"
 KNOWN_ISSUES = "https://blog.choutes.com/p/2026-12-23-known-issues"
 DISCORD = "https://discord.gg/nYdsKv7Fra"
 TIKTOK = "https://www.tiktok.com/@choutesproject"
+YOUTUBE = "https://www.youtube.com/@ChoutesOS"
+FACEBOOK = "https://www.facebook.com/ChoutesOS"
 GITHUB = "https://github.com/ChoutesOS"
-HUB = "https://github.com/ChoutesOS/ChoutesOS"
+HUB = GITHUB
 DONATE_EXT = "https://sociabuzz.com/choutesos/donate"
 PATREON = "https://www.patreon.com/join/choutesos"
 EMAIL = "admin@choutes.com"
@@ -36,13 +38,13 @@ CONDUCT = "https://github.com/ChoutesOS/.github/blob/main/CODE_OF_CONDUCT.md"
 REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = REL["file"]
-RELEASE_NOTES = f"{HUB}/releases/tag/{VERSION}"
+RELEASE_NOTES = BLOG
 # The newest version of ChoutesOS: the updates in Software (the installation image stays VERSION;
 # an installation with the internet installs these updates, pack 282).
 LATEST = "2026.12.23"
 # No post for 2026.12.23 yet: the news list, until a post is written.
 LATEST_POST = BLOG
-ASSET_V = "2026.12.19-8"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.12.29-1"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "11 December 2026"
 LEGAL_DATE_MS = "11 Disember 2026"
 
@@ -162,6 +164,12 @@ TIKTOK_MARK = ("M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.
                ".18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37"
                "-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61"
                ".19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z")
+YOUTUBE_MARK = ("M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186"
+                "C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505"
+                "a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z")
+FACEBOOK_MARK = ("M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41"
+                 "c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24"
+                 "C19.62 23.1 24 18.1 24 12.07")
 ICON_MENU = svg("M4 7h16M4 12h16M4 17h16")
 ICON_CLOSE = svg("M6 6l12 12M18 6L6 18")
 CURVE = ""   # the earlier design drew a curve under the page head; kept for the Help Center generator
@@ -229,7 +237,6 @@ def header(current):
         nav(link("main", "donate.html"), "Donate", "Derma", "donate.html", "nav-link nav-only-mobile"),
     ])
     return f"""<a class="skip" href="#main">{t("Skip to content", "Langkau ke kandungan")}</a>
-<div class="dw-bar" role="region" aria-label="DistroWatch"><div class="wrap dw-row"><span class="dw-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 012 2v4h5.5a2 2 0 012 2.3l-1.2 7A2 2 0 0117.3 20H7"/></svg></span><p class="dw-text"><span class="dw-long">{t("Help ChoutesOS get listed on DistroWatch: press <strong>Recommend</strong> next to it.<span class='dw-free'> Free, no account needed.</span>", "Bantu ChoutesOS disenaraikan di DistroWatch: tekan <strong>Recommend</strong> di sebelahnya.<span class='dw-free'> Percuma, tanpa akaun.</span>")}</span><span class="dw-short">{t("Help ChoutesOS get listed on DistroWatch.", "Bantu ChoutesOS disenaraikan di DistroWatch.")}</span></p><a class="dw-btn" href="https://distrowatch.com/dwres.php?resource=links#new" target="_blank" rel="noopener"><span class="dw-long">{t("Recommend on DistroWatch", "Cadangkan di DistroWatch")}</span><span class="dw-short">{t("Recommend", "Cadangkan")}</span>{svg(I["external"])}</a><button type="button" class="dw-close" data-dw-close aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
 <header class="site-header" data-header>
   <div class="wrap bar">
     <a class="brand" href="{link("main", "")}" aria-label="ChoutesOS">{logo_imgs()}</a>
@@ -270,7 +277,6 @@ def footer():
             (link("main", "screenshots.html"), "Screenshots", "Tangkapan skrin"),
             (link("main", "download.html"), "Download", "Muat turun"),
             (link("blog", ""), "News & Updates", "Berita & Kemas Kini"),
-            (RELEASE_NOTES, "Release notes", "Nota keluaran"),
             (link("pkgs", ""), "Package mirror", "Cermin pakej"),
         ]),
         col("Help", "Bantuan", [
@@ -278,16 +284,15 @@ def footer():
             (link("help", "installation.html"), "How to install", "Cara memasang"),
             (link("help", "system-requirements.html"), "System requirements", "Keperluan sistem"),
             (DISCORD, "Report a problem (Discord)", "Laporkan masalah (Discord)"),
-            (f"{HUB}/issues/new?template=bug_report.yml", "Report on GitHub", "Lapor di GitHub"),
         ]),
         col("Community", "Komuniti", [
             (DISCORD, "Discord", "Discord"),
-            (REDDIT, "Reddit", "Reddit"),
+            (YOUTUBE, "YouTube", "YouTube"),
+            (FACEBOOK, "Facebook", "Facebook"),
             (TIKTOK, "TikTok", "TikTok"),
+            (REDDIT, "Reddit", "Reddit"),
             (GITHUB, "GitHub", "GitHub"),
             (link("main", "community.html"), "Get involved", "Sertai komuniti"),
-            (DISTROSCOPE, "Review on DistroScope", "Ulas di DistroScope"),
-            (SF_REVIEWS, "Review on SourceForge", "Ulas di SourceForge"),
             (link("main", "donate.html"), "Donate", "Derma"),
         ]),
         col("Project", "Projek", [
@@ -302,8 +307,10 @@ def footer():
     ])
     social = "".join(f'<a href="{h}" title="{n}" aria-label="{n}">{ic}</a>' for h, n, ic in [
         (DISCORD, "Discord", svg(DISCORD_MARK, fill=True)),
-        (REDDIT, "Reddit", svg(REDDIT_MARK, fill=True)),
+        (YOUTUBE, "YouTube", svg(YOUTUBE_MARK, fill=True)),
+        (FACEBOOK, "Facebook", svg(FACEBOOK_MARK, fill=True)),
         (TIKTOK, "TikTok", svg(TIKTOK_MARK, fill=True)),
+        (REDDIT, "Reddit", svg(REDDIT_MARK, fill=True)),
         (GITHUB, "GitHub", svg(GITHUB_MARK, fill=True)),
         (f"mailto:{EMAIL}", "Email", svg(I["mail"])),
     ])
@@ -336,9 +343,9 @@ def footer():
 </footer>"""
 
 
-# ---- no loading screen (pack 269b: the websites open at once) ----------------------------------
+# ---- the loading screen: choutes-loader.js, right after <body>; it closes when the page has loaded --
 SPLASH_HEAD = ""
-SPLASH_BODY = ""
+SPLASH_BODY = f'<script src="assets/js/choutes-loader.js?v={ASSET_V}"></script>\n'
 
 
 # ---- before the page is drawn: language and theme ----------------------------------------------
@@ -371,7 +378,6 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
     var light = p === "light" || (p === "system" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
     d.setAttribute("data-theme", light ? "light" : "dark");
     d.setAttribute("data-theme-pref", p);
-    try { if ((ck("choutes-dw-notice") || localStorage.getItem("choutes-dw-notice")) === "closed") d.classList.add("dw-off"); } catch (e) {}
   })();
 </script>
 """
@@ -469,6 +475,7 @@ def copy_assets(out, img_names=None):
     shutil.copy(HERE6 / "site7.css", out / "css" / "site.css")
     (out / "js").mkdir(parents=True, exist_ok=True)
     shutil.copy(HERE6 / "site7.js", out / "js" / "site.js")
+    shutil.copy(HERE6 / "choutes-loader.js", out / "js" / "choutes-loader.js")
     (out / "img").mkdir(parents=True, exist_ok=True)
     for n in ["logo-white.png", "logo-dark.png", "icon.svg", "favicon-32.png", "apple-touch-icon.png",
               "choutesos-lockup-white.svg", "choutesos-lockup-dark.svg", "choutesos-icon.svg",

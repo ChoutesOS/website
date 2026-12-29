@@ -76,8 +76,8 @@
     if (document.cookie.indexOf(k + "=") >= 0) return;
     try { var v = localStorage.getItem(k); if (v) cookie(k, v); } catch (e) {}
   });
-  // Without a chosen language, the country of the visitor decides (see the script in <head>), and a
-  // small notice says so once per visit, with the other two languages one tap away.
+  // Without a chosen language, the country of the visitor decides (see the script in <head>);
+  // the language buttons in the header change it.
   function countryLang() {
     var cc = root.getAttribute("data-cc") || "";
     return /^(MY|BN)$/.test(cc) ? "ms" : /^(CN|TW|HK|MO)$/.test(cc) ? "zh" : "en";
@@ -85,43 +85,6 @@
   var chosen = stored("choutes-lang");
   if (chosen !== "en" && chosen !== "ms" && chosen !== "zh") chosen = null;
   setLang(asked || chosen || countryLang(), !!asked);
-  if (!asked && !chosen) langNotice();
-  function langNotice() {
-    try { if (sessionStorage.getItem("choutes-lang-notice")) return; sessionStorage.setItem("choutes-lang-notice", "1"); } catch (e) { return; }
-    var cur = root.getAttribute("lang");
-    var NAMES = { en: "English", ms: "Bahasa Melayu", zh: "中文" };
-    var SAY = {
-      en: ["This website is in English.", "Also in"],
-      ms: ["Laman web ini dalam Bahasa Melayu mengikut negara anda.", "Juga dalam"],
-      zh: ["根据您所在的地区，本网站以中文显示。", "其他语言"],
-    };
-    var box = document.createElement("div");
-    box.id = "lang-notice";
-    box.className = "lang-notice";
-    box.setAttribute("role", "status");
-    box.setAttribute("lang", cur === "zh" ? "zh-Hans" : cur);
-    var p = document.createElement("p");
-    p.textContent = SAY[cur][0] + (cur === "zh" ? SAY[cur][1] + "：" : " " + SAY[cur][1] + ": ");
-    ["en", "ms", "zh"].forEach(function (l) {
-      if (l === cur) return;
-      var b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("data-set-lang", l);
-      b.textContent = NAMES[l];
-      p.appendChild(b);
-    });
-    var x = document.createElement("button");
-    x.type = "button";
-    x.className = "lang-notice-x";
-    x.setAttribute("aria-label", cur === "ms" ? "Tutup" : cur === "zh" ? "关闭" : "Close");
-    x.textContent = "\u00d7";
-    x.addEventListener("click", function () { box.remove(); });
-    box.appendChild(p);
-    box.appendChild(x);
-    document.body.appendChild(box);
-    setTimeout(function () { box.classList.add("show"); }, 600);
-    setTimeout(function () { if (box.parentNode) { box.classList.remove("show"); setTimeout(function () { box.remove(); }, 400); } }, 12000);
-  }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-set-lang]");
     if (b) setLang(b.getAttribute("data-set-lang"), true);
@@ -336,12 +299,6 @@
     });
   })();
 
-  // ---- the DistroWatch notice: the close button hides it for good in this browser ----
-  document.addEventListener("click", function (e) {
-    if (!e.target.closest("[data-dw-close]")) return;
-    store("choutes-dw-notice", "closed");
-    root.classList.add("dw-off");
-  });
 
   // ---- copy buttons ----
   document.addEventListener("click", function (e) {
