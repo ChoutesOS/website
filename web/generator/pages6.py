@@ -56,21 +56,12 @@ DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["downloa
 # ================================================================================================
 # Home
 # ================================================================================================
-home = f"""<section class="hero">
-  {mesh()}<div class="grid-bg" aria-hidden="true"></div>
+home = f"""<section class="hero calm">
+  {mesh()}
   <div class="wrap">
+   <div class="hero-text">
     <a class="pill" href="{LATEST_POST}">{t(f"New: ChoutesOS {LATEST}", f"Baharu: ChoutesOS {LATEST}")}<b>{t("News", "Berita")}{svg(I["chev"])}</b></a>
-    <div class="logo3d" aria-hidden="true">
-      <div class="glow"></div>
-      <div class="l3">
-        <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-12px)">
-        <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-8px)">
-        <img class="depth" src="assets/img/logo-depth.webp" alt="" style="transform: translateZ(-4px)">
-        <img class="face" src="assets/img/logo-icon.webp" alt="">
-        <div class="shine"></div>
-      </div>
-    </div>
-    {b("h1", 'Built for play. <span class="grad">Ready for everything else.</span>', 'Dibina untuk bermain. <span class="grad">Sedia untuk segalanya.</span>')}
+    {b("h1", 'Built for play. <span class="soft">Ready for everything else.</span>', 'Dibina untuk bermain. <span class="soft">Sedia untuk segalanya.</span>')}
     {b("p", "ChoutesOS is a free, stable Linux system for your PC: the KDE Plasma desktop set up and themed for you, Steam ready to go, its own kernel, and the right drivers found for you.",
            "ChoutesOS ialah sistem Linux percuma dan stabil untuk PC anda: desktop KDE Plasma yang sudah disediakan dan ditema untuk anda, Steam sedia digunakan, kernel sendiri, dan pemacu yang betul dicarikan untuk anda.", 'class="lead"')}
     <div class="btn-row">
@@ -78,7 +69,7 @@ home = f"""<section class="hero">
       <a class="btn btn-glass btn-big" href="features.html">{t("Explore the features", "Terokai ciri-cirinya")}{svg(I["arrow"])}</a>
     </div>
     {b("p", f"Version {LATEST} (installation image {VERSION}) &middot; {SIZE} &middot; 64-bit PCs with AMD or Intel graphics, NVIDIA with the Choutes Kernel", f"Versi {LATEST} (imej pemasangan {VERSION}) &middot; {SIZE} &middot; PC 64-bit dengan grafik AMD atau Intel, NVIDIA dengan Choutes Kernel", 'class="hero-note"')}
-    
+   </div>
     <div class="hero-shot">
       <div class="window">
         <img src="assets/img/desktop.webp" srcset="assets/img/desktop-800.webp 800w, assets/img/desktop.webp 1600w" sizes="(max-width: 1140px) 100vw, 1100px" width="1600" height="818" alt="The ChoutesOS desktop">
@@ -94,21 +85,6 @@ home = f"""<section class="hero">
   <span>{svg(I["heart"])}{t("No ads, no tracking", "Tiada iklan, tiada penjejakan")}</span>
 </div></div>
 
-<section class="section duo-section" id="choutesos">
-  <div class="wrap">
-    <div class="section-head reveal">
-      {b("span", "ChoutesOS and its developer", "ChoutesOS dan pembangunnya", 'class="eyebrow"')}
-      {b("h2", "One system, made by one developer", "Satu sistem, dibuat oleh satu pembangun")}
-    </div>
-    <div class="duo">
-      <div class="card duo-card reveal"><img src="assets/img/choutesos-icon.svg" width="56" height="56" alt="" loading="lazy">
-        {b("h3", "ChoutesOS is the system", "ChoutesOS ialah sistemnya")}{b("p", "What you download, install, and use every day: the desktop, the applications, the kernel, and the updates in Software.", "Apa yang anda muat turun, pasang dan gunakan setiap hari: desktop, aplikasi, kernel dan kemas kini dalam Software.")}</div>
-      <div class="card duo-card reveal"><div class="tile">{svg(I["users"])}</div>
-        {b("h3", "One developer in Malaysia", "Seorang pembangun di Malaysia")}{b("p", "Wafiq makes, maintains, and supports ChoutesOS: the system, the websites, the package mirror, GitHub, and the community on Discord and Reddit.", "Wafiq membuat, menyelenggara dan menyokong ChoutesOS: sistemnya, laman web, cermin pakej, GitHub dan komuniti di Discord dan Reddit.")}</div>
-    </div>
-    <div class="btn-row" style="justify-content:center;margin-top:28px"><a class="btn btn-outline" href="about.html">{t("About ChoutesOS", "Perihal ChoutesOS")}{svg(I["arrow"])}</a></div>
-  </div>
-</section>
 
 <section class="section home-news-section" id="news">
   <div class="wrap">
@@ -122,23 +98,6 @@ home = f"""<section class="hero">
   </div>
 </section>
 
-<section class="section home-review-section" id="review">
-  <div class="wrap">
-    <div class="home-review reveal">
-      <div class="hr-text">
-        <div class="hr-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg></div>
-        {b("h2", "Tried ChoutesOS? Rate it", "Sudah mencuba ChoutesOS? Beri penilaian")}
-        {b("p", "A review on DistroScope or SourceForge takes a minute and helps other people find ChoutesOS. Good or bad, every honest review helps me make it better.", "Ulasan di DistroScope atau SourceForge hanya mengambil seminit dan membantu orang lain menemui ChoutesOS. Baik atau buruk, setiap ulasan jujur membantu saya memperbaikinya.")}
-      </div>
-      <div class="hr-actions">
-        <a class="btn btn-light btn-big" href="{DISTROSCOPE}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="hr-btn-star"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>{t("Review on DistroScope", "Ulas di DistroScope")}{svg(I["external"])}</a>
-        <a class="btn btn-light btn-big" href="{SF_REVIEWS}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="hr-btn-star"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>{t("Review on SourceForge", "Ulas di SourceForge")}{svg(I["external"])}</a>
-        <a class="btn btn-glass btn-big" href="{DISCORD}" target="_blank" rel="noopener">{svg(I["bug"])}{t("Report a problem", "Laporkan masalah")}</a>
-        {b("p", "Something not working? Tell me on Discord first, so I can fix it.", "Ada yang tidak berfungsi? Beritahu saya di Discord dahulu, supaya saya boleh membaikinya.", 'class="hr-note"')}
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="section white" id="start">
   <div class="wrap">
@@ -157,8 +116,8 @@ home = f"""<section class="hero">
       </a>
       <a class="bento-tile b-wide reveal" href="features.html#software">
         <div class="bt-text">{svg(I["bag"], cls="bt-icon")}{b("h3", "Every app in one place", "Semua aplikasi di satu tempat")}
-          {b("p", "Software brings apps and games from Flathub and the AUR, and the updates of the whole system, into one window.",
-                 "Software menghimpunkan aplikasi dan permainan dari Flathub dan AUR, serta kemas kini seluruh sistem, dalam satu tetingkap.")}</div>
+          {b("p", "Software brings apps and games from Flathub and the AUR into one window, and keeps them up to date.",
+                 "Software menghimpunkan aplikasi dan permainan dari Flathub dan AUR dalam satu tetingkap, dan memastikannya sentiasa terkini.")}</div>
         <div class="bt-shot side"><img src="assets/img/software-800.webp" width="800" height="409" alt="Software" loading="lazy"></div>
       </a>
       <div class="bento-tile reveal">
@@ -238,8 +197,8 @@ home = f"""<section class="hero">
       <div class="split-text reveal">
         {b("span", "Software", "Software", 'class="eyebrow"')}
         {b("h2", "Find it, install it, keep it current", "Cari, pasang, sentiasa terkini")}
-        {b("p", "Browse editor's picks, games, and categories, see screenshots and the download size before you install, and cancel at any time. Updates of the system and of your apps are checked in the background and installed together, and they can be paused for up to a month.",
-               "Layari pilihan editor, permainan dan kategori, lihat tangkapan skrin dan saiz muat turun sebelum memasang, dan batalkan bila-bila masa. Kemas kini sistem dan aplikasi anda disemak di latar belakang dan dipasang bersama, dan boleh dijeda sehingga sebulan.")}
+        {b("p", "Browse editor's picks, games, and categories, see screenshots and the download size before you install, and cancel at any time. Software keeps your apps up to date; the updates of the system are in Settings, under Updates.",
+               "Layari pilihan editor, permainan dan kategori, lihat tangkapan skrin dan saiz muat turun sebelum memasang, dan batalkan bila-bila masa. Software memastikan aplikasi anda sentiasa terkini; kemas kini sistem ada dalam Settings, di bawah Updates.")}
         <a class="btn btn-outline" href="features.html#software">{t("More about Software", "Lagi tentang Software")}{svg(I["arrow"])}</a>
       </div>
       <div class="reveal">{shot("software", "Software, the app store of ChoutesOS")}</div>
@@ -333,7 +292,7 @@ home = f"""<section class="hero">
       <details class="faq-item reveal"><summary>{t("Will my games run?", "Adakah permainan saya boleh dimainkan?")}{svg(I["chev"])}</summary>
         {b("p", "Most Steam games run through Proton, and Choutes Play opens other Windows games with Choutes Proton. Online games with kernel anti-cheat may not run on Linux at all." + " <a href=\"" + HELP + "gaming.html\">" + t("Read more", "Baca lagi") + "</a>", "Kebanyakan permainan Steam berjalan melalui Proton, dan Choutes Play membuka permainan Windows lain dengan Choutes Proton. Permainan dalam talian dengan anti-tipu kernel mungkin langsung tidak berjalan di Linux." + " <a href=\"" + HELP + "gaming.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
       <details class="faq-item reveal"><summary>{t("How do updates work?", "Bagaimana kemas kini berfungsi?")}{svg(I["chev"])}</summary>
-        {b("p", "Software checks for updates in the background. System updates are installed while the computer restarts." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>", "Software menyemak kemas kini di latar belakang. Kemas kini sistem dipasang semasa komputer dimulakan semula," + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
+        {b("p", "Settings checks for system updates in the background, and they are installed while the computer restarts. Software keeps your apps up to date." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>", "Settings menyemak kemas kini sistem di latar belakang, dan ia dipasang semasa komputer dimulakan semula. Software memastikan aplikasi anda sentiasa terkini." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
       <details class="faq-item reveal"><summary>{t("What does my computer need?", "Apa yang komputer saya perlukan?")}{svg(I["chev"])}</summary>
         {b("p", "At least a 64-bit PC with 2 cores, 4 GB of memory, 40 GB of storage, AMD or Intel graphics (NVIDIA works with the Choutes Kernel after the installation), and an internet connection for the installation. For games, 8 GB of memory or more, graphics with Vulkan 1.3, and an SSD of 250 GB or more are recommended." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>", "Sekurang-kurangnya PC 64-bit dengan 2 teras, memori 4 GB, storan 40 GB, grafik AMD atau Intel (NVIDIA berfungsi dengan Choutes Kernel selepas pemasangan), dan sambungan internet untuk pemasangan. Untuk permainan, memori 8 GB atau lebih, grafik dengan Vulkan 1.3 dan SSD 250 GB atau lebih disyorkan." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
     </div>
@@ -391,9 +350,9 @@ feat_sections = [
      "setup-usage", [("Daily Use leaves out the gaming tools and keeps Windows App Support", "Kegunaan Harian tidak menyertakan alat permainan dan mengekalkan Windows App Support"),
                      ("12-hour or 24-hour clock, or the one of your region", "Jam 12 jam atau 24 jam, atau mengikut kawasan anda"),
                      ("Sign in automatically if you want to", "Log masuk secara automatik jika anda mahu")]),
-    ("software", "Software", "Software", "Apps and updates in one window", "Aplikasi dan kemas kini dalam satu tetingkap",
-     "Software finds applications and games on Flathub and in the AUR, with screenshots, download sizes, and the names of the people who make them. It also checks for system updates in the background and installs them with your apps.",
-     "Software mencari aplikasi dan permainan di Flathub dan AUR, dengan tangkapan skrin, saiz muat turun dan nama pembuatnya. Ia juga menyemak kemas kini sistem di latar belakang dan memasangnya bersama aplikasi anda.",
+    ("software", "Software", "Software", "Every app in one window", "Semua aplikasi dalam satu tetingkap",
+     "Software finds applications and games on Flathub and in the AUR, with screenshots, download sizes, and the names of the people who make them, and keeps your apps up to date. The updates of the system are in Settings, under Updates.",
+     "Software mencari aplikasi dan permainan di Flathub dan AUR, dengan tangkapan skrin, saiz muat turun dan nama pembuatnya, dan memastikan aplikasi anda sentiasa terkini. Kemas kini sistem ada dalam Settings, di bawah Updates.",
      "software", [("Editor's picks, games, and categories", "Pilihan editor, permainan dan kategori"),
                   ("An install queue: cancel an installation at any time", "Barisan pemasangan: batalkan pemasangan bila-bila masa"),
                   ("Updates can be paused for up to a month", "Kemas kini boleh dijeda sehingga sebulan")]),
@@ -460,8 +419,8 @@ features = page_head(("Features", "Ciri"), ("Everything in ChoutesOS", "Segala-g
     <div class="section-head reveal">
       {b("span", "Under the hood", "Di sebalik tabir", 'class="eyebrow"')}
       {b("h2", "Built on Arch Linux", "Dibina di atas Arch Linux")}
-      {b("p", "ChoutesOS uses the packages of Arch Linux from one tested date and adds its own from a signed repository, both from its own mirror, packages.choutes.com. New versions arrive as normal updates in Software.",
-             "ChoutesOS menggunakan pakej Arch Linux daripada satu tarikh yang telah diuji dan menambah pakejnya sendiri dari repositori bertandatangan, kedua-duanya dari cermin sendiri, packages.choutes.com. Versi baharu tiba sebagai kemas kini biasa dalam Software.")}
+      {b("p", "ChoutesOS uses the packages of Arch Linux from one tested date and adds its own from a signed repository, both from its own mirror, packages.choutes.com. New versions arrive as normal updates in Settings, under Updates.",
+             "ChoutesOS menggunakan pakej Arch Linux daripada satu tarikh yang telah diuji dan menambah pakejnya sendiri dari repositori bertandatangan, kedua-duanya dari cermin sendiri, packages.choutes.com. Versi baharu tiba sebagai kemas kini biasa dalam Settings, di bawah Updates.")}
     </div>
     <div class="cards">
       {card("undo", "Restore Points", "Restore Points", "A Btrfs snapshot before every system update, to go back in a few clicks.", "Snapshot Btrfs sebelum setiap kemas kini sistem, untuk kembali dalam beberapa klik.")}
