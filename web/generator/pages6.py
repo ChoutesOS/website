@@ -56,282 +56,182 @@ DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["downloa
 # ================================================================================================
 # Home
 # ================================================================================================
-home = f"""<section class="hero calm">
-  {mesh()}
+CHK = svg(I["check"])
+DOT = svg(I["info"])
+def h2card(icon, en_h, ms_h, en_p, ms_p, href):
+    return (f'<a class="h2-card glass reveal" href="{href}"><span class="h2-ico">{svg(I[icon])}</span>'
+            f'{b("h3", en_h, ms_h)}{b("p", en_p, ms_p)}</a>')
+def h2ticks(items):
+    return '<ul class="h2-ticks">' + "".join(f"<li>{CHK}{t(en, ms)}</li>" for en, ms in items) + "</ul>"
+def h2fit(items, icon):
+    return "<ul>" + "".join(f"<li>{icon}{t(en, ms)}</li>" for en, ms in items) + "</ul>"
+def h2faq(en_q, ms_q, en_a, ms_a, href):
+    more = f' <a href="{href}">{t("Read more", "Baca lagi")}</a>'
+    return f'<div class="h2-faq glass reveal">{b("h3", en_q, ms_q)}{b("p", en_a + more, ms_a + more)}</div>'
+APPS2 = [("helium.png", "Helium", "Web browser", "Pelayar web"), ("onlyoffice.png", "ONLYOFFICE", "Office", "Pejabat"),
+         ("steam.png", "Steam", "Games", "Permainan"), ("discord.png", "Discord", "Chat", "Sembang"),
+         ("spotify.png", "Spotify", "Music", "Muzik"), ("zapzap.svg", "ZapZap", "WhatsApp", "WhatsApp"),
+         ("choutes-play.svg", "Choutes Play", "Windows games", "Permainan Windows"), ("prism.png", "Prism Launcher", "Minecraft", "Minecraft"),
+         ("sober.png", "Sober", "Roblox", "Roblox"), ("boxes.png", "GNOME Boxes", "Virtual machines", "Mesin maya")]
+apps2 = "".join(f'<li><img src="assets/img/apps/{f}" width="28" height="28" alt="" loading="lazy"><span><strong>{n}</strong><small>{t(en, ms)}</small></span></li>' for f, n, en, ms in APPS2)
+soc2 = "".join(f'<a class="h2-soc glass reveal" href="{h}" target="_blank" rel="noopener">{svg(m, fill=True)}<strong>{n}</strong>{b("span", en, ms)}</a>' for h, n, m, en, ms in [
+    (DISCORD, "Discord", DISCORD_MARK, "Chat, help, and news", "Sembang, bantuan dan berita"),
+    (YOUTUBE, "YouTube", YOUTUBE_MARK, "Videos of ChoutesOS", "Video ChoutesOS"),
+    (FACEBOOK, "Facebook", FACEBOOK_MARK, "Posts and updates", "Hantaran dan kemas kini"),
+    (TIKTOK, "TikTok", TIKTOK_MARK, "Short clips", "Klip pendek"),
+    (REDDIT, "Reddit", REDDIT_MARK, "r/ChoutesOS", "r/ChoutesOS"),
+])
+
+home = f"""<section class="h2-hero">
   <div class="wrap">
-   <div class="hero-text">
-    <a class="pill" href="{LATEST_POST}">{t(f"New: ChoutesOS {LATEST}", f"Baharu: ChoutesOS {LATEST}")}<b>{t("News", "Berita")}{svg(I["chev"])}</b></a>
-    {b("h1", 'Built for play. <span class="soft">Ready for everything else.</span>', 'Dibina untuk bermain. <span class="soft">Sedia untuk segalanya.</span>')}
-    {b("p", "ChoutesOS is a free, stable Linux system for your PC: the KDE Plasma desktop set up and themed for you, Steam ready to go, its own kernel, and the right drivers found for you.",
-           "ChoutesOS ialah sistem Linux percuma dan stabil untuk PC anda: desktop KDE Plasma yang sudah disediakan dan ditema untuk anda, Steam sedia digunakan, kernel sendiri, dan pemacu yang betul dicarikan untuk anda.", 'class="lead"')}
-    <div class="btn-row">
-      {DL_BTN}
-      <a class="btn btn-glass btn-big" href="features.html">{t("Explore the features", "Terokai ciri-cirinya")}{svg(I["arrow"])}</a>
-    </div>
-    {b("p", f"Version {LATEST} (installation image {VERSION}) &middot; {SIZE} &middot; 64-bit PCs with AMD or Intel graphics, NVIDIA with the Choutes Kernel", f"Versi {LATEST} (imej pemasangan {VERSION}) &middot; {SIZE} &middot; PC 64-bit dengan grafik AMD atau Intel, NVIDIA dengan Choutes Kernel", 'class="hero-note"')}
-   </div>
-    <div class="hero-shot">
-      <div class="window">
-        <img src="assets/img/desktop.webp" srcset="assets/img/desktop-800.webp 800w, assets/img/desktop.webp 1600w" sizes="(max-width: 1140px) 100vw, 1100px" width="1600" height="818" alt="The ChoutesOS desktop">
-      </div>
-    </div>
-  </div>
-</section>
-<div class="trust"><div class="wrap trust-row">
-  <span>{svg(I["box"])}{t("Built on Arch Linux", "Dibina di atas Arch Linux")}</span>
-  <span>{svg(I["chip"])}{t("Choutes Kernel", "Choutes Kernel")}</span>
-  <span>{svg(I["window"])}KDE Plasma</span>
-  <span>{svg(I["lock"])}{t("Signed packages", "Pakej bertandatangan")}</span>
-  <span>{svg(I["heart"])}{t("No ads, no tracking", "Tiada iklan, tiada penjejakan")}</span>
-</div></div>
-
-
-<section class="section home-news-section" id="news">
-  <div class="wrap">
-    <div class="section-head reveal">
-      {b("span", "News &amp; Updates", "Berita &amp; Kemas Kini", 'class="eyebrow"')}
-      {b("h2", "What is new", "Apa yang baharu")}
-      {b("p", "The latest posts. Read them in full, comment, and like or dislike them on blog.choutes.com.", "Hantaran terbaharu. Baca sepenuhnya, ulas, dan suka atau tidak suka di blog.choutes.com.")}
-    </div>
-    <div class="home-news"><!--HOME-NEWS-->{b("p", f'The news is on <a href="{BLOG}">blog.choutes.com</a>.', f'Berita ada di <a href="{BLOG}">blog.choutes.com</a>.', 'class="muted home-news-empty"')}<!--/HOME-NEWS--></div>
-    <div class="btn-row" style="justify-content:center;margin-top:24px"><a class="btn btn-outline" href="{BLOG}">{t("All news", "Semua berita")}{svg(I["arrow"])}</a></div>
-  </div>
-</section>
-
-
-<section class="section white" id="start">
-  <div class="wrap">
-    <div class="section-head reveal">
-      {b("span", "Day one", "Hari pertama", 'class="eyebrow"')}
-      {b("h2", "Switch it on and get going", "Hidupkan dan terus guna")}
-      {b("p", "The main applications come with the installation image, and the installer brings the newest updates from the internet, so the computer is up to date on its first start. Then Welcome points you to drivers, updates, and apps in a few clicks.",
-             "Aplikasi utama disertakan dalam imej pemasangan, dan pemasang membawa kemas kini terbaharu dari internet, jadi komputer sudah terkini pada permulaan pertama. Kemudian Welcome membawa anda kepada pemacu, kemas kini dan aplikasi dalam beberapa klik.")}
-    </div>
-    <div class="bento">
-      <a class="bento-tile b-big reveal" href="features.html#drivers">
-        <div class="bt-text">{svg(I["chip"], cls="bt-icon")}{b("h3", "Drivers, found for you", "Pemacu, dicarikan untuk anda")}
-          {b("p", "Drivers looks at your graphics, Wi-Fi, printers, and game controllers, and installs what is missing, also the NVIDIA driver for the Choutes Kernel.",
-                 "Drivers memeriksa grafik, Wi-Fi, pencetak dan pengawal permainan anda, lalu memasang apa yang tiada, termasuk pemacu NVIDIA untuk Choutes Kernel.")}</div>
-        <div class="bt-shot"><img src="assets/img/drivers-800.webp" width="800" height="409" alt="Drivers" loading="lazy"></div>
-      </a>
-      <a class="bento-tile b-wide reveal" href="features.html#software">
-        <div class="bt-text">{svg(I["bag"], cls="bt-icon")}{b("h3", "Every app in one place", "Semua aplikasi di satu tempat")}
-          {b("p", "Software brings apps and games from Flathub and the AUR into one window, and keeps them up to date.",
-                 "Software menghimpunkan aplikasi dan permainan dari Flathub dan AUR dalam satu tetingkap, dan memastikannya sentiasa terkini.")}</div>
-        <div class="bt-shot side"><img src="assets/img/software-800.webp" width="800" height="409" alt="Software" loading="lazy"></div>
-      </a>
-      <div class="bento-tile reveal">
-        {svg(I["undo"], cls="bt-icon")}{b("h3", "Updates you can take back", "Kemas kini yang boleh dibatalkan")}
-        {b("p", "A restore point is saved before every system update. Restore Points takes the system back in a few clicks.", "Titik pemulihan disimpan sebelum setiap kemas kini sistem. Restore Points mengembalikan sistem dalam beberapa klik.")}
-        <div class="snap" aria-hidden="true"><span class="dot"></span><i></i><span class="dot up"></span><i></i><span class="dot"></span>
-          <small>{t("Before", "Sebelum")}</small><small>{t("Update", "Kemas kini")}</small><small>{t("After", "Selepas")}</small></div>
-      </div>
-      <div class="bento-tile stat reveal">
-        <strong>Own</strong>
-        {b("p", "Its own kernel, the Choutes Kernel, tuned for desktops and games, on every 64-bit processor.", "Kernelnya sendiri, Choutes Kernel, ditala untuk desktop dan permainan, pada setiap pemproses 64-bit.")}
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="night section">
-  {mesh()}
-  <div class="wrap">
-    <div class="split">
-      <div class="split-text reveal">
-        {b("span", "Gaming", "Permainan", 'class="eyebrow"')}
-        {b("h2", "Your library, ready to launch", "Koleksi anda, sedia dimainkan")}
-        {b("p", "Steam and Proton run thousands of Windows games out of the box. When a game starts, GameMode gives it the speed of the whole computer, and the Choutes Kernel keeps the system quick to respond.",
-               "Steam dan Proton menjalankan ribuan permainan Windows terus. Apabila permainan bermula, GameMode memberikan kelajuan penuh komputer kepadanya, dan Choutes Kernel memastikan sistem cepat bertindak balas.")}
-        {tick_list([
-            ("Steam, Proton, and Wine, with ProtonPlus for newer Proton versions", "Steam, Proton dan Wine, dengan ProtonPlus untuk versi Proton yang lebih baharu"),
-            ("The NVIDIA driver for the Choutes Kernel, ready in Drivers", "Pemacu NVIDIA untuk Choutes Kernel, sedia dalam Drivers"),
-            ("GameMode, MangoHud, and Gamescope", "GameMode, MangoHud dan Gamescope"),
-            ("Choutes Play for Windows and Linux games, with Choutes Proton", "Choutes Play untuk permainan Windows dan Linux, dengan Choutes Proton"),
-            ("Prism Launcher for Minecraft, and Sober for Roblox", "Prism Launcher untuk Minecraft dan Sober untuk Roblox"),
-            ("Windows programs open with a double-click", "Program Windows dibuka dengan dua klik"),
-        ])}
-      </div>
-      <div class="frame reveal">
-        {shot("game-1", "Zenless Zone Zero running on ChoutesOS")}
-        {shot("game-roblox", "Roblox in Sober on ChoutesOS")}
-      </div>
-      {b("p", "Screenshots: Zenless Zone Zero &copy; COGNOSPHERE (HoYoverse); Roblox &copy; Roblox Corporation. ChoutesOS is not affiliated with, endorsed by, or sponsored by the owners of these games.",
-             "Tangkapan skrin: Zenless Zone Zero &copy; COGNOSPHERE (HoYoverse); Roblox &copy; Roblox Corporation. ChoutesOS tidak bergabung dengan, disokong oleh atau ditaja oleh pemilik permainan ini.", 'class="shot-credit"')}
-    </div>
-    <div class="facts reveal">
-      <div class="fact"><strong>Own</strong>{t("kernel, built for it", "kernel, dibina khas")}</div>
-      <div class="fact"><strong>NVIDIA</strong>{t("driver for its kernel", "pemacu untuk kernelnya")}</div>
-      <div class="fact"><strong>Btrfs</strong>{t("with snapshots", "dengan snapshot")}</div>
-      <div class="fact"><strong>{t("Free", "Percuma")}</strong>{t("to download and use", "untuk dimuat turun dan digunakan")}</div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="split reverse">
-      <div class="split-text reveal">
-        {b("span", "Make it yours", "Jadikan milik anda", 'class="eyebrow"')}
-        {b("h2", "Light or dark, in your colour", "Cerah atau gelap, dalam warna anda")}
-        {b("p", "Pick light or dark, an accent colour, your picture, and the clock at the first start. The panel, the folders, the cursor, the login screen, the boot screen, and the ChoutesOS apps all follow, and you can change your mind any time in System Settings.",
-               "Pilih cerah atau gelap, warna aksen, gambar anda dan jam semasa permulaan pertama. Panel, folder, kursor, skrin log masuk, skrin but dan aplikasi ChoutesOS semuanya mengikut, dan anda boleh menukarnya bila-bila masa dalam System Settings.")}
-        <div class="look-switch" role="group" aria-label="Look">
-          <button type="button" data-look="dark" aria-pressed="true">{svg(I["moon"])}Choutes Dark</button>
-          <button type="button" data-look="light" aria-pressed="false">{svg(I["sun"])}Choutes Light</button>
+    <a class="pill2" href="{LATEST_POST}">{t(f"Latest update {LATEST}", f"Kemas kini terkini {LATEST}")}<b>{t("News", "Berita")}{svg(I["chev"])}</b></a>
+    <div class="h2-top">
+      {b("h1", 'Built for play. <span class="soft">Ready for the rest.</span>', 'Dibina untuk bermain. <span class="soft">Sedia untuk yang lain.</span>')}
+      <div class="h2-side">
+        {b("p", "ChoutesOS is a free Linux system for your PC. Its own desktop and kernel, Steam ready to go, and drivers found for you.",
+               "ChoutesOS ialah sistem Linux percuma untuk PC anda. Desktop dan kernelnya sendiri, Steam sedia digunakan, dan pemacu dicarikan untuk anda.", 'class="lead"')}
+        <div class="btn-row">
+          <a class="btn btn-light btn-big" href="download.html">{svg(I["download"])}{t("Download", "Muat turun")}</a>
+          <a class="btn-link" href="{HELP}">{t("Documentation", "Dokumentasi")}{svg(I["arrow"])}</a>
+          <a class="btn-link" href="features.html">{t("Features", "Ciri")}{svg(I["arrow"])}</a>
         </div>
-        <ul class="chips">
-          <li>{t("8 accent colours", "8 warna aksen")}</li><li>Wayland</li><li>KDE Plasma</li>
-        </ul>
+        {b("p", f"Installation image {VERSION} &middot; {SIZE} &middot; 64-bit PCs", f"Imej pemasangan {VERSION} &middot; {SIZE} &middot; PC 64-bit", 'class="h2-note"')}
       </div>
-      <div class="reveal look-shots" data-look-shots>
-        <figure class="shot"><img class="look-dark" src="assets/img/desktop.webp" srcset="assets/img/desktop-800.webp 800w, assets/img/desktop.webp 1600w" sizes="(max-width: 880px) 100vw, 640px" width="1600" height="818" alt="The ChoutesOS desktop in dark mode" loading="lazy"><img class="look-light" src="assets/img/desktop-light.webp" srcset="assets/img/desktop-light-800.webp 800w, assets/img/desktop-light.webp 1600w" sizes="(max-width: 880px) 100vw, 640px" width="1600" height="818" alt="The ChoutesOS desktop in light mode" loading="lazy"></figure>
-      </div>
+    </div>
+    <div class="h2-frame">
+      <img class="look-dark" src="assets/img/desktop-v2.webp" srcset="assets/img/desktop-v2-800.webp 800w, assets/img/desktop-v2.webp 1200w" sizes="(max-width: 1180px) 100vw, 1160px" width="1200" height="675" alt="The ChoutesOS desktop">
+      <img class="look-light" src="assets/img/desktop-v2-light.webp" srcset="assets/img/desktop-v2-light-800.webp 800w, assets/img/desktop-v2-light.webp 1200w" sizes="(max-width: 1180px) 100vw, 1160px" width="1200" height="675" alt="The ChoutesOS desktop" loading="lazy">
     </div>
   </div>
 </section>
 
-<section class="section white">
+<section class="h2-sec" id="inside">
   <div class="wrap">
-    <div class="split">
-      <div class="split-text reveal">
+    <div class="h2-head reveal">
+      {b("span", "What is inside", "Apa yang ada", 'class="eyebrow"')}
+      {b("h2", "Everything set up on the first start", "Semua sudah sedia pada permulaan pertama")}
+      {b("p", "Install it, sign in, and start. The parts that usually take an afternoon are done for you.", "Pasang, log masuk dan mula. Perkara yang biasanya mengambil masa sepetang sudah dibuat untuk anda.")}
+    </div>
+    <div class="h2-grid4">
+      {h2card("gamepad", "Ready for games", "Sedia untuk permainan", "Steam, Proton, GameMode, and MangoHud are installed. Choutes Play opens other Windows games.", "Steam, Proton, GameMode dan MangoHud sudah dipasang. Choutes Play membuka permainan Windows lain.", "features.html#gaming")}
+      {h2card("chip", "Drivers, found for you", "Pemacu, dicarikan untuk anda", "Graphics, Wi-Fi, printers, and controllers are checked, and what is missing is installed.", "Grafik, Wi-Fi, pencetak dan pengawal diperiksa, dan apa yang tiada dipasang.", "features.html#drivers")}
+      {h2card("undo", "Updates you can undo", "Kemas kini yang boleh dibatalkan", "A restore point is saved before every system update, so you can always go back.", "Titik pemulihan disimpan sebelum setiap kemas kini sistem, jadi anda sentiasa boleh kembali.", f"{HELP}restore-points.html")}
+      {h2card("bolt", "Its own kernel", "Kernel sendiri", "The Choutes Kernel is tuned for desktops and games, with the NVIDIA driver ready for it.", "Choutes Kernel ditala untuk desktop dan permainan, dengan pemacu NVIDIA sedia untuknya.", "features.html")}
+    </div>
+  </div>
+</section>
+
+<section class="h2-sec">
+  <div class="wrap">
+    <div class="h2-row">
+      <div class="h2-row-text reveal">
         {b("span", "Software", "Software", 'class="eyebrow"')}
-        {b("h2", "Find it, install it, keep it current", "Cari, pasang, sentiasa terkini")}
-        {b("p", "Browse editor's picks, games, and categories, see screenshots and the download size before you install, and cancel at any time. Software keeps your apps up to date; the updates of the system are in Settings, under Updates.",
-               "Layari pilihan editor, permainan dan kategori, lihat tangkapan skrin dan saiz muat turun sebelum memasang, dan batalkan bila-bila masa. Software memastikan aplikasi anda sentiasa terkini; kemas kini sistem ada dalam Settings, di bawah Updates.")}
-        <a class="btn btn-outline" href="features.html#software">{t("More about Software", "Lagi tentang Software")}{svg(I["arrow"])}</a>
+        {b("h2", "Every app in one place", "Semua aplikasi di satu tempat")}
+        {b("p", "Software brings apps and games from Flathub and the AUR into one window, and keeps them up to date.", "Software menghimpunkan aplikasi dan permainan dari Flathub dan AUR dalam satu tetingkap, dan memastikannya sentiasa terkini.")}
+        {h2ticks([("Screenshots and download size before you install", "Tangkapan skrin dan saiz muat turun sebelum memasang"),
+                  ("App updates in the background", "Kemas kini aplikasi di latar belakang"),
+                  ("AppImages with their own icons", "AppImage dengan ikonnya sendiri")])}
       </div>
-      <div class="reveal">{shot("software", "Software, the app store of ChoutesOS")}</div>
+      <div class="h2-shot reveal"><img src="assets/img/software-v2.webp" srcset="assets/img/software-v2-800.webp 800w, assets/img/software-v2.webp 1366w" sizes="(max-width: 880px) 100vw, 640px" width="1366" height="768" alt="Software, the app store of ChoutesOS" loading="lazy"></div>
+    </div>
+    <div class="h2-row flip">
+      <div class="h2-row-text reveal">
+        {b("span", "Settings", "Settings", 'class="eyebrow"')}
+        {b("h2", "One place for the whole system", "Satu tempat untuk seluruh sistem")}
+        {b("p", "System updates, drivers, restore points, Secure Boot, and the look of the desktop are all pages in Settings.", "Kemas kini sistem, pemacu, titik pemulihan, Secure Boot dan rupa desktop semuanya halaman dalam Settings.")}
+        {h2ticks([("System updates install while the PC restarts", "Kemas kini sistem dipasang semasa PC dimulakan semula"),
+                  ("Light or dark, in your accent colour", "Cerah atau gelap, dalam warna aksen anda"),
+                  ("Cleaner clears old files once a week", "Cleaner membersihkan fail lama seminggu sekali")])}
+      </div>
+      <div class="h2-shot square reveal"><img src="assets/img/settings-v2.webp" srcset="assets/img/settings-v2-800.webp 796w" sizes="(max-width: 880px) 100vw, 460px" width="796" height="796" alt="Settings in ChoutesOS" loading="lazy"></div>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="h2-sec">
   <div class="wrap">
-    <div class="section-head reveal">
-      {b("span", "Peace of mind", "Ketenangan fikiran", 'class="eyebrow"')}
-      {b("h2", "Looked after, so you do not have to", "Dijaga, jadi anda tidak perlu risau")}
+    <div class="h2-head reveal">
+      {b("span", "Is it for you?", "Sesuai untuk anda?", 'class="eyebrow"')}
+      {b("h2", "Honest about what it does", "Jujur tentang apa yang ia buat")}
     </div>
-    <div class="cards">
-      {card("lock", "Signed packages", "Pakej bertandatangan",
-            "Every ChoutesOS package is signed, and the system checks the signature before it installs anything.",
-            "Setiap pakej ChoutesOS ditandatangani, dan sistem menyemak tandatangan sebelum memasang apa-apa.")}
-      {card("shield", "A desktop that stays", "Desktop yang kekal",
-            "The desktop stays on KDE Plasma 6.8.2, the version every part of ChoutesOS is made for: updates never break it.",
-            "Desktop kekal pada KDE Plasma 6.8.2, versi yang setiap bahagian ChoutesOS dibuat untuknya: kemas kini tidak pernah merosakkannya.")}
-      {card("refresh", "Updates at restart", "Kemas kini semasa mula semula",
-            "System updates are installed while the computer restarts, so nothing changes under the apps you have open.",
-            "Kemas kini sistem dipasang semasa komputer dimulakan semula, jadi tiada apa berubah di bawah aplikasi yang sedang dibuka.")}
-      {card("broom", "Cleaner", "Cleaner",
-            "Old packages, unused runtimes, old logs, and caches are cleared once a week by themselves.",
-            "Pakej lama, runtime yang tidak digunakan, log lama dan cache dibersihkan sendiri seminggu sekali.")}
-      {card("monitor", "Task Manager", "Task Manager",
-            "Shows what runs and how busy the computer is, and ends a program that does not respond. Open it with Ctrl+Shift+Esc.",
-            "Menunjukkan apa yang sedang berjalan dan sesibuk mana komputer, dan menamatkan program yang tidak bertindak balas. Bukanya dengan Ctrl+Shift+Esc.")}
-      {card("server", "Its own mirror", "Cermin sendiri",
-            "Updates come from packages.choutes.com: the ChoutesOS packages and the Arch Linux packages of the tested date, with the official servers as the fallback.",
-            "Kemas kini datang dari packages.choutes.com: pakej ChoutesOS dan pakej Arch Linux pada tarikh yang diuji, dengan pelayan rasmi sebagai sandaran.")}
+    <div class="h2-grid2">
+      <div class="h2-fit glass reveal">{b("h3", "A good fit if you", "Sesuai jika anda")}{h2fit([
+          ("Play on Steam or with Windows games", "Bermain di Steam atau permainan Windows"),
+          ("Want a desktop that is ready without tinkering", "Mahu desktop yang sedia tanpa perlu diubah suai"),
+          ("Use an AMD, Intel, or NVIDIA graphics card", "Menggunakan kad grafik AMD, Intel atau NVIDIA"),
+          ("Like free software with no ads and no tracking", "Suka perisian percuma tanpa iklan dan penjejakan")], CHK)}</div>
+      <div class="h2-fit no glass reveal">{b("h3", "Maybe not if you", "Mungkin tidak jika anda")}{h2fit([
+          ("Play online games with kernel anti-cheat, which may not run on Linux", "Bermain permainan dalam talian dengan anti-tipu kernel, yang mungkin tidak berjalan di Linux"),
+          ("Need software that exists only for Windows or macOS", "Memerlukan perisian yang hanya ada untuk Windows atau macOS"),
+          ("Have a PC with less than 4 GB of memory", "Mempunyai PC dengan memori kurang daripada 4 GB")], DOT)}</div>
     </div>
   </div>
 </section>
 
-<section class="section white">
+<section class="h2-sec">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="h2-head reveal">
       {b("span", "Included", "Disertakan", 'class="eyebrow"')}
-      {b("h2", "The apps people use every day", "Aplikasi yang digunakan setiap hari")}
-      {b("p", "Installed and ready on the first start, with thousands more in Software.",
-             "Dipasang dan sedia pada permulaan pertama, dengan ribuan lagi dalam Software.")}
+      {b("h2", "The apps you use every day", "Aplikasi yang anda guna setiap hari")}
+      {b("p", "Installed and ready, with thousands more in Software.", "Dipasang dan sedia, dengan ribuan lagi dalam Software.")}
     </div>
-    <ul class="apps">
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/helium.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Helium</strong>{t("Web browser", "Pelayar web")}</span></li>
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/onlyoffice.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>ONLYOFFICE</strong>{t("Documents, sheets, slides", "Dokumen, hamparan, slaid")}</span></li>
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/spotify.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Spotify</strong>{t("Music", "Muzik")}</span></li>
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/discord.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Discord</strong>{t("Chat and voice", "Sembang dan suara")}</span></li>
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/zapzap.svg" width="48" height="48" alt="" loading="lazy"></span><span><strong>ZapZap</strong>{t("WhatsApp", "WhatsApp")}</span></li>
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/steam.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Steam</strong>{t("Games", "Permainan")}</span></li>
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/dolphin.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Dolphin</strong>{t("Files", "Fail")}</span></li>
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/konsole.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Konsole</strong>{t("Terminal", "Terminal")}</span></li>
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/boxes.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>GNOME Boxes</strong>{t("Virtual machines", "Mesin maya")}</span></li>
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/choutes-play.svg" width="48" height="48" alt="" loading="lazy"></span><span><strong>Choutes Play</strong>{t("Windows and Linux games", "Permainan Windows dan Linux")}</span></li>
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/prism.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Prism Launcher</strong>{t("Minecraft", "Minecraft")}</span></li>
-      <li class="app reveal"><span class="ico"><img src="assets/img/apps/sober.png" width="48" height="48" alt="" loading="lazy"></span><span><strong>Sober</strong>{t("Roblox", "Roblox")}</span></li>
-    </ul>
-    {b("p", "The names and icons of these apps belong to their owners and are shown only to name the apps that come with ChoutesOS. ChoutesOS is not affiliated with or endorsed by them.",
-           "Nama dan ikon aplikasi ini milik pemiliknya dan ditunjukkan hanya untuk menamakan aplikasi yang disertakan dengan ChoutesOS. ChoutesOS tidak bergabung dengan atau disokong oleh mereka.", 'class="shot-credit center"')}
+    <ul class="h2-apps reveal">{apps2}</ul>
   </div>
 </section>
 
-<section class="section">
+<section class="h2-sec">
   <div class="wrap">
-    <div class="section-head reveal">
-      {b("span", "Install", "Pasang", 'class="eyebrow"')}
-      {b("h2", "From download to desktop", "Daripada muat turun ke desktop")}
-    </div>
-    <ol class="journey">
-      <li class="reveal">{svg(I["download"])}{b("h3", "Download", "Muat turun")}{b("p", f"One image of {SIZE} for every PC.", f"Satu imej {SIZE} untuk setiap PC.")}</li>
-      <li class="reveal">{svg(I["usb"])}{b("h3", "Write it to USB", "Tulis ke USB")}{b("p", "With balenaEtcher or Rufus, in a few minutes.", "Dengan balenaEtcher atau Rufus, dalam beberapa minit.")}</li>
-      <li class="reveal">{svg(I["chip"])}{b("h3", "Install", "Pasang")}{b("p", "Alone or next to Windows, connected to the internet.", "Sendirian atau bersebelahan Windows, bersambung ke internet.")}</li>
-      <li class="reveal">{svg(I["sparkle"])}{b("h3", "Play and work", "Main dan bekerja")}{b("p", "Welcome takes you through the first steps.", "Welcome membawa anda melalui langkah pertama.")}</li>
-    </ol>
-  </div>
-</section>
-
-<section class="section white">
-  <div class="wrap faq-wrap">
-    <div class="section-head left reveal">
+    <div class="h2-head reveal">
       {b("span", "Questions", "Soalan", 'class="eyebrow"')}
       {b("h2", "Good to know", "Perlu tahu")}
-      {b("p", f'More answers are in the <a href="{HELP}faq.html">Help Center</a>.', f'Lebih banyak jawapan dalam <a href="{HELP}faq.html">Pusat Bantuan</a>.')}
     </div>
-    <div class="faq">
-      <details class="faq-item reveal"><summary>{t("Is ChoutesOS really free?", "Adakah ChoutesOS benar-benar percuma?")}{svg(I["chev"])}</summary>
-        {b("p", "Yes. It costs nothing to download and use, and shows no advertising. Donations keep it going, but they never change what you get.", "Ya. Ia percuma untuk dimuat turun dan digunakan, dan tiada iklan. Derma membantu projek ini, tetapi tidak sekali-kali mengubah apa yang anda dapat.")}</details>
-      <details class="faq-item reveal"><summary>{t("Can I keep Windows?", "Bolehkah saya mengekalkan Windows?")}{svg(I["chev"])}</summary>
-        {b("p", "Yes. The installer can put ChoutesOS next to Windows, and you choose the system at every start." + " <a href=\"" + HELP + "dual-boot.html\">" + t("Read more", "Baca lagi") + "</a>", "Ya. Pemasang boleh meletakkan ChoutesOS bersebelahan Windows, dan anda memilih sistem pada setiap permulaan." + " <a href=\"" + HELP + "dual-boot.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
-      <details class="faq-item reveal"><summary>{t("Will my games run?", "Adakah permainan saya boleh dimainkan?")}{svg(I["chev"])}</summary>
-        {b("p", "Most Steam games run through Proton, and Choutes Play opens other Windows games with Choutes Proton. Online games with kernel anti-cheat may not run on Linux at all." + " <a href=\"" + HELP + "gaming.html\">" + t("Read more", "Baca lagi") + "</a>", "Kebanyakan permainan Steam berjalan melalui Proton, dan Choutes Play membuka permainan Windows lain dengan Choutes Proton. Permainan dalam talian dengan anti-tipu kernel mungkin langsung tidak berjalan di Linux." + " <a href=\"" + HELP + "gaming.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
-      <details class="faq-item reveal"><summary>{t("How do updates work?", "Bagaimana kemas kini berfungsi?")}{svg(I["chev"])}</summary>
-        {b("p", "Settings checks for system updates in the background, and they are installed while the computer restarts. Software keeps your apps up to date." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>", "Settings menyemak kemas kini sistem di latar belakang, dan ia dipasang semasa komputer dimulakan semula. Software memastikan aplikasi anda sentiasa terkini." + " <a href=\"" + HELP + "updates.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
-      <details class="faq-item reveal"><summary>{t("What does my computer need?", "Apa yang komputer saya perlukan?")}{svg(I["chev"])}</summary>
-        {b("p", "At least a 64-bit PC with 2 cores, 4 GB of memory, 40 GB of storage, AMD or Intel graphics (NVIDIA works with the Choutes Kernel after the installation), and an internet connection for the installation. For games, 8 GB of memory or more, graphics with Vulkan 1.3, and an SSD of 250 GB or more are recommended." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>", "Sekurang-kurangnya PC 64-bit dengan 2 teras, memori 4 GB, storan 40 GB, grafik AMD atau Intel (NVIDIA berfungsi dengan Choutes Kernel selepas pemasangan), dan sambungan internet untuk pemasangan. Untuk permainan, memori 8 GB atau lebih, grafik dengan Vulkan 1.3 dan SSD 250 GB atau lebih disyorkan." + " <a href=\"" + HELP + "system-requirements.html\">" + t("Read more", "Baca lagi") + "</a>")}</details>
+    <div class="h2-grid2">
+      {h2faq("Is ChoutesOS really free?", "Adakah ChoutesOS benar-benar percuma?", "Yes. It costs nothing to download and use, and shows no advertising.", "Ya. Ia percuma untuk dimuat turun dan digunakan, dan tiada iklan.", f"{HELP}faq.html")}
+      {h2faq("Can I keep Windows?", "Bolehkah saya mengekalkan Windows?", "Yes. The installer can put ChoutesOS next to Windows, and you pick one at every start.", "Ya. Pemasang boleh meletakkan ChoutesOS bersebelahan Windows, dan anda memilih satu pada setiap permulaan.", f"{HELP}dual-boot.html")}
+      {h2faq("Will my games run?", "Adakah permainan saya boleh dimainkan?", "Most Steam games run through Proton. Online games with kernel anti-cheat may not.", "Kebanyakan permainan Steam berjalan melalui Proton. Permainan dalam talian dengan anti-tipu kernel mungkin tidak.", f"{HELP}gaming.html")}
+      {h2faq("What does my PC need?", "Apa yang PC saya perlukan?", "A 64-bit PC with 2 cores, 4 GB of memory, 40 GB of storage, and internet during the installation.", "PC 64-bit dengan 2 teras, memori 4 GB, storan 40 GB dan internet semasa pemasangan.", f"{HELP}system-requirements.html")}
     </div>
+    <div class="h2-more reveal"><a class="btn-link" href="{HELP}faq.html">{t("More questions", "Lebih banyak soalan")}{svg(I["arrow"])}</a></div>
   </div>
 </section>
 
-<section class="section home-partners" id="partners">
+<section class="h2-sec home-news-wrap" id="news">
   <div class="wrap">
-    <div class="section-head reveal">
-      {b("span", "Partnership", "Perkongsian", 'class="eyebrow"')}
-      {b("h2", "Friends of ChoutesOS", "Rakan ChoutesOS")}
-      {b("p", "Projects that help each other to be found. A partnership is a friendship between independent projects: no payment, and no data about you is shared.", "Projek yang saling membantu untuk dikenali. Perkongsian ialah persahabatan antara projek bebas: tiada bayaran, dan tiada data tentang anda dikongsi.")}
+    <div class="h2-head reveal">
+      {b("span", "News", "Berita", 'class="eyebrow"')}
+      {b("h2", "What is new", "Apa yang baharu")}
     </div>
-    <div class="partners">
-      <a class="partner reveal" href="https://tokyomc.xyz/" target="_blank" rel="noopener">
-        <span class="logo"><img src="assets/img/partners/tokyomc.png?v={ASSET_V}" alt="TOKYOMC" height="78" loading="lazy"></span>
-        <span class="info"><h3>TOKYOMC</h3>{b("p", "Minecraft plugins and mods for PaperMC, Purpur, Velocity, Fabric, and more, with tools for servers such as a status checker and an MOTD editor.", "Plugin dan mod Minecraft untuk PaperMC, Purpur, Velocity, Fabric dan lain-lain, dengan alat untuk pelayan seperti penyemak status dan editor MOTD.")}<span class="more">{t("Visit TOKYOMC", "Lawati TOKYOMC")}{svg(I["arrow"])}</span></span>
-      </a>
-    </div>
+    <div class="home-news"><!--HOME-NEWS-->{b("p", f'The news is on <a href="{BLOG}">blog.choutes.com</a>.', f'Berita ada di <a href="{BLOG}">blog.choutes.com</a>.', 'class="muted home-news-empty"')}<!--/HOME-NEWS--></div>
+    <div class="h2-more"><a class="btn-link" href="{BLOG}">{t("All news", "Semua berita")}{svg(I["arrow"])}</a></div>
   </div>
 </section>
 
-<section class="section">
+<section class="h2-sec" id="partners">
   <div class="wrap">
-    <div class="night cta reveal">
-      {mesh()}
-      <div class="mascot-pair"><img class="wave-in" src="assets/img/mascot-wave.svg" alt="" width="62" height="92"><img src="assets/img/mascot-celebrate.svg" alt="" width="62" height="92"></div>
+    <div class="h2-head reveal">
+      {b("span", "Community", "Komuniti", 'class="eyebrow"')}
+      {b("h2", "Come and say hello", "Jom tegur")}
+      {b("p", "Questions, ideas, or a screenshot of your desktop: the community is here.", "Soalan, idea atau tangkapan skrin desktop anda: komuniti ada di sini.")}
+    </div>
+    <div class="h2-social">{soc2}</div>
+    <a class="h2-partner glass reveal" href="https://tokyomc.xyz/" target="_blank" rel="noopener"><img src="assets/img/partners/tokyomc.png?v={ASSET_V}" alt="TOKYOMC" height="40" loading="lazy"><p><strong>{t("Friend of ChoutesOS: TOKYOMC", "Rakan ChoutesOS: TOKYOMC")}</strong>{t("Minecraft plugins, mods, and server tools.", "Plugin, mod dan alat pelayan Minecraft.")}</p></a>
+  </div>
+</section>
+
+<section class="h2-sec">
+  <div class="wrap">
+    <div class="h2-cta glass reveal">
       {b("h2", "Ready when you are", "Sedia bila-bila masa")}
-      {b("p", f"Download ChoutesOS {VERSION}, write it to a USB drive, and install it in a few steps. It is free, today and later.",
-             f"Muat turun ChoutesOS {VERSION}, tulis ke pemacu USB dan pasang dalam beberapa langkah. Ia percuma, hari ini dan kemudian.", 'class="lead"')}
-      <div class="btn-row" style="justify-content: center">
-        {DL_BTN}
+      {b("p", f"Download ChoutesOS, write it to a USB drive, and install it in a few steps. It is free.", f"Muat turun ChoutesOS, tulis ke pemacu USB dan pasang dalam beberapa langkah. Ia percuma.")}
+      <div class="btn-row">
+        <a class="btn btn-light btn-big" href="download.html">{svg(I["download"])}{t("Download ChoutesOS", "Muat turun ChoutesOS")}</a>
         <a class="btn btn-glass btn-big" href="{HELP}installation.html">{t("How to install", "Cara memasang")}</a>
       </div>
     </div>
   </div>
 </section>"""
 page(OUT, "index.html", "ChoutesOS", "ChoutesOS",
-     "ChoutesOS is a free Linux system for gaming and everyday computing, built on Arch Linux, with the KDE Plasma desktop.",
+     "ChoutesOS is a free Linux system for gaming and everyday computing, built on Arch Linux, with its own desktop and kernel.",
      home, current="index.html")
 
 # ================================================================================================
@@ -362,10 +262,10 @@ feat_sections = [
      "drivers", [("AMD and Intel graphics drivers, ready from the first start", "Pemacu grafik AMD dan Intel, sedia sejak permulaan pertama"),
                  ("NVIDIA driver 620 or 580 for the Choutes Kernel, also with Secure Boot", "Pemacu NVIDIA 620 atau 580 untuk Choutes Kernel, juga dengan Secure Boot"),
                  ("Wi-Fi, printers, processors, and game controllers", "Wi-Fi, pencetak, pemproses dan pengawal permainan")]),
-    ("desktop", "Desktop", "Desktop", "KDE Plasma in the ChoutesOS look", "KDE Plasma dalam rupa ChoutesOS",
+    ("desktop", "Desktop", "Desktop", "The ChoutesOS desktop", "Desktop ChoutesOS",
      "Choutes Dark and Choutes Light, eight accent colours, the Choutes cursors, and the ChoutesOS wallpapers with Choutes Night as the default. The taskbar is three round glass bars, a clock and weather widget sits on the desktop, and every window has the same ChoutesOS title bar. The login screen, the lock screen, and the ChoutesOS apps follow your choice.",
      "Choutes Dark dan Choutes Light, lapan warna aksen, kursor Choutes, dan kertas dinding ChoutesOS dengan Choutes Night sebagai lalai. Bar tugas terdiri daripada tiga bar kaca bulat, widget jam dan cuaca ada di desktop, dan setiap tetingkap mempunyai bar tajuk ChoutesOS yang sama. Skrin log masuk, skrin kunci dan aplikasi ChoutesOS mengikut pilihan anda.",
-     "desktop", [("Wayland with smooth animations, KDE Plasma 6.8", "Wayland dengan animasi yang lancar, KDE Plasma 6.8"),
+     "desktop", [("Wayland with smooth animations", "Wayland dengan animasi yang lancar"),
                        ("Helium, ONLYOFFICE, Spotify, Discord, ZapZap, Files, Konsole, GNOME Boxes", "Helium, ONLYOFFICE, Spotify, Discord, ZapZap, Files, Konsole, GNOME Boxes")]),
     ("tools", "Tools", "Alatan", "Looked after, without you thinking about it", "Dijaga, tanpa anda perlu memikirkannya",
      "Task Manager shows what runs and ends a program that does not respond. Restore Points takes the system back to how it was before a change. Cleaner clears old packages, caches, and logs once a week, and the choutes command does updates and installations from the terminal.",
@@ -425,7 +325,7 @@ features = page_head(("Features", "Ciri"), ("Everything in ChoutesOS", "Segala-g
     <div class="cards">
       {card("undo", "Restore Points", "Restore Points", "A Btrfs snapshot before every system update, to go back in a few clicks.", "Snapshot Btrfs sebelum setiap kemas kini sistem, untuk kembali dalam beberapa klik.")}
       {card("lock", "Signed repository", "Repositori bertandatangan", "ChoutesOS packages are signed and checked by pacman.", "Pakej ChoutesOS ditandatangani dan disemak oleh pacman.", PKGS, ("Package server", "Pelayan pakej"))}
-      {card("shield", "Plasma that stays", "Plasma yang kekal", "KDE Plasma stays on 6.8.2, the version the desktop is made for.", "KDE Plasma kekal pada 6.8.2, versi yang desktop dibuat untuknya.")}
+      {card("shield", "A desktop that stays", "Desktop yang kekal", "Updates never change the desktop under you: it stays the version ChoutesOS is made for.", "Kemas kini tidak pernah mengubah desktop anda: ia kekal pada versi yang ChoutesOS dibuat untuknya.")}
       {card("bolt", "zram", "zram", "Compressed memory instead of a swap partition by default.", "Memori termampat sebagai ganti partisyen swap secara lalai.")}
       {card("broom", "Cleaner", "Cleaner", "Clears old packages, unused runtimes, logs, and caches once a week.", "Membersihkan pakej lama, runtime yang tidak digunakan, log dan cache seminggu sekali.")}
       {card("monitor", "Task Manager", "Pengurus Tugas", "Shows the programs, the processor, memory, disks, network, and graphics, and the apps that start with the desktop. Open it with Ctrl+Shift+Esc.", "Menunjukkan program, pemproses, memori, cakera, rangkaian dan grafik, serta aplikasi yang bermula bersama desktop. Buka dengan Ctrl+Shift+Esc.")}
@@ -691,8 +591,8 @@ news = f"""<section class="page-head">
     {bullets([
         ("The official ChoutesOS logo everywhere, and the stick figure in a new style.", "Logo rasmi ChoutesOS di mana-mana, dan orang lidi dalam gaya baharu."),
         ("The Choutes cursors, in a dark and a light version.", "Kursor Choutes, dalam versi gelap dan cerah."),
-        ("The KDE window decoration Breeze in the ChoutesOS colours, with round corners.", "Hiasan tetingkap KDE Breeze dalam warna ChoutesOS, dengan sudut bulat."),
-        ("Wallpapers that change by themselves, with the KDE wallpapers.", "Kertas dinding yang bertukar sendiri, bersama kertas dinding KDE."),
+        ("The ChoutesOS window title bar, with round corners.", "Bar tajuk tetingkap ChoutesOS, dengan sudut bulat."),
+        ("Wallpapers that change by themselves.", "Kertas dinding yang bertukar sendiri."),
     ])}
     {news_pair("desktop-light", "The light look", "wallpapers", "Wallpapers that change by themselves")}
 
@@ -730,7 +630,7 @@ news = f"""<section class="page-head">
     {b("h3", "Kernels and a stable base", "Kernel dan asas yang stabil")}
     {bullets([
         ("<strong>The ChoutesOS kernels:</strong> linux-choutesproject (7.3 series) for processors with x86-64-v3, and linux-choutesproject-lts (6.18 series) for every processor.", "<strong>Kernel ChoutesOS:</strong> linux-choutesproject (siri 7.3) untuk pemproses dengan x86-64-v3, dan linux-choutesproject-lts (siri 6.18) untuk setiap pemproses."),
-        ("<strong>One tested date:</strong> the Arch Linux packages come from 15 November 2026, with KDE Plasma 6.8.2, so an update never mixes untested versions.", "<strong>Satu tarikh yang diuji:</strong> pakej Arch Linux datang daripada 15 November 2026, dengan KDE Plasma 6.8.2, jadi kemas kini tidak pernah mencampurkan versi yang belum diuji."),
+        ("<strong>One tested date:</strong> the Arch Linux packages come from 15 November 2026, so an update never mixes untested versions.", "<strong>Satu tarikh yang diuji:</strong> pakej Arch Linux datang daripada 15 November 2026, jadi kemas kini tidak pernah mencampurkan versi yang belum diuji."),
         ("<strong>Signed packages:</strong> every ChoutesOS package is signed and checked before it is installed.", "<strong>Pakej bertandatangan:</strong> setiap pakej ChoutesOS ditandatangani dan disemak sebelum dipasang."),
     ])}
 

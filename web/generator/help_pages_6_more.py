@@ -3,10 +3,10 @@
 
 # --- Using ChoutesOS ---------------------------------------------------------------------
 page("keyboard-shortcuts", "use", "Keyboard shortcuts", "Pintasan papan kekunci",
-     "The shortcuts you know from Windows, the ones of KDE Plasma, and how to change them.",
-     "Pintasan yang anda kenali dari Windows, pintasan KDE Plasma, dan cara mengubahnya.",
-     P("ChoutesOS gives the keys the actions you know from Windows. <kbd>Meta</kbd> is the Windows key. The action that KDE Plasma had on such a key is not lost: it moves to another key. Shortcuts that you changed yourself are never touched.",
-       "ChoutesOS memberikan kekunci tindakan yang anda kenali dari Windows. <kbd>Meta</kbd> ialah kekunci Windows. Tindakan asal KDE Plasma pada kekunci itu tidak hilang: ia dipindahkan ke kekunci lain. Pintasan yang anda ubah sendiri tidak pernah disentuh.")
+     "The shortcuts you know from Windows, the original ones, and how to change them.",
+     "Pintasan yang anda kenali dari Windows, pintasan asal, dan cara mengubahnya.",
+     P("ChoutesOS gives the keys the actions you know from Windows. <kbd>Meta</kbd> is the Windows key. The original action on such a key is not lost: it moves to another key. Shortcuts that you changed yourself are never touched.",
+       "ChoutesOS memberikan kekunci tindakan yang anda kenali dari Windows. <kbd>Meta</kbd> ialah kekunci Windows. Tindakan asal pada kekunci itu tidak hilang: ia dipindahkan ke kekunci lain. Pintasan yang anda ubah sendiri tidak pernah disentuh.")
      + H2("windows", "Like Windows", "Seperti Windows")
      + TABLE([("Keys", "Kekunci"), ("Action", "Tindakan")], [
          [(KBD("Meta"), KBD("Meta")), ("Open the application menu (also " + KBD("Ctrl", "Esc") + " and " + KBD("Alt", "F1") + ")", "Buka menu aplikasi (juga " + KBD("Ctrl", "Esc") + " dan " + KBD("Alt", "F1") + ")")],
@@ -35,7 +35,7 @@ page("keyboard-shortcuts", "use", "Keyboard shortcuts", "Pintasan papan kekunci"
          [(KBD("Alt", "Print"), KBD("Alt", "Print")), ("A screenshot of the active window", "Tangkapan skrin tetingkap aktif")],
          [(KBD("Meta", "Print"), KBD("Meta", "Print")), ("A screenshot of the full screen (also " + KBD("Shift", "Print") + ")", "Tangkapan skrin seluruh skrin (juga " + KBD("Shift", "Print") + ")")],
      ])
-     + H2("plasma", "More of KDE Plasma", "Lagi daripada KDE Plasma")
+     + H2("plasma", "More shortcuts of the desktop", "Lagi pintasan desktop")
      + TABLE([("Keys", "Kekunci"), ("Action", "Tindakan")], [
          [(KBD("Meta", "1") + " … " + KBD("Meta", "9"), KBD("Meta", "1") + " … " + KBD("Meta", "9")), ("Open or switch to the application at that place of the panel", "Buka atau bertukar ke aplikasi pada kedudukan itu dalam panel")],
          [(KBD("Meta", "Ctrl", "←") + " / " + KBD("Meta", "Ctrl", "→"), KBD("Meta", "Ctrl", "←") + " / " + KBD("Meta", "Ctrl", "→")), ("Go to the desktop on the left or right (with several virtual desktops)", "Pergi ke desktop di kiri atau kanan (dengan beberapa desktop maya)")],
@@ -44,8 +44,8 @@ page("keyboard-shortcuts", "use", "Keyboard shortcuts", "Pintasan papan kekunci"
          [(KBD("Meta", "Alt", "K"), KBD("Meta", "Alt", "K")), ("Switch to the next keyboard layout", "Tukar ke susun atur papan kekunci seterusnya")],
      ])
      + H2("kde", "The original KDE shortcuts", "Pintasan asal KDE")
-     + P("Prefer the shortcuts of KDE Plasma? Open Welcome and choose <strong>Original KDE</strong> under Keyboard Shortcuts. The choice is set the next time you sign in. With it, for example, " + KBD("Meta", "W") + " is the Overview, " + KBD("Meta", "PgUp") + " maximizes, and " + KBD("Alt", "Space") + " opens KRunner.",
-         "Lebih suka pintasan KDE Plasma? Buka Welcome dan pilih <strong>Original KDE</strong> di bawah Keyboard Shortcuts. Pilihan ditetapkan apabila anda log masuk seterusnya. Dengannya, contohnya, " + KBD("Meta", "W") + " ialah Overview, " + KBD("Meta", "PgUp") + " memaksimumkan, dan " + KBD("Alt", "Space") + " membuka KRunner.")
+     + P("Prefer the original shortcuts? Open Welcome and choose <strong>Original KDE</strong> under Keyboard Shortcuts. The choice is set the next time you sign in. With it, for example, " + KBD("Meta", "W") + " is the Overview, " + KBD("Meta", "PgUp") + " maximizes, and " + KBD("Alt", "Space") + " opens KRunner.",
+         "Lebih suka pintasan asal? Buka Welcome dan pilih <strong>Original KDE</strong> di bawah Keyboard Shortcuts. Pilihan ditetapkan apabila anda log masuk seterusnya. Dengannya, contohnya, " + KBD("Meta", "W") + " ialah Overview, " + KBD("Meta", "PgUp") + " memaksimumkan, dan " + KBD("Alt", "Space") + " membuka KRunner.")
      + H2("change", "Change a shortcut", "Ubah pintasan")
      + P("System Settings &gt; Keyboard &gt; Shortcuts lists every action. Choose one, then <strong>Add custom shortcut</strong> and press the keys. A shortcut you change yourself stays, also after updates and when you switch between the ChoutesOS and KDE shortcuts.",
          "System Settings &gt; Keyboard &gt; Shortcuts menyenaraikan setiap tindakan. Pilih satu, kemudian <strong>Add custom shortcut</strong> dan tekan kekunci. Pintasan yang anda ubah sendiri kekal, juga selepas kemas kini dan apabila anda bertukar antara pintasan ChoutesOS dan KDE."),
@@ -149,8 +149,8 @@ page("laptops", "system", "Laptops", "Komputer riba",
 page("accessibility", "system", "Accessibility", "Kebolehcapaian",
      "Larger text, zoom, colours, and help for the keyboard and hearing.",
      "Teks lebih besar, zum, warna, dan bantuan untuk papan kekunci dan pendengaran.",
-     P("KDE Plasma has many settings that make the computer easier to see, hear, and use. Most are in System Settings &gt; Accessibility; search System Settings for the others.",
-       "KDE Plasma mempunyai banyak tetapan yang menjadikan komputer lebih mudah dilihat, didengar dan digunakan. Kebanyakannya ada dalam System Settings &gt; Accessibility; cari tetapan lain dalam System Settings.")
+     P("The ChoutesOS desktop has many settings that make the computer easier to see, hear, and use. Most are in System Settings &gt; Accessibility; search System Settings for the others.",
+       "Desktop ChoutesOS mempunyai banyak tetapan yang menjadikan komputer lebih mudah dilihat, didengar dan digunakan. Kebanyakannya ada dalam System Settings &gt; Accessibility; cari tetapan lain dalam System Settings.")
      + H2("see", "Seeing", "Penglihatan")
      + UL(("<strong>Everything larger</strong>: System Settings &gt; Display &amp; Monitor &gt; Scale, for example 125% or 150%.", "<strong>Semuanya lebih besar</strong>: System Settings &gt; Display &amp; Monitor &gt; Scale, contohnya 125% atau 150%."),
           ("<strong>Only the text larger</strong>: search for <strong>Fonts</strong> in System Settings and choose a larger size.", "<strong>Hanya teks lebih besar</strong>: cari <strong>Fonts</strong> dalam System Settings dan pilih saiz yang lebih besar."),
@@ -303,7 +303,7 @@ page("glossary", "more", "Glossary", "Glosari",
          [("Flatpak, Flathub", "Flatpak, Flathub"), ("Applications in their own box, kept apart from the system; Flathub is where they come from.", "Aplikasi dalam kotak tersendiri, berasingan daripada sistem; Flathub ialah sumbernya.")],
          [("GameMode", "GameMode"), ("Gives a game priority and full processor power while it runs.", "Memberi permainan keutamaan dan kuasa pemproses penuh semasa ia berjalan.")],
          [("Kernel", "Kernel"), ("The heart of the system, between the programs and the hardware.", "Nadi sistem, di antara program dan perkakasan.")],
-         [("KDE Plasma", "KDE Plasma"), ("The desktop of ChoutesOS: panel, windows, and System Settings.", "Desktop ChoutesOS: panel, tetingkap dan System Settings.")],
+         [("The desktop", "Desktop"), ("The desktop of ChoutesOS: panel, windows, and System Settings.", "Desktop ChoutesOS: panel, tetingkap dan System Settings.")],
          [("MangoHud", "MangoHud"), ("The performance overlay: frame rate and more in the corner of a game.", "Tindanan prestasi: kadar bingkai dan lain-lain di sudut permainan.")],
          [("Package", "Pakej"), ("A program or a part of the system in one file, ready to be installed.", "Program atau bahagian sistem dalam satu fail, sedia untuk dipasang.")],
          [("pacman", "pacman"), ("The package manager of Arch Linux. Software and the choutes command use it for you.", "Pengurus pakej Arch Linux. Software dan arahan choutes menggunakannya untuk anda.")],

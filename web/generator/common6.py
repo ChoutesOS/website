@@ -44,7 +44,7 @@ RELEASE_NOTES = BLOG
 LATEST = "2026.12.23"
 # No post for 2026.12.23 yet: the news list, until a post is written.
 LATEST_POST = BLOG
-ASSET_V = "2026.12.29-1"   # raise after every change of CSS, JavaScript, or pictures
+ASSET_V = "2026.12.30-1"   # raise after every change of CSS, JavaScript, or pictures
 LEGAL_DATE_EN = "11 December 2026"
 LEGAL_DATE_MS = "11 Disember 2026"
 
@@ -219,21 +219,19 @@ def logo_imgs(lazy=False):
 
 
 def header(current):
-    """The bar at the top of every page. `current` is the page name, or "help" / "pkgs"."""
-    chev = svg(I["chev"])
+    """The slim glass bar at the top of every page. `current` is the page name, or "help" / "pkgs"."""
 
     def nav(href, en, ms, key, cls="nav-link"):
         cur = ' aria-current="page"' if key == current else ""
-        return f'<a class="{cls}" href="{href}"{cur}>{t(en, ms)}{chev}</a>'
+        return f'<a class="{cls}" href="{href}"{cur}>{t(en, ms)}</a>'
 
     links = "".join([
         nav(link("main", "features.html"), "Features", "Ciri", "features.html"),
         nav(link("main", "screenshots.html"), "Screenshots", "Tangkapan skrin", "screenshots.html"),
-        nav(link("main", "download.html"), "Download", "Muat turun", "download.html"),
+        nav(link("help", ""), "Help", "Bantuan", "help"),
         nav(link("blog", ""), "News", "Berita", "news"),
         nav(link("main", "community.html"), "Community", "Komuniti", "community.html"),
-        nav(link("help", ""), "Help Center", "Pusat Bantuan", "help"),
-        nav(link("main", "about.html"), "About", "Perihal", "about.html"),
+        nav(link("main", "about.html"), "About", "Perihal", "about.html", "nav-link nav-only-mobile"),
         nav(link("main", "donate.html"), "Donate", "Derma", "donate.html", "nav-link nav-only-mobile"),
     ])
     return f"""<a class="skip" href="#main">{t("Skip to content", "Langkau ke kandungan")}</a>
@@ -248,9 +246,10 @@ def header(current):
       </div>
     </nav>
     <div class="bar-end">
+      <a class="icon-btn bar-discord" href="{DISCORD}" title="Discord" aria-label="Discord">{svg(DISCORD_MARK, fill=True)}</a>
       {LANG_SWITCH}
       {theme_picker()}
-      <a class="btn btn-small btn-light bar-download" href="{link("main", "download.html")}">{svg(I["download"])}{t("Download", "Muat turun")}</a>
+      <a class="btn btn-small btn-light bar-download" href="{link("main", "download.html")}">{t("Download", "Muat turun")}</a>
       <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">{ICON_MENU}{ICON_CLOSE}</button>
     </div>
   </div>
@@ -283,26 +282,16 @@ def footer():
             (link("help", ""), "Help Center", "Pusat Bantuan"),
             (link("help", "installation.html"), "How to install", "Cara memasang"),
             (link("help", "system-requirements.html"), "System requirements", "Keperluan sistem"),
+            (link("help", "faq.html"), "Questions and answers", "Soalan dan jawapan"),
             (DISCORD, "Report a problem (Discord)", "Laporkan masalah (Discord)"),
-        ]),
-        col("Community", "Komuniti", [
-            (DISCORD, "Discord", "Discord"),
-            (YOUTUBE, "YouTube", "YouTube"),
-            (FACEBOOK, "Facebook", "Facebook"),
-            (TIKTOK, "TikTok", "TikTok"),
-            (REDDIT, "Reddit", "Reddit"),
-            (GITHUB, "GitHub", "GitHub"),
-            (link("main", "community.html"), "Get involved", "Sertai komuniti"),
-            (link("main", "donate.html"), "Donate", "Derma"),
         ]),
         col("Project", "Projek", [
             (link("main", "about.html"), "About", "Perihal"),
+            (link("main", "community.html"), "Community", "Komuniti"),
+            (link("main", "donate.html"), "Donate", "Derma"),
             (link("main", "press.html"), "Press kit", "Kit media"),
             (link("main", "services.html"), "Services", "Perkhidmatan"),
             (link("main", "index.html#partners"), "Partners", "Rakan kongsi"),
-            (link("main", "terms.html"), "Terms of Use", "Terma Penggunaan"),
-            (link("main", "privacy.html"), "Privacy Policy", "Dasar Privasi"),
-            (link("main", "cookies.html"), "Cookie Policy", "Dasar Kuki"),
         ]),
     ])
     social = "".join(f'<a href="{h}" title="{n}" aria-label="{n}">{ic}</a>' for h, n, ic in [
@@ -314,42 +303,38 @@ def footer():
         (GITHUB, "GitHub", svg(GITHUB_MARK, fill=True)),
         (f"mailto:{EMAIL}", "Email", svg(I["mail"])),
     ])
+    legal_links = " ".join(f'<a href="{h}">{t(en, ms)}</a>' for h, en, ms in [
+        (link("main", "terms.html"), "Terms", "Terma"),
+        (link("main", "privacy.html"), "Privacy", "Privasi"),
+        (link("main", "cookies.html"), "Cookies", "Kuki"),
+    ])
     return f"""<footer class="site-footer">
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
         <a href="{link("main", "")}" aria-label="ChoutesOS">{logo_imgs(True)}</a>
-        {b("p", "A free, stable Linux system for gaming and everyday computing, built on Arch Linux. Developed in Malaysia.",
-               "Sistem Linux percuma dan stabil untuk permainan dan kegunaan harian, dibina di atas Arch Linux. Dibangunkan di Malaysia.")}
+        {b("p", "A free Linux system for gaming and everyday computing, built on Arch Linux. Made in Malaysia.",
+               "Sistem Linux percuma untuk permainan dan kegunaan harian, dibina di atas Arch Linux. Dibuat di Malaysia.")}
         <div class="social">{social}</div>
       </div>
-      <div class="foot-cta">
-        {b("p", "Questions, ideas, or just want to say hello? The community is on Discord.",
-               "Ada soalan, idea, atau sekadar mahu menegur? Komuniti ada di Discord.")}
-        <a class="btn btn-violet" href="{DISCORD}">{svg(DISCORD_MARK, fill=True)}{t("Join the Discord server", "Sertai pelayan Discord")}</a>
-      </div>
+      <div class="foot-cols">{cols}</div>
     </div>
-    <div class="foot-cols">{cols}</div>
     <div class="legal">
-      
-      {b("p", "&copy; 2026 ChoutesOS. The ChoutesOS name, its logo, and its stick figure are trademarks of ChoutesOS.",
-             "&copy; 2026 ChoutesOS. Nama ChoutesOS, logonya dan watak orang lidinya ialah tanda dagangan ChoutesOS.")}
-      {b("p", "Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. ChoutesOS is built on Arch Linux and is not affiliated with or endorsed by the Arch Linux project. KDE&reg; is a registered trademark of KDE e.V. Other names and logos belong to their owners.",
-             "Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. ChoutesOS dibina di atas Arch Linux dan tidak bergabung dengan atau disokong oleh projek Arch Linux. KDE&reg; ialah tanda dagangan berdaftar KDE e.V. Nama dan logo lain milik pemiliknya masing-masing.")}
-      {b("p", f'ChoutesOS costs nothing and shows no advertising; it is supported by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">ChoutesOS package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to me</a>.',
-             f'ChoutesOS tidak dikenakan bayaran dan tidak memaparkan iklan; ia disokong oleh <a href="{link("main", "donate.html")}">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">cermin pakej ChoutesOS</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada saya</a>.')}
+      <div class="legal-row">{b("p", "&copy; 2026 ChoutesOS. The ChoutesOS name and logo are trademarks of ChoutesOS.", "&copy; 2026 ChoutesOS. Nama dan logo ChoutesOS ialah tanda dagangan ChoutesOS.")}<nav class="legal-links" aria-label="Legal">{legal_links}</nav></div>
+      {b("p", f'Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. ChoutesOS is built on Arch Linux and is not affiliated with or endorsed by the Arch Linux project. Other names and logos belong to their owners. Every component keeps its own open-source licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">ChoutesOS package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to me</a>.',
+             f'Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. ChoutesOS dibina di atas Arch Linux dan tidak bergabung dengan atau disokong oleh projek Arch Linux. Nama dan logo lain milik pemiliknya masing-masing. Setiap komponen kekal dengan lesen sumber terbukanya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">cermin pakej ChoutesOS</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada saya</a>.')}
     </div>
   </div>
 </footer>"""
 
 
-# ---- the loading screen: choutes-loader.js, right after <body>; it closes when the page has loaded --
+# ---- no loading screen: the pages show at once (Wafiq, 29 Dec 2026)
 SPLASH_HEAD = ""
-SPLASH_BODY = f'<script src="assets/js/choutes-loader.js?v={ASSET_V}"></script>\n'
+SPLASH_BODY = ""
 
 
 # ---- before the page is drawn: language and theme ----------------------------------------------
-HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-color-scheme: dark)">
+HEAD_SCRIPT = """<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <script>
   (function () {
@@ -359,11 +344,20 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
     try { l = ck("choutes-lang") || localStorage.getItem("choutes-lang"); p = ck("choutes-theme") || localStorage.getItem("choutes-theme"); } catch (e) {}
     var q = location.search.match(/[?&]lang=(en|ms|zh)\\b/);
     if (q) l = q[1];
-    // No language chosen yet: the country of the visitor decides (Malaysia and Brunei: Malay;
-    // China, Taiwan, Hong Kong, and Macau: Chinese; everywhere else: English).
+    // No language chosen yet: the language of the visitor's system decides (Malay, Chinese, or
+    // English); when the system names none of the three, the country does (Malaysia and Brunei:
+    // Malay; China, Taiwan, Hong Kong, and Macau: Chinese; everywhere else: English).
     if (l !== "en" && l !== "ms" && l !== "zh") {
-      var cc = d.getAttribute("data-cc") || "";
-      l = /^(MY|BN)$/.test(cc) ? "ms" : /^(CN|TW|HK|MO)$/.test(cc) ? "zh" : "en";
+      var ls = [];
+      try { ls = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""]; } catch (e) {}
+      for (var i = 0; i < ls.length && !l; i++) {
+        var lg = String(ls[i]).toLowerCase();
+        l = /^(ms|id)\b/.test(lg) ? "ms" : /^zh\b/.test(lg) ? "zh" : /^en\b/.test(lg) ? "en" : null;
+      }
+      if (!l) {
+        var cc = d.getAttribute("data-cc") || "";
+        l = /^(MY|BN)$/.test(cc) ? "ms" : /^(CN|TW|HK|MO)$/.test(cc) ? "zh" : "en";
+      }
       d.setAttribute("data-lang-auto", "");
     }
     if (l === "ms" || l === "zh") d.lang = l;
@@ -472,10 +466,9 @@ def copy_assets(out, img_names=None):
     for d in ("fonts",):
         shutil.copytree(src / d, out / d, dirs_exist_ok=True)
     (out / "css").mkdir(parents=True, exist_ok=True)
-    shutil.copy(HERE6 / "site7.css", out / "css" / "site.css")
+    (out / "css" / "site.css").write_text((HERE6 / "site7.css").read_text(encoding="utf-8") + "\n" + (HERE6 / "site8.css").read_text(encoding="utf-8"), encoding="utf-8")
     (out / "js").mkdir(parents=True, exist_ok=True)
     shutil.copy(HERE6 / "site7.js", out / "js" / "site.js")
-    shutil.copy(HERE6 / "choutes-loader.js", out / "js" / "choutes-loader.js")
     (out / "img").mkdir(parents=True, exist_ok=True)
     for n in ["logo-white.png", "logo-dark.png", "icon.svg", "favicon-32.png", "apple-touch-icon.png",
               "choutesos-lockup-white.svg", "choutesos-lockup-dark.svg", "choutesos-icon.svg",

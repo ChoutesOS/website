@@ -107,9 +107,9 @@ page("updates", "use", "Updates", "Kemas kini",
      + H2("whole", "One system update", "Satu kemas kini sistem")
      + P("ChoutesOS is based on Arch Linux and uses a stable model: every Arch Linux package comes from one tested date, and a new version of ChoutesOS moves that date for all packages together. Arch Linux supports only a complete update of all packages at once (partial updates can break programs), so Software always installs the ChoutesOS and Arch Linux packages together, as one system update.",
          "ChoutesOS berasaskan Arch Linux dan menggunakan model stabil: setiap pakej Arch Linux datang daripada satu tarikh yang diuji, dan versi baharu ChoutesOS mengalihkan tarikh itu untuk semua pakej sekali gus. Arch Linux hanya menyokong kemas kini lengkap semua pakej sekali gus (kemas kini separa boleh merosakkan program), jadi Software sentiasa memasang pakej ChoutesOS dan Arch Linux bersama, sebagai satu kemas kini sistem.")
-     + H2("plasma", "KDE Plasma stays on 6.8.2", "KDE Plasma kekal pada 6.8.2")
-     + P("The desktop of ChoutesOS is built on KDE Plasma 6.8.2, with its own themes, lock screen, login screen, and tools that are made and tested for exactly this version. It stays on 6.8.2: new KDE Plasma versions are not installed, so an update never changes or breaks the desktop you know.",
-         "Desktop ChoutesOS dibina di atas KDE Plasma 6.8.2, dengan tema, skrin kunci, skrin log masuk dan alat tersendiri yang dibuat dan diuji untuk versi ini. Ia kekal pada 6.8.2: versi KDE Plasma baharu tidak dipasang, jadi kemas kini tidak pernah mengubah atau merosakkan desktop yang anda kenali.")
+     + H2("plasma", "The desktop stays the same", "Desktop kekal sama")
+     + P("The ChoutesOS desktop has its own themes, lock screen, login screen, and tools, made and tested for one version. It stays on that version, so an update never changes or breaks the desktop you know.",
+         "Desktop ChoutesOS mempunyai tema, skrin kunci, skrin log masuk dan alatnya sendiri, dibuat dan diuji untuk satu versi. Ia kekal pada versi itu, jadi kemas kini tidak pernah mengubah atau merosakkan desktop yang anda kenali.")
      + UL(("The rest of the system keeps updating with every version of ChoutesOS: the kernel, the graphics drivers, the ChoutesOS tools, and the system packages of the tested date.",
            "Bahagian lain sistem terus dikemas kini dengan setiap versi ChoutesOS: kernel, pemacu grafik, alat ChoutesOS dan pakej sistem bagi tarikh yang diuji."),
           ("Flatpak applications and AUR packages keep updating as usual.", "Aplikasi Flatpak dan pakej AUR terus dikemas kini seperti biasa."))
@@ -324,8 +324,8 @@ page("appearance", "use", "Appearance", "Rupa",
      + H2("boot", "Boot splash", "Skrin but")
      + P("The boot splash shows the ChoutesOS logo with a progress bar, in light or dark like the first account of the computer. When that account changes between the Light and Dark themes, the boot images are made again in the background for about a minute; turning the computer off waits until that is done.",
          "Skrin but menunjukkan logo ChoutesOS dengan bar kemajuan, terang atau gelap seperti akaun pertama komputer. Apabila akaun itu bertukar antara tema Light dan Dark, imej but dibuat semula di latar belakang selama kira-kira seminit; mematikan komputer akan menunggu sehingga ia selesai.")
-     + NOTE("info", "Other desktop environments and window managers cannot be installed: ChoutesOS is made for KDE Plasma and its settings, and they would break it.",
-            "Persekitaran desktop dan pengurus tetingkap lain tidak boleh dipasang: ChoutesOS dibina untuk KDE Plasma dan tetapannya, dan ia akan merosakkannya."),
+     + NOTE("info", "Other desktop environments and window managers cannot be installed: ChoutesOS is made for its own desktop and settings, and they would break it.",
+            "Persekitaran desktop dan pengurus tetingkap lain tidak boleh dipasang: ChoutesOS dibina untuk desktop dan tetapannya sendiri, dan ia akan merosakkannya."),
      "theme dark light global theme accent colour color wallpaper icons whitesur cursor choutes login screen lock screen sddm clock 12 24 hour region language picture avatar plymouth boot splash")
 
 page("applications", "use", "Included applications", "Aplikasi yang disertakan",
