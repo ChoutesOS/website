@@ -211,7 +211,7 @@ page("privacy-and-security", "more", "Privacy and security", "Privasi dan kesela
      H2("privacy", "No telemetry", "Tiada telemetri")
      + P("ChoutesOS collects no data about you and has no telemetry. The connections it makes are only the ones needed for its work:",
          "ChoutesOS tidak mengumpul data tentang anda dan tidak mempunyai telemetri. Sambungan yang dibuatnya hanyalah yang diperlukan untuk kerjanya:")
-     + UL(("<strong>Software</strong>: the package servers (packages.choutes.com, with the Arch Linux Archive and GitHub as the fallback), Flathub, and the AUR, to find applications and updates.", "<strong>Software</strong>: pelayan pakej (packages.choutes.com, dengan Arch Linux Archive dan GitHub sebagai sandaran), Flathub dan AUR, untuk mencari aplikasi dan kemas kini."),
+     + UL(("<strong>Software</strong>: the package servers (packages.choutes.com, with the upstream package archive as the fallback), Flathub, and the AUR, to find applications and updates.", "<strong>Software</strong>: pelayan pakej (packages.choutes.com, dengan arkib pakej huluan sebagai sandaran), Flathub dan AUR, untuk mencari aplikasi dan kemas kini."),
           ("<strong>Ratings and reviews</strong> of Flatpak applications come from the Open Desktop Ratings Service, the service of GNOME Software and KDE Discover. Nothing about your computer is sent: a new random number is used for every request.", "<strong>Penilaian dan ulasan</strong> aplikasi Flatpak datang dari Open Desktop Ratings Service, perkhidmatan GNOME Software dan KDE Discover. Tiada apa-apa tentang komputer anda dihantar: nombor rawak baharu digunakan untuk setiap permintaan."),
           ("<strong>Crash reports and logs</strong> stay on your computer. You decide what you copy and share.", "<strong>Laporan ranap dan log</strong> kekal pada komputer anda. Anda yang menentukan apa yang disalin dan dikongsi."))
      + H2("protection", "What protects the computer", "Apa yang melindungi komputer")
@@ -236,19 +236,19 @@ page("privacy-and-security", "more", "Privacy and security", "Privasi dan kesela
      "privacy telemetry data tracking security firewall firewalld signature signed packages sudo root flatpak permissions aur warning encryption luks secure boot backup reviews odrs")
 
 page("repo-mirror", "more", "Where the packages come from", "Dari mana pakej datang",
-     "packages.choutes.com, the tested date of the Arch Linux packages, and the fallbacks that keep updates working.",
-     "packages.choutes.com, tarikh pakej Arch Linux yang telah diuji, dan sandaran yang memastikan kemas kini berfungsi.",
+     "packages.choutes.com, the tested date of the system packages, and the fallbacks that keep updates working.",
+     "packages.choutes.com, tarikh pakej sistem yang telah diuji, dan sandaran yang memastikan kemas kini berfungsi.",
      P("Every installation and every update of ChoutesOS gets its packages from one place: <strong>" + A("https://packages.choutes.com", "packages.choutes.com") + "</strong>, the mirror of ChoutesOS.",
        "Setiap pemasangan dan setiap kemas kini ChoutesOS mendapatkan pakejnya dari satu tempat: <strong>" + A("https://packages.choutes.com", "packages.choutes.com") + "</strong>, cermin ChoutesOS.")
      + H2("what", "What is on it", "Apa yang ada di dalamnya")
      + UL(("The ChoutesOS packages (themes, tools, settings, the Choutes Kernel), signed with the key of the project.", "Pakej ChoutesOS (tema, alat, tetapan, Choutes Kernel), ditandatangani dengan kunci projek."),
-          ("The Arch Linux packages (core, extra, multilib) of the tested date.", "Pakej Arch Linux (core, extra, multilib) bagi tarikh yang telah diuji."))
+          ("The system packages (core, extra, multilib) of the tested date.", "Pakej sistem (core, extra, multilib) bagi tarikh yang telah diuji."))
      + H2("date", "One tested date", "Satu tarikh yang diuji")
-     + P("The Arch Linux packages of ChoutesOS come from one date that was tested with the ChoutesOS desktop; for ChoutesOS " + LATEST + " it is 15 November 2026. A new version of ChoutesOS moves that date for all packages together, after testing. This keeps the system stable: an update is always a complete, tested set, never a mix.",
-         "Pakej Arch Linux bagi ChoutesOS datang dari satu tarikh yang telah diuji dengan desktop ChoutesOS; bagi ChoutesOS " + LATEST + " ia ialah 15 November 2026. Versi ChoutesOS baharu memindahkan tarikh itu untuk semua pakej sekali gus, selepas diuji. Ini memastikan sistem stabil: kemas kini sentiasa satu set lengkap yang telah diuji, tidak pernah bercampur.")
+     + P("The system packages of ChoutesOS come from one date that was tested with the ChoutesOS desktop; for ChoutesOS " + LATEST + " it is 15 November 2026. A new version of ChoutesOS moves that date for all packages together, after testing. This keeps the system stable: an update is always a complete, tested set, never a mix.",
+         "Pakej sistem bagi ChoutesOS datang dari satu tarikh yang telah diuji dengan desktop ChoutesOS; bagi ChoutesOS " + LATEST + " ia ialah 15 November 2026. Versi ChoutesOS baharu memindahkan tarikh itu untuk semua pakej sekali gus, selepas diuji. Ini memastikan sistem stabil: kemas kini sentiasa satu set lengkap yang telah diuji, tidak pernah bercampur.")
      + H2("fallback", "When the mirror cannot be reached", "Apabila cermin tidak dapat dicapai")
-     + P("GitHub (for the ChoutesOS packages) and the Arch Linux Archive (for the Arch Linux packages) stay as the fallback, so an update always finds its files. You do not choose a server: this is set up by the installer.",
-         "GitHub (untuk pakej ChoutesOS) dan Arch Linux Archive (untuk pakej Arch Linux) kekal sebagai sandaran, jadi kemas kini sentiasa menemui failnya. Anda tidak perlu memilih pelayan: ini disediakan oleh pemasang.")
+     + P("The upstream package archive stays as the fallback for the system packages, so an update always finds its files. You do not choose a server: this is set up by the installer.",
+         "Arkib pakej huluan kekal sebagai sandaran untuk pakej sistem, jadi kemas kini sentiasa menemui failnya. Anda tidak perlu memilih pelayan: ini disediakan oleh pemasang.")
      + H2("browse", "Browse the packages", "Lihat pakej")
      + P(A("https://packages.choutes.com", "packages.choutes.com") + " lists every package and every file in a web browser, with search and download. The earlier address repo.choutes.com leads there too.",
          A("https://packages.choutes.com", "packages.choutes.com") + " menyenaraikan setiap pakej dan setiap fail dalam pelayar web, dengan carian dan muat turun. Alamat lama repo.choutes.com juga membawa ke sana.")
@@ -279,8 +279,8 @@ page("news-site", "more", "News & Updates and your account", "Berita & Kemas Kin
           ("<strong>Translate</strong> under a comment shows it in your language (English, Malay, or Chinese).", "<strong>Translate</strong> di bawah komen menunjukkannya dalam bahasa anda (Inggeris, Melayu atau Cina)."),
           ("Click a name to see that person's profile.", "Klik nama untuk melihat profil orang itu."),
           ("<strong>Report</strong> a comment that is rude, spam, or harmful; it is looked at by the maintainer.", "<strong>Report</strong> komen yang kasar, spam atau berbahaya; ia akan diperiksa oleh penyelenggara."),
-          ("Not allowed: rude words, links (except to ChoutesOS, GitHub, Arch Linux, KDE, and Flathub), phone numbers, promotion, gambling, scams, adult content, nonsense, and the same comment again and again. Accounts that keep trying cannot comment for a while. The full rules are in the " + A("https://choutes.com/terms.html#news", "Terms of Use") + ".",
-           "Tidak dibenarkan: perkataan kasar, pautan (kecuali ke ChoutesOS, GitHub, Arch Linux, KDE dan Flathub), nombor telefon, promosi, perjudian, penipuan, kandungan lucah, ulasan mengarut, dan ulasan yang sama berulang kali. Akaun yang terus mencuba tidak boleh mengulas untuk satu tempoh. Peraturan penuh ada dalam " + A("https://choutes.com/terms.html#news", "Terma Penggunaan") + "."))
+          ("Not allowed: rude words, links (except to ChoutesOS, GitHub, Flathub, and a few other open-source projects), phone numbers, promotion, gambling, scams, adult content, nonsense, and the same comment again and again. Accounts that keep trying cannot comment for a while. The full rules are in the " + A("https://choutes.com/terms.html#news", "Terms of Use") + ".",
+           "Tidak dibenarkan: perkataan kasar, pautan (kecuali ke ChoutesOS, GitHub, Flathub dan beberapa projek sumber terbuka lain), nombor telefon, promosi, perjudian, penipuan, kandungan lucah, ulasan mengarut, dan ulasan yang sama berulang kali. Akaun yang terus mencuba tidak boleh mengulas untuk satu tempoh. Peraturan penuh ada dalam " + A("https://choutes.com/terms.html#news", "Terma Penggunaan") + "."))
      + H2("kept", "What is kept", "Apa yang disimpan")
      + UL(("An account that is not used for <strong>30 days</strong> is deleted by itself, with its picture. Its comments stay, shown as from a deleted account.", "Akaun yang tidak digunakan selama <strong>30 hari</strong> dipadam dengan sendiri, bersama gambarnya. Komennya kekal, ditunjukkan sebagai daripada akaun yang dipadam."),
           ("Your e-mail address only if you gave one; it is never shown and no mail is sent to it. The IP address and country of the connection are kept with the account; only the maintainer sees the IP address, to stop spam and misuse. Passwords are stored only as a salted hash.",
@@ -294,8 +294,7 @@ page("glossary", "more", "Glossary", "Glosari",
      "The words of Linux and ChoutesOS, in plain words.",
      "Perkataan Linux dan ChoutesOS, dalam bahasa mudah.",
      TABLE([("Word", "Perkataan"), ("Meaning", "Maksud")], [
-         [("Arch Linux", "Arch Linux"), ("The Linux system that ChoutesOS is based on, and the source of most of its packages.", "Sistem Linux yang menjadi asas ChoutesOS, dan sumber kebanyakan pakejnya.")],
-         [("AUR", "AUR"), ("The Arch User Repository: recipes by the community, built on your computer. Not checked by Arch Linux or ChoutesOS.", "Arch User Repository: resipi oleh komuniti, dibina pada komputer anda. Tidak disemak oleh Arch Linux atau ChoutesOS.")],
+         [("AUR", "AUR"), ("Recipes by the community, built on your computer. Not checked by ChoutesOS.", "Resipi oleh komuniti, dibina pada komputer anda. Tidak disemak oleh ChoutesOS.")],
          [("Boot loader", "Pemuat but"), ("The program that starts first and starts the system: GRUB or systemd-boot. It shows the boot menu.", "Program yang bermula dahulu dan memulakan sistem: GRUB atau systemd-boot. Ia menunjukkan menu but.")],
          [("Btrfs", "Btrfs"), ("The file system of ChoutesOS. It makes snapshots and compresses files.", "Sistem fail ChoutesOS. Ia membuat snapshot dan memampatkan fail.")],
          [("Choutes Kernel", "Choutes Kernel"), ("The kernel of ChoutesOS (linux-choutes), for every 64-bit processor, with the NVIDIA driver ready in Drivers.", "Kernel ChoutesOS (linux-choutes), untuk setiap pemproses 64-bit, dengan pemacu NVIDIA tersedia dalam Drivers.")],
@@ -306,7 +305,7 @@ page("glossary", "more", "Glossary", "Glosari",
          [("KDE Plasma", "KDE Plasma"), ("The desktop of ChoutesOS: panel, windows, and System Settings.", "Desktop ChoutesOS: panel, tetingkap dan System Settings.")],
          [("MangoHud", "MangoHud"), ("The performance overlay: frame rate and more in the corner of a game.", "Tindanan prestasi: kadar bingkai dan lain-lain di sudut permainan.")],
          [("Package", "Pakej"), ("A program or a part of the system in one file, ready to be installed.", "Program atau bahagian sistem dalam satu fail, sedia untuk dipasang.")],
-         [("pacman", "pacman"), ("The package manager of Arch Linux. Software and the choutes command use it for you.", "Pengurus pakej Arch Linux. Software dan arahan choutes menggunakannya untuk anda.")],
+         [("pacman", "pacman"), ("The package manager underneath ChoutesOS. Software and the choutes command use it for you.", "Pengurus pakej di bawah ChoutesOS. Software dan arahan choutes menggunakannya untuk anda.")],
          [("Proton, Wine", "Proton, Wine"), ("Make Windows games (Proton) and programs (Wine) run on Linux.", "Menjalankan permainan (Proton) dan program (Wine) Windows di Linux.")],
          [("Restore point, snapshot", "Titik pemulihan, snapshot"), ("The state of the system files at one moment, to go back to.", "Keadaan fail sistem pada satu masa, untuk kembali kepadanya.")],
          [("Root, sudo", "Root, sudo"), ("The administrator. <code>sudo</code> runs one command as administrator after your password.", "Pentadbir. <code>sudo</code> menjalankan satu arahan sebagai pentadbir selepas kata laluan anda.")],

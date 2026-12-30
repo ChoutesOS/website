@@ -319,8 +319,8 @@ def footer():
     <div class="foot-top">
       <div class="foot-brand">
         <a href="{link("main", "")}" aria-label="ChoutesOS">{logo_imgs(True)}</a>
-        {b("p", "A free, stable Linux system for gaming and everyday computing, built on Arch Linux. Developed in Malaysia.",
-               "Sistem Linux percuma dan stabil untuk permainan dan kegunaan harian, dibina di atas Arch Linux. Dibangunkan di Malaysia.")}
+        {b("p", "A free, stable Linux system for gaming and everyday computing. Developed in Malaysia.",
+               "Sistem Linux percuma dan stabil untuk permainan dan kegunaan harian. Dibangunkan di Malaysia.")}
         <div class="social">{social}</div>
       </div>
       <div class="foot-cta">
@@ -334,10 +334,10 @@ def footer():
       
       {b("p", "&copy; 2026 ChoutesOS. The ChoutesOS name, its logo, and its stick figure are trademarks of ChoutesOS.",
              "&copy; 2026 ChoutesOS. Nama ChoutesOS, logonya dan watak orang lidinya ialah tanda dagangan ChoutesOS.")}
-      {b("p", "Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. ChoutesOS is built on Arch Linux and is not affiliated with or endorsed by the Arch Linux project. KDE&reg; is a registered trademark of KDE e.V. Other names and logos belong to their owners.",
-             "Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. ChoutesOS dibina di atas Arch Linux dan tidak bergabung dengan atau disokong oleh projek Arch Linux. KDE&reg; ialah tanda dagangan berdaftar KDE e.V. Nama dan logo lain milik pemiliknya masing-masing.")}
-      {b("p", f'ChoutesOS costs nothing and shows no advertising; it is supported by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">ChoutesOS package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to me</a>.',
-             f'ChoutesOS tidak dikenakan bayaran dan tidak memaparkan iklan; ia disokong oleh <a href="{link("main", "donate.html")}">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">cermin pakej ChoutesOS</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada saya</a>.')}
+      {b("p", "Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. KDE&reg; is a registered trademark of KDE e.V. Other names and logos belong to their owners.",
+             "Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. KDE&reg; ialah tanda dagangan berdaftar KDE e.V. Nama dan logo lain milik pemiliknya masing-masing.")}
+      {b("p", f'ChoutesOS costs nothing and shows no advertising; it is supported by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">upstream packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">ChoutesOS package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to me</a>.',
+             f'ChoutesOS tidak dikenakan bayaran dan tidak memaparkan iklan; ia disokong oleh <a href="{link("main", "donate.html")}">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej huluan</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">cermin pakej ChoutesOS</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada saya</a>.')}
     </div>
   </div>
 </footer>"""
@@ -405,7 +405,7 @@ NOTICE_BOX = _notice(True)
 NOTICE_BOX_PLAIN = _notice(False)
 
 NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini?")}</strong>'
-               f'<p>{t("ChoutesOS is a free Linux system for gaming and everyday computing, built on Arch Linux. Download it from SourceForge, MediaFire, Google Drive, Gofile, or MEGA. Join the Discord to hear about new versions and what is happening.", "ChoutesOS ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turunnya dari SourceForge, MediaFire, Google Drive, Gofile atau MEGA. Sertai Discord untuk tahu tentang versi baharu dan perkembangan terkini.")}</p></div>'
+               f'<p>{t("ChoutesOS is a free Linux system for gaming and everyday computing. Download it from SourceForge, MediaFire, Google Drive, Gofile, or MEGA. Join the Discord to hear about new versions and what is happening.", "ChoutesOS ialah sistem Linux percuma untuk permainan dan penggunaan harian. Muat turunnya dari SourceForge, MediaFire, Google Drive, Gofile atau MEGA. Sertai Discord untuk tahu tentang versi baharu dan perkembangan terkini.")}</p></div>'
                f'<a class="btn btn-light" href="{DISCORD}" target="_blank" rel="noopener">{t("Join the Discord", "Sertai Discord")}</a></div>')
 
 # ---- the page frame ----------------------------------------------------------------------------
