@@ -566,8 +566,8 @@ download = f"""<section class="page-head">
         </tbody>
       </table>
     </div>
-    {b("p", "ChoutesOS uses the Choutes Kernel on every 64-bit processor. NVIDIA graphics are supported with it: Drivers installs the NVIDIA driver 620 for GeForce GTX 16 and RTX cards, or 580 for GeForce GTX 750 to GTX 10 cards. The installer of the " + VERSION + " image is older than this support: on a computer with only NVIDIA graphics it stops and tells you why. Secure Boot works after the installation and is set up in Software.",
-           "ChoutesOS menggunakan Choutes Kernel pada setiap pemproses 64-bit. Grafik NVIDIA disokong dengannya: Drivers memasang pemacu NVIDIA 620 untuk kad GeForce GTX 16 dan RTX, atau 580 untuk kad GeForce GTX 750 hingga GTX 10. Pemasang imej " + VERSION + " lebih lama daripada sokongan ini: pada komputer yang hanya mempunyai grafik NVIDIA ia berhenti dan memberitahu sebabnya. Secure Boot berfungsi selepas pemasangan dan disediakan dalam Software.", 'class="muted" style="margin-top:16px"')}
+    {b("p", "ChoutesOS uses the Choutes Kernel on every 64-bit processor. NVIDIA graphics are supported with it: Drivers installs the NVIDIA driver 620 for GeForce GTX 16 and RTX cards, or 580 for GeForce GTX 750 to GTX 10 cards. Secure Boot works after the installation and is set up in Software.",
+           "ChoutesOS menggunakan Choutes Kernel pada setiap pemproses 64-bit. Grafik NVIDIA disokong dengannya: Drivers memasang pemacu NVIDIA 620 untuk kad GeForce GTX 16 dan RTX, atau 580 untuk kad GeForce GTX 750 hingga GTX 10. Secure Boot berfungsi selepas pemasangan dan disediakan dalam Software.", 'class="muted" style="margin-top:16px"')}
   </div>
 </section>
 
@@ -579,7 +579,7 @@ download = f"""<section class="page-head">
     </div>
     <ol class="steps">
       {"".join(f'<li class="reveal">{b("h3", h_en, h_ms)}{b("p", p_en, p_ms)}</li>' for h_en, h_ms, p_en, p_ms in [
-          ("Check the download", "Semak muat turun", "Compare the SHA-256 checksum of the file with the one on this page. If they differ, download it again.", "Bandingkan checksum SHA-256 fail dengan yang ada di halaman ini. Jika berbeza, muat turun semula."),
+          ("Check the download", "Semak muat turun", "When the new image is out, compare the SHA-256 checksum of the file with the one on this page. If they differ, download it again.", "Apabila imej baharu keluar, bandingkan checksum SHA-256 fail dengan yang ada di halaman ini. Jika berbeza, muat turun semula."),
           ("Write it to a USB drive", "Tulis ke pemacu USB", f'Use <a href="https://etcher.balena.io/">balenaEtcher</a>, <a href="https://rufus.ie/">Rufus</a> (DD mode), or <a href="https://www.ventoy.net/">Ventoy</a>.', f'Gunakan <a href="https://etcher.balena.io/">balenaEtcher</a>, <a href="https://rufus.ie/">Rufus</a> (mod DD) atau <a href="https://www.ventoy.net/">Ventoy</a>.'),
           ("Start from the USB drive", "Mulakan dari pemacu USB", "Turn off Secure Boot for the installation (it can be on again afterwards), open the boot menu (often F12, F11, F8, or Esc), and choose the USB drive.", "Matikan Secure Boot untuk pemasangan (ia boleh dihidupkan semula selepas itu), buka menu but (selalunya F12, F11, F8 atau Esc) dan pilih pemacu USB."),
           ("Go through the installer", "Lalui pemasang", "Choose the language, connect to the internet, choose the kernel, the boot loader, and when the other applications are installed, then the time zone, the keyboard, and the disk. The installer brings the newest updates, then the computer restarts.", "Pilih bahasa, sambung ke internet, pilih kernel, pemuat but dan bila aplikasi lain dipasang, kemudian zon waktu, papan kekunci dan cakera. Pemasang membawa kemas kini terbaharu, kemudian komputer dimulakan semula."),

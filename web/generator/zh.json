@@ -2416,5 +2416,6 @@
 "ISO downloads are closed. The 2026.11.28 image has reached the end of its support, and its download links no longer work. The new version of ChoutesOS is not released yet.": "ISO 下载已关闭。2026.11.28 镜像已结束支持，其下载链接已失效。新版 ChoutesOS 尚未发布。",
 "Want to try ChoutesOS? Please wait for the new version and its new installation image. Join the Discord to hear when it is out. Already using ChoutesOS? Your computer keeps getting updates in Settings; there is no need to reinstall.": "想试用 ChoutesOS？请等待新版本及其新的安装镜像。加入 Discord，了解它何时发布。已经在使用 ChoutesOS？你的电脑会继续在 Settings 中获得更新，无需重新安装。",
 "ChoutesOS is a free Linux system for gaming and everyday computing. Join the Discord to hear when the new version is out and what is happening.": "ChoutesOS 是一款用于游戏和日常使用的免费 Linux 系统。加入 Discord，了解新版本何时发布以及最新动态。",
-"Everything about installing and using ChoutesOS: guides, tools, and fixes, in one place.": "关于安装和使用 ChoutesOS 的一切：指南、工具和修复，尽在一处。"
+"Everything about installing and using ChoutesOS: guides, tools, and fixes, in one place.": "关于安装和使用 ChoutesOS 的一切：指南、工具和修复，尽在一处。",
+"When the new image is out, compare the SHA-256 checksum of the file with the one on this page. If they differ, download it again.": "新镜像发布后，将文件的 SHA-256 校验和与本页上的进行比较。如果不同，请重新下载。"
 }
