@@ -51,7 +51,7 @@ def page_head(eyebrow, h1, lead, extra="", center=False):
 </section>"""
 
 
-DL_BTN = f'<a class="btn btn-light btn-big" href="download.html">{svg(I["download"])}{t("Download ChoutesOS", "Muat turun ChoutesOS")}</a>'
+DL_BTN = f'<span class="btn btn-light btn-big is-disabled" aria-disabled="true">{svg(I["download"])}{t("Download: coming soon", "Muat turun: akan datang")}</span>'  # no image released: disabled
 
 # ================================================================================================
 # Home
@@ -68,7 +68,7 @@ home = f"""<section class="hero calm">
       {DL_BTN}
       <a class="btn btn-glass btn-big" href="features.html">{t("Explore the features", "Terokai ciri-cirinya")}{svg(I["arrow"])}</a>
     </div>
-    {b("p", f"Version {LATEST} (installation image {VERSION}) &middot; {SIZE} &middot; 64-bit PCs with AMD or Intel graphics, NVIDIA with the Choutes Kernel", f"Versi {LATEST} (imej pemasangan {VERSION}) &middot; {SIZE} &middot; PC 64-bit dengan grafik AMD atau Intel, NVIDIA dengan Choutes Kernel", 'class="hero-note"')}
+    {b("p", "The new installation image is not released yet &middot; 64-bit PCs with AMD or Intel graphics, NVIDIA with the Choutes Kernel", "Imej pemasangan baharu belum dikeluarkan &middot; PC 64-bit dengan grafik AMD atau Intel, NVIDIA dengan Choutes Kernel", 'class="hero-note"')}
    </div>
     <div class="hero-shot">
       <div class="window">
@@ -269,7 +269,7 @@ home = f"""<section class="hero calm">
       {b("h2", "From download to desktop", "Daripada muat turun ke desktop")}
     </div>
     <ol class="journey">
-      <li class="reveal">{svg(I["download"])}{b("h3", "Download", "Muat turun")}{b("p", f"One image of {SIZE} for every PC.", f"Satu imej {SIZE} untuk setiap PC.")}</li>
+      <li class="reveal">{svg(I["download"])}{b("h3", "Download", "Muat turun")}{b("p", "One image for every PC, once the new version is out.", "Satu imej untuk setiap PC, sebaik versi baharu keluar.")}</li>
       <li class="reveal">{svg(I["usb"])}{b("h3", "Write it to USB", "Tulis ke USB")}{b("p", "With balenaEtcher or Rufus, in a few minutes.", "Dengan balenaEtcher atau Rufus, dalam beberapa minit.")}</li>
       <li class="reveal">{svg(I["chip"])}{b("h3", "Install", "Pasang")}{b("p", "Alone or next to Windows, connected to the internet.", "Sendirian atau bersebelahan Windows, bersambung ke internet.")}</li>
       <li class="reveal">{svg(I["sparkle"])}{b("h3", "Play and work", "Main dan bekerja")}{b("p", "Welcome takes you through the first steps.", "Welcome membawa anda melalui langkah pertama.")}</li>
@@ -321,8 +321,8 @@ home = f"""<section class="hero calm">
       {mesh()}
       <div class="mascot-pair"><img class="wave-in" src="assets/img/mascot-wave.svg" alt="" width="62" height="92"><img src="assets/img/mascot-celebrate.svg" alt="" width="62" height="92"></div>
       {b("h2", "Ready when you are", "Sedia bila-bila masa")}
-      {b("p", f"Download ChoutesOS {VERSION}, write it to a USB drive, and install it in a few steps. It is free, today and later.",
-             f"Muat turun ChoutesOS {VERSION}, tulis ke pemacu USB dan pasang dalam beberapa langkah. Ia percuma, hari ini dan kemudian.", 'class="lead"')}
+      {b("p", "The new version of ChoutesOS is not released yet. Join the Discord to hear when it is out; it stays free, today and later.",
+             "Versi baharu ChoutesOS belum dikeluarkan. Sertai Discord untuk tahu bila ia keluar; ia kekal percuma, hari ini dan kemudian.", 'class="lead"')}
       <div class="btn-row" style="justify-content: center">
         {DL_BTN}
         <a class="btn btn-glass btn-big" href="{HELP}installation.html">{t("How to install", "Cara memasang")}</a>
@@ -522,24 +522,14 @@ download = f"""<section class="page-head">
       <div class="dl-main">
         <div class="dl-start">
           {b("span", "Download", "Muat turun", 'class="eyebrow"')}
-          <h1><small>{t("Stable version", "Versi stabil")} &middot; {VERSION}</small>ChoutesOS</h1>
-          {b("p", "One installation image for desktop and laptop computers with AMD or Intel graphics; NVIDIA graphics get their driver with the Choutes Kernel after the installation. Free to download and use. The installation needs an internet connection.",
-                 "Satu imej pemasangan untuk komputer meja dan riba dengan grafik AMD atau Intel; grafik NVIDIA mendapat pemacunya bersama Choutes Kernel selepas pemasangan. Percuma untuk dimuat turun dan digunakan. Pemasangan memerlukan sambungan internet.", 'class="lead"')}
-          {b("p", f"The installation image is {VERSION}. During an installation with the internet, the installer also installs the newest updates, so the new computer runs ChoutesOS {LATEST}. If they cannot be installed then (for example without the internet), Software offers them after the installation.", f"Imej pemasangan ialah {VERSION}. Semasa pemasangan dengan internet, pemasang turut memasang kemas kini terbaharu, jadi komputer baharu menjalankan ChoutesOS {LATEST}. Jika kemas kini itu tidak dapat dipasang ketika itu (contohnya tanpa internet), Software menawarkannya selepas pemasangan.", 'class="hero-note dl-latest"')}
-          <div class="dl-meta">
-            <span>{svg(I["disk"])}{SIZE}</span>
-            <span>{svg(I["chip"])}{t("64-bit PCs, 4 GB of memory", "PC 64-bit, memori 4 GB")}</span>
-            <span>{svg(I["notes"])}{t(f"Released {RELEASED_EN}", f"Dikeluarkan {RELEASED_MS}")}</span>
-          </div>
+          <h1><small>{t("Not released yet", "Belum dikeluarkan")}</small>ChoutesOS</h1>
+          {b("p", "ISO downloads are closed. The 2026.11.28 image has reached the end of its support, and its download links no longer work. The new version of ChoutesOS is not released yet.",
+                 "Muat turun ISO ditutup. Imej 2026.11.28 sudah tamat sokongan, dan pautan muat turunnya tidak berfungsi lagi. Versi baharu ChoutesOS belum dikeluarkan.", 'class="lead"')}
+          {b("p", "Want to try ChoutesOS? Please wait for the new version and its new installation image. Join the Discord to hear when it is out. Already using ChoutesOS? Your computer keeps getting updates in Settings; there is no need to reinstall.",
+                 "Ingin mencuba ChoutesOS? Sila tunggu versi baharu dan imej pemasangan baharunya. Sertai Discord untuk tahu bila ia keluar. Sudah menggunakan ChoutesOS? Komputer anda terus menerima kemas kini dalam Settings; tidak perlu memasang semula.", 'class="hero-note"')}
           <div class="btn-row">
-            <a class="btn btn-light btn-big" href="{REL['download']}" target="_blank" rel="noopener">{svg(I["download"])}{t("Download", "Muat turun")}</a>
-            <a class="btn btn-glass btn-big" href="{LATEST_POST}">{t("What's new", "Apa yang baharu")}</a>
-          </div>
-          {b("p", 'The Download button starts the download from SourceForge. The same files are on the other servers below.', 'Butang Muat turun memulakan muat turun dari SourceForge. Fail yang sama ada di pelayan lain di bawah.', 'class="hero-note"')}
-          
-          <div class="servers show glass" id="servers">
-            {b("h2", "Download servers", "Pelayan muat turun")}
-            <ul>{"".join(f"""<li><a href="{s['url']}" target="_blank" rel="noopener"><span class="srv-icon">{srv_icon(s)}</span><span><strong>{s['name']}</strong><small>{t(s['note_en'], s['note_ms'])}</small></span>{svg(I["external"])}</a></li>""" for s in REL["servers"])}</ul>
+            <span class="btn btn-light btn-big is-disabled" aria-disabled="true">{svg(I["download"])}{t("Coming soon", "Akan datang")}</span>
+            <a class="btn btn-glass btn-big" href="{DISCORD}" target="_blank" rel="noopener">{svg(DISCORD_MARK, fill=True)}Discord</a>
           </div>
           {b("p", f'Like ChoutesOS? Write a review on <a href="{DISTROSCOPE}" target="_blank" rel="noopener">DistroScope</a> or <a href="{SF_REVIEWS}" target="_blank" rel="noopener">SourceForge</a>; it helps other people find it.', f'Suka ChoutesOS? Tulis ulasan di <a href="{DISTROSCOPE}" target="_blank" rel="noopener">DistroScope</a> atau <a href="{SF_REVIEWS}" target="_blank" rel="noopener">SourceForge</a>; ia membantu orang lain menemuinya.', 'class="review-note"')}
           {b("p", f'Known issues in the 2026.12.23 update: Dolphin cannot open, and some computers can be very slow. <a href="{KNOWN_ISSUES}">Read the known issues</a>.', f'Masalah yang diketahui dalam kemas kini 2026.12.23: Dolphin tidak dapat dibuka, dan sesetengah komputer boleh menjadi sangat perlahan. <a href="{KNOWN_ISSUES}">Baca masalah yang diketahui</a>.', 'class="review-note"')}
@@ -550,11 +540,6 @@ download = f"""<section class="page-head">
         {b("h2", "Your next step…", "Langkah seterusnya…")}
         {USB}
         <a class="next" href="{HELP}installation.html">{t("How to install ChoutesOS", "Cara memasang ChoutesOS")}{svg(I["arrow"])}</a>
-        <div class="dl-sum">
-          <span>SHA-256</span>
-          <code>{SHA}</code>
-          <button class="copy" type="button" data-copy="{SHA}">{svg(I["copy"])}{t("Copy", "Salin")}</button>
-        </div>
       </aside>
     </div>
   </div>
@@ -609,7 +594,7 @@ download = f"""<section class="page-head">
 
 """
 page(OUT, "download.html", "Download", "Muat turun",
-     f"Download ChoutesOS {VERSION}: one installation image of {SIZE} for 64-bit PCs, from SourceForge, MediaFire, Google Drive, Gofile, or MEGA.", download)
+     "ChoutesOS downloads are closed: the new version is not released yet. Already using ChoutesOS? Update in Settings.", download)
 
 
 # ================================================================================================
@@ -805,7 +790,8 @@ start = f"""<section class="start-page">
   </div>
   <p class="start-foot"><a href="download.html">{t("Back to the Download page", "Kembali ke halaman Muat turun")}</a></p>
 </section>"""
-page(OUT, "download-start.html", "Starting your download", "Memulakan muat turun",
+if False:  # no image released: download-start.html is not built
+  page(OUT, "download-start.html", "Starting your download", "Memulakan muat turun",
      "Your download of ChoutesOS from SourceForge starts here.", start, noindex=True, bare=True)
 
 # ================================================================================================
@@ -1334,7 +1320,7 @@ pages = ["", "features.html", "screenshots.html", "download.html", "community.ht
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 # ---- _worker.js: the link check (/api/link) and the pages ----
 LINKS = [REL["download"]] + [x["url"] for x in REL["servers"]]
-OPEN = [True] + [bool(x.get("open", True)) for x in REL["servers"]]
+OPEN = [False] * (1 + len(REL["servers"]))  # no image released: every link closed
 (OUT / "_worker.js").write_text("""// choutes.com (Cloudflare Pages): the pages, and /api/link, which checks a download link before the
 // download starts. The browser cannot read the answer of another website, so this worker asks the
 // download host and tells the page whether the link works. Only the links of the download page

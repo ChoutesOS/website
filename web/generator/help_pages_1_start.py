@@ -29,8 +29,8 @@ page("system-requirements", "start", "System requirements", "Keperluan sistem",
      + H2("graphics", "Graphics", "Grafik")
      + UL(("<strong>AMD and Intel</strong>: the open-source Mesa drivers (OpenGL, Vulkan, video decoding) are included and work from the first start.",
            "<strong>AMD dan Intel</strong>: pemacu sumber terbuka Mesa (OpenGL, Vulkan, penyahkodan video) disertakan dan berfungsi sejak permulaan pertama."),
-          ("<strong>NVIDIA</strong>: supported with the Choutes Kernel. " + A("drivers.html", "Drivers", "Pemacu") + " installs the NVIDIA driver built for it: 620 for GeForce GTX 16 and RTX cards, 580 for GeForce GTX 750 to GTX 10 cards. The installer of the 2026.11.28 image is older than this support: on a computer with only NVIDIA graphics it stops and tells you why.",
-           "<strong>NVIDIA</strong>: disokong dengan Choutes Kernel. " + A("drivers.html", "Drivers", "Pemacu") + " memasang pemacu NVIDIA yang dibina untuknya: 620 untuk kad GeForce GTX 16 dan RTX, 580 untuk kad GeForce GTX 750 hingga GTX 10. Pemasang imej 2026.11.28 lebih lama daripada sokongan ini: pada komputer yang hanya mempunyai grafik NVIDIA ia berhenti dan memberitahu sebabnya."),
+          ("<strong>NVIDIA</strong>: supported with the Choutes Kernel. " + A("drivers.html", "Drivers", "Pemacu") + " installs the NVIDIA driver built for it: 620 for GeForce GTX 16 and RTX cards, 580 for GeForce GTX 750 to GTX 10 cards.",
+           "<strong>NVIDIA</strong>: disokong dengan Choutes Kernel. " + A("drivers.html", "Drivers", "Pemacu") + " memasang pemacu NVIDIA yang dibina untuknya: 620 untuk kad GeForce GTX 16 dan RTX, 580 untuk kad GeForce GTX 750 hingga GTX 10."),
           ("<strong>Two graphics processors</strong> (most gaming laptops): ChoutesOS notices them during the installation, and Plasma can start an application on the dedicated one.",
            "<strong>Dua pemproses grafik</strong> (kebanyakan komputer riba permainan): ChoutesOS mengesannya semasa pemasangan, dan Plasma boleh memulakan aplikasi pada pemproses grafik khusus."))
      + H2("firmware", "Firmware and Secure Boot", "Perisian tegar dan Secure Boot")
@@ -45,8 +45,8 @@ page("download", "start", "Download and check the image", "Muat turun dan semak 
      "Get the ChoutesOS image from the official website and make sure the download is complete.",
      "Dapatkan imej ChoutesOS dari laman web rasmi dan pastikan muat turun lengkap.",
      H2("get", "Get the image", "Dapatkan imej")
-     + P(f'Download ChoutesOS only from the {A(SITE + "download.html", "Download page of choutes.com", "halaman Muat turun choutes.com")}. It shows the size and the SHA-256 checksum of the image. The image is named after the release date and channel, for example <code>{ISO}</code>.',
-         f'Muat turun ChoutesOS hanya dari {A(SITE + "download.html", "Download page of choutes.com", "halaman Muat turun choutes.com")}. Halaman itu menunjukkan saiz dan checksum SHA-256 imej. Imej dinamakan mengikut tarikh keluaran dan saluran, contohnya <code>{ISO}</code>.')
+     + P(f'Download ChoutesOS only from the {A(SITE + "download.html", "Download page of choutes.com", "halaman Muat turun choutes.com")}. When an image is released, the page shows its size and SHA-256 checksum. The image is named after the release date and channel, for example <code>{ISO}</code>.',
+         f'Muat turun ChoutesOS hanya dari {A(SITE + "download.html", "Download page of choutes.com", "halaman Muat turun choutes.com")}. Apabila imej dikeluarkan, halaman itu menunjukkan saiz dan checksum SHA-256nya. Imej dinamakan mengikut tarikh keluaran dan saluran, contohnya <code>{ISO}</code>.')
      + NOTE("warn", "Images from other websites can be changed or unsafe. The only official source of ChoutesOS is choutes.com.",
             "Imej dari laman web lain mungkin telah diubah atau tidak selamat. Satu-satunya sumber rasmi ChoutesOS ialah choutes.com.")
      + H2("check", "Check the SHA-256 checksum", "Semak checksum SHA-256")

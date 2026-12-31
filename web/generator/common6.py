@@ -37,7 +37,7 @@ CONDUCT = "https://github.com/ChoutesOS/.github/blob/main/CODE_OF_CONDUCT.md"
 
 REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
-ISO = REL["file"]
+ISO = "choutesos-YYYY.MM.DD-stable-x86_64.iso"  # example name only: no image is released right now
 RELEASE_NOTES = BLOG
 # The newest version of ChoutesOS: the updates in Software (the installation image stays VERSION;
 # an installation with the internet installs these updates, pack 282).
@@ -244,13 +244,13 @@ def header(current):
       {links}
       <div class="nav-foot">
         <div class="row">{t("Language", "Bahasa")}{LANG_SWITCH}</div>
-        <a class="btn btn-light btn-big" href="{link("main", "download.html")}">{svg(I["download"])}{t("Download ChoutesOS", "Muat turun ChoutesOS")}</a>
+        <span class="btn btn-light btn-big is-disabled" aria-disabled="true">{svg(I["download"])}{t("Download: coming soon", "Muat turun: akan datang")}</span>
       </div>
     </nav>
     <div class="bar-end">
       {LANG_SWITCH}
       {theme_picker()}
-      <a class="btn btn-small btn-light bar-download" href="{link("main", "download.html")}">{svg(I["download"])}{t("Download", "Muat turun")}</a>
+      <span class="btn btn-small btn-light bar-download is-disabled" aria-disabled="true">{svg(I["download"])}{t("Download", "Muat turun")}</span>
       <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">{ICON_MENU}{ICON_CLOSE}</button>
     </div>
   </div>
@@ -405,7 +405,7 @@ NOTICE_BOX = _notice(True)
 NOTICE_BOX_PLAIN = _notice(False)
 
 NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini?")}</strong>'
-               f'<p>{t("ChoutesOS is a free Linux system for gaming and everyday computing. Download it from SourceForge, MediaFire, Google Drive, Gofile, or MEGA. Join the Discord to hear about new versions and what is happening.", "ChoutesOS ialah sistem Linux percuma untuk permainan dan penggunaan harian. Muat turunnya dari SourceForge, MediaFire, Google Drive, Gofile atau MEGA. Sertai Discord untuk tahu tentang versi baharu dan perkembangan terkini.")}</p></div>'
+               f'<p>{t("ChoutesOS is a free Linux system for gaming and everyday computing. Join the Discord to hear when the new version is out and what is happening.", "ChoutesOS ialah sistem Linux percuma untuk permainan dan penggunaan harian. Sertai Discord untuk tahu bila versi baharu keluar dan perkembangan terkini.")}</p></div>'
                f'<a class="btn btn-light" href="{DISCORD}" target="_blank" rel="noopener">{t("Join the Discord", "Sertai Discord")}</a></div>')
 
 # ---- the page frame ----------------------------------------------------------------------------
@@ -489,7 +489,7 @@ def badges():
         ("https://www.distroscope.com/badge/choutes-os.svg", "ChoutesOS &ndash; DistroScope"),
         ("https://www.distroscope.com/badge/choutes-os/rank.svg", "ChoutesOS &ndash; DistroScope"),
     ])
-    sf = "".join(f'<a href="{SF_LATEST}" target="_blank" rel="noopener"><img alt="Download ChoutesOS" src="https://img.shields.io/sourceforge/{k}/choutes-project.svg" height="20" loading="lazy"></a>' for k in ("dm", "dw", "dd", "dt"))
+    sf = "".join(f'<a href="{SF_PROJECT}" target="_blank" rel="noopener"><img alt="ChoutesOS on SourceForge" src="https://img.shields.io/sourceforge/{k}/choutes-project.svg" height="20" loading="lazy"></a>' for k in ("dm", "dw", "dd", "dt"))
     awards = "".join(f'<div class="sf-root" data-id="4169974" data-badge="{badge}"{meta} style="width:125px"><a href="{SF_PROJECT}" target="_blank" rel="noopener">ChoutesOS</a></div>' for badge, meta in [
         ("oss-users-love-us-white", ""),
         ("oss-rising-star-white", ' data-metadata="achievement=oss-rising-star"'),

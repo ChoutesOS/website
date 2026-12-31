@@ -288,11 +288,11 @@ HERO = f"""<section class="wiki-hero">
     <img class="wiki-hero-logo" src="assets/img/icon.svg" width="88" height="88" alt="">
     {b("p", "Documentation", "Dokumentasi", 'class="hero-eyebrow"')}
     <h1>ChoutesOS <span class="grad">Help Center</span></h1>
-    {b("p", "Everything about installing and using ChoutesOS " + VERSION + ": guides, tools, and fixes, in one place.", "Segala-galanya tentang memasang dan menggunakan ChoutesOS " + VERSION + ": panduan, alat dan pembaikan, di satu tempat.", 'class="lead"')}
+    {b("p", "Everything about installing and using ChoutesOS: guides, tools, and fixes, in one place.", "Segala-galanya tentang memasang dan menggunakan ChoutesOS: panduan, alat dan pembaikan, di satu tempat.", 'class="lead"')}
     {search_box(big=True)}
     <div class="wiki-hero-btns">
       <a class="btn btn-light btn-big" href="installation.html">{svg(I["guide"])}{t("Install guide", "Panduan pemasangan")}</a>
-      <a class="btn btn-outline btn-big" href="{link("main", "download.html")}">{svg(I["download"])}{t("Download", "Muat turun")}</a>
+      <span class="btn btn-outline btn-big is-disabled" aria-disabled="true">{svg(I["download"])}{t("Download: coming soon", "Muat turun: akan datang")}</span>
       <a class="btn btn-outline btn-big" href="get-help.html">{svg(I["chat"])}{t("Get help", "Dapatkan bantuan")}</a>
     </div>
   </div>
