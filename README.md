@@ -52,7 +52,7 @@ Ask on the [ChoutesOS Discord server](https://discord.gg/nYdsKv7Fra) or open an 
 
 ## License
 
-This repository has no license file yet. The ChoutesOS name, logo, artwork, wallpapers and site text are not covered by any code license.
+GPL-3.0, see [LICENSE](LICENSE). The ChoutesOS name, logo, artwork, wallpapers and site text are not covered by this license.
 
 ---
 
