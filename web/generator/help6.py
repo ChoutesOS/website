@@ -236,7 +236,7 @@ def plain(text):
 if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir(parents=True)
-copy_assets(OUT, [f"{n}{x}.webp" for n in ("welcome", "software", "software-updates", "drivers", "game-1", "desktop", "desktop-light", "setup-usage", "restore", "windows", "installer", "installer-kernel", "boot-menu", "game-roblox") for x in ("", "-800")] + ["contour.webp"])
+copy_assets(OUT, [f"{n}{x}.webp" for n in ("welcome", "software", "software-updates", "drivers", "game-1", "desktop", "desktop-light", "setup-usage", "restore", "windows", "installer", "installer-language", "installer-network", "boot-menu", "game-roblox") for x in ("", "-800")] + ["contour.webp"])
 shutil.copy(HERE_DIR / "wiki.css", OUT / "assets/css/wiki.css")
 shutil.copy(HERE_DIR / "wiki.js", OUT / "assets/js/wiki.js")
 index = []
@@ -288,7 +288,7 @@ HERO = f"""<section class="wiki-hero">
     <img class="wiki-hero-logo" src="assets/img/icon.svg" width="88" height="88" alt="">
     {b("p", "Documentation", "Dokumentasi", 'class="hero-eyebrow"')}
     <h1>ChoutesOS <span class="grad">Help Center</span></h1>
-    {b("p", "Everything about installing and using ChoutesOS " + VERSION + ": guides, tools, and fixes, in one place.", "Segala-galanya tentang memasang dan menggunakan ChoutesOS " + VERSION + ": panduan, alat dan pembaikan, di satu tempat.", 'class="lead"')}
+    {b("p", "Everything about installing and using ChoutesOS: guides, tools, and fixes, in one place.", "Segala-galanya tentang memasang dan menggunakan ChoutesOS: panduan, alat dan pembaikan, di satu tempat.", 'class="lead"')}
     {search_box(big=True)}
     <div class="wiki-hero-btns">
       <a class="btn btn-light btn-big" href="installation.html">{svg(I["guide"])}{t("Install guide", "Panduan pemasangan")}</a>

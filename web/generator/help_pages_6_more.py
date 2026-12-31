@@ -11,7 +11,7 @@ page("keyboard-shortcuts", "use", "Keyboard shortcuts", "Pintasan papan kekunci"
      + TABLE([("Keys", "Kekunci"), ("Action", "Tindakan")], [
          [(KBD("Meta"), KBD("Meta")), ("Open the application menu (also " + KBD("Ctrl", "Esc") + " and " + KBD("Alt", "F1") + ")", "Buka menu aplikasi (juga " + KBD("Ctrl", "Esc") + " dan " + KBD("Alt", "F1") + ")")],
          [(KBD("Meta", "S"), KBD("Meta", "S")), ("Search and run (KRunner; also " + KBD("Meta", "R") + " and " + KBD("Alt", "F2") + ")", "Cari dan jalankan (KRunner; juga " + KBD("Meta", "R") + " dan " + KBD("Alt", "F2") + ")")],
-         [(KBD("Meta", "E"), KBD("Meta", "E")), ("Files (Dolphin)", "Fail (Dolphin)")],
+         [(KBD("Meta", "E"), KBD("Meta", "E")), ("Files", "Files")],
          [(KBD("Meta", "I"), KBD("Meta", "I")), ("System Settings", "System Settings")],
          [(KBD("Meta", "L"), KBD("Meta", "L")), ("Lock the screen", "Kunci skrin")],
          [(KBD("Meta", "D"), KBD("Meta", "D")), ("Show the desktop", "Tunjukkan desktop")],
@@ -26,7 +26,7 @@ page("keyboard-shortcuts", "use", "Keyboard shortcuts", "Pintasan papan kekunci"
          [(KBD("Meta", "."), KBD("Meta", ".")), ("Emoji", "Emoji")],
          [(KBD("Ctrl", "Shift", "Esc"), KBD("Ctrl", "Shift", "Esc")), ("Task Manager", "Task Manager")],
          [(KBD("Ctrl", "Alt", "Del"), KBD("Ctrl", "Alt", "Del")), ("Sign out, restart, or shut down", "Log keluar, mulakan semula atau tutup")],
-         [(KBD("Ctrl", "Alt", "T"), KBD("Ctrl", "Alt", "T")), ("Terminal (Konsole)", "Terminal (Konsole)")],
+         [(KBD("Ctrl", "Alt", "T"), KBD("Ctrl", "Alt", "T")), ("Terminal", "Terminal")],
      ])
      + H2("screenshots", "Screenshots", "Tangkapan skrin")
      + TABLE([("Keys", "Kekunci"), ("Action", "Tindakan")], [
@@ -60,14 +60,14 @@ page("everyday-tasks", "use", "Everyday tasks", "Tugasan harian",
      + P("Press " + KBD("Meta", "Shift", "S") + " and draw an area, or press " + KBD("Print") + " to open Spectacle. Spectacle copies, saves, or annotates the picture, and records the screen or an area as a video. Screenshots are saved in the Pictures folder.",
          "Tekan " + KBD("Meta", "Shift", "S") + " dan lukis satu kawasan, atau tekan " + KBD("Print") + " untuk membuka Spectacle. Spectacle menyalin, menyimpan atau menganotasi gambar, dan merakam skrin atau satu kawasan sebagai video. Tangkapan skrin disimpan dalam folder Pictures.")
      + H2("clipboard", "Copy and paste, and the clipboard history", "Salin dan tampal, dan sejarah papan keratan")
-     + P(KBD("Ctrl", "C") + " and " + KBD("Ctrl", "V") + " work as everywhere; in Konsole use " + KBD("Ctrl", "Shift", "C") + " and " + KBD("Ctrl", "Shift", "V") + ". " + KBD("Meta", "V") + " shows what you copied before, to paste it again. " + KBD("Meta", ".") + " opens the emoji.",
-         KBD("Ctrl", "C") + " dan " + KBD("Ctrl", "V") + " berfungsi seperti biasa; dalam Konsole gunakan " + KBD("Ctrl", "Shift", "C") + " dan " + KBD("Ctrl", "Shift", "V") + ". " + KBD("Meta", "V") + " menunjukkan apa yang anda salin sebelum ini, untuk ditampal semula. " + KBD("Meta", ".") + " membuka emoji.")
+     + P(KBD("Ctrl", "C") + " and " + KBD("Ctrl", "V") + " work as everywhere; in the Terminal use " + KBD("Ctrl", "Shift", "C") + " and " + KBD("Ctrl", "Shift", "V") + ". " + KBD("Meta", "V") + " shows what you copied before, to paste it again. " + KBD("Meta", ".") + " opens the emoji.",
+         KBD("Ctrl", "C") + " dan " + KBD("Ctrl", "V") + " berfungsi seperti biasa; dalam Terminal gunakan " + KBD("Ctrl", "Shift", "C") + " dan " + KBD("Ctrl", "Shift", "V") + ". " + KBD("Meta", "V") + " menunjukkan apa yang anda salin sebelum ini, untuk ditampal semula. " + KBD("Meta", ".") + " membuka emoji.")
      + H2("find-files", "Find a file", "Cari fail")
-     + P("In Dolphin, press " + KBD("Ctrl", "F") + " and type a part of the name. To find files by the words inside them, turn on File Search in System Settings (it is off by default, so that it does not keep the disk busy). " + KBD("Meta", "S") + " also finds applications, settings, and files.",
-         "Dalam Dolphin, tekan " + KBD("Ctrl", "F") + " dan taip sebahagian daripada nama. Untuk mencari fail mengikut perkataan di dalamnya, hidupkan File Search dalam System Settings (ia mati secara lalai, supaya cakera tidak sentiasa sibuk). " + KBD("Meta", "S") + " juga mencari aplikasi, tetapan dan fail.")
+     + P("In Files, press " + KBD("Ctrl", "F") + " and type a part of the name. To find files by the words inside them, turn on File Search in System Settings (it is off by default, so that it does not keep the disk busy). " + KBD("Meta", "S") + " also finds applications, settings, and files.",
+         "Dalam Files, tekan " + KBD("Ctrl", "F") + " dan taip sebahagian daripada nama. Untuk mencari fail mengikut perkataan di dalamnya, hidupkan File Search dalam System Settings (ia mati secara lalai, supaya cakera tidak sentiasa sibuk). " + KBD("Meta", "S") + " juga mencari aplikasi, tetapan dan fail.")
      + H2("archives", "Zip and unzip", "Zip dan nyahzip")
-     + P("Right-click files in Dolphin &gt; Compress to make a .zip or .tar archive. Right-click an archive &gt; Extract to unpack it. Ark opens .zip, .rar, .7z, .tar, and more.",
-         "Klik kanan fail dalam Dolphin &gt; Compress untuk membuat arkib .zip atau .tar. Klik kanan arkib &gt; Extract untuk membukanya. Ark membuka .zip, .rar, .7z, .tar dan banyak lagi.")
+     + P("Right-click files in Files &gt; Compress to make a .zip or .tar archive. Right-click an archive &gt; Extract to unpack it. Ark opens .zip, .rar, .7z, .tar, and more.",
+         "Klik kanan fail dalam Files &gt; Compress untuk membuat arkib .zip atau .tar. Klik kanan arkib &gt; Extract untuk membukanya. Ark membuka .zip, .rar, .7z, .tar dan banyak lagi.")
      + H2("default-apps", "Choose the application that opens a file", "Pilih aplikasi yang membuka fail")
      + P("Right-click the file &gt; Open With &gt; Other Application, choose the application, and tick that it is remembered for this kind of file. The default browser, email program, and file manager are in System Settings &gt; Default Applications.",
          "Klik kanan fail &gt; Open With &gt; Other Application, pilih aplikasi, dan tandakan supaya ia diingati untuk jenis fail ini. Pelayar, program e-mel dan pengurus fail lalai ada dalam System Settings &gt; Default Applications.")
@@ -296,7 +296,7 @@ page("glossary", "more", "Glossary", "Glosari",
      TABLE([("Word", "Perkataan"), ("Meaning", "Maksud")], [
          [("Arch Linux", "Arch Linux"), ("The Linux system that ChoutesOS is based on, and the source of most of its packages.", "Sistem Linux yang menjadi asas ChoutesOS, dan sumber kebanyakan pakejnya.")],
          [("AUR", "AUR"), ("The Arch User Repository: recipes by the community, built on your computer. Not checked by Arch Linux or ChoutesOS.", "Arch User Repository: resipi oleh komuniti, dibina pada komputer anda. Tidak disemak oleh Arch Linux atau ChoutesOS.")],
-         [("Boot loader", "Pemuat but"), ("The program that starts first and starts the system: GRUB or systemd-boot. It shows the boot menu.", "Program yang bermula dahulu dan memulakan sistem: GRUB atau systemd-boot. Ia menunjukkan menu but.")],
+         [("Boot loader", "Pemuat but"), ("The program that starts first and starts the system: GRUB. It shows the boot menu.", "Program yang bermula dahulu dan memulakan sistem: GRUB. Ia menunjukkan menu but.")],
          [("Btrfs", "Btrfs"), ("The file system of ChoutesOS. It makes snapshots and compresses files.", "Sistem fail ChoutesOS. Ia membuat snapshot dan memampatkan fail.")],
          [("Choutes Kernel", "Choutes Kernel"), ("The kernel of ChoutesOS (linux-choutes), for every 64-bit processor, with the NVIDIA driver ready in Drivers.", "Kernel ChoutesOS (linux-choutes), untuk setiap pemproses 64-bit, dengan pemacu NVIDIA tersedia dalam Drivers.")],
          [("Firmware (UEFI, BIOS)", "Perisian tegar (UEFI, BIOS)"), ("The settings of the computer itself, before any system starts; opened with a key such as F2 or Del at power on.", "Tetapan komputer itu sendiri, sebelum mana-mana sistem bermula; dibuka dengan kekunci seperti F2 atau Del semasa dihidupkan.")],
@@ -311,7 +311,7 @@ page("glossary", "more", "Glossary", "Glosari",
          [("Restore point, snapshot", "Titik pemulihan, snapshot"), ("The state of the system files at one moment, to go back to.", "Keadaan fail sistem pada satu masa, untuk kembali kepadanya.")],
          [("Root, sudo", "Root, sudo"), ("The administrator. <code>sudo</code> runs one command as administrator after your password.", "Pentadbir. <code>sudo</code> menjalankan satu arahan sebagai pentadbir selepas kata laluan anda.")],
          [("Secure Boot", "Secure Boot"), ("A firmware setting that starts only signed systems. ChoutesOS works with it after the installation; see " + A("secure-boot.html", "Secure Boot") + ".", "Tetapan perisian tegar yang hanya memulakan sistem bertandatangan. ChoutesOS berfungsi dengannya selepas pemasangan; lihat " + A("secure-boot.html", "Secure Boot") + ".")],
-         [("Terminal", "Terminal"), ("A window for typing commands (Konsole).", "Tetingkap untuk menaip arahan (Konsole).")],
+         [("Terminal", "Terminal"), ("A window for typing commands.", "Tetingkap untuk menaip arahan.")],
          [("Wayland", "Wayland"), ("The modern way the desktop draws on the screen; the default session of ChoutesOS.", "Cara moden desktop melukis pada skrin; sesi lalai ChoutesOS.")],
          [("zram", "zram"), ("Compressed memory used as swap, instead of a swap file on the disk.", "Memori termampat yang digunakan sebagai swap, dan bukannya fail swap pada cakera.")],
      ]),

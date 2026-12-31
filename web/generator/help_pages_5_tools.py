@@ -27,8 +27,8 @@ page("welcome", "tools", "Welcome to ChoutesOS", "Welcome to ChoutesOS",
          [("<strong>Everyday</strong>", "<strong>Everyday</strong>"), ("Balanced power, and nothing else changes.", "Kuasa seimbang, dan tiada perkara lain yang berubah.")],
          [("<strong>Gaming</strong>", "<strong>Gaming</strong>"), ("The computer always runs at full power, and games get GameMode.", "Komputer sentiasa berjalan dengan kuasa penuh, dan permainan mendapat GameMode.")],
      ])
-     + P("Games are found without any setting in the game: Steam games (also with Proton), Windows games and programs (Wine, Proton, umu, Choutes Play, Lutris, Heroic), and Gamescope. Nothing leaves the computer: the mode only looks at the programs of your account.",
-         "Permainan dikesan tanpa sebarang tetapan dalam permainan: permainan Steam (juga dengan Proton), permainan dan program Windows (Wine, Proton, umu, Choutes Play, Lutris, Heroic), dan Gamescope. Tiada apa-apa yang keluar dari komputer: mod ini hanya melihat program akaun anda.")
+     + P("Games are found without any setting in the game: Steam games (also with Proton), Windows games and programs (Wine, Proton, umu, Tritron Launcher, Lutris, Heroic), and Gamescope. Nothing leaves the computer: the mode only looks at the programs of your account.",
+         "Permainan dikesan tanpa sebarang tetapan dalam permainan: permainan Steam (juga dengan Proton), permainan dan program Windows (Wine, Proton, umu, Tritron Launcher, Lutris, Heroic), dan Gamescope. Tiada apa-apa yang keluar dari komputer: mod ini hanya melihat program akaun anda.")
      + H2("autologin", "Sign in automatically", "Log masuk secara automatik")
      + P("<strong>Sign in automatically when the computer starts</strong> opens your account without the password at every start. The lock screen and the administrator password stay. Saved passwords (the wallet) may ask for your password once after an automatic login.",
          "<strong>Sign in automatically when the computer starts</strong> membuka akaun anda tanpa kata laluan pada setiap permulaan. Skrin kunci dan kata laluan pentadbir kekal. Kata laluan yang disimpan (wallet) mungkin meminta kata laluan anda sekali selepas log masuk automatik.")
@@ -45,8 +45,8 @@ page("welcome", "tools", "Welcome to ChoutesOS", "Welcome to ChoutesOS",
 page("task-manager", "tools", "Task Manager", "Task Manager",
      "What runs on the computer right now, how busy it is, and how to end a program that does not respond.",
      "Apa yang sedang berjalan pada komputer sekarang, sesibuk mana ia, dan cara menamatkan program yang tidak bertindak balas.",
-     P("Task Manager is the ChoutesOS tool that shows what runs now. Open it with " + KBD("Ctrl", "Shift", "Esc") + ", from Welcome, or from the application menu. It replaces Mission Center since ChoutesOS " + LATEST + ".",
-       "Task Manager ialah alat ChoutesOS yang menunjukkan apa yang sedang berjalan. Bukanya dengan " + KBD("Ctrl", "Shift", "Esc") + ", dari Welcome, atau dari menu aplikasi. Ia menggantikan Mission Center sejak ChoutesOS " + LATEST + ".")
+     P("Task Manager is the ChoutesOS tool that shows what runs now. Open it with " + KBD("Ctrl", "Shift", "Esc") + ", from Welcome, or from the application menu.",
+       "Task Manager ialah alat ChoutesOS yang menunjukkan apa yang sedang berjalan. Bukanya dengan " + KBD("Ctrl", "Shift", "Esc") + ", dari Welcome, atau dari menu aplikasi.")
      + H2("pages", "What it shows", "Apa yang ditunjukkannya")
      + TABLE([("Page", "Halaman"), ("What is on it", "Apa yang ada padanya")], [
          [("<strong>Processes</strong>", "<strong>Processes</strong>"), ("The open applications and the background processes, with the use of the processor, memory, disk, and graphics of each. Search by name or by process number.", "Aplikasi yang dibuka dan proses latar belakang, dengan penggunaan pemproses, memori, cakera dan grafik bagi setiap satu. Cari mengikut nama atau nombor proses.")],
@@ -101,8 +101,8 @@ page("windows-apps", "tools", "Windows programs", "Program Windows",
      "Open .exe and .msi files with a double click, install the parts Windows programs need, and know what works.",
      "Buka fail .exe dan .msi dengan dwiklik, pasang komponen yang diperlukan program Windows, dan ketahui apa yang berfungsi.",
      SHOT("windows", "Windows App Support", "Windows App Support")
-     + P("Windows App Support runs Windows programs with <strong>Wine</strong> and Windows games with <strong>Proton</strong>. A double-click on a .exe, .msi, .bat, or .lnk file in Dolphin runs it, as on Windows. The first time, the Windows environment is made in about a minute (<strong>Get ready now</strong> does it in advance).",
-         "Windows App Support menjalankan program Windows dengan <strong>Wine</strong> dan permainan Windows dengan <strong>Proton</strong>. Dwiklik pada fail .exe, .msi, .bat atau .lnk dalam Dolphin menjalankannya, seperti di Windows. Kali pertama, persekitaran Windows dibuat dalam kira-kira satu minit (<strong>Get ready now</strong> melakukannya lebih awal).")
+     + P("Windows App Support runs Windows programs with <strong>Wine</strong> and Windows games with <strong>Proton</strong>. A double-click on a .exe, .msi, .bat, or .lnk file in Files runs it, as on Windows. The first time, the Windows environment is made in about a minute (<strong>Get ready now</strong> does it in advance).",
+         "Windows App Support menjalankan program Windows dengan <strong>Wine</strong> dan permainan Windows dengan <strong>Proton</strong>. Dwiklik pada fail .exe, .msi, .bat atau .lnk dalam Files menjalankannya, seperti di Windows. Kali pertama, persekitaran Windows dibuat dalam kira-kira satu minit (<strong>Get ready now</strong> melakukannya lebih awal).")
      + H2("programs", "Install a Windows program", "Pasang program Windows")
      + STEPS(("Run the installer", "Jalankan pemasang", "Double-click the setup file (.exe or .msi), or choose <strong>Open a Windows program</strong> in Windows App Support.",
               "Dwiklik fail pemasangan (.exe atau .msi), atau pilih <strong>Open a Windows program</strong> dalam Windows App Support."),
@@ -111,8 +111,8 @@ page("windows-apps", "tools", "Windows programs", "Program Windows",
              ("Open it", "Bukanya", "The installed programs appear under <strong>Your Windows programs</strong> and in the application menu.",
               "Program yang dipasang dipaparkan di bawah <strong>Your Windows programs</strong> dan dalam menu aplikasi."))
      + H2("games", "Windows games", "Permainan Windows")
-     + P("Games run best with <strong>Play a Windows game</strong> (Choutes Play with Choutes Proton, DXVK, and VKD3D) or through Steam. In Dolphin: right-click the game's .exe &gt; Open With &gt; Play as a Game.",
-         "Permainan berjalan paling baik dengan <strong>Play a Windows game</strong> (Choutes Play dengan Choutes Proton, DXVK dan VKD3D) atau melalui Steam. Dalam Dolphin: klik kanan .exe permainan &gt; Open With &gt; Play as a Game.")
+     + P("Games run best with <strong>Play a Windows game</strong> (Tritron Launcher with Choutes Proton, DXVK, and VKD3D) or through Steam. In Files: right-click the game's .exe &gt; Open With &gt; Play as a Game.",
+         "Permainan berjalan paling baik dengan <strong>Play a Windows game</strong> (Tritron Launcher dengan Choutes Proton, DXVK dan VKD3D) atau melalui Steam. Dalam Files: klik kanan .exe permainan &gt; Open With &gt; Play as a Game.")
      + H2("parts", "Parts that Windows programs need", "Komponen yang diperlukan program Windows")
      + P("Many programs need these. They are downloaded from Microsoft once; install them when a program asks for them or does not start.",
          "Banyak program memerlukannya. Ia dimuat turun daripada Microsoft sekali; pasang apabila program memintanya atau tidak mahu bermula.")
@@ -121,7 +121,7 @@ page("windows-apps", "tools", "Windows programs", "Program Windows",
           ("<strong>.NET Framework 4.8</strong>: for programs made with .NET.", "<strong>.NET Framework 4.8</strong>: untuk program yang dibuat dengan .NET."))
      + H2("settings", "Settings", "Tetapan")
      + UL(("<strong>Wine settings</strong>: the Windows version, the screen size (DPI), and the sound of the Windows programs.", "<strong>Wine settings</strong>: versi Windows, saiz skrin (DPI) dan bunyi program Windows."),
-          ("<strong>Open the C: drive</strong>: the files of the Windows programs in Dolphin.", "<strong>Open the C: drive</strong>: fail program Windows dalam Dolphin."),
+          ("<strong>Open the C: drive</strong>: the files of the Windows programs in Files.", "<strong>Open the C: drive</strong>: fail program Windows dalam Files."),
           ("<strong>Show the log</strong>: what Wine said. When a program stops, send it on the ChoutesOS Discord server.", "<strong>Show the log</strong>: apa yang dikatakan Wine. Apabila program berhenti, hantarkannya di pelayan Discord ChoutesOS."),
           ("<strong>Fresh start</strong>: a new Windows environment, as on the first day. The old one is kept as a folder next to it, so nothing is lost; the Windows programs have to be installed again.", "<strong>Fresh start</strong>: persekitaran Windows baharu, seperti hari pertama. Yang lama disimpan sebagai folder di sebelahnya, jadi tiada apa yang hilang; program Windows perlu dipasang semula."))
      + H2("works", "What works", "Apa yang berfungsi")

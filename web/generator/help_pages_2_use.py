@@ -13,8 +13,8 @@ page("desktop", "use", "The desktop", "Desktop",
      + P("The desktop also has a clock and weather widget. Its settings button lets you search for your city, or let the weather follow your time zone. Menus, pop-ups, and notifications are glass too, and every window has the same ChoutesOS title bar.",
          "Desktop juga mempunyai widget jam dan cuaca. Butang tetapannya membolehkan anda mencari bandar anda, atau membiarkan cuaca mengikut zon waktu anda. Menu, pop-up dan pemberitahuan juga berkaca, dan setiap tetingkap mempunyai bar tajuk ChoutesOS yang sama.")
      + H2("files", "Files", "Fail")
-     + P("Dolphin is the file manager. Right-click a file or the empty space for actions such as Open With, Compress (Ark), and Open Terminal Here. Drives and USB drives appear under Devices. To change a system file, right-click it and choose Open as Administrator (kio-admin).",
-         "Dolphin ialah pengurus fail. Klik kanan fail atau ruang kosong untuk tindakan seperti Open With, Compress (Ark) dan Open Terminal Here. Pemacu dan pemacu USB muncul di bawah Devices. Untuk mengubah fail sistem, klik kanan dan pilih Open as Administrator (kio-admin).")
+     + P("Files is the file manager. Right-click a file or the empty space for actions such as Open With, Compress (Ark), and Open Terminal Here. Drives and USB drives appear under Devices. To change a system file, right-click it and choose Open as Administrator (kio-admin).",
+         "Files ialah pengurus fail. Klik kanan fail atau ruang kosong untuk tindakan seperti Open With, Compress (Ark) dan Open Terminal Here. Pemacu dan pemacu USB muncul di bawah Devices. Untuk mengubah fail sistem, klik kanan dan pilih Open as Administrator (kio-admin).")
      + H2("settings", "Settings", "Tetapan")
      + P("System Settings holds every setting of the desktop: display and scaling, sound, network, Bluetooth, users, region and language, power, and appearance.",
          "System Settings mengandungi setiap tetapan desktop: paparan dan penskalaan, bunyi, rangkaian, Bluetooth, pengguna, wilayah dan bahasa, kuasa, dan rupa.")
@@ -22,8 +22,8 @@ page("desktop", "use", "The desktop", "Desktop",
      + TABLE([("Keys", "Kekunci"), ("Action", "Tindakan")], [
          [(KBD("Meta"), KBD("Meta")), ("Open the application menu (Meta is the Windows key)", "Buka menu aplikasi (Meta ialah kekunci Windows)")],
          [(KBD("Meta", "L"), KBD("Meta", "L")), ("Lock the screen", "Kunci skrin")],
-         [(KBD("Meta", "E"), KBD("Meta", "E")), ("Open Dolphin", "Buka Dolphin")],
-         [(KBD("Ctrl", "Alt", "T"), KBD("Ctrl", "Alt", "T")), ("Open Konsole (terminal)", "Buka Konsole (terminal)")],
+         [(KBD("Meta", "E"), KBD("Meta", "E")), ("Open Files", "Buka Files")],
+         [(KBD("Ctrl", "Alt", "T"), KBD("Ctrl", "Alt", "T")), ("Open the Terminal", "Buka Terminal")],
          [(KBD("Alt", "Tab"), KBD("Alt", "Tab")), ("Switch between windows", "Bertukar antara tetingkap")],
          [(KBD("Meta", "W"), KBD("Meta", "W")), ("Overview of windows and desktops", "Gambaran keseluruhan tetingkap dan desktop")],
          [(KBD("Meta", "D"), KBD("Meta", "D")), ("Show the desktop", "Tunjukkan desktop")],
@@ -79,8 +79,7 @@ page("software", "use", "Software", "Software",
 page("updates", "use", "Updates", "Kemas kini",
      "How the system stays up to date, safely, and why updates come only from Software.",
      "Bagaimana sistem sentiasa dikemas kini dengan selamat, dan mengapa kemas kini hanya datang dari Software.",
-     NOTE("warn", "Known issues in the 2026.12.23 update: Dolphin cannot open, and some computers can be very slow. A further update will fix them. <a href=\"https://blog.choutes.com/p/2026-12-23-known-issues\">Read the known issues</a>.", "Masalah yang diketahui dalam kemas kini 2026.12.23: Dolphin tidak dapat dibuka, dan sesetengah komputer boleh menjadi sangat perlahan. Kemas kini seterusnya akan membaikinya. <a href=\"https://blog.choutes.com/p/2026-12-23-known-issues\">Baca masalah yang diketahui</a>.")
-     + SHOT("software-updates", "Updates in Software", "Kemas kini dalam Software")
+     SHOT("software-updates", "Updates in Software", "Kemas kini dalam Software")
      + H2("store", "Install updates", "Pasang kemas kini")
      + STEPS(("Open Updates", "Buka Updates", "Open Software and choose Library, then Updates. Check Now looks for updates at once.",
               "Buka Software dan pilih Library, kemudian Updates. Check Now mencari kemas kini serta-merta."),
@@ -146,10 +145,10 @@ page("updates", "use", "Updates", "Kemas kini",
      "update upgrade pacman syu syyu sy paru yay restart reboot version stable release partial mirror packages.choutes.com snapshot repository mirror github signature keyring flathub aur log history copy log failed kde plasma tested being tested wait hold priority kernel choutes restart offline start screen shut down power button old kernel")
 
 page("terminal", "use", "Software in the terminal", "Perisian dalam terminal",
-     "What you can do with choutes, pacman, and flatpak in Konsole, and what is reserved for Software.",
-     "Apa yang boleh anda lakukan dengan choutes, pacman dan flatpak dalam Konsole, dan apa yang dikhaskan untuk Software.",
-     P("Most people never need the terminal: Software does everything. These commands are for those who like it. Open Konsole with " + KBD("Ctrl", "Alt", "T") + ".",
-       "Kebanyakan orang tidak pernah memerlukan terminal: Software melakukan segala-galanya. Arahan ini untuk mereka yang menyukainya. Buka Konsole dengan " + KBD("Ctrl", "Alt", "T") + ".")
+     "What you can do with choutes, pacman, and flatpak in the Terminal, and what is reserved for Software.",
+     "Apa yang boleh anda lakukan dengan choutes, pacman dan flatpak dalam Terminal, dan apa yang dikhaskan untuk Software.",
+     P("Most people never need the terminal: Software does everything. These commands are for those who like it. Open the Terminal with " + KBD("Ctrl", "Alt", "T") + ".",
+       "Kebanyakan orang tidak pernah memerlukan terminal: Software melakukan segala-galanya. Arahan ini untuk mereka yang menyukainya. Buka Terminal dengan " + KBD("Ctrl", "Alt", "T") + ".")
      + H2("choutes", "choutes: the ChoutesOS command", "choutes: arahan ChoutesOS")
      + P("The quickest way: <code>choutes install</code>, <code>choutes remove</code>, <code>choutes search</code>, and <code>choutes update</code> do the everyday tasks, safely. See " + A("choutes-command.html", "The choutes command", "Arahan choutes") + ".",
          "Cara paling pantas: <code>choutes install</code>, <code>choutes remove</code>, <code>choutes search</code> dan <code>choutes update</code> melakukan tugas harian dengan selamat. Lihat " + A("choutes-command.html", "The choutes command", "Arahan choutes") + ".")
@@ -244,8 +243,8 @@ page("gaming", "use", "Gaming", "Permainan",
      + H2("included", "Included", "Disertakan")
      + TABLE([("Program", "Program"), ("What it is for", "Kegunaannya")], [
          [("Steam", "Steam"), ("Steam games; Windows games run through Proton", "Permainan Steam; permainan Windows berjalan melalui Proton")],
-         [("Choutes Play", "Choutes Play"), ("The ChoutesOS game launcher: Windows games outside Steam (Epic Games, Battle.net, EA App, Ubisoft Connect, any .exe) with Choutes Proton, and Linux games", "Pelancar permainan ChoutesOS: permainan Windows di luar Steam (Epic Games, Battle.net, EA App, Ubisoft Connect, sebarang .exe) dengan Choutes Proton, dan permainan Linux")],
-         [("Choutes Proton", "Choutes Proton"), ("The default Proton of ChoutesOS (11.19), in Choutes Play and in Steam", "Proton lalai ChoutesOS (11.19), dalam Choutes Play dan dalam Steam")],
+         [("Tritron Launcher", "Tritron Launcher"), ("The ChoutesOS game launcher: Windows games outside Steam (Epic Games, Battle.net, EA App, Ubisoft Connect, any .exe) with Choutes Proton, and Linux games", "Pelancar permainan ChoutesOS: permainan Windows di luar Steam (Epic Games, Battle.net, EA App, Ubisoft Connect, sebarang .exe) dengan Choutes Proton, dan permainan Linux")],
+         [("Choutes Proton", "Choutes Proton"), ("The default Proton of ChoutesOS (11.19), in Tritron Launcher and in Steam", "Proton lalai ChoutesOS (11.19), dalam Tritron Launcher dan dalam Steam")],
          [("ProtonPlus", "ProtonPlus"), ("Add other Proton and Wine versions (for example GE-Proton) to Steam and the launchers", "Tambah versi Proton dan Wine lain (contohnya GE-Proton) ke Steam dan pelancar")],
          [("Prism Launcher", "Prism Launcher"), ("Minecraft: Java Edition, with mods and several instances", "Minecraft: Java Edition, dengan mod dan beberapa instans")],
          [("Sober", "Sober"), ("Roblox", "Roblox")],
@@ -254,14 +253,14 @@ page("gaming", "use", "Gaming", "Permainan",
      ])
      + P("More games and launchers are in the " + A("software.html", "Software", "Software") + ", for example <strong>PineconeMC</strong>, a Minecraft launcher with Ely.by accounts, under Games.",
          "Lebih banyak permainan dan pelancar ada dalam " + A("software.html", "Software", "Software") + ", contohnya <strong>PineconeMC</strong>, pelancar Minecraft dengan akaun Ely.by, di bawah Games.")
-     + H2("choutes-play", "Choutes Play", "Choutes Play")
-     + P("Choutes Play is the game launcher of ChoutesOS. Windows games run with Choutes Proton, and Linux games sit in the same library. Open it from the Games folder of the application menu.",
-         "Choutes Play ialah pelancar permainan ChoutesOS. Permainan Windows berjalan dengan Choutes Proton, dan permainan Linux berada dalam koleksi yang sama. Bukanya dari folder Games dalam menu aplikasi.")
-     + UL(("<strong>Add a game:</strong> press +, choose the game's .exe, and Choutes Play gives it its own Windows prefix in ~/ChoutesPlay.", "<strong>Tambah permainan:</strong> tekan +, pilih fail .exe permainan, dan Choutes Play memberinya prefix Windows sendiri dalam ~/ChoutesPlay."),
-          ("<strong>Install a store:</strong> Battle.net, Epic Games, EA App, Ubisoft Connect, and Rockstar Launcher install from Choutes Play itself.", "<strong>Pasang kedai:</strong> Battle.net, Epic Games, EA App, Ubisoft Connect dan Rockstar Launcher dipasang dari Choutes Play sendiri."),
+     + H2("tritron-launcher", "Tritron Launcher", "Tritron Launcher")
+     + P("Tritron Launcher is the game launcher of ChoutesOS. Windows games run with Choutes Proton, and Linux games sit in the same library. Open it from the Games folder of the application menu.",
+         "Tritron Launcher ialah pelancar permainan ChoutesOS. Permainan Windows berjalan dengan Choutes Proton, dan permainan Linux berada dalam koleksi yang sama. Bukanya dari folder Games dalam menu aplikasi.")
+     + UL(("<strong>Add a game:</strong> press +, choose the game's .exe, and Tritron Launcher gives it its own Windows prefix in ~/TritronLauncher.", "<strong>Tambah permainan:</strong> tekan +, pilih fail .exe permainan, dan Tritron Launcher memberinya prefix Windows sendiri dalam ~/TritronLauncher."),
+          ("<strong>Install a store:</strong> Battle.net, Epic Games, EA App, Ubisoft Connect, and Rockstar Launcher install from Tritron Launcher itself.", "<strong>Pasang kedai:</strong> Battle.net, Epic Games, EA App, Ubisoft Connect dan Rockstar Launcher dipasang dari Tritron Launcher sendiri."),
           ("<strong>Per game:</strong> switches for GameMode and MangoHud, and shortcuts on the desktop, in the application menu, or in Steam.", "<strong>Bagi setiap permainan:</strong> suis untuk GameMode dan MangoHud, dan pintasan di desktop, dalam menu aplikasi atau dalam Steam."))
-     + NOTE("info", "Choutes Play replaces Faugus Launcher, and installed systems get it with system updates. At its first start it moves the games, prefixes, covers, and settings of Faugus Launcher, and ~/Faugus becomes ~/ChoutesPlay. Games in folders you chose yourself stay where they are.",
-            "Choutes Play menggantikan Faugus Launcher, dan sistem yang sudah dipasang mendapatnya melalui kemas kini sistem. Pada permulaan pertama ia memindahkan permainan, prefix, kulit muka dan tetapan Faugus Launcher, dan ~/Faugus menjadi ~/ChoutesPlay. Permainan dalam folder yang anda pilih sendiri kekal di tempatnya.")
+     + NOTE("info", "Tritron Launcher replaces the earlier game launchers of ChoutesOS, and installed systems get it with system updates. At its first start it moves your games, prefixes, covers, and settings, and they go into ~/TritronLauncher. Games in folders you chose yourself stay where they are.",
+            "Tritron Launcher menggantikan pelancar permainan ChoutesOS yang terdahulu, dan sistem yang sudah dipasang mendapatnya melalui kemas kini sistem. Pada permulaan pertama ia memindahkan permainan, prefix, kulit muka dan tetapan anda ke ~/TritronLauncher. Permainan dalam folder yang anda pilih sendiri kekal di tempatnya.")
      + H2("roblox", "Roblox", "Roblox")
      + P("Sober runs Roblox on ChoutesOS. Open it from the Games folder of the application menu, and sign in with your Roblox account.",
          "Sober menjalankan Roblox pada ChoutesOS. Bukanya dari folder Games dalam menu aplikasi, dan log masuk dengan akaun Roblox anda.")
@@ -278,8 +277,8 @@ page("gaming", "use", "Gaming", "Permainan",
      + P("ProtonDB (protondb.com) lists how well each game runs and which settings other players use.",
          "ProtonDB (protondb.com) menyenaraikan sejauh mana setiap permainan berjalan dan tetapan yang digunakan pemain lain.")
      + H2("options", "Launch options", "Pilihan pelancaran")
-     + P("In Steam: right-click a game &gt; Properties &gt; General &gt; Launch Options. In Choutes Play, GameMode and MangoHud are switches of each game.",
-         "Dalam Steam: klik kanan permainan &gt; Properties &gt; General &gt; Launch Options. Dalam Choutes Play, GameMode dan MangoHud ialah suis bagi setiap permainan.")
+     + P("In Steam: right-click a game &gt; Properties &gt; General &gt; Launch Options. In Tritron Launcher, GameMode and MangoHud are switches of each game.",
+         "Dalam Steam: klik kanan permainan &gt; Properties &gt; General &gt; Launch Options. Dalam Tritron Launcher, GameMode dan MangoHud ialah suis bagi setiap permainan.")
      + TABLE([("Launch option", "Pilihan pelancaran"), ("What it does", "Fungsinya")], [
          [("<code>gamemoderun %command%</code>", "<code>gamemoderun %command%</code>"), ("GameMode: the processor runs at full speed while you play", "GameMode: pemproses berjalan pada kelajuan penuh semasa anda bermain")],
          [("<code>mangohud %command%</code>", "<code>mangohud %command%</code>"), ("MangoHud: frames per second, frame time, temperatures, and load on screen; " + KBD("Shift") + " (right) + " + KBD("F12") + " shows or hides it", "MangoHud: bingkai sesaat, masa bingkai, suhu dan beban pada skrin; " + KBD("Shift") + " (kanan) + " + KBD("F12") + " menunjukkan atau menyembunyikannya")],
@@ -333,9 +332,9 @@ page("applications", "use", "Included applications", "Aplikasi yang disertakan",
      "Apa yang sedia digunakan selepas pemasangan.",
      TABLE([("Use", "Kegunaan"), ("Applications", "Aplikasi")], [
          [("Internet", "Internet"), ("Helium browser (the default browser), Discord, ZapZap (WhatsApp)", "Pelayar Helium (pelayar lalai), Discord, ZapZap (WhatsApp)")],
-         [("Games", "Permainan"), ("Steam, Choutes Play, ProtonPlus, Prism Launcher, Sober", "Steam, Choutes Play, ProtonPlus, Prism Launcher, Sober")],
+         [("Games", "Permainan"), ("Steam, Tritron Launcher, ProtonPlus, Prism Launcher, Sober", "Steam, Tritron Launcher, ProtonPlus, Prism Launcher, Sober")],
          [("Media", "Media"), ("Spotify, Gwenview (pictures), Okular (PDF and documents), Spectacle (screenshots and screen recording)", "Spotify, Gwenview (gambar), Okular (PDF dan dokumen), Spectacle (tangkapan skrin dan rakaman skrin)")],
-         [("Everyday", "Harian"), ("Dolphin (files), Kate (text), Konsole (terminal), Ark (archives), KCalc (calculator)", "Dolphin (fail), Kate (teks), Konsole (terminal), Ark (arkib), KCalc (kalkulator)")],
+         [("Everyday", "Harian"), ("Files, Kate (text), Terminal, Ark (archives), KCalc (calculator)", "Files, Kate (teks), Terminal, Ark (arkib), KCalc (kalkulator)")],
          [("ChoutesOS", "ChoutesOS"), ("Software, Drivers, Restore Points, Reset System, Windows App Support, Cleaner, Task Manager, Welcome, About This System", "Software, Drivers, Restore Points, Reset System, Windows App Support, Cleaner, Task Manager, Welcome, About This System")],
          [("System", "Sistem"), ("System Settings, GNOME Disks, Btrfs Assistant, Flatseal", "System Settings, GNOME Disks, Btrfs Assistant, Flatseal")],
          [("Virtual machines", "Mesin maya"), ("GNOME Boxes", "GNOME Boxes")],

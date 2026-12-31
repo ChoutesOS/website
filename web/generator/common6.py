@@ -22,7 +22,6 @@ SF_PROJECT = "https://sourceforge.net/projects/choutes-project/"
 SF_LATEST = "https://sourceforge.net/projects/choutes-project/files/latest/download"
 DISTROSCOPE = "https://www.distroscope.com/en/distro/choutes-os/"
 REDDIT = "https://www.reddit.com/r/ChoutesOS/"
-KNOWN_ISSUES = "https://blog.choutes.com/p/2026-12-23-known-issues"
 DISCORD = "https://discord.gg/nYdsKv7Fra"
 TIKTOK = "https://www.tiktok.com/@choutesproject"
 YOUTUBE = "https://www.youtube.com/@ChoutesOS"
@@ -37,7 +36,7 @@ CONDUCT = "https://github.com/ChoutesOS/.github/blob/main/CODE_OF_CONDUCT.md"
 
 REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
-ISO = REL["file"]
+ISO = "choutesos-YYYY.MM.DD-stable-x86_64.iso"  # example name only: no image is released right now
 RELEASE_NOTES = BLOG
 # The newest version of ChoutesOS: the updates in Software (the installation image stays VERSION;
 # an installation with the internet installs these updates, pack 282).
@@ -313,16 +312,16 @@ def footer():
     <div class="foot-top">
       <div class="foot-brand">
         <a href="{link("main", "")}" aria-label="ChoutesOS">{logo_imgs(True)}</a>
-        {b("p", "A free Linux system for gaming and everyday computing, built on Arch Linux. Made in Malaysia.",
-               "Sistem Linux percuma untuk permainan dan kegunaan harian, dibina di atas Arch Linux. Dibuat di Malaysia.")}
+        {b("p", "A free Linux system for gaming and everyday computing. Made in Malaysia.",
+               "Sistem Linux percuma untuk permainan dan kegunaan harian. Dibuat di Malaysia.")}
         <div class="social">{social}</div>
       </div>
       <div class="foot-cols">{cols}</div>
     </div>
     <div class="legal">
       <div class="legal-row">{b("p", "&copy; 2026 ChoutesOS. The ChoutesOS name and logo are trademarks of ChoutesOS.", "&copy; 2026 ChoutesOS. Nama dan logo ChoutesOS ialah tanda dagangan ChoutesOS.")}<nav class="legal-links" aria-label="Legal">{legal_links}</nav></div>
-      {b("p", f'Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. ChoutesOS is built on Arch Linux and is not affiliated with or endorsed by the Arch Linux project. Other names and logos belong to their owners. Every component keeps its own open-source licence: see the <a href="https://archlinux.org/packages/">Arch Linux packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">ChoutesOS package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to me</a>.',
-             f'Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. ChoutesOS dibina di atas Arch Linux dan tidak bergabung dengan atau disokong oleh projek Arch Linux. Nama dan logo lain milik pemiliknya masing-masing. Setiap komponen kekal dengan lesen sumber terbukanya sendiri: lihat <a href="https://archlinux.org/packages/">pakej Arch Linux</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">cermin pakej ChoutesOS</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada saya</a>.')}
+      {b("p", f'Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. Other names and logos belong to their owners. Every component keeps its own open-source licence: see the <a href="{PKGS}">ChoutesOS package mirror</a> and the <a href="{SITE}about.html#credits">credits</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to me</a>.',
+             f'Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. Nama dan logo lain milik pemiliknya masing-masing. Setiap komponen kekal dengan lesen sumber terbukanya sendiri: lihat <a href="{PKGS}">cermin pakej ChoutesOS</a> dan <a href="{SITE}about.html#credits">penghargaan</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada saya</a>.')}
     </div>
   </div>
 </footer>"""
@@ -380,11 +379,11 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#000000" media="(prefers-colo
 RELEASED_EN = "28 November 2026"
 RELEASED_MS = "28 November 2026"
 NOTICE_EN = ("The main applications are on the installation image, and the installer sets up the ChoutesOS kernel "
-             "for your processor, with GRUB or systemd-boot. Updates now come from the ChoutesOS mirror, "
+             "for your processor, with GRUB. Updates now come from the ChoutesOS mirror, "
              "packages.choutes.com, and Software is redesigned. Computers that already run ChoutesOS receive "
              "the updates through Software; there is no need to install again.")
 NOTICE_MS = ("Aplikasi utama kini ada dalam imej pemasangan, dan pemasang menyediakan kernel ChoutesOS "
-             "untuk pemproses anda, dengan GRUB atau systemd-boot. Kemas kini kini datang dari cermin ChoutesOS, "
+             "untuk pemproses anda, dengan GRUB. Kemas kini kini datang dari cermin ChoutesOS, "
              "packages.choutes.com, dan Software direka semula. Komputer yang sudah menggunakan ChoutesOS menerima "
              "kemas kini melalui Software; tidak perlu memasang semula.")
 
@@ -399,7 +398,7 @@ NOTICE_BOX = _notice(True)
 NOTICE_BOX_PLAIN = _notice(False)
 
 NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini?")}</strong>'
-               f'<p>{t("ChoutesOS is a free Linux system for gaming and everyday computing, built on Arch Linux. Download it from SourceForge, MediaFire, Google Drive, Gofile, or MEGA. Join the Discord to hear about new versions and what is happening.", "ChoutesOS ialah sistem Linux percuma untuk permainan dan penggunaan harian, dibina atas Arch Linux. Muat turunnya dari SourceForge, MediaFire, Google Drive, Gofile atau MEGA. Sertai Discord untuk tahu tentang versi baharu dan perkembangan terkini.")}</p></div>'
+               f'<p>{t("ChoutesOS is a free Linux system for gaming and everyday computing. Join the Discord to hear when the new version is out and what is happening.", "ChoutesOS ialah sistem Linux percuma untuk permainan dan penggunaan harian. Sertai Discord untuk tahu bila versi baharu keluar dan perkembangan terkini.")}</p></div>'
                f'<a class="btn btn-light" href="{DISCORD}" target="_blank" rel="noopener">{t("Join the Discord", "Sertai Discord")}</a></div>')
 
 # ---- the page frame ----------------------------------------------------------------------------
@@ -482,7 +481,7 @@ def badges():
         ("https://www.distroscope.com/badge/choutes-os.svg", "ChoutesOS &ndash; DistroScope"),
         ("https://www.distroscope.com/badge/choutes-os/rank.svg", "ChoutesOS &ndash; DistroScope"),
     ])
-    sf = "".join(f'<a href="{SF_LATEST}" target="_blank" rel="noopener"><img alt="Download ChoutesOS" src="https://img.shields.io/sourceforge/{k}/choutes-project.svg" height="20" loading="lazy"></a>' for k in ("dm", "dw", "dd", "dt"))
+    sf = "".join(f'<a href="{SF_PROJECT}" target="_blank" rel="noopener"><img alt="ChoutesOS on SourceForge" src="https://img.shields.io/sourceforge/{k}/choutes-project.svg" height="20" loading="lazy"></a>' for k in ("dm", "dw", "dd", "dt"))
     awards = "".join(f'<div class="sf-root" data-id="4169974" data-badge="{badge}"{meta} style="width:125px"><a href="{SF_PROJECT}" target="_blank" rel="noopener">ChoutesOS</a></div>' for badge, meta in [
         ("oss-users-love-us-white", ""),
         ("oss-rising-star-white", ' data-metadata="achievement=oss-rising-star"'),

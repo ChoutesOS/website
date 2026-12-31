@@ -3,8 +3,7 @@
 page("troubleshooting", "help", "Troubleshooting", "Penyelesaian masalah",
      "Solutions for common problems, from the installation to everyday use.",
      "Penyelesaian untuk masalah biasa, daripada pemasangan hingga penggunaan harian.",
-     NOTE("warn", "Known issues in the 2026.12.23 update: Dolphin cannot open, and some computers can be very slow. A further update will fix them. <a href=\"https://blog.choutes.com/p/2026-12-23-known-issues\">Read the known issues</a>.", "Masalah yang diketahui dalam kemas kini 2026.12.23: Dolphin tidak dapat dibuka, dan sesetengah komputer boleh menjadi sangat perlahan. Kemas kini seterusnya akan membaikinya. <a href=\"https://blog.choutes.com/p/2026-12-23-known-issues\">Baca masalah yang diketahui</a>.")
-     + H2("usb", "The computer does not start from the USB drive", "Komputer tidak dapat dimulakan daripada pemacu USB")
+     H2("usb", "The computer does not start from the USB drive", "Komputer tidak dapat dimulakan daripada pemacu USB")
      + UL(("Turn off Secure Boot in the firmware settings: the installation medium does not start with it on.", "Matikan Secure Boot dalam tetapan perisian tegar: media pemasangan tidak boleh dimulakan jika ia dihidupkan."),
           ("Check the SHA-256 checksum of the image, then write it again; in Rufus, choose DD Image mode.", "Semak checksum SHA-256 imej, kemudian tulis semula; dalam Rufus, pilih DD Image mode."),
           ("Choose the UEFI entry of the USB drive in the boot menu of the firmware.", "Pilih entri UEFI pemacu USB dalam menu but perisian tegar."),
@@ -75,8 +74,8 @@ page("troubleshooting", "help", "Troubleshooting", "Penyelesaian masalah",
      + P("Another administrator can set a new password in System Settings &gt; Users. Without another administrator, ask on Discord: it can be reset from the installation medium.",
          "Pentadbir lain boleh menetapkan kata laluan baharu dalam System Settings &gt; Users. Tanpa pentadbir lain, tanya di Discord: ia boleh ditetapkan semula daripada media pemasangan.")
      + H2("diag", "A report for help", "Laporan untuk bantuan")
-     + P("Open Konsole and run this. It writes a report of the system, boot settings, memory, desktop, and graphics to <code>choutes-diag.txt</code> in your home folder, which you can attach on Discord. It holds no passwords or personal files.",
-         "Buka Konsole dan jalankan ini. Ia menulis laporan sistem, tetapan but, memori, desktop dan grafik ke <code>choutes-diag.txt</code> dalam folder rumah anda, yang boleh anda lampirkan di Discord. Ia tidak mengandungi kata laluan atau fail peribadi.")
+     + P("Open the Terminal and run this. It writes a report of the system, boot settings, memory, desktop, and graphics to <code>choutes-diag.txt</code> in your home folder, which you can attach on Discord. It holds no passwords or personal files.",
+         "Buka Terminal dan jalankan ini. Ia menulis laporan sistem, tetapan but, memori, desktop dan grafik ke <code>choutes-diag.txt</code> dalam folder rumah anda, yang boleh anda lampirkan di Discord. Ia tidak mengandungi kata laluan atau fail peribadi.")
      + CODE("choutes-diag"),
      "problem error usb boot secure boot rufus ventoy grub2 rootfs old uefi h61 h67 csm boot logo stuck frozen plymouth splash ctrl alt f2 no disk ahci raid rst optane black screen nomodeset lts kernel tty console windows missing grub wifi wireless broadcom sound audio pipewire pacman message desktop update failed snapshot lock database game proton anti-cheat password forgot diag diagnostics log")
 
@@ -112,11 +111,11 @@ page("faq", "help", "Frequently asked questions", "Soalan lazim",
           "Yes, on computers with 64-bit UEFI. Turn it off to install ChoutesOS, then set it up in Software and turn it on again. See " + A("secure-boot.html", "Secure Boot") + ".",
           "Ya, pada komputer dengan UEFI 64-bit. Matikannya untuk memasang ChoutesOS, kemudian sediakan dalam Software dan hidupkan semula. Lihat " + A("secure-boot.html", "Secure Boot") + "."),
          ("Does it work with NVIDIA graphics?", "Adakah ia berfungsi dengan grafik NVIDIA?",
-          "Yes. Drivers installs the NVIDIA driver built for the Choutes Kernel: 620 for GeForce GTX 16 and RTX cards, 580 for GeForce GTX 750 to GTX 10 cards. The installer of the 2026.11.28 image is older than this support, so on a computer with only NVIDIA graphics it stops and tells you why. See " + A("drivers.html", "Drivers") + ".",
-          "Ya. Drivers memasang pemacu NVIDIA yang dibina untuk Choutes Kernel: 620 untuk kad GeForce GTX 16 dan RTX, 580 untuk kad GeForce GTX 750 hingga GTX 10. Pemasang imej 2026.11.28 lebih lama daripada sokongan ini, jadi pada komputer yang hanya mempunyai grafik NVIDIA ia berhenti dan memberitahu sebabnya. Lihat " + A("drivers.html", "Drivers") + "."),
+          "Yes. Drivers installs the NVIDIA driver built for the Choutes Kernel: 620 for GeForce GTX 16 and RTX cards, 580 for GeForce GTX 750 to GTX 10 cards. See " + A("drivers.html", "Drivers") + ".",
+          "Ya. Drivers memasang pemacu NVIDIA yang dibina untuk Choutes Kernel: 620 untuk kad GeForce GTX 16 dan RTX, 580 untuk kad GeForce GTX 750 hingga GTX 10. Lihat " + A("drivers.html", "Drivers") + "."),
          ("Can I play my Windows games?", "Bolehkah saya bermain permainan Windows saya?",
-          "Most of them, through Proton in Steam and Choutes Proton in Choutes Play. Some online games with kernel anti-cheat do not run on Linux. See " + A("gaming.html", "Gaming", "Permainan") + ".",
-          "Kebanyakannya, melalui Proton dalam Steam dan Choutes Proton dalam Choutes Play. Sesetengah permainan dalam talian dengan anti-tipu kernel tidak berjalan di Linux. Lihat " + A("gaming.html", "Gaming", "Permainan") + "."),
+          "Most of them, through Proton in Steam and Choutes Proton in Tritron Launcher. Some online games with kernel anti-cheat do not run on Linux. See " + A("gaming.html", "Gaming", "Permainan") + ".",
+          "Kebanyakannya, melalui Proton dalam Steam dan Choutes Proton dalam Tritron Launcher. Sesetengah permainan dalam talian dengan anti-tipu kernel tidak berjalan di Linux. Lihat " + A("gaming.html", "Gaming", "Permainan") + "."),
          ("Can I install another desktop?", "Bolehkah saya memasang desktop lain?",
           "No. ChoutesOS is made for its own desktop and settings, and other desktop environments would break it.",
           "Tidak. ChoutesOS dibina untuk desktop dan tetapannya sendiri, dan persekitaran desktop lain akan merosakkannya."),
