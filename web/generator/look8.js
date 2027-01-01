@@ -39,6 +39,8 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && head.classList.contains("open")) { setMenu(false); btn.focus(); } });
     head.querySelectorAll(".hd-nav a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
   }
+  var y = new Date().getFullYear();
+  document.querySelectorAll("[data-year]").forEach(function (el) { if (y > 2026) el.textContent = y; });
   if (head) {
     var onScroll = function () { head.classList.toggle("scrolled", window.scrollY > 8); };
     window.addEventListener("scroll", onScroll, { passive: true });
