@@ -14,10 +14,32 @@ OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE_DIR.parent / "rep
 exec(compile((HERE_DIR / "common6.py").read_text(encoding="utf-8"), str(HERE_DIR / "common6.py"), "exec"))
 set_site("pkgs")
 V = ASSET_V
-GITHUB = "https://github.com/ChoutesOS/packages/releases/tag/repo-x86_64"
-FPR = "45EE 66CD 70D6 F24F 3188  C04B 9E96 425D 7F3A 3F8A"
-SNAP = "2026/11/15"
-MASCOT = lambda pose, cls: f'<img class="mascot {cls}" src="assets/img/mascot-{pose}.svg" width="200" height="300" alt="">'
+FPR = KEY_FPR
+ZH_NEW = {
+    'The ChoutesOS package server': 'ChoutesOS 软件包服务器',
+    'Every ChoutesOS PC gets its updates from here: the signed ChoutesOS packages, in two channels. <strong>Stable</strong> gets updates after they are tested, and <strong>Beta</strong> gets them before. The list on this page is the Stable channel.':
+        '每台 ChoutesOS 电脑都从这里获取更新：已签名的 ChoutesOS 软件包，分为两个通道。<strong>Stable</strong> 在测试之后获得更新，<strong>Beta</strong> 在测试之前获得。本页的列表是 Stable 通道。',
+    'Channel': '通道',
+    'Last Stable update': 'Stable 最近更新',
+    'The packages of the Stable channel that are published now. ChoutesOS PCs get them as updates in Settings, Updates: nothing needs to be downloaded by hand.':
+        '目前已发布的 Stable 通道软件包。ChoutesOS 电脑会在“设置 › 更新”中获得这些更新：无需手动下载。',
+    'The files of each channel, with a search. <a href="/x86_64/">Open the Stable files</a>.': '每个通道的文件，可搜索。<a href="/x86_64/">打开 Stable 文件</a>。',
+    'Stable': 'Stable', 'Beta': 'Beta',
+    'The packages of the Stable channel, tested before they are published.': 'Stable 通道的软件包，发布前经过测试。',
+    'The packages of the Beta channel, published before they are tested.': 'Beta 通道的软件包，在测试之前发布。',
+    'How PCs use it': '电脑如何使用它',
+    'Settings, Updates reads this server by itself, so nothing needs to be set up. Stable is the default. To get updates earlier, choose Beta in Settings, Updates, Update channel: Beta updates are not tested yet, so things can break.':
+        '“设置 › 更新”会自动读取此服务器，无需任何设置。默认是 Stable。想更早获得更新，可在“设置 › 更新 › 更新通道”中选择 Beta：Beta 更新尚未测试，可能会出问题。',
+    f'The ChoutesOS packages and their database are signed with this key: <code>{KEY_UID}</code>.': f'ChoutesOS 软件包及其数据库使用此密钥签名：<code>{KEY_UID}</code>。',
+    f'Found something wrong with a package? Report it on <a href="{DISCORD}">Discord</a> or in the <a href="{ISSUES}">issues on GitHub</a>.':
+        f'发现软件包有问题？请在 <a href="{DISCORD}">Discord</a> 或 <a href="{ISSUES}">GitHub 的 issues</a> 中报告。',
+    'packages.choutes.com: the signed packages that keep every ChoutesOS PC up to date.': 'packages.choutes.com：让每台 ChoutesOS 电脑保持最新的已签名软件包。',
+    'The files of the package server. Open a folder, search, and download.': '软件包服务器的文件。打开文件夹、搜索并下载。',
+    '<a href="/">Go to the package server</a> or <a href="/x86_64/">browse the files</a>.': '<a href="/">前往软件包服务器</a>或<a href="/x86_64/">浏览文件</a>。',
+    'Package server': '软件包服务器', 'Files': '文件', 'Package': '软件包',
+}
+for _en, _zh in ZH_NEW.items():
+    ZH[zh_key(_en)] = _zh
 MESH = '<div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
 
 
@@ -50,27 +72,24 @@ def absolute(path):
 if OUT.exists():
     shutil.rmtree(OUT)
 copy_assets(OUT, ["contour.webp", "logo-icon.webp"])
-FOLDERS = [("x86_64/", "The ChoutesOS repository", "Repositori ChoutesOS", "choutes: the signed packages, the database, and the lists of packages and files.",
-            "choutes: pakej bertandatangan, pangkalan data, dan senarai pakej dan fail."),
-           (f"archive/repos/{SNAP}/core/os/x86_64/", "Arch Linux core", "Arch Linux core", f"The base system, from {SNAP}.", f"Sistem asas, dari {SNAP}."),
-           (f"archive/repos/{SNAP}/extra/os/x86_64/", "Arch Linux extra", "Arch Linux extra", f"The desktop, drivers, and programs, from {SNAP}.", f"Desktop, pemacu dan program, dari {SNAP}."),
-           (f"archive/repos/{SNAP}/multilib/os/x86_64/", "Arch Linux multilib", "Arch Linux multilib", f"The 32-bit libraries for games, from {SNAP}.", f"Pustaka 32-bit untuk permainan, dari {SNAP}.")]
+FOLDERS = [("x86_64/", "Stable", "Stable", "The packages of the Stable channel, tested before they are published.",
+            "Pakej saluran Stable, diuji sebelum diterbitkan."),
+           ("beta/x86_64/", "Beta", "Beta", "The packages of the Beta channel, published before they are tested.",
+            "Pakej saluran Beta, diterbitkan sebelum diuji.")]
 cards = "".join(f'<a class="rb-card" href="/{p}"><strong>{t(en, ms)}</strong><small>{t(den, dms)}</small><b>/{p}</b></a>'
                 for p, en, ms, den, dms in FOLDERS)
 body = f"""<section class="section">
   <div class="wrap">
     <div class="pk-status">
-      {MASCOT("stand", "pk-mascot")}
       <div>
-        {b("h2", "The ChoutesOS mirror", "Cermin ChoutesOS")}
-        {b("p", "Every ChoutesOS computer gets its updates from here: the signed ChoutesOS packages (desktop, applications, settings, kernels, and the keyring), and the Arch Linux packages of the tested date. A file that the mirror does not hold is sent on to GitHub or to the Arch Linux Archive, so an update always finds it.",
-               "Setiap komputer ChoutesOS mendapat kemas kini dari sini: pakej ChoutesOS bertandatangan (desktop, aplikasi, tetapan, kernel dan keyring), dan pakej Arch Linux pada tarikh yang diuji. Fail yang tiada dalam cermin dihantar ke GitHub atau Arch Linux Archive, jadi kemas kini sentiasa menjumpainya.")}
+        {b("h2", "The ChoutesOS package server", "Pelayan pakej ChoutesOS")}
+        {b("p", "Every ChoutesOS PC gets its updates from here: the signed ChoutesOS packages, in two channels. <strong>Stable</strong> gets updates after they are tested, and <strong>Beta</strong> gets them before. The list on this page is the Stable channel.",
+               "Setiap PC ChoutesOS mendapat kemas kini dari sini: pakej ChoutesOS bertandatangan, dalam dua saluran. <strong>Stable</strong> menerima kemas kini selepas diuji, dan <strong>Beta</strong> menerimanya lebih awal. Senarai di halaman ini ialah saluran Stable.")}
         <ul class="pk-facts">
-          <li><span>{t("Repository", "Repositori")}</span><code>choutes</code></li>
+          <li><span>{t("Channel", "Saluran")}</span><code>Stable</code></li>
           <li><span>{t("Architecture", "Seni bina")}</span><code>x86_64</code></li>
           <li><span>{t("Packages", "Pakej")}</span><code id="pk-count">&ndash;</code></li>
-          <li><span>{t("Last update", "Kemas kini terakhir")}</span><code id="pk-updated">&ndash;</code></li>
-          <li><span>{t("Arch Linux date", "Tarikh Arch Linux")}</span><code>{SNAP}</code></li>
+          <li><span>{t("Last Stable update", "Kemas kini Stable terakhir")}</span><code id="pk-updated">&ndash;</code></li>
         </ul>
       </div>
     </div>
@@ -80,12 +99,12 @@ body = f"""<section class="section">
   <div class="wrap">
     <div class="section-head">
       {b("h2", "Packages", "Pakej")}
-      {b("p", "The ChoutesOS packages that are published now. Computers with ChoutesOS get them as updates in Software; nothing needs to be downloaded by hand.",
-             "Pakej ChoutesOS yang diterbitkan sekarang. Komputer dengan ChoutesOS mendapatnya sebagai kemas kini dalam Software; tiada apa yang perlu dimuat turun secara manual.")}
+      {b("p", "The packages of the Stable channel that are published now. ChoutesOS PCs get them as updates in Settings, Updates: nothing needs to be downloaded by hand.",
+             "Pakej saluran Stable yang diterbitkan sekarang. PC ChoutesOS mendapatnya sebagai kemas kini dalam Settings, Updates: tiada apa yang perlu dimuat turun secara manual.")}
     </div>
     <form class="pk-tools" id="pk-search" role="search">
       <label class="pk-field pk-q">{t("Package name or description", "Nama atau keterangan pakej")}
-        <input id="pk-q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. choutes-store" data-placeholder-en="e.g. choutes-store" data-placeholder-ms="cth. choutes-store"></label>
+        <input id="pk-q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. choutes-settings" data-placeholder-en="e.g. choutes-settings" data-placeholder-ms="cth. choutes-settings"></label>
       <label class="pk-field">{t("Architecture", "Seni bina")}
         <select id="pk-arch"><option value="" data-text-en="All architectures" data-text-ms="Semua seni bina">All architectures</option><option value="any">any</option><option value="x86_64">x86_64</option></select></label>
       <div class="pk-actions"><button class="btn btn-light" type="submit">{t("Search", "Cari")}</button><button class="btn btn-ghost" type="button" id="pk-reset">{t("Reset", "Set semula")}</button></div>
@@ -116,8 +135,8 @@ body = f"""<section class="section">
   <div class="wrap">
     <div class="section-head">
       {b("h2", "All files", "Semua fail")}
-      {b("p", 'Every folder of the mirror, with every file to download and a search. <a href="/x86_64/">Open the file list</a>.',
-             'Setiap folder cermin, dengan setiap fail untuk dimuat turun dan carian. <a href="/x86_64/">Buka senarai fail</a>.')}
+      {b("p", 'The files of each channel, with a search. <a href="/x86_64/">Open the Stable files</a>.',
+             'Fail setiap saluran, dengan carian. <a href="/x86_64/">Buka fail Stable</a>.')}
     </div>
     <div class="rb-cards">{cards}</div>
   </div>
@@ -125,25 +144,17 @@ body = f"""<section class="section">
 <section class="section" id="use">
   <div class="wrap pk-grid">
     <div>
-      {b("h2", "How computers use it", "Cara komputer menggunakannya")}
-      {b("p", "ChoutesOS reads the mirror through two lists. The ChoutesOS repository comes before the Arch Linux repositories, so its packages take the place of packages with the same name.",
-             "ChoutesOS membaca cermin melalui dua senarai. Repositori ChoutesOS diletakkan sebelum repositori Arch Linux, jadi pakejnya menggantikan pakej yang sama nama.")}
-      <pre><code># /etc/pacman.d/choutes-mirrorlist
-Server = https://packages.choutes.com/$arch
-Server = https://github.com/ChoutesOS/packages/releases/download/repo-$arch
-
-# /etc/pacman.d/choutes-snapshot
-Server = https://packages.choutes.com/archive/repos/{SNAP}/$repo/os/$arch
-Server = https://archive.archlinux.org/repos/{SNAP}/$repo/os/$arch</code></pre>
-      {b("p", f'The same packages are also on <a href="{GITHUB}">GitHub</a>.', f'Pakej yang sama juga ada di <a href="{GITHUB}">GitHub</a>.')}
+      {b("h2", "How PCs use it", "Cara PC menggunakannya")}
+      {b("p", "Settings, Updates reads this server by itself, so nothing needs to be set up. Stable is the default. To get updates earlier, choose Beta in Settings, Updates, Update channel: Beta updates are not tested yet, so things can break.",
+             "Settings, Updates membaca pelayan ini dengan sendirinya, jadi tiada apa yang perlu disediakan. Stable ialah lalai. Untuk mendapat kemas kini lebih awal, pilih Beta dalam Settings, Updates, Update channel: kemas kini Beta belum diuji, jadi sesuatu boleh rosak.")}
     </div>
     <div>
       {b("h2", "Signing key", "Kunci tandatangan")}
-      {b("p", "The ChoutesOS packages and the repository database are signed with this key. It comes with the package <code>choutes-keyring</code>, which is installed on every ChoutesOS computer. The Arch Linux packages keep the signatures of Arch Linux.",
-             "Pakej ChoutesOS dan pangkalan data repositori ditandatangani dengan kunci ini. Ia disertakan dalam pakej <code>choutes-keyring</code>, yang dipasang pada setiap komputer ChoutesOS. Pakej Arch Linux mengekalkan tandatangan Arch Linux.")}
+      {b("p", f"The ChoutesOS packages and their database are signed with this key: <code>{KEY_UID}</code>.",
+             f"Pakej ChoutesOS dan pangkalan datanya ditandatangani dengan kunci ini: <code>{KEY_UID}</code>.")}
       <pre><code>{FPR}</code></pre>
-      {b("p", f'Found something wrong with a package? Report it on <a href="{DISCORD}">Discord</a> or in the <a href="{HUB}/issues">issues on GitHub</a>.',
-             f'Menjumpai masalah pada pakej? Laporkan di <a href="{DISCORD}">Discord</a> atau dalam <a href="{HUB}/issues">isu di GitHub</a>.')}
+      {b("p", f'Found something wrong with a package? Report it on <a href="{DISCORD}">Discord</a> or in the <a href="{ISSUES}">issues on GitHub</a>.',
+             f'Menjumpai masalah pada pakej? Laporkan di <a href="{DISCORD}">Discord</a> atau dalam <a href="{ISSUES}">isu di GitHub</a>.')}
     </div>
   </div>
 </section>
@@ -159,10 +170,10 @@ write("package.html", "Package", "Pakej",
 </section>""")
 
 write("browse.html", "Files", "Fail",
-      "Every file of the ChoutesOS mirror packages.choutes.com, with search and download.",
+      "The files of the ChoutesOS package server, with search and download.",
       "Files", "Fail",
-      "Every file of the mirror. Open a folder, search, and download.",
-      "Setiap fail cermin. Buka folder, cari dan muat turun.",
+      "The files of the package server. Open a folder, search, and download.",
+      "Fail pelayan pakej. Buka folder, cari dan muat turun.",
       f"""<section class="section pk-detail-section" id="browse">
   <div class="wrap">
     <nav class="rb-crumbs" id="rb-crumbs" aria-label="Folder"></nav>
@@ -193,21 +204,20 @@ write("browse.html", "Files", "Fail",
   </div>
 </section>""", scripts=("site.js", "browse.js"))
 
-write("index.html", "Package mirror", "Cermin pakej",
-      "The ChoutesOS mirror: the signed choutes repository and the Arch Linux packages of the tested date, with every file to browse and download.",
-      "Package mirror", "Cermin pakej",
-      "packages.choutes.com: the signed packages that keep every ChoutesOS computer up to date.",
-      "packages.choutes.com: pakej bertandatangan yang memastikan setiap komputer ChoutesOS sentiasa terkini.", body)
+write("index.html", "Package server", "Pelayan pakej",
+      "The ChoutesOS package server: the signed packages of the Stable and Beta channels.",
+      "Package server", "Pelayan pakej",
+      "packages.choutes.com: the signed packages that keep every ChoutesOS PC up to date.",
+      "packages.choutes.com: pakej bertandatangan yang memastikan setiap PC ChoutesOS sentiasa terkini.", body)
 write("404.html", "Page not found", "Halaman tidak ditemui", "This page does not exist.",
       "Page not found", "Halaman tidak ditemui",
       "This page or file does not exist.", "Halaman atau fail ini tidak wujud.",
-      f'<section class="section"><div class="wrap pk-status">{MASCOT("wave", "pk-mascot")}'
-      + b("p", '<a href="/">Go to the package mirror</a> or <a href="/x86_64/">browse the files</a>.', '<a href="/">Pergi ke cermin pakej</a> atau <a href="/x86_64/">semak imbas fail</a>.') + "</div></section>",
+      f'<section class="section"><div class="wrap pk-status">'
+      + b("p", '<a href="/">Go to the package server</a> or <a href="/x86_64/">browse the files</a>.', '<a href="/">Pergi ke pelayan pakej</a> atau <a href="/x86_64/">semak imbas fail</a>.') + "</div></section>",
       scripts=("site.js",))
 
 (OUT / "assets/css/packages.css").write_text("""/* packages.choutes.com: on top of the styles of choutes.com */
 .pk-status { display: flex; gap: clamp(20px, 4vw, 40px); align-items: center; }
-.pk-status .pk-mascot { width: clamp(64px, 10vw, 110px); flex: none; transform-origin: 50% 100%; }
 .pk-status p { color: var(--muted); max-width: 42em; }
 .pk-facts { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .pk-facts li { background: var(--tint); border-radius: var(--radius-s); padding: 12px 14px; display: grid; gap: 4px; }
@@ -225,13 +235,11 @@ write("404.html", "Page not found", "Halaman tidak ditemui", "This page does not
   /* the stick figure stands beside the heading, not alone above it */
   .pk-status { display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; align-items: center; }
   .pk-status > div { display: contents; }
-  .pk-status .pk-mascot { width: 52px; grid-row: 1; }
   .pk-status h2 { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.5rem; }
   .pk-status > div > :not(h2) { grid-column: 1 / -1; }
   .pk-status > div > p:first-of-type, .pk-status > p { margin-top: 14px; }
   .pk-status > p { grid-column: 2; margin-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .pk-status .pk-mascot { animation: none; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .pk-tools { display: grid; grid-template-columns: 2fr 1fr auto; gap: 14px; align-items: end; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); }
 .pk-field { display: grid; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--muted); min-width: 0; }

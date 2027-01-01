@@ -22,13 +22,13 @@ SF_PROJECT = "https://sourceforge.net/projects/choutes-project/"
 SF_LATEST = "https://sourceforge.net/projects/choutes-project/files/latest/download"
 DISTROSCOPE = "https://www.distroscope.com/en/distro/choutes-os/"
 REDDIT = "https://www.reddit.com/r/ChoutesOS/"
-KNOWN_ISSUES = "https://blog.choutes.com/p/2026-12-23-known-issues"
 DISCORD = "https://discord.gg/nYdsKv7Fra"
 TIKTOK = "https://www.tiktok.com/@choutesproject"
 YOUTUBE = "https://www.youtube.com/@ChoutesOS"
 FACEBOOK = "https://www.facebook.com/ChoutesOS"
 GITHUB = "https://github.com/ChoutesOS"
 HUB = GITHUB
+ISSUES = "https://github.com/ChoutesOS/packaging/issues"   # problem reports and ideas (the packaging repository takes issues)
 DONATE_EXT = "https://sociabuzz.com/choutesos/donate"
 PATREON = "https://www.patreon.com/join/choutesos"
 EMAIL = "admin@choutes.com"
@@ -39,14 +39,16 @@ REL = _json.loads((HERE6 / "release.json").read_text(encoding="utf-8"))
 VERSION = REL["version"]
 ISO = "choutesos-YYYY.MM.DD-stable-x86_64.iso"  # example name only: no image is released right now
 RELEASE_NOTES = BLOG
-# The newest version of ChoutesOS: the updates in Software (the installation image stays VERSION;
-# an installation with the internet installs these updates, pack 282).
-LATEST = "2026.12.23"
-# No post for 2026.12.23 yet: the news list, until a post is written.
+# The Stable channel of packages.choutes.com: the date of its newest update (x86_64/choutes-index.json).
+STABLE_DATE_EN = "27 December 2026"
+STABLE_DATE_MS = "27 Disember 2026"
+# The package signing key since 27 December 2026 (choutes-keyring 20261227, packages.choutes.com/choutes-2026.asc).
+KEY_FPR = "924C 7A29 377D 20A2 348C&nbsp; 5AA8 2D16 5AAB 276E B052"
+KEY_UID = "Choutes Project &lt;admin@choutes.com&gt;"
 LATEST_POST = BLOG
-ASSET_V = "2026.12.29-1"   # raise after every change of CSS, JavaScript, or pictures
-LEGAL_DATE_EN = "11 December 2026"
-LEGAL_DATE_MS = "11 Disember 2026"
+ASSET_V = "2027.01.01-1"   # raise after every change of CSS, JavaScript, or pictures
+LEGAL_DATE_EN = "1 January 2027"
+LEGAL_DATE_MS = "1 Januari 2027"
 
 
 # ---- three languages: English, Malay, and Chinese -----------------------------------------------
@@ -334,8 +336,8 @@ def footer():
       
       {b("p", "&copy; 2026 ChoutesOS. The ChoutesOS name, its logo, and its stick figure are trademarks of ChoutesOS.",
              "&copy; 2026 ChoutesOS. Nama ChoutesOS, logonya dan watak orang lidinya ialah tanda dagangan ChoutesOS.")}
-      {b("p", "Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. KDE&reg; is a registered trademark of KDE e.V. Other names and logos belong to their owners.",
-             "Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. KDE&reg; ialah tanda dagangan berdaftar KDE e.V. Nama dan logo lain milik pemiliknya masing-masing.")}
+      {b("p", "Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. Other names and logos belong to their owners.",
+             "Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di Amerika Syarikat dan negara lain. Nama dan logo lain milik pemiliknya masing-masing.")}
       {b("p", f'ChoutesOS costs nothing and shows no advertising; it is supported by its users\' <a href="{link("main", "donate.html")}">donations</a>. The software it ships is open source, and every component keeps its own licence: see the <a href="https://archlinux.org/packages/">upstream packages</a>, the <a href="https://aur.archlinux.org/">AUR</a>, and the <a href="{PKGS}">ChoutesOS package mirror</a>. Missing a piece of source code? <a href="mailto:{EMAIL}">Write to me</a>.',
              f'ChoutesOS tidak dikenakan bayaran dan tidak memaparkan iklan; ia disokong oleh <a href="{link("main", "donate.html")}">derma</a> penggunanya. Perisian yang disertakan ialah sumber terbuka, dan setiap komponen kekal dengan lesennya sendiri: lihat <a href="https://archlinux.org/packages/">pakej huluan</a>, <a href="https://aur.archlinux.org/">AUR</a> dan <a href="{PKGS}">cermin pakej ChoutesOS</a>. Kod sumber yang dicari tiada? <a href="mailto:{EMAIL}">Tulis kepada saya</a>.')}
     </div>
@@ -345,7 +347,7 @@ def footer():
 
 # ---- the loading screen: choutes-loader.js, right after <body>; it closes when the page has loaded --
 SPLASH_HEAD = ""
-SPLASH_BODY = f'<script src="assets/js/choutes-loader.js?v={ASSET_V}"></script>\n'
+SPLASH_BODY = ""   # no loading screen (removed on 29 December 2026)
 
 
 # ---- before the page is drawn: language and theme ----------------------------------------------
@@ -382,27 +384,6 @@ HEAD_SCRIPT = """<meta name="theme-color" content="#08080C" media="(prefers-colo
 </script>
 """
 
-
-RELEASED_EN = "28 November 2026"
-RELEASED_MS = "28 November 2026"
-NOTICE_EN = ("The main applications are on the installation image, and the installer sets up the ChoutesOS kernel "
-             "for your processor, with GRUB or systemd-boot. Updates now come from the ChoutesOS mirror, "
-             "packages.choutes.com, and Software is redesigned. Computers that already run ChoutesOS receive "
-             "the updates through Software; there is no need to install again.")
-NOTICE_MS = ("Aplikasi utama kini ada dalam imej pemasangan, dan pemasang menyediakan kernel ChoutesOS "
-             "untuk pemproses anda, dengan GRUB atau systemd-boot. Kemas kini kini datang dari cermin ChoutesOS, "
-             "packages.choutes.com, dan Software direka semula. Komputer yang sudah menggunakan ChoutesOS menerima "
-             "kemas kini melalui Software; tidak perlu memasang semula.")
-
-
-def _notice(more):
-    link = (f' <a href="{BLOG}">{t("Read the news", "Baca berita")}</a>' if more else "")
-    return (f'<div class="notice" role="status">{svg(I["info"])}<div><strong>{t(f"ChoutesOS {VERSION} is here", f"ChoutesOS {VERSION} kini tersedia")}</strong>'
-            f'<p>{t(NOTICE_EN, NOTICE_MS)}{link}</p></div></div>')
-
-
-NOTICE_BOX = _notice(True)
-NOTICE_BOX_PLAIN = _notice(False)
 
 NEWHERE_BOX = (f'<div class="newhere"><div><strong>{t("New here?", "Baru di sini?")}</strong>'
                f'<p>{t("ChoutesOS is a free Linux system for gaming and everyday computing. Join the Discord to hear when the new version is out and what is happening.", "ChoutesOS ialah sistem Linux percuma untuk permainan dan penggunaan harian. Sertai Discord untuk tahu bila versi baharu keluar dan perkembangan terkini.")}</p></div>'

@@ -286,8 +286,8 @@
     bar.setAttribute("aria-label", "Cookies");
     bar.innerHTML =
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5A9 9 0 1111.5 3a3 3 0 003.5 3.5 3 3 0 003.5 3.5 3 3 0 002.5 2.5z"/><path d="M8.5 9h.01M15.5 14.5h.01M9 15h.01M12 12h.01"/></svg>' +
-      '<p><span lang="en" data-hz>This website uses only the cookies and browser storage it needs to work: your language and theme, your sign-in and your likes on the news, and the protection of Cloudflare. No tracking, no ads. </span>' +
-      '<span lang="ms">Laman web ini hanya menggunakan kuki dan storan pelayar yang diperlukan untuk berfungsi: bahasa dan tema anda, log masuk dan suka anda di berita, serta perlindungan Cloudflare. Tiada penjejakan, tiada iklan. </span><span lang="zh">本网站只使用运行所需的 Cookie 和浏览器存储：您的语言和主题、您在新闻网站的登录和点赞，以及 Cloudflare 的防护。没有跟踪，没有广告。</span>' +
+      '<p><span lang="en" data-hz>This website uses only the cookies and browser storage it needs to work: your language and theme, your likes on the news, and the protection of Cloudflare. No tracking, no ads. </span>' +
+      '<span lang="ms">Laman web ini hanya menggunakan kuki dan storan pelayar yang diperlukan untuk berfungsi: bahasa dan tema anda, suka anda di berita, serta perlindungan Cloudflare. Tiada penjejakan, tiada iklan. </span><span lang="zh">本网站只使用运行所需的 Cookie 和浏览器存储：您的语言和主题、您在新闻网站的点赞，以及 Cloudflare 的防护。没有跟踪，没有广告。</span>' +
       '<a href="' + main + 'cookies.html"><span lang="en" data-hz>Cookie Policy</span><span lang="ms">Dasar Kuki</span><span lang="zh">Cookie 政策</span></a></p>' +
       '<button type="button" class="btn btn-light btn-small"><span lang="en" data-hz>Got it</span><span lang="ms">Faham</span><span lang="zh">知道了</span></button>';
     document.body.appendChild(bar);

@@ -1,6 +1,5 @@
 /* packages.choutes.com: on top of the styles of choutes.com */
 .pk-status { display: flex; gap: clamp(20px, 4vw, 40px); align-items: center; }
-.pk-status .pk-mascot { width: clamp(64px, 10vw, 110px); flex: none; transform-origin: 50% 100%; }
 .pk-status p { color: var(--muted); max-width: 42em; }
 .pk-facts { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .pk-facts li { background: var(--tint); border-radius: var(--radius-s); padding: 12px 14px; display: grid; gap: 4px; }
@@ -18,13 +17,11 @@
   /* the stick figure stands beside the heading, not alone above it */
   .pk-status { display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; align-items: center; }
   .pk-status > div { display: contents; }
-  .pk-status .pk-mascot { width: 52px; grid-row: 1; }
   .pk-status h2 { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.5rem; }
   .pk-status > div > :not(h2) { grid-column: 1 / -1; }
   .pk-status > div > p:first-of-type, .pk-status > p { margin-top: 14px; }
   .pk-status > p { grid-column: 2; margin-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .pk-status .pk-mascot { animation: none; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .pk-tools { display: grid; grid-template-columns: 2fr 1fr auto; gap: 14px; align-items: end; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); }
 .pk-field { display: grid; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--muted); min-width: 0; }
@@ -129,4 +126,35 @@ a.chip:hover { border-color: var(--accent); color: var(--text); }
   .pk-table tr::after { content: ""; order: 1; flex-basis: 100%; }
   .pk-table td:not(:first-child):not(.pk-get) { order: 2; font-size: .82rem; color: var(--muted); }
   .pk-table td.pk-empty { flex-basis: 100%; }
+}
+/* the file browser */
+.page-head h1.rb-h1 { font-size: clamp(1.7rem, 5vw, 3.2rem); overflow-wrap: anywhere; }
+.rb-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 16px; font: 500 .95rem var(--font-mono); }
+.rb-crumbs a { text-decoration: none; padding: 2px 6px; border-radius: 6px; }
+.rb-crumbs a:hover { background: var(--tint); }
+.rb-crumbs span { color: var(--faint); }
+.rb-crumbs b { padding: 2px 6px; }
+.rb-tools { grid-template-columns: 1fr auto auto; }
+.rb-all { display: flex; align-items: center; gap: 8px; height: 44px; font-size: .9rem; color: var(--muted); white-space: nowrap; }
+.rb-all input { width: 18px; height: 18px; accent-color: var(--accent); }
+.rb-table td:first-child { font-family: var(--font-text); white-space: normal; }
+.rb-name { display: inline-flex; align-items: center; gap: 10px; font: 500 .92rem var(--font-mono); text-decoration: none; overflow-wrap: anywhere; word-break: break-all; }
+.rb-name svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
+.rb-name.dir svg { color: var(--accent-text); }
+.rb-name:hover { text-decoration: underline; }
+.rb-path { display: block; color: var(--muted); font: .8rem var(--font-mono); margin-top: 2px; overflow-wrap: anywhere; }
+.rb-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.rb-card { display: grid; gap: 6px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); text-decoration: none; color: var(--text); }
+.rb-card:hover { border-color: var(--accent); }
+.rb-card strong { font: 600 1.05rem var(--font-display); }
+.rb-card small { color: var(--muted); font-size: .9rem; }
+.rb-card b { font: 500 .8rem var(--font-mono); color: var(--accent-text); overflow-wrap: anywhere; margin-top: 4px; }
+@media (max-width: 820px) { .rb-tools { grid-template-columns: 1fr; } .rb-all { height: auto; } }
+@media (max-width: 640px) {
+  .rb-table tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 12px 14px; }
+  .rb-table td { padding: 0 !important; }
+  .rb-table td:first-child { flex: 1 1 100%; min-width: 0; }
+  .rb-table td.pk-get { order: 3; margin-left: auto; }
+  .rb-table td:not(:first-child):not(.pk-get) { order: 2; font-size: .82rem; color: var(--muted); }
+  .rb-table tr::after { display: none; }
 }

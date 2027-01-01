@@ -71,7 +71,7 @@
         : both("No package matches your search.", "Tiada pakej sepadan dengan carian anda.");
       list.innerHTML = shown.map(function (p) {
         return "<tr>" +
-          '<td><a class="pk-name" href="package.html?name=' + encodeURIComponent(p.name) + '">' + esc(p.name) + "</a>" +
+          '<td><a class="pk-name" href="/package.html?name=' + encodeURIComponent(p.name) + '">' + esc(p.name) + "</a>" +
           (p.desc ? '<span class="pk-desc">' + esc(p.desc) + "</span>" : "") + "</td>" +
           "<td>" + esc(p.version) + "</td><td>" + esc(p.arch) + "</td><td>" + size(p.csize || p.size) + "</td><td>" + day(p.updated) + "</td>" +
           '<td class="pk-get"><a class="icon-btn" href="' + esc(p.download) + '" title="Download ' + esc(p.filename) + '" aria-label="Download ' + esc(p.name) + '">' + ICON_DL + "</a></td></tr>";
@@ -104,8 +104,8 @@
       document.getElementById("pk-updated").textContent = day(d.updated);
       render();
     }).catch(function () {
-      list.innerHTML = '<tr><td colspan="6" class="pk-empty">' + both("The list cannot be loaded right now. The packages are listed on GitHub (link below).",
-        "Senarai tidak dapat dimuatkan sekarang. Pakej disenaraikan di GitHub (pautan di bawah).") + "</td></tr>";
+      list.innerHTML = '<tr><td colspan="6" class="pk-empty">' + both("The list cannot be loaded right now. Try again in a moment, or open the files of the repository.",
+        "Senarai tidak dapat dimuatkan sekarang. Cuba lagi sebentar lagi, atau buka fail repositori.") + "</td></tr>";
       info.textContent = "";
     });
     document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { if (all.length) render(); }); });
@@ -121,7 +121,7 @@
       return '<span class="pk-chips">' + items.map(function (d) {
         var bare = d.split(/[<>=:]/)[0].trim();
         var mine = own[bare];
-        var href = mine ? "package.html?name=" + encodeURIComponent(bare) : "https://archlinux.org/packages/?q=" + encodeURIComponent(bare);
+        var href = mine ? "/package.html?name=" + encodeURIComponent(bare) : "https://archlinux.org/packages/?q=" + encodeURIComponent(bare);
         var note = d.indexOf(":") > 0 ? ' title="' + esc(d.slice(d.indexOf(":") + 1).trim()) + '"' : "";
         return '<a class="chip' + (mine ? " own" : "") + '" href="' + href + '"' + note + (mine ? "" : ' rel="noopener"') + ">" + esc(d.split(":")[0]) + "</a>";
       }).join("") + "</span>";
@@ -141,7 +141,7 @@
       mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
       bug: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9V7a3 3 0 016 0v2"/><rect x="6" y="9" width="12" height="11" rx="6"/><path d="M12 13v7M3 13h3M18 13h3M4 7l2.5 2.5M20 7l-2.5 2.5M4 20l2.5-2.5M20 20l-2.5-2.5"/></svg>'
     };
-    var MAINTAINER = "ChoutesOS <admin@choutes.com>";
+    var MAINTAINER = "Choutes Project <admin@choutes.com>";
     function card(en, m, inner, extra) { return '<section class="pk-panel"' + (extra || "") + "><h2>" + both(en, m) + "</h2>" + inner + "</section>"; }
     function copyCode(text) {
       return '<div class="pk-code"><code>' + esc(text) + '</code><button type="button" class="copy" data-copy="' + esc(text) + '" aria-label="Copy">' + ICON.copy + both("Copy", "Salin") + "</button></div>";
@@ -168,7 +168,7 @@
       if (p.url) rows += row("Homepage", "Laman utama", '<a href="' + esc(p.url) + '" rel="noopener">' + esc(p.url) + "</a>");
       if (p.licenses && p.licenses.length) rows += row("Licences", "Lesen", '<span class="pk-chips">' + p.licenses.map(function (l) { return '<span class="chip">' + esc(l) + "</span>"; }).join("") + "</span>");
       rows += row("Maintainer", "Penyelenggara", '<a href="mailto:admin@choutes.com">' + esc(MAINTAINER) + "</a>");
-      if (packager && packager.indexOf("admin@choutes.com") < 0) rows += row("Packager", "Pembungkus", esc(packager));
+      if (packager && packager !== MAINTAINER) rows += row("Packager", "Pembungkus", esc(packager));
       rows += row("Build date", "Tarikh dibina", moment(p.updated));
       rows += row("Package size", "Saiz pakej", size(p.csize || p.size));
       if (p.isize) rows += row("Installed size", "Saiz dipasang", size(p.isize));
@@ -198,7 +198,7 @@
         card("On ChoutesOS", "Pada ChoutesOS", '<p class="pk-muted">' + both("Installed on every ChoutesOS computer that needs it, and kept up to date by Software. To see the installed version:",
           "Dipasang pada setiap komputer ChoutesOS yang memerlukannya, dan dikemas kini oleh Software. Untuk melihat versi yang dipasang:") + "</p>" + copyCode("pacman -Qi " + p.name)) +
         card("Check the download", "Semak muat turun", '<p class="pk-muted">' + both("Download the file and its signature, then check them with the ChoutesOS key:", "Muat turun fail dan tandatangannya, kemudian semak dengan kunci ChoutesOS:") + "</p>" +
-          copyCode("gpg --verify " + file + ".sig " + file) + '<p class="pk-muted small"><a href="./#use">' + both("About the signing key", "Tentang kunci tandatangan") + "</a></p>") +
+          copyCode("gpg --verify " + file + ".sig " + file) + '<p class="pk-muted small"><a href="/#use">' + both("About the signing key", "Tentang kunci tandatangan") + "</a></p>") +
         card("Something wrong?", "Ada masalah?", '<div class="pk-links"><a class="btn btn-glass btn-small" href="https://github.com/ChoutesOS/ChoutesOS/issues" rel="noopener">' + ICON.bug + both("Report on GitHub", "Lapor di GitHub") + "</a>" +
           '<a class="btn btn-glass btn-small" href="mailto:admin@choutes.com?subject=' + encodeURIComponent("Package " + p.name + " " + p.version) + '">' + ICON.mail + "admin@choutes.com</a></div>");
       box.className = "pk-layout";

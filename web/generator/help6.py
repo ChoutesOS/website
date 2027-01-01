@@ -12,7 +12,7 @@ HERE_DIR = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE_DIR.parent / "help6"
 SITE_SRC = HERE_DIR.parent / "choutes.com" if (HERE_DIR.parent / "choutes.com").is_dir() else HERE_DIR.parent / "site6"
 WIKI_URL = "https://help.choutes.com/"
-LASTMOD = "2026-11-29"
+LASTMOD = "2027-01-01"
 exec(compile((HERE_DIR / "common6.py").read_text(encoding="utf-8"), str(HERE_DIR / "common6.py"), "exec"))
 set_site("help")
 WIKI_V = ASSET_V
@@ -88,7 +88,6 @@ def A(href, en, ms=None):
 SECTIONS = [
     ("start", "Getting started", "Bermula"),
     ("use", "Using ChoutesOS", "Menggunakan ChoutesOS"),
-    ("tools", "ChoutesOS tools", "Alat ChoutesOS"),
     ("system", "System and hardware", "Sistem dan perkakasan"),
     ("help", "Help", "Bantuan"),
     ("more", "Privacy and the project", "Privasi dan projek"),
@@ -119,13 +118,11 @@ for _p in PAGES:
     _p["body"] += EXTRA.pop(_p["slug"], "")
 assert not EXTRA, f"extra() for pages that do not exist: {sorted(EXTRA)}"
 # The order of the pages (the contents and Previous/Next); pages not listed follow at the end.
-ORDER = ["system-requirements", "download", "usb", "before-installing", "installation", "dual-boot", "first-start",
-         "desktop", "keyboard-shortcuts", "everyday-tasks", "software", "updates", "older-versions", "terminal",
-         "snapshots", "cleaner", "gaming", "appearance", "applications",
-         "welcome", "task-manager", "restore-points", "windows-apps", "choutes-command",
-         "drivers", "hardware", "laptops", "accessibility", "performance", "kernels-and-boot", "secure-boot", "reset-system",
-         "troubleshooting", "logs-and-reports", "faq", "get-help",
-         "privacy-and-security", "repo-mirror", "news-site", "glossary"]
+ORDER = ["system-requirements", "download", "usb", "installation", "first-start",
+         "desktop", "software", "updates", "gaming", "windows-apps", "appearance",
+         "drivers", "devices", "storage", "recovery", "secure-boot", "task-manager",
+         "troubleshooting", "faq", "get-help",
+         "privacy-and-security", "packages", "news-site"]
 _keys = [s[0] for s in SECTIONS]
 PAGES.sort(key=lambda p: (_keys.index(p["section"]), ORDER.index(p["slug"]) if p["slug"] in ORDER else len(ORDER)))
 assert len({p["slug"] for p in PAGES}) == len(PAGES), "two pages with one address"
@@ -232,11 +229,14 @@ def plain(text):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
 
 
+OLD_PAGES = {'choutesos-store': 'software', 'driver-manager': 'drivers', 'system-health': 'task-manager', 'game-center': 'gaming', 'kernel-manager': 'troubleshooting', 'before-installing': 'installation', 'dual-boot': 'installation', 'terminal': 'troubleshooting', 'snapshots': 'recovery', 'cleaner': 'storage', 'applications': 'software', 'welcome': 'first-start', 'restore-points': 'recovery', 'choutes-command': 'troubleshooting', 'hardware': 'devices', 'performance': 'gaming', 'kernels-and-boot': 'troubleshooting', 'reset-system': 'recovery', 'keyboard-shortcuts': 'desktop', 'everyday-tasks': 'desktop', 'older-versions': 'updates', 'laptops': 'devices', 'accessibility': 'desktop', 'logs-and-reports': 'get-help', 'repo-mirror': 'packages', 'glossary': 'faq'}
+
+
 # --- Build -------------------------------------------------------------------------------------
 if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir(parents=True)
-copy_assets(OUT, [f"{n}{x}.webp" for n in ("welcome", "software", "software-updates", "drivers", "game-1", "desktop", "desktop-light", "setup-usage", "restore", "windows", "installer", "installer-kernel", "boot-menu", "game-roblox") for x in ("", "-800")] + ["contour.webp"])
+copy_assets(OUT, [f"{n}{x}.webp" for n in ("welcome", "software", "updates", "desktop", "play", "colors", "cleaner", "restore", "device-security", "task-manager") for x in ("", "-800")] + ["contour.webp"])
 shutil.copy(HERE_DIR / "wiki.css", OUT / "assets/css/wiki.css")
 shutil.copy(HERE_DIR / "wiki.js", OUT / "assets/js/wiki.js")
 index = []
@@ -258,26 +258,30 @@ for i, p in enumerate(PAGES):
 
 # --- The home page: a hero with the search, and one card for every part -----------------------------
 ABOUT = {
-    "start": ("guide", "What your computer needs, the download, the USB drive, and the installation step by step.",
-              "Apa yang komputer anda perlukan, muat turun, pemacu USB dan pemasangan langkah demi langkah."),
-    "use": ("monitor", "The desktop, shortcuts, apps, updates, games, and the look of ChoutesOS.",
-            "Desktop, pintasan, aplikasi, kemas kini, permainan dan rupa ChoutesOS."),
-    "tools": ("sparkle", "Welcome, Task Manager, restore points, Windows apps, and the choutes command.",
-              "Welcome, Task Manager, titik pemulihan, aplikasi Windows dan arahan choutes."),
-    "system": ("chip", "Drivers, hardware, laptops, accessibility, performance, and starting the computer.",
-               "Pemacu, perkakasan, komputer riba, kebolehcapaian, prestasi dan memulakan komputer."),
-    "help": ("help", "When something does not work: fixes, logs and reports, questions, and where to ask.",
-             "Apabila sesuatu tidak berfungsi: pembaikan, log dan laporan, soalan, dan tempat untuk bertanya."),
-    "more": ("shield", "Privacy and security, the mirror, the news site, and the words used in this Help Center.",
-             "Privasi dan keselamatan, cermin, laman berita dan istilah yang digunakan dalam Pusat Bantuan ini."),
+    "start": ("guide", "What your PC needs, the download, the USB drive, and the installation.",
+              "Apa yang PC anda perlukan, muat turun, pemacu USB dan pemasangan.",
+              "电脑需要什么、下载、U 盘和安装。"),
+    "use": ("monitor", "The desktop, apps, updates, games, and the look of ChoutesOS.",
+            "Desktop, aplikasi, kemas kini, permainan dan rupa ChoutesOS.",
+            "桌面、应用、更新、游戏和 ChoutesOS 的外观。"),
+    "system": ("chip", "Drivers, devices, storage, recovery, Secure Boot, and Task Manager.",
+               "Pemacu, peranti, storan, pemulihan, Secure Boot dan Task Manager.",
+               "驱动程序、设备、存储、恢复、安全启动和任务管理器。"),
+    "help": ("help", "When something doesn't work: fixes, questions, and where to ask.",
+             "Apabila sesuatu tidak berfungsi: pembaikan, soalan dan tempat untuk bertanya.",
+             "出现问题时：解决方法、常见问题和提问渠道。"),
+    "more": ("shield", "Privacy and security, the package server, and the news site.",
+             "Privasi dan keselamatan, pelayan pakej dan laman berita.",
+             "隐私和安全、软件包服务器和新闻站。"),
 }
 cards = ""
 for key, en, ms in SECTIONS:
     sec_pages = [p for p in PAGES if p["section"] == key]
-    icon, about_en, about_ms = ABOUT[key]
+    icon, about_en, about_ms, about_zh = ABOUT[key]
+    Z(about_en, about_zh)
     links = "".join(f'<li><a href="{p["slug"]}.html">{t(p["en"], p["ms"])}</a></li>' for p in sec_pages[:4])
     more = len(sec_pages) - 4
-    more_li = (f'<li class="wiki-card-more">{t(f"and {more} more", f"dan {more} lagi")}</li>' if more > 0 else "")
+    more_li = (f'<li class="wiki-card-more">{t(Z(f"and {more} more", f"还有 {more} 项"), f"dan {more} lagi")}</li>' if more > 0 else "")
     cards += (f'<section class="wiki-card reveal"><span class="wiki-card-icon">{svg(I[icon])}</span>'
               f'<h2>{t(en, ms)}</h2>' + b("p", about_en, about_ms, 'class="wiki-card-about"') +
               f'<ul>{links}{more_li}</ul>'
@@ -288,7 +292,7 @@ HERO = f"""<section class="wiki-hero">
     <img class="wiki-hero-logo" src="assets/img/icon.svg" width="88" height="88" alt="">
     {b("p", "Documentation", "Dokumentasi", 'class="hero-eyebrow"')}
     <h1>ChoutesOS <span class="grad">Help Center</span></h1>
-    {b("p", "Everything about installing and using ChoutesOS: guides, tools, and fixes, in one place.", "Segala-galanya tentang memasang dan menggunakan ChoutesOS: panduan, alat dan pembaikan, di satu tempat.", 'class="lead"')}
+    {b("p", Z("Everything about installing and using ChoutesOS: guides, tools, and fixes, in one place.", "关于安装和使用 ChoutesOS 的一切：指南、工具和解决方法，尽在一处。"), "Segala-galanya tentang memasang dan menggunakan ChoutesOS: panduan, alat dan pembaikan, di satu tempat.", 'class="lead"')}
     {search_box(big=True)}
     <div class="wiki-hero-btns">
       <a class="btn btn-light btn-big" href="installation.html">{svg(I["guide"])}{t("Install guide", "Panduan pemasangan")}</a>
@@ -326,22 +330,13 @@ urls = [""] + [f'{p["slug"]}.html' for p in PAGES]
     + "".join(f"  <url><loc>{WIKI_URL}{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in urls)
     + "</urlset>\n", encoding="utf-8")
 (OUT / "_redirects").write_text(
-    "# Addresses of pages that were renamed in 2026.11.14 (links in older versions keep working).\n"
-    "/choutesos-store.html /software.html 301\n/choutesos-store /software 301\n"
-    "/driver-manager.html /drivers.html 301\n/driver-manager /drivers 301\n"
-    "# Tools that were removed in 2026.12 (links in older versions keep working).\n"
-    "/system-health.html /task-manager.html 301\n/system-health /task-manager 301\n"
-    "/game-center.html /gaming.html 301\n/game-center /gaming 301\n"
-    "/kernel-manager.html /kernels-and-boot.html 301\n/kernel-manager /kernels-and-boot 301\n", encoding="utf-8")
+    "# Addresses of pages that were renamed or merged (links in older versions keep working).\n"
+    + "".join(f"/{o}.html /{n}.html 301\n/{o} /{n} 301\n" for o, n in OLD_PAGES.items()), encoding="utf-8")
 # The Help Center is at help.choutes.com (pack 264g, the maintainer's choice): every address of
 # wiki.choutes.com, used for a few days in December 2026, goes to the same page of help.choutes.com. The worker also tells the page the country of the visitor (only the two letters
 # that Cloudflare gives every request; nothing is kept), so the page can choose the language.
-(OUT / "_worker.js").write_text("""// help.choutes.com (Cloudflare Pages): the pages of the Help Center.
-const OLD = { "/choutesos-store.html": "/software.html", "/choutesos-store": "/software",
-  "/driver-manager.html": "/drivers.html", "/driver-manager": "/drivers",
-  "/system-health.html": "/task-manager.html", "/system-health": "/task-manager",
-  "/game-center.html": "/gaming.html", "/game-center": "/gaming",
-  "/kernel-manager.html": "/kernels-and-boot.html", "/kernel-manager": "/kernels-and-boot" };
+(OUT / "_worker.js").write_text(("""// help.choutes.com (Cloudflare Pages): the pages of the Help Center.
+const OLD = """ + json.dumps({**{f"/{o}.html": f"/{n}.html" for o, n in OLD_PAGES.items()}, **{f"/{o}": f"/{n}" for o, n in OLD_PAGES.items()}}) + """;
 const SECURITY = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
@@ -367,6 +362,6 @@ export default {
     return out;
   },
 };
-""", encoding="utf-8")
+"""), encoding="utf-8")
 (OUT / "CNAME").write_text("help.choutes.com\n", encoding="utf-8")
 print(f"Help Center written to {OUT}: {len(PAGES) + 2} pages")
