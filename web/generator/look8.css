@@ -222,10 +222,10 @@ html[lang="zh"] h1, html[lang="zh"] h2, html[lang="zh"] h3 { letter-spacing: 0; 
 .doc-body .wiki-steps > li::before { content: counter(s); position: absolute; left: 0; top: 16px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--violet-soft); color: var(--violet-text); font-weight: 600; font-size: 15px; }
 .doc-body .wiki-steps > li > strong { font-size: 17px; }
 .doc-body .wiki-steps > li p { margin-top: 6px; }
-.doc-body .callout { margin-top: 28px; padding: 18px 20px; border-radius: var(--r-m); background: var(--tint); border: 1px solid var(--line); border-left: 3px solid var(--violet); }
+.doc-body .callout { margin-top: 28px; padding: 18px 20px; border-radius: var(--r-m); background: var(--violet-soft); border: 1px solid #DDD0FB; }
 .doc-body .callout p { margin-top: 6px; }
 .doc-body .callout .callout-title { margin-top: 0; font-weight: 600; color: var(--text); }
-.doc-body .callout.warn { background: #FFFBEB; border-color: #FDE68A; border-left-color: #D97706; }
+.doc-body .callout.warn { background: #FFFBEB; border-color: #FDE68A; }
 .doc-body .callout.warn .callout-title { color: #92400E; }
 .doc-body .callout.tip .callout-title, .doc-body .callout.note .callout-title { color: var(--violet-text); }
 .doc-body .frame { margin: 36px -40px 0; }
