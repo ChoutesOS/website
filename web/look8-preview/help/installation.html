@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-title-en="Install ChoutesOS: Help Center" data-title-ms="Pasang ChoutesOS: Pusat Bantuan" data-title-zh="安装 ChoutesOS：帮助中心">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install ChoutesOS: Help Center</title>
+<meta name="description" content="How to install ChoutesOS from a USB drive, alone or next to Windows.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../assets/fonts/Inter-SemiBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/css/look.css?v=2027.01.01-look8">
+<script>
+(function () {
+  var d = document.documentElement, l = null;
+  function ck(n) { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? m[1] : null; }
+  try { l = ck("choutes-lang") || localStorage.getItem("choutes-lang"); } catch (e) {}
+  var q = location.search.match(/[?&]lang=(en|ms|zh)\b/); if (q) l = q[1];
+  if (l !== "en" && l !== "ms" && l !== "zh") {
+    var cc = d.getAttribute("data-cc") || "";
+    l = /^(MY|BN)$/.test(cc) ? "ms" : /^(CN|TW|HK|MO)$/.test(cc) ? "zh" : "en";
+  }
+  d.lang = l;
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="en" data-hz>Skip to content</span><span lang="ms">Langkau ke kandungan</span><span lang="zh">跳到内容</span></a>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="hd-logo" href="../index.html"><img src="../assets/img/choutesos-lockup-white.svg" width="152" height="40" alt="ChoutesOS"></a>
+    <nav class="hd-nav" id="nav" aria-label="Main"><a href="../index.html#what"><span lang="en" data-hz>Features</span><span lang="ms">Ciri</span><span lang="zh">功能</span></a><a href="../index.html#tour"><span lang="en" data-hz>Screenshots</span><span lang="ms">Tangkapan skrin</span><span lang="zh">截图</span></a><a href="../index.html#start"><span lang="en" data-hz>Download</span><span lang="ms">Muat turun</span><span lang="zh">下载</span></a><a href="https://blog.choutes.com/"><span lang="en" data-hz>News</span><span lang="ms">Berita</span><span lang="zh">新闻</span></a><a href="../help/installation.html" aria-current="page"><span lang="en" data-hz>Help</span><span lang="ms">Bantuan</span><span lang="zh">帮助</span></a><a href="../index.html#community"><span lang="en" data-hz>Community</span><span lang="ms">Komuniti</span><span lang="zh">社区</span></a></nav>
+    <div class="hd-end">
+      <div class="lang" role="group" aria-label="Language / Bahasa / 语言">
+        <button type="button" data-set-lang="en" aria-pressed="true" title="English">EN</button>
+        <button type="button" data-set-lang="ms" aria-pressed="false" title="Bahasa Melayu">BM</button>
+        <button type="button" data-set-lang="zh" aria-pressed="false" title="中文" lang="zh-Hans">中文</button>
+      </div>
+      <a class="btn btn-main btn-small" aria-disabled="true" role="link" tabindex="-1"><span lang="en" data-hz>Download</span><span lang="ms">Muat turun</span><span lang="zh">下载</span></a>
+      <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://help.choutes.com/"><span lang="en" data-hz>Help Center</span><span lang="ms">Pusat Bantuan</span><span lang="zh">帮助中心</span></a><span aria-hidden="true">/</span><a href="https://help.choutes.com/"><span lang="en" data-hz>Getting started</span><span lang="ms">Bermula</span><span lang="zh">入门</span></a><span aria-hidden="true">/</span><span lang="en" data-hz>Install ChoutesOS</span><span lang="ms">Pasang ChoutesOS</span><span lang="zh">安装 ChoutesOS</span></nav>
+  <div class="doc">
+    <div class="doc-main">
+      <header class="doc-head">
+        <p lang="en" data-hz class="kicker">Getting started</p><p lang="ms" class="kicker">Bermula</p><p lang="zh" class="kicker">入门</p>
+        <h1 lang="en" data-hz>Install ChoutesOS</h1><h1 lang="ms">Pasang ChoutesOS</h1><h1 lang="zh">安装 ChoutesOS</h1>
+        <p lang="en" class="lead">Start the PC from the USB drive and follow the installer, alone or next to Windows.</p><p lang="ms" class="lead">Mulakan PC daripada pemacu USB dan ikut pemasang, bersendirian atau di sebelah Windows.</p>
+      </header>
+      <article class="doc-body">
+<div class="callout warn"><p class="callout-title"><span lang="en" data-hz>Important</span><span lang="ms">Penting</span><span lang="zh">重要</span></p><p lang="en" data-hz>Back up your files before you install. Erasing a disk or a partition can't be undone.</p><p lang="ms">Sandarkan fail anda sebelum memasang. Memadam cakera atau partisyen tidak boleh dibatalkan.</p><p lang="zh">安装前请备份文件。清除磁盘或分区无法撤销。</p></div><h2 id="start"><span lang="en" data-hz>Start from the USB drive</span><span lang="ms">Mulakan daripada pemacu USB</span><span lang="zh">从 U 盘启动</span></h2><p lang="en" data-hz>Plug in the drive, turn the PC on, and open its boot menu (often F12, F11, F8 or Esc). Choose the USB drive. If the PC won't start from it, turn Secure Boot off in the firmware settings for the installation. You can turn it on again afterwards: see <a href="https://help.choutes.com/secure-boot.html">Secure Boot</a>.</p><p lang="ms">Pasang pemacu, hidupkan PC, dan buka menu butnya (selalunya F12, F11, F8 atau Esc). Pilih pemacu USB. Jika PC tidak mahu bermula daripadanya, matikan Secure Boot dalam tetapan perisian tegar untuk pemasangan. Anda boleh menghidupkannya semula selepas itu: lihat <a href="https://help.choutes.com/secure-boot.html">Secure Boot</a>.</p><p lang="zh">插入 U 盘，打开电脑，进入启动菜单（通常是 F12、F11、F8 或 Esc），选择 U 盘。如果电脑无法从 U 盘启动，请在固件设置中暂时关闭安全启动，安装后可以重新开启：参见<a href="https://help.choutes.com/secure-boot.html">安全启动</a>。</p><h2 id="steps"><span lang="en" data-hz>The installer, step by step</span><span lang="ms">Pemasang, langkah demi langkah</span><span lang="zh">安装程序步骤</span></h2><ol class="wiki-steps"><li><strong><span lang="en" data-hz>Language and keyboard</span><span lang="ms">Bahasa dan papan kekunci</span><span lang="zh">语言和键盘</span></strong><p lang="en" data-hz>Choose your language, region, and keyboard layout.</p><p lang="ms">Pilih bahasa, wilayah dan susun atur papan kekunci anda.</p><p lang="zh">选择语言、地区和键盘布局。</p></li><li><strong><span lang="en" data-hz>Network</span><span lang="ms">Rangkaian</span><span lang="zh">网络</span></strong><p lang="en" data-hz>Connect to Wi-Fi or plug in a network cable. The installation needs the internet.</p><p lang="ms">Sambung ke Wi-Fi atau pasang kabel rangkaian. Pemasangan memerlukan internet.</p><p lang="zh">连接 Wi-Fi 或插入网线。安装需要联网。</p></li><li><strong><span lang="en" data-hz>Disk</span><span lang="ms">Cakera</span><span lang="zh">磁盘</span></strong><p lang="en" data-hz>Install next to what is already on the disk, erase the whole disk, or replace one partition. You can encrypt ChoutesOS with a password.</p><p lang="ms">Pasang di sebelah kandungan sedia ada pada cakera, padam seluruh cakera, atau ganti satu partisyen. Anda boleh menyulitkan ChoutesOS dengan kata laluan.</p><p lang="zh">可以安装在磁盘现有内容旁边、清除整个磁盘，或替换一个分区。你也可以用密码加密 ChoutesOS。</p></li><li><strong><span lang="en" data-hz>Your account</span><span lang="ms">Akaun anda</span><span lang="zh">你的账户</span></strong><p lang="en" data-hz>Choose your name, the PC name, and a password. You can also sign in with a PIN and set security questions, to set a new password if you forget it.</p><p lang="ms">Pilih nama anda, nama PC dan kata laluan. Anda juga boleh log masuk dengan PIN dan menetapkan soalan keselamatan, untuk menetapkan kata laluan baharu jika anda terlupa.</p><p lang="zh">设置你的名字、电脑名称和密码。你也可以使用 PIN 登录，并设置安全问题，以便忘记密码时重新设置。</p></li><li><strong><span lang="en" data-hz>Install</span><span lang="ms">Pasang</span><span lang="zh">安装</span></strong><p lang="en" data-hz>Check the summary and start. When it is done, restart and remove the USB drive.</p><p lang="ms">Semak ringkasan dan mulakan. Apabila selesai, mulakan semula dan cabut pemacu USB.</p><p lang="zh">检查摘要后开始安装。完成后重启并拔出 U 盘。</p></li></ol><h2 id="windows"><span lang="en" data-hz>Next to Windows</span><span lang="ms">Di sebelah Windows</span><span lang="zh">与 Windows 并存</span></h2><p lang="en" data-hz>Choose to install next to what is already on the disk, and pick how much room ChoutesOS gets. If Windows is encrypted with BitLocker, start Windows first, open Manage BitLocker and choose Suspend protection, and keep your recovery key at hand. At every start, a menu lets you choose ChoutesOS or Windows. You can also go back to Windows from Settings, System, Recovery, Restart to Windows.</p><p lang="ms">Pilih untuk memasang di sebelah kandungan sedia ada pada cakera, dan tentukan berapa banyak ruang untuk ChoutesOS. Jika Windows disulitkan dengan BitLocker, mulakan Windows dahulu, buka Manage BitLocker dan pilih Suspend protection, dan simpan kunci pemulihan anda. Pada setiap permulaan, menu membolehkan anda memilih ChoutesOS atau Windows. Anda juga boleh kembali ke Windows dari Settings, System, Recovery, Restart to Windows.</p><p lang="zh">选择安装在磁盘现有内容旁边，并决定给 ChoutesOS 多少空间。如果 Windows 使用 BitLocker 加密，请先启动 Windows，打开“管理 BitLocker”并选择“暂停保护”，同时准备好恢复密钥。每次启动时都会出现菜单，让你选择 ChoutesOS 或 Windows。你也可以在“设置 &gt; 系统 &gt; 恢复 &gt; 重启到 Windows”中切换到 Windows。</p>
+  </article>
+      <nav class="pager" aria-label="Pages">
+        <a class="prev" href="https://help.choutes.com/usb.html"><small><span lang="en" data-hz>Previous</span><span lang="ms">Sebelum</span><span lang="zh">上一页</span></small><span lang="en">Make a USB installation drive</span><span lang="ms">Buat pemacu USB pemasangan</span></a>
+        <a class="next" href="https://help.choutes.com/first-start.html"><small><span lang="en" data-hz>Next</span><span lang="ms">Seterusnya</span><span lang="zh">下一页</span></small><span lang="en" data-hz>After the installation</span><span lang="ms">Selepas pemasangan</span><span lang="zh">安装之后</span></a>
+      </nav>
+    </div>
+    <aside class="toc" aria-label="On this page"><p lang="en" data-hz>On this page</p><p lang="ms">Dalam halaman ini</p><p lang="zh">本页内容</p><ol><li><a href="#start"><span lang="en" data-hz>Start from the USB drive</span><span lang="ms">Mulakan daripada pemacu USB</span><span lang="zh">从 U 盘启动</span></a></li><li><a href="#steps"><span lang="en">The installer, step by step</span><span lang="ms">Pemasang, langkah demi langkah</span></a></li><li><a href="#windows"><span lang="en">Next to Windows</span><span lang="ms">Di sebelah Windows</span></a></li></ol></aside>
+  </div>
+</div>
+</main>
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <img src="../assets/img/choutesos-lockup-white.svg" width="152" height="40" alt="ChoutesOS" loading="lazy">
+        <p lang="en" data-hz>A free, stable Linux system for gaming and everyday computing. Developed in Malaysia.</p><p lang="ms">Sistem Linux percuma dan stabil untuk permainan dan kegunaan harian. Dibangunkan di Malaysia.</p><p lang="zh">一个免费、稳定的 Linux 系统，适合游戏和日常使用。在马来西亚开发。</p>
+      </div>
+      <div class="ft-cols"><div><h2 lang="en">ChoutesOS</h2><h2 lang="ms">ChoutesOS</h2><ul><li><a href="../index.html#what"><span lang="en" data-hz>Features</span><span lang="ms">Ciri</span><span lang="zh">功能</span></a></li><li><a href="../index.html#tour"><span lang="en" data-hz>Screenshots</span><span lang="ms">Tangkapan skrin</span><span lang="zh">截图</span></a></li><li><a href="../index.html#start"><span lang="en" data-hz>Download</span><span lang="ms">Muat turun</span><span lang="zh">下载</span></a></li><li><a href="https://blog.choutes.com/"><span lang="en" data-hz>News</span><span lang="ms">Berita</span><span lang="zh">新闻</span></a></li><li><a href="https://packages.choutes.com/"><span lang="en" data-hz>Package server</span><span lang="ms">Pelayan pakej</span><span lang="zh">软件包服务器</span></a></li></ul></div><div><h2 lang="en" data-hz>Help</h2><h2 lang="ms">Bantuan</h2><h2 lang="zh">帮助</h2><ul><li><a href="../help/installation.html"><span lang="en" data-hz>Install ChoutesOS</span><span lang="ms">Pasang ChoutesOS</span><span lang="zh">安装 ChoutesOS</span></a></li><li><a href="https://help.choutes.com/first-start.html"><span lang="en" data-hz>After the installation</span><span lang="ms">Selepas pemasangan</span><span lang="zh">安装之后</span></a></li><li><a href="https://help.choutes.com/updates.html"><span lang="en" data-hz>Updates</span><span lang="ms">Kemas kini</span><span lang="zh">更新</span></a></li><li><a href="https://help.choutes.com/faq.html"><span lang="en" data-hz>Questions and answers</span><span lang="ms">Soalan dan jawapan</span><span lang="zh">常见问题</span></a></li><li><a href="https://github.com/ChoutesOS/packaging/issues"><span lang="en" data-hz>Report a problem</span><span lang="ms">Laporkan masalah</span><span lang="zh">报告问题</span></a></li></ul></div><div><h2 lang="en" data-hz>Community</h2><h2 lang="ms">Komuniti</h2><h2 lang="zh">社区</h2><ul><li><a href="https://discord.gg/nYdsKv7Fra">Discord</a></li><li><a href="https://www.youtube.com/@ChoutesOS">YouTube</a></li><li><a href="https://www.facebook.com/ChoutesOS">Facebook</a></li><li><a href="https://www.reddit.com/r/ChoutesOS/">Reddit</a></li><li><a href="https://www.tiktok.com/@choutesproject">TikTok</a></li></ul></div><div><h2 lang="en" data-hz>Project</h2><h2 lang="ms">Projek</h2><h2 lang="zh">项目</h2><ul><li><a href="https://choutes.com/about.html"><span lang="en" data-hz>About</span><span lang="ms">Perihal</span><span lang="zh">关于</span></a></li><li><a href="https://github.com/ChoutesOS">GitHub</a></li><li><a href="https://choutes.com/donate.html"><span lang="en" data-hz>Donate</span><span lang="ms">Derma</span><span lang="zh">捐赠</span></a></li><li><a href="https://choutes.com/privacy.html"><span lang="en">Privacy</span><span lang="ms">Privasi</span></a></li><li><a href="https://choutes.com/terms.html"><span lang="en">Terms</span><span lang="ms">Terma</span></a></li></ul></div></div>
+    </div>
+    <div class="ft-legal">
+      <p lang="en" data-hz>&copy; 2027 Choutes Project. Contact: <a href="mailto:admin@choutes.com">admin@choutes.com</a></p><p lang="ms">&copy; 2027 Choutes Project. Hubungi: <a href="mailto:admin@choutes.com">admin@choutes.com</a></p><p lang="zh">&copy; 2027 Choutes Project。联系：<a href="mailto:admin@choutes.com">admin@choutes.com</a></p>
+      <p lang="en" data-hz>Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. Other names and logos belong to their owners.</p><p lang="ms">Linux&reg; ialah tanda dagangan berdaftar Linus Torvalds di A.S. dan negara lain. Nama dan logo lain adalah milik pemiliknya.</p><p lang="zh">Linux&reg; 是 Linus Torvalds 在美国和其他国家的注册商标。其他名称和标志归其各自所有者所有。</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/look.js?v=2027.01.01-look8" defer></script>
+</body>
+</html>
