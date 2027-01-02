@@ -1,5 +1,5 @@
 /* ChoutesOS websites, 2027 look: the language (English, Malay, Chinese), the menu on phones, and the
-   header line on scroll. The language is kept in the same cookie as before (shared by the sites). */
+   dark or light theme. The language is kept in the same cookie as before (shared by the sites). */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -39,11 +39,17 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && head.classList.contains("open")) { setMenu(false); btn.focus(); } });
     head.querySelectorAll(".hd-nav a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
   }
+  // theme: dark unless the visitor picked light; kept in the choutes-theme cookie
+  document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
+    var sync = function () { b.setAttribute("aria-pressed", root.getAttribute("data-theme") === "light" ? "true" : "false"); };
+    sync();
+    b.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      store("choutes-theme", next);
+      sync();
+    });
+  });
   var y = new Date().getFullYear();
   document.querySelectorAll("[data-year]").forEach(function (el) { if (y > 2026) el.textContent = y; });
-  if (head) {
-    var onScroll = function () { head.classList.toggle("scrolled", window.scrollY > 8); };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
 })();
